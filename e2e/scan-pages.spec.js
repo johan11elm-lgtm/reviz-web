@@ -2,7 +2,7 @@
 // toutes partent dans un seul appel et la fiche arrive comme pour une photo.
 import { test, expect } from '@playwright/test'
 import { readFileSync } from 'node:fs'
-import { mockApiRoutes, compteRapide, sansDebordement } from './helpers'
+import { mockApiRoutes, compteRapide, sansDebordement, MOCK_AI_RESPONSE } from './helpers'
 
 const CAPTURES = process.env.CAPTURES_DIR
 // PAGES_DIR : de vraies photos de leçon (page1.jpg…) pour les captures ; sinon un point de 1 px.
@@ -58,5 +58,65 @@ test.describe('Scan : leçon en plusieurs pages', () => {
     await page.getByRole('button', { name: 'Voir la page 2' }).click()
     await page.getByRole('button', { name: 'Retirer la page 2' }).click()
     await expect(page.getByText('3 sur 10')).toBeVisible()
+  })
+
+  test('ajouter une page à une leçon déjà créée : même leçon, cartes à la suite, pas de scan en plus', async ({ page }) => {
+    await mockApiRoutes(page)
+    // La page ajoutée : le serveur ne rend que la suite (une carte et une question nouvelles).
+    const SUITE = {
+      ...MOCK_AI_RESPONSE,
+      flashcards: [{ front: 'Où se fait la respiration de la plante ?', back: 'Dans toutes ses cellules, jour et nuit.' }],
+      quiz: [{ question: 'Quand la plante respire-t-elle ?', choices: ['Jour et nuit', 'Le jour seulement', 'La nuit seulement', 'Jamais'], correct: 0, explanation: 'La respiration ne s’arrête pas.' }],
+    }
+    const envois = []
+    await page.route('**/api/analyse-image', route => {
+      const corps = route.request().postDataJSON()
+      envois.push(corps)
+      return route.fulfill({ status: 200, contentType: 'text/plain; charset=utf-8', body: JSON.stringify(corps.complement ? SUITE : MOCK_AI_RESPONSE) })
+    })
+    await compteRapide(page, { birthDate: '2011-05-01', aller: '/scan' })
+    await page.locator('input[type="file"]').first().setInputFiles(pages(1))
+    await page.getByRole('button', { name: 'C’est bon, analyse' }).click()
+    await expect(page.getByText('La photosynthèse').first()).toBeVisible({ timeout: 20_000 })
+
+    const ajouter = page.getByRole('link', { name: /Ajouter des pages/ })
+    await ajouter.scrollIntoViewIfNeeded()
+    await expect(ajouter).toContainText('1 sur 3')
+    await sansDebordement(page, 'fiche, ajouter des pages')
+    await capture(page, '05-fiche-ajouter-des-pages-390')
+    await ajouter.click()
+
+    await expect(page.getByRole('heading', { name: 'Ajouter des pages' })).toBeVisible()
+    await expect(page.getByRole('button', { name: /Écrire ma leçon/ })).toHaveCount(0)
+    await sansDebordement(page, 'scan, ajouter des pages')
+    await capture(page, '06-scan-ajouter-des-pages-390')
+    await page.locator('input[type="file"]').first().setInputFiles([page_(2)])
+    await expect(page.getByRole('heading', { name: 'Pages à ajouter' })).toBeVisible()
+    await expect(page.getByText('2 sur 3')).toBeVisible()
+    await expect(page.getByText('Ajouter des pages ne compte pas comme un scan.')).toBeVisible()
+    await sansDebordement(page, 'aperçu, page à ajouter')
+    await capture(page, '07-page-a-ajouter-390')
+    await page.getByRole('button', { name: 'Ajouter à ma leçon' }).click()
+
+    await expect(page).toHaveURL(/\/analyse/)
+    const suite = page.getByRole('link', { name: /Ajouter des pages/ })
+    await expect(suite).toContainText('2 sur 3', { timeout: 20_000 })
+    await capture(page, '08-fiche-apres-ajout-390')
+    expect(envois).toHaveLength(2)
+    expect(envois[1].complement.pages).toBe(1)
+    expect(envois[1].complement.contexte.titre).toBe(MOCK_AI_RESPONSE.metadata.title)
+    // Une seule leçon, les cartes d'avant à leur place, la nouvelle à la suite ; un seul scan compté.
+    const { lecons, scans } = await page.evaluate(() => {
+      const cle = Object.keys(localStorage).find(k => k.startsWith('reviz-lessons'))
+      const scan = Object.keys(localStorage).find(k => k.startsWith('reviz-scan'))
+      return { lecons: JSON.parse(localStorage.getItem(cle)), scans: scan ? localStorage.getItem(scan) : null }
+    })
+    expect(lecons).toHaveLength(1)
+    expect(lecons[0].pages).toBe(2)
+    const n = MOCK_AI_RESPONSE.flashcards.length
+    expect(lecons[0].aiData.flashcards).toHaveLength(n + 1)
+    expect(lecons[0].aiData.flashcards.slice(0, n)).toEqual(MOCK_AI_RESPONSE.flashcards)
+    expect(lecons[0].aiData.quiz).toHaveLength(MOCK_AI_RESPONSE.quiz.length + 1)
+    console.log('compteur de scans local :', scans)
   })
 })

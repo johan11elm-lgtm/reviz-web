@@ -326,3 +326,6 @@ button.sc-carte:active { transform: scale(.98); }
 .sc-ajout--plus .sc-ajout-txt span { color: var(--rv-lavande-encre); }
 .sc-deux--pages { grid-template-columns: auto 1fr; }
 .sc-deux--pages .sc-btn { padding: 0 16px; white-space: nowrap; }
+/* Ajouter des pages à une leçon : une seule carte d'import, sur toute la largeur. */
+.sc-paire--seule { grid-template-columns: 1fr; }
+.sc-note--ajout { margin-top: 14px; }

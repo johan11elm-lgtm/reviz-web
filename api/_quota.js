@@ -68,3 +68,35 @@ export async function refundQuota({ db, uid, nowMs = Date.now(), sansEmail = fal
     if (Object.keys(maj).length) tx.set(ref, maj, { merge: true })
   })
 }
+
+// -------------------------------------------------------
+// Ajouts de pages à une leçon existante (04/12) : ils ne coûtent pas de scan,
+// mais chacun est une analyse. Compteur à part dans usage/{uid} (`ajouts`,
+// `ajoutsSemaine`), remis à zéro chaque lundi : il borne un client modifié,
+// l'écran s'arrêtant de lui-même au nombre de pages de l'offre.
+// -------------------------------------------------------
+export function nextAjoutState(current, nowMs, limit) {
+  const semaine = weekStartUTC(nowMs)
+  const ajouts = current?.ajoutsSemaine === semaine ? (current.ajouts || 0) : 0
+  if (ajouts >= limit) return { allowed: false, data: { ajouts, ajoutsSemaine: semaine } }
+  return { allowed: true, data: { ajouts: ajouts + 1, ajoutsSemaine: semaine } }
+}
+
+export async function consumeAjout({ db, uid, limit, nowMs = Date.now() }) {
+  const ref = db.collection('usage').doc(uid)
+  return db.runTransaction(async (tx) => {
+    const snap = await tx.get(ref)
+    const state = nextAjoutState(snap.exists ? snap.data() : null, nowMs, limit)
+    if (state.allowed) tx.set(ref, state.data, { merge: true })
+    return state
+  })
+}
+
+export async function refundAjout({ db, uid, nowMs = Date.now() }) {
+  const ref = db.collection('usage').doc(uid)
+  return db.runTransaction(async (tx) => {
+    const snap = await tx.get(ref)
+    const data = snap.exists ? snap.data() : null
+    if (data?.ajoutsSemaine === weekStartUTC(nowMs) && (data.ajouts || 0) > 0) tx.set(ref, { ajouts: data.ajouts - 1 }, { merge: true })
+  })
+}

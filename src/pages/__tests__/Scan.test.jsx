@@ -15,7 +15,9 @@ vi.mock('../../context/AuthContext', () => ({
 const quota = vi.hoisted(() => ({ statut: null }))
 vi.mock('../../services/scanLimitService', () => ({ getScanStatus: () => quota.statut }))
 vi.mock('../../services/billingService', () => ({ startCheckout: vi.fn() }))
-const ai = vi.hoisted(() => ({ startAnalysis: vi.fn(), startAnalysisFromImage: vi.fn(), startAnalysisFromImages: vi.fn() }))
+const ai = vi.hoisted(() => ({ startAnalysis: vi.fn(), startAnalysisFromImage: vi.fn(), startAnalysisFromImages: vi.fn(), startComplement: vi.fn() }))
+const histoire = vi.hoisted(() => ({ lecons: [] }))
+vi.mock('../../services/historyService', () => ({ loadLessons: () => histoire.lecons }))
 // happy-dom ne décode pas les images : la réduction rend la page telle quelle.
 vi.mock('../../utils/downscaleImage', () => ({ downscaleDataUrl: async d => d }))
 vi.mock('../../components/revizplus/RevizPlusOffre', () => ({
@@ -48,6 +50,7 @@ describe('<Scan /> — Scanner une leçon', () => {
     screenMode.desktop = false
     auth.guest = false; auth.plus = false
     quota.statut = LIBRE
+    histoire.lecons = []; ai.startComplement.mockReset()
   })
 
   it('choix : photo, import, texte et le quota de la semaine', () => {
@@ -182,5 +185,52 @@ describe('<Scan /> — Scanner une leçon', () => {
     expect(screen.getByRole('dialog', { name: 'Recommencer la leçon ?' })).toBeInTheDocument()
     fireEvent.click(screen.getByRole('button', { name: 'Garder mes pages' }))
     expect(screen.getByText('2 sur 3')).toBeInTheDocument()
+  })
+
+  // ── Ajouter des pages à une leçon déjà créée ──
+  const LECON = { id: 'L1', source: 'scan', pages: 1, metadata: { title: 'La Première Guerre mondiale' }, aiData: {} }
+
+  it('?completer : la leçon est nommée, ni texte ni quota, et l’ajout ne compte pas de scan', async () => {
+    histoire.lecons = [LECON]
+    renderAt('/scan?completer=L1')
+    expect(screen.getByRole('heading', { name: 'Ajouter des pages' })).toBeInTheDocument()
+    expect(screen.getByText('La Première Guerre mondiale')).toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: /Écrire ma leçon/ })).toBeNull()
+    expect(screen.getByText(/Cette leçon a 1 page sur 3/)).toBeInTheDocument()
+    importe(1)
+    expect(await screen.findByRole('heading', { name: 'Pages à ajouter' })).toBeInTheDocument()
+    expect(screen.getByText('2 sur 3')).toBeInTheDocument()
+    expect(screen.getByText('Page 2')).toBeInTheDocument()
+    expect(screen.getByText('Ajouter des pages ne compte pas comme un scan.')).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: 'Ajouter à ma leçon' }))
+    expect(ai.startComplement).toHaveBeenCalledTimes(1)
+    expect(ai.startComplement.mock.calls[0][0]).toHaveLength(1)
+    expect(ai.startComplement.mock.calls[0][2]).toBe(LECON)
+    expect(ai.startAnalysisFromImages).not.toHaveBeenCalled()
+    expect(localStorage.getItem('reviz-complement')).toBe('L1')
+    expect(nav).toHaveBeenCalledWith('/analyse', { replace: true, state: { depuisScan: true } })
+  })
+
+  it('?completer en gratuit : 3 pages au total, la suite demande Réviz+', async () => {
+    histoire.lecons = [LECON]
+    renderAt('/scan?completer=L1')
+    importe(4)
+    expect(await screen.findByText('3 sur 3')).toBeInTheDocument()
+    expect(screen.getAllByRole('button', { name: /Voir la page/ })).toHaveLength(2)
+    expect(screen.getByRole('button', { name: 'Ajouter les 2 pages' })).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: /Plus de pages/ }))
+    expect(screen.getByRole('dialog', { name: 'offre scan_pages' })).toBeInTheDocument()
+  })
+
+  it('?completer : la limite de scans de la semaine ne bloque pas l’ajout', () => {
+    histoire.lecons = [LECON]
+    quota.statut = { canScan: false, remaining: 0, used: 3, limit: 3, isPremium: false }
+    renderAt('/scan?completer=L1')
+    expect(screen.getByRole('heading', { name: 'Ajouter des pages' })).toBeInTheDocument()
+  })
+
+  it('?completer avec une leçon inconnue : le scan ordinaire', () => {
+    renderAt('/scan?completer=nulle')
+    expect(screen.getByRole('heading', { name: 'Scanner une leçon' })).toBeInTheDocument()
   })
 })

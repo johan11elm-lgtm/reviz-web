@@ -8,7 +8,7 @@ import { auth } from './firebaseConfig.js'
 import { apiFetch } from './apiClient.js'
 import { MODEL, BRANCH_COLORS, BRANCH_POSITIONS, buildSystemPrompt, buildLessonUserMessage } from '../utils/aiPrompts.js'
 import { downscaleDataUrl } from '../utils/downscaleImage.js'
-import { MAX_PAGES_BASE64, reglagePages, consignePages } from '../utils/pagesScan.js'
+import { MAX_PAGES_BASE64, reglagePages, consignePages, consigneComplement, contexteDe, fusionnerLecon, pagesDeLecon } from '../utils/pagesScan.js'
 import { parseLessonJson } from '../utils/lessonSchema.js'
 import { exigerAccordIA } from '../utils/accordIA.js'
 
@@ -59,8 +59,34 @@ export function pagesEnCours() {
 /** Lance l'analyse d'une leçon en une ou plusieurs pages (data URLs, dans l'ordre). */
 export function startAnalysisFromImages(pages, level) {
   _pages = [...pages]
+  _complement = null
   _pendingProgressCb = null
   _pending = _trackPending(analyseImages(_pages, (chars) => _pendingProgressCb?.(chars), level))
+}
+
+// La leçon qu'on complète (entrée de l'historique), tant que l'ajout est en cours.
+let _complement = null
+
+/** L'ajout de pages en cours : { id, pages (total après l'ajout), lecon }, ou null. */
+export function complementEnCours() {
+  return _complement
+}
+
+/** Lance l'ajout de pages à une leçon déjà enregistrée (entrée de l'historique). */
+export function startComplement(pages, level, lecon) {
+  _pages = [...pages]
+  _complement = { id: lecon.id, pages: pagesDeLecon(lecon) + pages.length, lecon }
+  _pendingProgressCb = null
+  _pending = _trackPending(completerLecon(_pages, (chars) => _pendingProgressCb?.(chars), level, lecon))
+}
+
+/**
+ * Analyse de nouvelles pages et les ajoute à la leçon : renvoie la leçon complétée
+ * (cartes et questions d'avant à leur place, les nouvelles à la suite).
+ */
+export async function completerLecon(pages, onProgress, level, lecon) {
+  const complement = { pages: pagesDeLecon(lecon), contexte: contexteDe(lecon.aiData) }
+  return fusionnerLecon(lecon.aiData, await analyseImages(pages, onProgress, level, complement))
 }
 
 export function startAnalysisFromImage(imageDataUrl, level) {
@@ -263,7 +289,7 @@ export async function preparerPages(pages) {
 }
 
 /** Analyse une leçon photographiée en une ou plusieurs pages (data URLs, dans l'ordre). */
-export async function analyseImages(pages, onProgress, level) {
+export async function analyseImages(pages, onProgress, level, complement = null) {
   if (!level?.cycle) throw new Error('MISSING_LEVEL')
   if (!Array.isArray(pages) || !pages.length) throw new Error('INVALID_IMAGE')
 
@@ -271,9 +297,11 @@ export async function analyseImages(pages, onProgress, level) {
 
   if (USE_PROXY) {
     // Une seule page : l'ancien format, que toutes les versions du serveur comprennent.
-    const payload = images.length === 1
-      ? { imageData: images[0].data, mediaType: images[0].mediaType, level }
-      : { images, level }
+    const payload = complement
+      ? { images, level, complement }
+      : images.length === 1
+        ? { imageData: images[0].data, mediaType: images[0].mediaType, level }
+        : { images, level }
     return _callProxy('/api/analyse-image', payload, onProgress)
   }
 
@@ -301,7 +329,7 @@ export async function analyseImages(pages, onProgress, level) {
             role: 'user',
             content: [
               ...images.map(i => ({ type: 'image', source: { type: 'base64', media_type: i.mediaType, data: i.data } })),
-              { type: 'text',  text: consignePages(images.length) },
+              { type: 'text',  text: complement ? consigneComplement(images.length, complement.contexte) : consignePages(images.length) },
             ],
           },
         ],

@@ -71,9 +71,10 @@ const normalize = s => s?.toLowerCase().trim().replace(/\s+/g, ' ') ?? ''
  * @param {string} [options.classe]        classe du chapitre (« 5ème ») : un même id existe dans plusieurs classes
  * @param {string} [options.matiere]       matière du chapitre, pour relire son fichier plus tard
  * @param {boolean} [options.countsAsScan] compte dans le quota et le défi « scan » (défaut : source === 'scan')
+ * @param {number} [options.pages]         pages photographiées que la leçon contient (ajout de pages plus tard)
  */
 export function saveLesson(metadata, aiData, options = {}) {
-  const { id = null, source = 'scan', chapterId = null, classe = null, matiere = null, countsAsScan = source === 'scan' } = options
+  const { id = null, source = 'scan', chapterId = null, classe = null, matiere = null, countsAsScan = source === 'scan', pages = null } = options
   const lessons = loadLessons()
 
   // Supprimer une éventuelle entrée équivalente (rescanner la même leçon,
@@ -95,6 +96,7 @@ export function saveLesson(metadata, aiData, options = {}) {
   if (chapterId) entry.chapterId = chapterId
   if (classe) entry.classe = classe
   if (matiere) entry.matiere = matiere
+  if (Number.isInteger(pages) && pages > 0) entry.pages = pages
 
   lessons.unshift(entry)                               // plus récent en premier
   if (lessons.length > MAX_LESSONS) lessons.splice(MAX_LESSONS)

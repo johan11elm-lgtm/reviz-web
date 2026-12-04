@@ -4,14 +4,16 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { BottomNav, EtoileIA } from '../components/BottomNav';
 import { Mascot } from '../components/Mascot';
-import { analyseLesson, analyseImages, pagesEnCours, popPendingAnalysis } from '../services/aiService';
+import { analyseLesson, analyseImages, completerLecon, complementEnCours, pagesEnCours, popPendingAnalysis } from '../services/aiService';
+import { pagesRestantes, pagesDeLecon, pagesMax } from '../utils/pagesScan';
+import { ACHAT_DANS_L_APP } from '../utils/achat';
 import { LESSON_TEXT_MAX_LABEL } from '../utils/lessonText';
 import { isProgrammeLessonId, chapterState } from '../utils/programme';
 import { countDueCards, getCardState } from '../services/srsService';
 import { loadRevisions, quizScore } from '../services/revisionService';
 import { useIsDesktop } from '../hooks/useMediaQuery';
-import { saveLesson } from '../services/historyService';
-import { LimiteAtteinte } from '../components/revizplus/RevizPlusOffre';
+import { saveLesson, loadLessons, restoreLesson } from '../services/historyService';
+import { LimiteAtteinte, DecouvrirRevizPlus } from '../components/revizplus/RevizPlusOffre';
 import { DERNIER_JOUR_OFFERT } from '../../api/_lancement.js';
 import { MissingLessonState } from '../components/MissingLessonState';
 import { Pantin } from '../components/Pantin';
@@ -154,6 +156,7 @@ export default function Analyse() {
   const [progress, setProgress]       = useState(0);
   const [showPremium, setShowPremium] = useState(false);
   const [noLesson, setNoLesson]       = useState(false);
+  const [offrePages, setOffrePages]   = useState(false);
   const [emailConfirme, setEmailConfirme] = useState(false); // confirmé depuis l'écran de refus
   const navigate   = useNavigate();
   const location   = useLocation();
@@ -169,6 +172,19 @@ export default function Analyse() {
     const lessonText  = localStorage.getItem('reviz-lesson-text');
     const capturedImg = localStorage.getItem('reviz-captured-image');
 
+    // Ajout de pages interrompu (page rechargée : les photos n'étaient qu'en mémoire) : on
+    // rouvre la leçon telle qu'elle était, plutôt que d'en créer une nouvelle avec la première photo.
+    const ajoutPerdu = localStorage.getItem('reviz-complement');
+    if (ajoutPerdu && !complementEnCours()) {
+      localStorage.removeItem('reviz-complement');
+      localStorage.removeItem('reviz-captured-image');
+      if (restoreLesson(ajoutPerdu)) {
+        setLesson(buildLessonFromAiData(JSON.parse(localStorage.getItem('reviz-ai-data'))));
+        setIsLoading(false);
+      } else showNoLesson();
+      return;
+    }
+
     if (aiData) {
       try {
         setLesson(buildLessonFromAiData(JSON.parse(aiData)));
@@ -182,7 +198,8 @@ export default function Analyse() {
       return;
     }
     if (lessonText || capturedImg) {
-      if (!getScanStatus().canScan) {
+      // Compléter une leçon ne coûte pas de scan : la limite de la semaine ne s'applique pas.
+      if (!complementEnCours() && !getScanStatus().canScan) {
         setShowPremium(true);
         setIsLoading(false);
         return;
@@ -233,15 +250,21 @@ export default function Analyse() {
     };
     const pending = popPendingAnalysis(onProgress);
     // Relance sans rescanner : toutes les pages si elles sont encore en mémoire, sinon la première.
-    const promise = pending ?? analyseImages(pagesEnCours() ?? [imageDataUrl], onProgress, userLevel);
+    const ajout = complementEnCours();
+    const promise = pending ?? (ajout
+      ? completerLecon(pagesEnCours() ?? [imageDataUrl], onProgress, userLevel, ajout.lecon)
+      : analyseImages(pagesEnCours() ?? [imageDataUrl], onProgress, userLevel));
     promise
       .then(data => {
         localStorage.setItem('reviz-ai-data', JSON.stringify(data));
         localStorage.removeItem('reviz-captured-image');
-        saveLesson(data.metadata, data);
+        localStorage.removeItem('reviz-complement');
+        // Pages ajoutées : la même leçon (même id, donc même progression), sans compter un scan.
+        if (ajout) saveLesson(data.metadata, data, { id: ajout.id, countsAsScan: false, pages: ajout.pages });
+        else saveLesson(data.metadata, data, { pages: pagesEnCours()?.length ?? 1 });
         setLesson(buildLessonFromAiData(data));
         setIsLoading(false);
-        track('scan_reussi', { source: 'photo' });
+        track('scan_reussi', { source: ajout ? 'ajout_pages' : 'photo' });
         jouerSon('fiche');
       })
       .catch(err => {
@@ -488,6 +511,24 @@ export default function Analyse() {
     </section>
   );
 
+  // Leçon scannée : ajouter des pages plus tard (04/12), dans la limite de l'offre.
+  const leconCourante = !fromProgramme && !isGuest && lesson ? loadLessons().find(l => l.id === coachLessonId) : null;
+  const aAjouter = leconCourante?.source === 'scan' || (leconCourante && !leconCourante.source);
+  const restantes = aAjouter ? pagesRestantes(leconCourante, hasRevizPlus) : 0;
+  const blocPages = aAjouter && (restantes > 0 ? (
+    <Link to={`/scan?completer=${coachLessonId}`} className="nf-pages">
+      <span className="nf-pages-rond" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round"><path d="M12 5v14M5 12h14" /></svg></span>
+      <span className="nf-pages-txt"><b>Ajouter des pages</b><span>Ta leçon continue ? Photographie la suite.</span></span>
+      <span className="nf-pages-compte">{pagesDeLecon(leconCourante)} sur {pagesMax(hasRevizPlus)}</span>
+    </Link>
+  ) : !hasRevizPlus && ACHAT_DANS_L_APP ? (
+    <button type="button" className="nf-pages nf-pages--plus" onClick={() => setOffrePages(true)}>
+      <span className="nf-pages-rond" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><rect x="5" y="11" width="14" height="9" rx="2" /><path d="M8 11V8a4 4 0 018 0v3" /></svg></span>
+      <span className="nf-pages-txt"><b>Ajouter plus de pages</b><span>Jusqu’à 10 pages par leçon avec Réviz+.</span></span>
+      <span className="nf-pages-compte">{pagesDeLecon(leconCourante)} sur {pagesMax(false)}</span>
+    </button>
+  ) : null);
+
   const blocEssentiel = points.length > 0 && (
     <section className="nf-section" aria-labelledby="ch-essentiel">
       <div className="nf-tete">
@@ -611,7 +652,7 @@ export default function Analyse() {
                 <ChapitresMatiere lessonId={coachLessonId} onOuvrir={ouvrirAutreChapitre} ouverture={ouvertureChapitre} />
               </aside>
             )}
-            <div className="nf-principal">{entete}{blocSuite}{blocContenus}{blocEssentiel}</div>
+            <div className="nf-principal">{entete}{blocSuite}{blocContenus}{blocPages}{blocEssentiel}</div>
             {blocIA && <aside className="nf-droite">{blocIA}</aside>}
           </div>
         ) : (
@@ -619,6 +660,7 @@ export default function Analyse() {
             {entete}
             {blocSuite}
             {blocContenus}
+            {blocPages}
             {blocEssentiel}
             {blocIA}
             {blocVoix}
@@ -628,6 +670,7 @@ export default function Analyse() {
 
       <BottomNav />
       {/* Réviz+ (ou offert) a déjà la limite la plus haute : la fenêtre ne le propose pas. */}
+      {offrePages && <DecouvrirRevizPlus lieu="scan_pages" onClose={() => setOffrePages(false)} />}
       {showPremium && <LimiteAtteinte type="scan" abonne={hasRevizPlus} offertJusquau={revizPlusOffert ? DERNIER_JOUR_OFFERT : null} onClose={() => navigate('/scan', { replace: true })} />}
     </div>
   );

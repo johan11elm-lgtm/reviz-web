@@ -7,17 +7,19 @@ import { Mascot } from '../components/Mascot';
 import { DecouvrirRevizPlus, PaiementPasAbouti } from '../components/revizplus/RevizPlusOffre';
 import { RevizPlusBadge } from '../components/RevizPlus';
 import { BottomNav } from '../components/BottomNav';
-import { startAnalysis, startAnalysisFromImages } from '../services/aiService';
+import { startAnalysis, startAnalysisFromImages, startComplement } from '../services/aiService';
+import { loadLessons } from '../services/historyService';
 import { getScanStatus } from '../services/scanLimitService';
 import { LESSON_TEXT_MAX_LABEL, isLessonTextTooLong, truncateLessonText } from '../utils/lessonText';
 import { TEINTES, varsTeinte } from '../utils/teinteMatiere';
 import { downscaleDataUrl } from '../utils/downscaleImage';
-import { pagesMax } from '../utils/pagesScan';
+import { pagesMax, pagesDeLecon } from '../utils/pagesScan';
 import '../components/reviz/HerosMatiere.css';
 import { ACHAT_DANS_L_APP } from '../utils/achat';
 import './Scan.css';
 
 const MIN = 200;
+const LIGNES_AJOUT = ['Photographie la suite de ta leçon.', 'Je l’ajoute à ta fiche, sans toucher à ce que tu as déjà révisé.'];
 const pluriel = (n, mot) => `${n} ${mot}${n > 1 ? 's' : ''}`;
 const nombre = n => n.toLocaleString('fr-FR');
 
@@ -93,6 +95,13 @@ export default function Scan() {
   // `?mode=texte` (retour depuis une erreur d'Analyse) : texte collé restauré, pour corriger sans tout recoller.
   const [params] = useSearchParams();
   const restaure = params.get('mode') === 'texte';
+  // `?completer=<id>` (depuis la fiche d'une leçon scannée) : les photos s'ajoutent à cette leçon,
+  // sans compter de scan, dans la limite de pages de l'offre (pages déjà là comprises).
+  const [lecon] = useState(() => {
+    const id = params.get('completer');
+    return id ? loadLessons().find(l => l.id === id) ?? null : null;
+  });
+  const deja = lecon ? pagesDeLecon(lecon) : 0;
   const navigate = useNavigate();
   const isDesktop = useIsDesktop();
   const { getUserLevel, isGuest, hasRevizPlus } = useAuth();
@@ -167,7 +176,8 @@ export default function Scan() {
     if (!niveau?.cycle) { setNiveauManquant(true); return false; }
     return true;
   };
-  const max = pagesMax(hasRevizPlus);
+  const total = pagesMax(hasRevizPlus);
+  const max = Math.max(0, total - deja);
   // Ajoute des pages (réduites tout de suite : dix photos pleine taille pèseraient trop lourd
   // en mémoire), sans dépasser le maximum de l'offre, puis montre la dernière.
   async function ajouter(dataUrls) {
@@ -227,6 +237,13 @@ export default function Scan() {
     localStorage.removeItem('reviz-lesson-text');
     // La première page suffit à dire « analyse par photo » à la fiche ; les autres restent en mémoire (aiService).
     try { localStorage.setItem('reviz-captured-image', pages[0]); } catch { /* stockage plein : la fiche a l'analyse en cours */ }
+    if (lecon) {
+      // Repère pour la fiche : si la page est rechargée, elle rouvre la leçon au lieu d'en créer une.
+      localStorage.setItem('reviz-complement', lecon.id);
+      startComplement(pages, niveau, lecon);
+      navigate('/analyse', { replace: true, state: { depuisScan: true } });
+      return;
+    }
     startAnalysisFromImages(pages, niveau); // l'appel part tout de suite ; la fiche affiche la préparation
     // La fiche remplace le scan : « Mes leçons » de la fiche ne retombe pas sur le viseur.
     navigate('/analyse', { replace: true, state: { depuisScan: true, ensuite } });
@@ -253,7 +270,7 @@ export default function Scan() {
   const racine = `app app--no-halo ch-page sc-page${isDesktop ? ' app--large ch-page--large sc-page--large' : ''}`;
 
   // ── Quota atteint : la carte remplace le choix ──
-  if (!statut.canScan && !hasRevizPlus) {
+  if (!statut.canScan && !hasRevizPlus && !lecon) {
     return (
       <div className={`${racine} sc-page--carte`} style={varsTeinte(TEINTES.peche)}>
         <header className="sn-entete">
@@ -278,13 +295,13 @@ export default function Scan() {
       <div className={`${racine} sc-page--outil`}>
         <div className="sc-barre">
           <button type="button" className="sc-rond" onClick={() => setEcran(pages.length ? 'apercu' : 'choix')} aria-label="Fermer la caméra"><Croix /></button>
-          <h1>{pages.length ? `Page ${pages.length + 1} de ta leçon` : 'Ta leçon en photo'}</h1>
-          {Number.isFinite(statut.remaining) && !hasRevizPlus
+          <h1>{pages.length || lecon ? `Page ${deja + pages.length + 1} de ta leçon` : 'Ta leçon en photo'}</h1>
+          {Number.isFinite(statut.remaining) && !hasRevizPlus && !lecon
             ? <span className="sc-puce"><i />{statut.remaining} {statut.remaining > 1 ? 'restants' : 'restant'}</span>
             : null}
         </div>
         <div className="sc-outil">
-          <PetitReviz expression="determine" lignes={[pages.length ? 'Cadre la page suivante.' : 'Cadre toute la page.', isDesktop ? 'Tiens la page bien à plat.' : 'Entre les quatre coins.']} />
+          <PetitReviz expression="determine" lignes={[pages.length || lecon ? 'Cadre la page suivante.' : 'Cadre toute la page.', isDesktop ? 'Tiens la page bien à plat.' : 'Entre les quatre coins.']} />
           <div className={`sc-viseur sc-viseur--${camera}`}>
             <video ref={video} autoPlay playsInline muted className={camera === 'active' ? '' : 'sc-cache'} />
             {camera === 'active' && <span className="sc-coins" aria-hidden="true"><i /><i /><i /><i /></span>}
@@ -306,8 +323,8 @@ export default function Scan() {
             <button type="button" className="sc-bouton-rond sc-bouton-rond--lavande" onClick={() => fichier.current?.click()} aria-label="Importer une photo"><Image /></button>
             <span className="sc-legende">Importer</span>
             <button type="button" className="sc-declencheur" onClick={declencher} disabled={camera !== 'active'} aria-label="Prendre la photo" />
-            <button type="button" className="sc-bouton-rond sc-bouton-rond--menthe" onClick={() => setEcran('texte')} aria-label="Écrire ou coller ma leçon"><Lignes /></button>
-            <span className="sc-legende">Texte</span>
+            {!lecon && <><button type="button" className="sc-bouton-rond sc-bouton-rond--menthe" onClick={() => setEcran('texte')} aria-label="Écrire ou coller ma leçon"><Lignes /></button>
+            <span className="sc-legende">Texte</span></>}
           </div>
         </div>
         {inputFichier}
@@ -339,29 +356,29 @@ export default function Scan() {
       <div className={`${racine} sc-page--outil`}>
         <div className="sc-barre">
           <button type="button" className="sc-rond" onClick={() => (plusieurs ? setAbandon(true) : toutReprendre())} aria-label="Retour"><Chevron /></button>
-          <h1>{plusieurs ? 'Vérifie tes pages' : 'Vérifie ta photo'}</h1>
-          <span className={`sc-compte${hasRevizPlus ? ' sc-compte--plus' : ''}`}>{plusieurs || n === max ? `${n} sur ${max}` : '1 page'}</span>
+          <h1>{lecon ? 'Pages à ajouter' : plusieurs ? 'Vérifie tes pages' : 'Vérifie ta photo'}</h1>
+          <span className={`sc-compte${hasRevizPlus ? ' sc-compte--plus' : ''}`}>{lecon || plusieurs || n === max ? `${deja + n} sur ${total}` : '1 page'}</span>
         </div>
         <div className="sc-outil">
           <div className="sc-photo sc-photo--pages">
-            <img src={pages[i]} alt={plusieurs ? `Page ${i + 1} de ta leçon` : 'La photo de ta leçon'} />
-            {plusieurs && <span className="sc-photo-num">Page {i + 1}</span>}
+            <img src={pages[i]} alt={plusieurs || lecon ? `Page ${deja + i + 1} de ta leçon` : 'La photo de ta leçon'} />
+            {(plusieurs || lecon) && <span className="sc-photo-num">Page {deja + i + 1}</span>}
           </div>
           <div className="sc-bande">
             <ul className="sc-vignettes" aria-label="Pages de ta leçon">
               {pages.map((p, j) => (
                 <li key={j} className={`sc-vig${j === i ? ' is-choisie' : ''}`}>
-                  <button type="button" className="sc-vig-voir" onClick={() => setChoisie(j)} aria-label={`Voir la page ${j + 1}`} aria-current={j === i ? 'true' : undefined}>
-                    <img src={p} alt="" /><em aria-hidden="true">{j + 1}</em>
+                  <button type="button" className="sc-vig-voir" onClick={() => setChoisie(j)} aria-label={`Voir la page ${deja + j + 1}`} aria-current={j === i ? 'true' : undefined}>
+                    <img src={p} alt="" /><em aria-hidden="true">{deja + j + 1}</em>
                   </button>
-                  {j === i && plusieurs && <button type="button" className="sc-vig-oter" onClick={() => retirer(j)} aria-label={`Retirer la page ${j + 1}`}><Croix /></button>}
+                  {j === i && plusieurs && <button type="button" className="sc-vig-oter" onClick={() => retirer(j)} aria-label={`Retirer la page ${deja + j + 1}`}><Croix /></button>}
                 </li>
               ))}
             </ul>
             {n < max ? (
               <button type="button" className={`sc-ajout${n >= 3 ? ' sc-ajout--court' : ''}`} onClick={ajouterUnePage} aria-label="Ajouter une page">
                 <span className="sc-ajout-rond" aria-hidden="true"><Plus /></span>
-                {n < 3 && <span className="sc-ajout-txt"><b>Ajouter une page</b>{n === 1 && <span>Ta leçon continue ? Prends la suite.</span>}</span>}
+                {n < 3 && <span className="sc-ajout-txt"><b>Ajouter une page</b>{n === 1 && !lecon && <span>Ta leçon continue ? Prends la suite.</span>}</span>}
               </button>
             ) : !hasRevizPlus && ACHAT_DANS_L_APP ? (
               <button type="button" className="sc-ajout sc-ajout--plus" onClick={() => { setLieuOffre('scan_pages'); setOffre(true); }}>
@@ -369,14 +386,14 @@ export default function Scan() {
               </button>
             ) : null}
           </div>
-          {tropDePages && <p className="sc-note" role="status">J’ai gardé les {max} premières pages{hasRevizPlus ? '.' : ` : c’est le maximum sans Réviz+.`}</p>}
+          {tropDePages && <p className="sc-note" role="status">{max > 1 ? `J’ai gardé les ${max} premières pages` : 'J’ai gardé la première page'}{hasRevizPlus ? '.' : ` : c’est le maximum sans Réviz+.`}</p>}
           <PetitReviz expression="reflechit" lignes={plusieurs ? ['Tout est lisible, dans le bon ordre ?'] : ['Tout est bien lisible ?', 'Sinon, reprends-la.']} />
-          {choixEnsuite}
-          <div className={`sc-deux${plusieurs ? ' sc-deux--pages' : ''}`}>
+          {!lecon && choixEnsuite}
+          <div className={`sc-deux${plusieurs || lecon ? ' sc-deux--pages' : ''}`}>
             <button type="button" className="sc-btn sc-btn--blanc" onClick={() => { if (plusieurs) { retirer(i); ajouterUnePage(); } else toutReprendre(); }}>Reprendre</button>
-            <button type="button" className="sc-btn" onClick={analyserPhoto}>{plusieurs ? `Analyser les ${n} pages` : 'C’est bon, analyse'}</button>
+            <button type="button" className="sc-btn" onClick={analyserPhoto}>{lecon ? (plusieurs ? `Ajouter les ${n} pages` : 'Ajouter à ma leçon') : plusieurs ? `Analyser les ${n} pages` : 'C’est bon, analyse'}</button>
           </div>
-          {Number.isFinite(statut.remaining) && !hasRevizPlus && (
+          {lecon ? <p className="sc-note">Ajouter des pages ne compte pas comme un scan.</p> : Number.isFinite(statut.remaining) && !hasRevizPlus && (
             <p className="sc-note">{plusieurs ? `Tes ${n} pages comptent pour 1 seul scan.` : `Ce scan utilise 1 de tes ${pluriel(statut.remaining, 'scan')} ${statut.remaining > 1 ? 'restants' : 'restant'}.`}</p>
           )}
         </div>
@@ -442,10 +459,10 @@ export default function Scan() {
             <div className="ch-haut"><button type="button" className="ch-retour" onClick={retour}><Chevron />Mes leçons</button></div>
             <div className="sn-entete-grille">
               <div>
-                <span className="sn-sur">Nouvelle leçon</span>
-                <h1 className="sn-titre">Scanner une leçon</h1>
+                <span className="sn-sur">{lecon ? lecon.metadata?.title : 'Nouvelle leçon'}</span>
+                <h1 className="sn-titre">{lecon ? 'Ajouter des pages' : 'Scanner une leçon'}</h1>
               </div>
-              <Reviz expression="content" lignes={['Une photo de ta leçon.', 'Je m’occupe du reste : résumé, flashcards, quiz et carte mentale.']} grand />
+              <Reviz expression="content" lignes={lecon ? LIGNES_AJOUT : ['Une photo de ta leçon.', 'Je m’occupe du reste : résumé, flashcards, quiz et carte mentale.']} grand />
             </div>
           </header>
           <div className="sc-colonnes">
@@ -466,16 +483,16 @@ export default function Scan() {
                 <p className="sc-camera sc-camera--sans"><SansCamera /><b>Pas de caméra ici.</b> Importe une photo ou écris ta leçon.</p>
               )}
             </section>
-            <section className="sc-carte sc-texte-carte" aria-label="Écrire ou coller ma leçon">
+            {!lecon && <section className="sc-carte sc-texte-carte" aria-label="Écrire ou coller ma leçon">
               <div className="sc-texte-tete">
                 <span className="sc-mini-rond sc-mini-rond--menthe" aria-hidden="true"><Lignes taille={20} /></span>
                 <span><b>Écrire ou coller ma leçon</b><span>Au moins {MIN} caractères.</span></span>
               </div>
               {champTexte}
               <div className="sc-texte-action">{choixEnsuite}{boutonAnalyser}</div>
-            </section>
+            </section>}
             <aside className="sc-cote">
-              <div className="sc-carte sc-carte--petite">{quota}</div>
+              {!lecon && <div className="sc-carte sc-carte--petite">{quota}</div>}
               <div className="sc-carte sc-carte--petite">
                 <span className="sc-sur">Pour un bon scan</span>
                 <ol className="sc-conseils">
@@ -495,26 +512,28 @@ export default function Scan() {
       <div className="content sc-defile">
         <header className="sn-entete">
           <div className="ch-haut"><button type="button" className="ch-retour" onClick={retour}><Chevron />Mes leçons</button></div>
-          <span className="sn-sur">Nouvelle leçon</span>
-          <h1 className="sn-titre">Scanner une leçon</h1>
+          <span className="sn-sur">{lecon ? lecon.metadata?.title : 'Nouvelle leçon'}</span>
+          <h1 className="sn-titre">{lecon ? 'Ajouter des pages' : 'Scanner une leçon'}</h1>
         </header>
-        <Reviz expression="content" lignes={['Une photo de ta leçon.', 'Je m’occupe du reste : résumé, flashcards, quiz et carte mentale.']} />
+        <Reviz expression="content" lignes={lecon ? LIGNES_AJOUT : ['Une photo de ta leçon.', 'Je m’occupe du reste : résumé, flashcards, quiz et carte mentale.']} />
         <button type="button" className="sc-carte sc-photo-carte" onClick={() => setEcran('viseur')}>
           <span className="sc-mini-rond" aria-hidden="true"><Appareil /></span>
           <span className="sc-carte-txt2"><b>Prendre une photo</b><span>Avec la caméra du téléphone</span></span>
           <span className="sc-go" aria-hidden="true"><Fleche /></span>
         </button>
-        <div className="sc-paire">
+        <div className={`sc-paire${lecon ? ' sc-paire--seule' : ''}`}>
           <button type="button" className="sc-carte sc-petite-carte" onClick={() => fichier.current?.click()}>
             <span className="sc-mini-rond sc-mini-rond--lavande" aria-hidden="true"><Image /></span>
             <b>Importer une photo</b><span>Depuis ta pellicule</span>
           </button>
-          <button type="button" className="sc-carte sc-petite-carte" onClick={() => setEcran('texte')}>
+          {!lecon && <button type="button" className="sc-carte sc-petite-carte" onClick={() => setEcran('texte')}>
             <span className="sc-mini-rond sc-mini-rond--menthe" aria-hidden="true"><Lignes /></span>
             <b>Écrire ma leçon</b><span>Ou coller le texte</span>
-          </button>
+          </button>}
         </div>
-        <div className="sc-carte sc-quota-carte">{quota}</div>
+        {lecon
+          ? <p className="sc-note sc-note--ajout">Cette leçon a {deja > 1 ? `${deja} pages` : '1 page'} sur {total}. Ajouter des pages ne compte pas comme un scan.</p>
+          : <div className="sc-carte sc-quota-carte">{quota}</div>}
       </div>
       {inputFichier}
       {fenetres}

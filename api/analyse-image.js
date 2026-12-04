@@ -1,11 +1,11 @@
 import { buildSystemPrompt, LESSON_IMAGE_INSTRUCTION, MODEL, MODEL_RELECTURE } from './_systemPrompt.js'
 import { getDb, getAuthAdmin } from './_firebaseAdmin.js'
 import { compteVerifie } from './_compteVerifie.js'
-import { consumeQuota, refundQuota, FREE_LIMIT } from './_quota.js'
+import { consumeQuota, refundQuota, consumeAjout, refundAjout, FREE_LIMIT } from './_quota.js'
 import { LANCEMENT_SCAN_LIMIT } from './_lancement.js'
 import { revizPlusOffertServeur } from './_offert.js'
 import { marquerLimite } from './_limiteParent.js'
-import { PAGES_GRATUIT, PAGES_PLUS, MAX_PAGES_BASE64, consignePages } from '../src/utils/pagesScan.js'
+import { PAGES_GRATUIT, PAGES_PLUS, MAX_PAGES_BASE64, AJOUTS_GRATUITS_SEMAINE, consignePages, consigneComplement, contexteLecon } from '../src/utils/pagesScan.js'
 
 // Runtime Node (pas edge) : nécessaire pour firebase-admin (quota + auth).
 export const config = { maxDuration: 120 }
@@ -45,11 +45,15 @@ export default async function handler(req, res) {
 
   const { idToken, level } = req.body ?? {}
   const pages = pagesDe(req.body)
+  // Pages ajoutées à une leçon déjà créée : `complement: { pages, contexte }`, où `pages`
+  // est le nombre de pages que la leçon a déjà. Pas de scan consommé (voir plus bas).
+  const complement = req.body?.complement && typeof req.body.complement === 'object' ? req.body.complement : null
+  const deja = complement ? Math.max(1, Number.isInteger(complement.pages) ? complement.pages : 1) : 0
 
   if (!pages) return res.status(400).send('Missing image data')
   if (!level?.cycle) return res.status(400).send('MISSING_LEVEL')
   if (pages.some(p => !ALLOWED_TYPES.includes(p.mediaType))) return res.status(400).send('INVALID_MEDIA_TYPE')
-  if (pages.length > PAGES_PLUS) return res.status(400).send('TOO_MANY_PAGES')
+  if (pages.length + deja > PAGES_PLUS) return res.status(400).send('TOO_MANY_PAGES')
   if (pages.reduce((n, p) => n + p.data.length, 0) > MAX_PAGES_BASE64) return res.status(413).send('IMAGE_TOO_LARGE')
   if (!idToken) return res.status(401).send('Unauthorized')
 
@@ -82,10 +86,24 @@ export default async function handler(req, res) {
   // Au-delà de PAGES_GRATUIT pages, la leçon demande Réviz+ (abonné, essai ou offert).
   // L'écran ne propose pas d'en ajouter plus : ce refus ne touche qu'un client modifié.
   const offert = await revizPlusOffertServeur(profil)
-  if (pages.length > PAGES_GRATUIT && !isPremium && !offert) return res.status(403).send('TOO_MANY_PAGES')
+  if (pages.length + deja > PAGES_GRATUIT && !isPremium && !offert) return res.status(403).send('TOO_MANY_PAGES')
 
   let consumed = false
-  if (!isPremium || sansEmail) {
+  let ajoutCompte = false
+  // Rembourse ce que l'appel a consommé (scan, ou ajout de pages) quand l'élève n'y est pour rien.
+  const rembourser = async () => {
+    if (consumed) await refundQuota({ db, uid, sansEmail }).catch(() => {})
+    if (ajoutCompte) await refundAjout({ db, uid }).catch(() => {})
+  }
+  if (complement) {
+    // Compléter une leçon demande un compte confirmé : le scan d'essai sans e-mail ne se prolonge pas.
+    if (sansEmail) return res.status(403).send('EMAIL_NOT_VERIFIED')
+    if (!isPremium) {
+      const a = await consumeAjout({ db, uid, limit: AJOUTS_GRATUITS_SEMAINE * (offert ? 3 : 1) })
+      if (!a.allowed) return res.status(429).send('RATE_LIMIT')
+      ajoutCompte = true
+    }
+  } else if (!isPremium || sansEmail) {
     const q = await consumeQuota({ db, uid, limit: offert ? LANCEMENT_SCAN_LIMIT : FREE_LIMIT, sansEmail })
     if (!q.allowed && q.sansEmail) return res.status(403).send('EMAIL_NOT_VERIFIED')
     if (!q.allowed) {
@@ -118,7 +136,7 @@ export default async function handler(req, res) {
           role: 'user',
           content: [
             ...pages.map(p => ({ type: 'image', source: { type: 'base64', media_type: p.mediaType, data: p.data } })),
-            { type: 'text', text: pages.length > 1 ? consignePages(pages.length) : LESSON_IMAGE_INSTRUCTION },
+            { type: 'text', text: complement ? consigneComplement(pages.length, contexteLecon(complement.contexte)) : pages.length > 1 ? consignePages(pages.length) : LESSON_IMAGE_INSTRUCTION },
           ],
         },
       ],
@@ -130,13 +148,13 @@ export default async function handler(req, res) {
   try {
     anthropicResp = await lire(MODEL)
   } catch (err) {
-    if (consumed) await refundQuota({ db, uid, sansEmail }).catch(() => {})
+    await rembourser()
     if (err?.name === 'TimeoutError') return res.status(504).send('TIMEOUT')
     return res.status(502).send('NETWORK_ERROR')
   }
 
   if (!anthropicResp.ok) {
-    if (consumed) await refundQuota({ db, uid, sansEmail }).catch(() => {})
+    await rembourser()
     if (anthropicResp.status === 401 || anthropicResp.status === 403) return res.status(502).send('INVALID_API_KEY')
     if (anthropicResp.status === 429) return res.status(429).send('RATE_LIMIT')
     return res.status(502).send(`API_ERROR_${anthropicResp.status}`)
@@ -160,13 +178,11 @@ export default async function handler(req, res) {
       }
     } catch { /* délai dépassé ou réseau : on garde le premier refus */ }
     // Journal Vercel : codes seulement, jamais rien de la photo.
-    console.info('scan relecture', JSON.stringify({ premier, issue, pages: pages.length }))
+    console.info('scan relecture', JSON.stringify({ premier, issue, pages: pages.length, ajout: !!complement }))
   }
 
   // Refus (contenu non scolaire, ou photo d'une leçon trop difficile à lire) : on ne facture pas un scan à l'élève.
-  if (consumed && REFUS.test(text_content)) {
-    await refundQuota({ db, uid, sansEmail }).catch(() => {})
-  }
+  if (REFUS.test(text_content)) await rembourser()
 
   res.setHeader('Content-Type', 'text/plain; charset=utf-8')
   return res.status(200).send(text_content)
