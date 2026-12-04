@@ -6,8 +6,9 @@
 
 import { auth } from './firebaseConfig.js'
 import { apiFetch } from './apiClient.js'
-import { MODEL, BRANCH_COLORS, BRANCH_POSITIONS, buildSystemPrompt, buildLessonUserMessage, LESSON_IMAGE_INSTRUCTION } from '../utils/aiPrompts.js'
+import { MODEL, BRANCH_COLORS, BRANCH_POSITIONS, buildSystemPrompt, buildLessonUserMessage } from '../utils/aiPrompts.js'
 import { downscaleDataUrl } from '../utils/downscaleImage.js'
+import { MAX_PAGES_BASE64, reglagePages, consignePages } from '../utils/pagesScan.js'
 import { parseLessonJson } from '../utils/lessonSchema.js'
 import { exigerAccordIA } from '../utils/accordIA.js'
 
@@ -45,9 +46,25 @@ export function startAnalysis(text, level) {
   _pending = _trackPending(analyseLesson(text, (chars) => _pendingProgressCb?.(chars), level))
 }
 
-export function startAnalysisFromImage(imageDataUrl, level) {
+// Les pages de la leçon en cours d'analyse, gardées en mémoire : le stockage du
+// navigateur (5 Mo) ne tient pas dix photos. Elles servent à relancer l'analyse
+// depuis la fiche sans rescanner ; après un rechargement, il reste la première.
+let _pages = null
+
+/** Les pages de la dernière analyse par photo lancée dans cette session, ou null. */
+export function pagesEnCours() {
+  return _pages
+}
+
+/** Lance l'analyse d'une leçon en une ou plusieurs pages (data URLs, dans l'ordre). */
+export function startAnalysisFromImages(pages, level) {
+  _pages = [...pages]
   _pendingProgressCb = null
-  _pending = _trackPending(analyseImage(imageDataUrl, (chars) => _pendingProgressCb?.(chars), level))
+  _pending = _trackPending(analyseImages(_pages, (chars) => _pendingProgressCb?.(chars), level))
+}
+
+export function startAnalysisFromImage(imageDataUrl, level) {
+  startAnalysisFromImages([imageDataUrl], level)
 }
 
 export function popPendingAnalysis(onProgress) {
@@ -214,18 +231,50 @@ export async function analyseLesson(text, onProgress, level) {
 // -------------------------------------------------------
 // Analyse depuis une image (vision)
 // -------------------------------------------------------
-export async function analyseImage(imageDataUrl, onProgress, level) {
-  if (!level?.cycle) throw new Error('MISSING_LEVEL')
+export function analyseImage(imageDataUrl, onProgress, level) {
+  return analyseImages([imageDataUrl], onProgress, level)
+}
 
-  // Réduire l'image avant envoi (poids du payload serverless + coût vision)
-  const downscaled = await downscaleDataUrl(imageDataUrl)
-  // Extraire le base64 pur et le media type depuis le data URL
-  const match = downscaled.match(/^data:(image\/\w+);base64,(.+)$/)
-  if (!match) throw new Error('INVALID_IMAGE')
-  const [, mediaType, imageData] = match
+const DATA_URL = /^data:(image\/\w+);base64,(.+)$/
+
+/**
+ * Réduit les pages avant l'envoi (poids de la requête serverless + coût vision) :
+ * le réglage dépend du nombre de pages, et on resserre encore tant que l'ensemble
+ * dépasse le plafond de la requête.
+ * @returns {Promise<{ data: string, mediaType: string }[]>}
+ */
+export async function preparerPages(pages) {
+  let { maxEdge, quality } = reglagePages(pages.length)
+  for (let passe = 0; ; passe++) {
+    const reduites = await Promise.all(pages.map(p => downscaleDataUrl(p, maxEdge, quality)))
+    const images = reduites.map(d => {
+      const m = d.match(DATA_URL)
+      if (!m) throw new Error('INVALID_IMAGE')
+      return { mediaType: m[1], data: m[2] }
+    })
+    const poids = images.reduce((n, i) => n + i.data.length, 0)
+    if (poids <= MAX_PAGES_BASE64 || passe >= 3) {
+      if (poids > MAX_PAGES_BASE64) throw new Error('IMAGE_TOO_LARGE')
+      return images
+    }
+    maxEdge = Math.round(maxEdge * 0.85)
+    quality = Math.max(0.4, quality - 0.1)
+  }
+}
+
+/** Analyse une leçon photographiée en une ou plusieurs pages (data URLs, dans l'ordre). */
+export async function analyseImages(pages, onProgress, level) {
+  if (!level?.cycle) throw new Error('MISSING_LEVEL')
+  if (!Array.isArray(pages) || !pages.length) throw new Error('INVALID_IMAGE')
+
+  const images = await preparerPages(pages)
 
   if (USE_PROXY) {
-    return _callProxy('/api/analyse-image', { imageData, mediaType, level }, onProgress)
+    // Une seule page : l'ancien format, que toutes les versions du serveur comprennent.
+    const payload = images.length === 1
+      ? { imageData: images[0].data, mediaType: images[0].mediaType, level }
+      : { images, level }
+    return _callProxy('/api/analyse-image', payload, onProgress)
   }
 
   const apiKey = import.meta.env.VITE_ANTHROPIC_API_KEY
@@ -251,8 +300,8 @@ export async function analyseImage(imageDataUrl, onProgress, level) {
           {
             role: 'user',
             content: [
-              { type: 'image', source: { type: 'base64', media_type: mediaType, data: imageData } },
-              { type: 'text',  text: LESSON_IMAGE_INSTRUCTION },
+              ...images.map(i => ({ type: 'image', source: { type: 'base64', media_type: i.mediaType, data: i.data } })),
+              { type: 'text',  text: consignePages(images.length) },
             ],
           },
         ],

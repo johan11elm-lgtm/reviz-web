@@ -71,6 +71,7 @@ const TITRES = {
   black_friday: ['Black Friday', 'Réviz+ à prix réduit jusqu’au lundi 30 novembre.'],
   coach: ['Réviz IA, chaque jour', 'Avec Réviz+, 50 questions par jour au lieu de 10 par semaine.'],
   scan: ['Scanne sans compter', 'Avec Réviz+, tes scans sont illimités.'],
+  scan_pages: ['Scanne toute ta leçon', 'Avec Réviz+, jusqu’à 10 pages par leçon, et des scans illimités.'],
   paiement_annule: ['On réessaie', 'Si c’est la carte d’un parent, garde son téléphone à portée de main pour valider.'],
 };
 const TITRE_PAR_DEFAUT = ['Réviz+', 'Pour aller plus loin, quand tu veux.'];
@@ -159,6 +160,7 @@ export function DecouvrirRevizPlus({ onClose, lieu = 'autre' }) {
       <tbody>
         <tr><th scope="row">Séances d’exercices</th><td>3 par jour</td><td>Illimitées</td></tr>
         <tr><th scope="row">Scans de leçons</th><td>5 par semaine</td><td>Illimités</td></tr>
+        <tr><th scope="row">Pages par leçon</th><td>3</td><td>10</td></tr>
         <tr><th scope="row">Questions à Réviz IA</th><td>10 par semaine</td><td>50 par jour</td></tr>
         <tr><th scope="row">Thèmes</th><td>1</td><td>4</td></tr>
       </tbody>

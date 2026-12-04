@@ -4,7 +4,7 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { BottomNav, EtoileIA } from '../components/BottomNav';
 import { Mascot } from '../components/Mascot';
-import { analyseLesson, analyseImage, popPendingAnalysis } from '../services/aiService';
+import { analyseLesson, analyseImages, pagesEnCours, popPendingAnalysis } from '../services/aiService';
 import { LESSON_TEXT_MAX_LABEL } from '../utils/lessonText';
 import { isProgrammeLessonId, chapterState } from '../utils/programme';
 import { countDueCards, getCardState } from '../services/srsService';
@@ -232,7 +232,8 @@ export default function Analyse() {
       if (now - lastUpdate > 150) { lastUpdate = now; setProgress(newP); }
     };
     const pending = popPendingAnalysis(onProgress);
-    const promise = pending ?? analyseImage(imageDataUrl, onProgress, userLevel);
+    // Relance sans rescanner : toutes les pages si elles sont encore en mémoire, sinon la première.
+    const promise = pending ?? analyseImages(pagesEnCours() ?? [imageDataUrl], onProgress, userLevel);
     promise
       .then(data => {
         localStorage.setItem('reviz-ai-data', JSON.stringify(data));

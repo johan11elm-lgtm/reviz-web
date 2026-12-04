@@ -5,6 +5,7 @@ import { consumeQuota, refundQuota, FREE_LIMIT } from './_quota.js'
 import { LANCEMENT_SCAN_LIMIT } from './_lancement.js'
 import { revizPlusOffertServeur } from './_offert.js'
 import { marquerLimite } from './_limiteParent.js'
+import { PAGES_GRATUIT, PAGES_PLUS, MAX_PAGES_BASE64, consignePages } from '../src/utils/pagesScan.js'
 
 // Runtime Node (pas edge) : nécessaire pour firebase-admin (quota + auth).
 export const config = { maxDuration: 120 }
@@ -18,24 +19,38 @@ const texteDe = data => data?.content?.find(b => b.type === 'text' || b.type == 
 
 const ALLOWED_TYPES = ['image/jpeg', 'image/png', 'image/gif', 'image/webp']
 
-// Plafond de la chaîne base64 reçue (~3,1 Mo binaire). Le client réduit déjà
-// toute image à 1568px / JPEG q0.85 (downscaleImage.js) → typiquement <1 Mo,
-// donc ce garde ne rejette jamais une photo d'élève normale. Il n'intercepte
-// que le cas rare où le downscale a échoué (image originale renvoyée telle
-// quelle) ou un client modifié, et évite un 413 opaque de Vercel (cap ~4,5 Mo
-// du body) en renvoyant une erreur propre. base64 pèse ~33 % de plus que le
-// binaire ; 4 Mio de base64 laissent la marge JSON + idToken sous le cap Vercel.
-const MAX_IMAGE_BASE64 = 4 * 1024 * 1024
+// Plafond du base64 reçu, toutes pages réunies (MAX_PAGES_BASE64, ~3,1 Mo binaire).
+// Le client réduit déjà chaque page (downscaleImage.js, réglage selon le nombre de
+// pages), donc ce garde ne rejette jamais une leçon d'élève normale. Il n'intercepte
+// que le cas rare où la réduction a échoué ou un client modifié, et évite un 413
+// opaque de Vercel (cap ~4,5 Mo du body) en renvoyant une erreur propre.
+
+/**
+ * Les pages de la requête : `images: [{ data, mediaType }]` (leçon en plusieurs pages),
+ * ou l'ancien format à une image `{ imageData, mediaType }` (apps iOS déjà installées).
+ * @returns {{ data: string, mediaType: string }[] | null} null si la forme est invalide
+ */
+function pagesDe(body) {
+  if (body?.images !== undefined) {
+    if (!Array.isArray(body.images) || !body.images.length) return null
+    if (!body.images.every(i => i && typeof i.data === 'string' && i.data && typeof i.mediaType === 'string')) return null
+    return body.images.map(i => ({ data: i.data, mediaType: i.mediaType }))
+  }
+  if (typeof body?.imageData !== 'string' || !body.imageData || !body.mediaType) return null
+  return [{ data: body.imageData, mediaType: body.mediaType }]
+}
 
 export default async function handler(req, res) {
   if (req.method !== 'POST') return res.status(405).send('Method not allowed')
 
-  const { imageData, mediaType, idToken, level } = req.body ?? {}
+  const { idToken, level } = req.body ?? {}
+  const pages = pagesDe(req.body)
 
-  if (typeof imageData !== 'string' || !imageData || !mediaType) return res.status(400).send('Missing image data')
+  if (!pages) return res.status(400).send('Missing image data')
   if (!level?.cycle) return res.status(400).send('MISSING_LEVEL')
-  if (!ALLOWED_TYPES.includes(mediaType)) return res.status(400).send('INVALID_MEDIA_TYPE')
-  if (imageData.length > MAX_IMAGE_BASE64) return res.status(413).send('IMAGE_TOO_LARGE')
+  if (pages.some(p => !ALLOWED_TYPES.includes(p.mediaType))) return res.status(400).send('INVALID_MEDIA_TYPE')
+  if (pages.length > PAGES_PLUS) return res.status(400).send('TOO_MANY_PAGES')
+  if (pages.reduce((n, p) => n + p.data.length, 0) > MAX_PAGES_BASE64) return res.status(413).send('IMAGE_TOO_LARGE')
   if (!idToken) return res.status(401).send('Unauthorized')
 
   // 1. Authentification
@@ -64,9 +79,13 @@ export default async function handler(req, res) {
     isPremium = profil?.plan === 'premium'
   } catch { /* quota free par prudence */ }
 
+  // Au-delà de PAGES_GRATUIT pages, la leçon demande Réviz+ (abonné, essai ou offert).
+  // L'écran ne propose pas d'en ajouter plus : ce refus ne touche qu'un client modifié.
+  const offert = await revizPlusOffertServeur(profil)
+  if (pages.length > PAGES_GRATUIT && !isPremium && !offert) return res.status(403).send('TOO_MANY_PAGES')
+
   let consumed = false
   if (!isPremium || sansEmail) {
-    const offert = await revizPlusOffertServeur(profil)
     const q = await consumeQuota({ db, uid, limit: offert ? LANCEMENT_SCAN_LIMIT : FREE_LIMIT, sansEmail })
     if (!q.allowed && q.sansEmail) return res.status(403).send('EMAIL_NOT_VERIFIED')
     if (!q.allowed) {
@@ -98,8 +117,8 @@ export default async function handler(req, res) {
         {
           role: 'user',
           content: [
-            { type: 'image', source: { type: 'base64', media_type: mediaType, data: imageData } },
-            { type: 'text', text: LESSON_IMAGE_INSTRUCTION },
+            ...pages.map(p => ({ type: 'image', source: { type: 'base64', media_type: p.mediaType, data: p.data } })),
+            { type: 'text', text: pages.length > 1 ? consignePages(pages.length) : LESSON_IMAGE_INSTRUCTION },
           ],
         },
       ],
@@ -141,7 +160,7 @@ export default async function handler(req, res) {
       }
     } catch { /* délai dépassé ou réseau : on garde le premier refus */ }
     // Journal Vercel : codes seulement, jamais rien de la photo.
-    console.info('scan relecture', JSON.stringify({ premier, issue }))
+    console.info('scan relecture', JSON.stringify({ premier, issue, pages: pages.length }))
   }
 
   // Refus (contenu non scolaire, ou photo d'une leçon trop difficile à lire) : on ne facture pas un scan à l'élève.

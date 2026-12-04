@@ -296,3 +296,33 @@ button.sc-carte:active { transform: scale(.98); }
 .sc-ensuite-choix { min-height: 40px; padding: 0 14px; border: 1.5px solid var(--rv-ligne); border-radius: 999px; background: var(--rv-carte); font: 600 14px 'Poppins', system-ui, sans-serif; color: var(--rv-encre); cursor: pointer; }
 .sc-ensuite-choix.is-choisi { border-color: var(--rv-orange); background: var(--rv-peche-pale); }
 .sc-ensuite-choix:focus-visible { outline: 3px solid var(--rv-encre); outline-offset: 2px; }
+
+/* Leçon en plusieurs pages (04/12) : compteur, numéro de page, bande de vignettes et case d'ajout. */
+.sc-compte { flex: none; padding: 6px 12px; border-radius: 999px; background: var(--rv-carte); box-shadow: 0 1px 3px rgba(4,42,101,.1); font-size: 13px; font-weight: 700; color: var(--rv-doux); white-space: nowrap; }
+.sc-compte--plus { background: var(--rv-lavande); box-shadow: none; color: var(--rv-lavande-encre); }
+.sc-photo--pages { position: relative; }
+.sc-photo--pages img { max-height: 40vh; }
+.sc-photo-num { position: absolute; left: 12px; bottom: 12px; padding: 5px 11px; border-radius: 999px; background: rgba(4,42,101,.82); font-size: 12px; font-weight: 700; color: #fff; }
+.sc-bande { display: flex; align-items: stretch; gap: 10px; min-width: 0; }
+.sc-vignettes { display: flex; gap: 10px; min-width: 0; margin: -8px -4px -6px; padding: 8px 4px 6px; list-style: none; overflow-x: auto; scrollbar-width: none; }
+.sc-vignettes::-webkit-scrollbar { display: none; }
+.sc-vig { position: relative; flex: none; }
+.sc-vig-voir { position: relative; display: block; width: 62px; height: 82px; padding: 0; border: 0; border-radius: 12px; overflow: hidden; background: var(--rv-carte); box-shadow: 0 1px 3px rgba(4,42,101,.14); cursor: pointer; }
+.sc-vig-voir img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.sc-vig-voir em { position: absolute; left: 5px; bottom: 5px; min-width: 18px; height: 18px; padding: 0 5px; box-sizing: border-box; border-radius: 999px; background: var(--rv-encre); font: 700 11px/18px 'Poppins', system-ui, sans-serif; color: #fff; text-align: center; }
+.sc-vig.is-choisie .sc-vig-voir { outline: 3px solid var(--rv-encre); outline-offset: 1px; }
+.sc-vig-voir:focus-visible, .sc-ajout:focus-visible { outline: 3px solid var(--rv-encre); outline-offset: 2px; }
+/* La croix : 24 px visibles, zone de toucher élargie à 44 px. */
+.sc-vig-oter { position: absolute; right: -7px; top: -7px; width: 24px; height: 24px; display: flex; align-items: center; justify-content: center; padding: 0; border: 0; border-radius: 50%; background: var(--rv-carte); box-shadow: 0 1px 4px rgba(4,42,101,.25); color: var(--rv-encre); cursor: pointer; }
+.sc-vig-oter::before { content: ''; position: absolute; inset: -10px; }
+.sc-vig-oter svg { width: 12px; height: 12px; }
+.sc-ajout { flex: 1; min-width: 0; min-height: 82px; display: flex; align-items: center; gap: 10px; padding: 0 14px; border: 2px dashed #C9BFB5; border-radius: 12px; background: transparent; font: 700 14px 'Poppins', system-ui, sans-serif; color: var(--rv-encre); text-align: left; cursor: pointer; }
+.sc-ajout--court { flex: none; width: 62px; justify-content: center; padding: 0; }
+.sc-ajout-rond { flex: none; width: 34px; height: 34px; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: var(--rv-peche-pale); color: var(--rv-peche-encre); }
+.sc-ajout-txt { display: flex; flex-direction: column; min-width: 0; }
+.sc-ajout-txt b { font-weight: 700; }
+.sc-ajout-txt span { font-size: 12px; font-weight: 500; color: var(--rv-doux); }
+.sc-ajout--plus { flex: none; flex-direction: column; justify-content: center; gap: 2px; padding: 0 12px; border: 0; background: var(--rv-lavande); color: var(--rv-lavande-encre); text-align: center; font-size: 13px; }
+.sc-ajout--plus .sc-ajout-txt span { color: var(--rv-lavande-encre); }
+.sc-deux--pages { grid-template-columns: auto 1fr; }
+.sc-deux--pages .sc-btn { padding: 0 16px; white-space: nowrap; }

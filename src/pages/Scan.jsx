@@ -7,10 +7,12 @@ import { Mascot } from '../components/Mascot';
 import { DecouvrirRevizPlus, PaiementPasAbouti } from '../components/revizplus/RevizPlusOffre';
 import { RevizPlusBadge } from '../components/RevizPlus';
 import { BottomNav } from '../components/BottomNav';
-import { startAnalysis, startAnalysisFromImage } from '../services/aiService';
+import { startAnalysis, startAnalysisFromImages } from '../services/aiService';
 import { getScanStatus } from '../services/scanLimitService';
 import { LESSON_TEXT_MAX_LABEL, isLessonTextTooLong, truncateLessonText } from '../utils/lessonText';
 import { TEINTES, varsTeinte } from '../utils/teinteMatiere';
+import { downscaleDataUrl } from '../utils/downscaleImage';
+import { pagesMax } from '../utils/pagesScan';
 import '../components/reviz/HerosMatiere.css';
 import { ACHAT_DANS_L_APP } from '../utils/achat';
 import './Scan.css';
@@ -39,6 +41,12 @@ const Image = ({ taille = 22 }) => (
 );
 const Lignes = ({ taille = 22 }) => (
   <svg viewBox="0 0 24 24" width={taille} height={taille} fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h9" /></svg>
+);
+const Plus = () => (
+  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
+);
+const Cadenas = () => (
+  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2" /><path d="M8 11V8a4 4 0 0 1 8 0v3" /></svg>
 );
 const SansCamera = () => (
   <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z" /><path d="M3 3l18 18" /></svg>
@@ -91,7 +99,14 @@ export default function Scan() {
   const niveau = getUserLevel();
   const [ecran, setEcran] = useState(restaure && !isDesktop ? 'texte' : 'choix'); // choix | viseur | apercu | texte
   const [texte, setTexte] = useState(() => (restaure && localStorage.getItem('reviz-lesson-text')) || '');
-  const [photo, setPhoto] = useState(null);
+  // Les pages de la leçon (photos réduites, dans l'ordre) et celle qu'on regarde.
+  const [pages, setPages] = useState([]);
+  const [choisie, setChoisie] = useState(0);
+  const [abandon, setAbandon] = useState(false);
+  const [tropDePages, setTropDePages] = useState(false);
+  const [lieuOffre, setLieuOffre] = useState('scan');
+  // D'où vient la dernière page : « Ajouter une page » reprend le même chemin.
+  const source = useRef('camera');
   // Ce que l'élève veut faire de sa leçon une fois analysée (11/11, repris du scan à modes de Knowunity).
   const [ensuite, setEnsuite] = useState('fiche');
   const [camera, setCamera] = useState('starting'); // starting | active | denied | none
@@ -152,27 +167,67 @@ export default function Scan() {
     if (!niveau?.cycle) { setNiveauManquant(true); return false; }
     return true;
   };
+  const max = pagesMax(hasRevizPlus);
+  // Ajoute des pages (réduites tout de suite : dix photos pleine taille pèseraient trop lourd
+  // en mémoire), sans dépasser le maximum de l'offre, puis montre la dernière.
+  async function ajouter(dataUrls) {
+    const place = max - pages.length;
+    if (!dataUrls.length || place <= 0) return;
+    setTropDePages(dataUrls.length > place);
+    const nouvelles = await Promise.all(dataUrls.slice(0, place).map(d => downscaleDataUrl(d, 1568, 0.9)));
+    setPages(p => {
+      const suite = [...p, ...nouvelles].slice(0, max);
+      setChoisie(suite.length - 1);
+      return suite;
+    });
+    setEcran('apercu');
+  }
   function declencher() {
     if (camera !== 'active' || !video.current) return;
     const c = document.createElement('canvas');
     c.width = video.current.videoWidth;
     c.height = video.current.videoHeight;
     c.getContext('2d').drawImage(video.current, 0, 0);
-    setPhoto(c.toDataURL('image/jpeg', 0.9));
-    setEcran('apercu');
+    source.current = 'camera';
+    ajouter([c.toDataURL('image/jpeg', 0.9)]);
   }
-  function importer(f) {
-    if (!f || !f.type?.startsWith('image/')) return;
+  const lire = f => new Promise(resolve => {
     const r = new FileReader();
-    r.onload = ev => { setPhoto(ev.target.result); setEcran('apercu'); };
+    r.onload = ev => resolve(ev.target.result);
+    r.onerror = () => resolve(null);
     r.readAsDataURL(f);
+  });
+  async function importer(fichiers) {
+    const images = [...(fichiers ?? [])].filter(f => f?.type?.startsWith('image/'));
+    if (!images.length) return;
+    source.current = 'import';
+    ajouter((await Promise.all(images.map(lire))).filter(Boolean));
+  }
+  function retirer(i) {
+    setTropDePages(false);
+    setPages(p => p.filter((_, j) => j !== i));
+    setChoisie(c => Math.max(0, Math.min(c, pages.length - 2)));
+  }
+  // Une page de plus : par le même chemin que la précédente (caméra ou import).
+  function ajouterUnePage() {
+    setTropDePages(false);
+    if (source.current === 'camera' && aCamera) setEcran('viseur');
+    else fichier.current?.click();
+  }
+  function toutReprendre() {
+    setAbandon(false);
+    setTropDePages(false);
+    setPages([]);
+    setChoisie(0);
+    setEcran(aCamera && source.current === 'camera' ? 'viseur' : 'choix');
   }
   function analyserPhoto() {
-    if (!pret()) return;
+    if (!pret() || !pages.length) return;
     localStorage.removeItem('reviz-ai-data');
     localStorage.removeItem('reviz-lesson-text');
-    localStorage.setItem('reviz-captured-image', photo);
-    startAnalysisFromImage(photo, niveau); // l'appel part tout de suite ; la fiche affiche la préparation
+    // La première page suffit à dire « analyse par photo » à la fiche ; les autres restent en mémoire (aiService).
+    try { localStorage.setItem('reviz-captured-image', pages[0]); } catch { /* stockage plein : la fiche a l'analyse en cours */ }
+    startAnalysisFromImages(pages, niveau); // l'appel part tout de suite ; la fiche affiche la préparation
     // La fiche remplace le scan : « Mes leçons » de la fiche ne retombe pas sur le viseur.
     navigate('/analyse', { replace: true, state: { depuisScan: true, ensuite } });
   }
@@ -187,10 +242,10 @@ export default function Scan() {
     navigate('/analyse', { replace: true, state: { depuisScan: true, ensuite } });
   }
 
-  const inputFichier = <input ref={fichier} type="file" accept="image/*" hidden onChange={e => importer(e.target.files?.[0])} />;
+  const inputFichier = <input ref={fichier} type="file" accept="image/*" multiple hidden onChange={e => { importer(e.target.files); e.target.value = ''; }} />;
   const fenetres = (
     <>
-      {offre && <DecouvrirRevizPlus lieu="scan" onClose={() => setOffre(false)} />}
+      {offre && <DecouvrirRevizPlus lieu={lieuOffre} onClose={() => { setOffre(false); setLieuOffre('scan'); }} />}
       {annule && <PaiementPasAbouti onClose={fermerAnnule} />}
       {niveauManquant && <NiveauManquant onClose={() => setNiveauManquant(false)} onProfil={() => navigate('/profil')} />}
     </>
@@ -222,14 +277,14 @@ export default function Scan() {
     return (
       <div className={`${racine} sc-page--outil`}>
         <div className="sc-barre">
-          <button type="button" className="sc-rond" onClick={() => setEcran('choix')} aria-label="Fermer la caméra"><Croix /></button>
-          <h1>Ta leçon en photo</h1>
+          <button type="button" className="sc-rond" onClick={() => setEcran(pages.length ? 'apercu' : 'choix')} aria-label="Fermer la caméra"><Croix /></button>
+          <h1>{pages.length ? `Page ${pages.length + 1} de ta leçon` : 'Ta leçon en photo'}</h1>
           {Number.isFinite(statut.remaining) && !hasRevizPlus
             ? <span className="sc-puce"><i />{statut.remaining} {statut.remaining > 1 ? 'restants' : 'restant'}</span>
             : null}
         </div>
         <div className="sc-outil">
-          <PetitReviz expression="determine" lignes={['Cadre toute la page.', isDesktop ? 'Tiens la page bien à plat.' : 'Entre les quatre coins.']} />
+          <PetitReviz expression="determine" lignes={[pages.length ? 'Cadre la page suivante.' : 'Cadre toute la page.', isDesktop ? 'Tiens la page bien à plat.' : 'Entre les quatre coins.']} />
           <div className={`sc-viseur sc-viseur--${camera}`}>
             <video ref={video} autoPlay playsInline muted className={camera === 'active' ? '' : 'sc-cache'} />
             {camera === 'active' && <span className="sc-coins" aria-hidden="true"><i /><i /><i /><i /></span>}
@@ -275,26 +330,58 @@ export default function Scan() {
       ))}
     </div>
   );
-  // ── Aperçu ──
-  if (ecran === 'apercu' && photo) {
+  // ── Aperçu : les pages de la leçon, une à la fois, et la bande pour en ajouter ──
+  if (ecran === 'apercu' && pages.length) {
+    const n = pages.length;
+    const i = Math.min(choisie, n - 1);
+    const plusieurs = n > 1;
     return (
       <div className={`${racine} sc-page--outil`}>
         <div className="sc-barre">
-          <button type="button" className="sc-rond" onClick={() => setEcran(aCamera ? 'viseur' : 'choix')} aria-label="Retour"><Chevron /></button>
-          <h1>Vérifie ta photo</h1>
+          <button type="button" className="sc-rond" onClick={() => (plusieurs ? setAbandon(true) : toutReprendre())} aria-label="Retour"><Chevron /></button>
+          <h1>{plusieurs ? 'Vérifie tes pages' : 'Vérifie ta photo'}</h1>
+          <span className={`sc-compte${hasRevizPlus ? ' sc-compte--plus' : ''}`}>{plusieurs || n === max ? `${n} sur ${max}` : '1 page'}</span>
         </div>
         <div className="sc-outil">
-          <div className="sc-photo"><img src={photo} alt="La photo de ta leçon" /></div>
-          <PetitReviz expression="reflechit" lignes={['Tout est bien lisible ?', 'Sinon, reprends-la.']} />
+          <div className="sc-photo sc-photo--pages">
+            <img src={pages[i]} alt={plusieurs ? `Page ${i + 1} de ta leçon` : 'La photo de ta leçon'} />
+            {plusieurs && <span className="sc-photo-num">Page {i + 1}</span>}
+          </div>
+          <div className="sc-bande">
+            <ul className="sc-vignettes" aria-label="Pages de ta leçon">
+              {pages.map((p, j) => (
+                <li key={j} className={`sc-vig${j === i ? ' is-choisie' : ''}`}>
+                  <button type="button" className="sc-vig-voir" onClick={() => setChoisie(j)} aria-label={`Voir la page ${j + 1}`} aria-current={j === i ? 'true' : undefined}>
+                    <img src={p} alt="" /><em aria-hidden="true">{j + 1}</em>
+                  </button>
+                  {j === i && plusieurs && <button type="button" className="sc-vig-oter" onClick={() => retirer(j)} aria-label={`Retirer la page ${j + 1}`}><Croix /></button>}
+                </li>
+              ))}
+            </ul>
+            {n < max ? (
+              <button type="button" className={`sc-ajout${n >= 3 ? ' sc-ajout--court' : ''}`} onClick={ajouterUnePage} aria-label="Ajouter une page">
+                <span className="sc-ajout-rond" aria-hidden="true"><Plus /></span>
+                {n < 3 && <span className="sc-ajout-txt"><b>Ajouter une page</b>{n === 1 && <span>Ta leçon continue ? Prends la suite.</span>}</span>}
+              </button>
+            ) : !hasRevizPlus && ACHAT_DANS_L_APP ? (
+              <button type="button" className="sc-ajout sc-ajout--plus" onClick={() => { setLieuOffre('scan_pages'); setOffre(true); }}>
+                <Cadenas /><span className="sc-ajout-txt"><b>Plus de pages</b><span>avec Réviz+</span></span>
+              </button>
+            ) : null}
+          </div>
+          {tropDePages && <p className="sc-note" role="status">J’ai gardé les {max} premières pages{hasRevizPlus ? '.' : ` : c’est le maximum sans Réviz+.`}</p>}
+          <PetitReviz expression="reflechit" lignes={plusieurs ? ['Tout est lisible, dans le bon ordre ?'] : ['Tout est bien lisible ?', 'Sinon, reprends-la.']} />
           {choixEnsuite}
-          <div className="sc-deux">
-            <button type="button" className="sc-btn sc-btn--blanc" onClick={() => { setPhoto(null); setEcran(aCamera ? 'viseur' : 'choix'); }}>Reprendre</button>
-            <button type="button" className="sc-btn" onClick={analyserPhoto}>C’est bon, analyse</button>
+          <div className={`sc-deux${plusieurs ? ' sc-deux--pages' : ''}`}>
+            <button type="button" className="sc-btn sc-btn--blanc" onClick={() => { if (plusieurs) { retirer(i); ajouterUnePage(); } else toutReprendre(); }}>Reprendre</button>
+            <button type="button" className="sc-btn" onClick={analyserPhoto}>{plusieurs ? `Analyser les ${n} pages` : 'C’est bon, analyse'}</button>
           </div>
           {Number.isFinite(statut.remaining) && !hasRevizPlus && (
-            <p className="sc-note">Ce scan utilise 1 de tes {pluriel(statut.remaining, 'scan')} {statut.remaining > 1 ? 'restants' : 'restant'}.</p>
+            <p className="sc-note">{plusieurs ? `Tes ${n} pages comptent pour 1 seul scan.` : `Ce scan utilise 1 de tes ${pluriel(statut.remaining, 'scan')} ${statut.remaining > 1 ? 'restants' : 'restant'}.`}</p>
           )}
         </div>
+        {inputFichier}
+        {abandon && <Abandon n={n} onClose={() => setAbandon(false)} onAbandon={toutReprendre} />}
         {fenetres}
       </div>
     );
@@ -367,7 +454,7 @@ export default function Scan() {
                 className={`sc-depot${depot ? ' is-survol' : ''}`}
                 onDragOver={e => { e.preventDefault(); setDepot(true); }}
                 onDragLeave={() => setDepot(false)}
-                onDrop={e => { e.preventDefault(); setDepot(false); importer([...(e.dataTransfer?.files ?? [])].find(f => f.type.startsWith('image/'))); }}
+                onDrop={e => { e.preventDefault(); setDepot(false); importer(e.dataTransfer?.files); }}
               >
                 <span className="sc-depot-rond" aria-hidden="true"><Image taille={26} /></span>
                 <b>Glisse la photo de ta leçon ici, ou choisis-la</b>
@@ -530,6 +617,23 @@ function EssaiLarge({ onCompte, onConnexion, onProgramme }) {
               </ol>
             </div>
           </aside>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/** Quitter l'aperçu avec plusieurs pages : on demande avant de tout perdre. */
+function Abandon({ n, onClose, onAbandon }) {
+  const ref = useModalA11y(onClose, true);
+  return (
+    <div className="sc-voile" onClick={onClose}>
+      <div className="sc-feuille sc-feuille--centre" ref={ref} role="dialog" aria-modal="true" aria-labelledby="sc-abandon" onClick={e => e.stopPropagation()}>
+        <h2 id="sc-abandon">Recommencer la leçon ?</h2>
+        <p className="sc-carte-txt">Tes {n} pages seront retirées.</p>
+        <div className="sc-deux">
+          <button type="button" className="sc-btn sc-btn--creme" onClick={onAbandon}>Recommencer</button>
+          <button type="button" className="sc-btn" onClick={onClose}>Garder mes pages</button>
         </div>
       </div>
     </div>

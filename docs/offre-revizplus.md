@@ -28,6 +28,7 @@ Réviz+ », branche `stripe-live`).
 | Coach : mode « Interroge-moi » | — | Inclus |
 | Coach qui connaît ses contrôles et ses erreurs | — | Inclus |
 | Scan de leçons | 5 par semaine | Illimité (garde-fou anti-abus pendant l'offre de lancement : 100 par semaine) |
+| Pages par leçon scannée | 3 | 10 (une leçon = un scan, quel que soit le nombre de pages) |
 | Thèmes | Crème, Sombre | Nuit d'encre, Abricot, Sauge, Prune |
 | Progrès | Vue d'ensemble | Bilan détaillé par chapitre |
 

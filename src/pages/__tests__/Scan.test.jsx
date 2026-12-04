@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest'
-import { render, screen, fireEvent } from '@testing-library/react'
+import { render, screen, fireEvent, waitFor } from '@testing-library/react'
 import { MemoryRouter, Routes, Route } from 'react-router-dom'
 import { LESSON_TEXT_MAX } from '../../utils/lessonText'
 
@@ -15,7 +15,13 @@ vi.mock('../../context/AuthContext', () => ({
 const quota = vi.hoisted(() => ({ statut: null }))
 vi.mock('../../services/scanLimitService', () => ({ getScanStatus: () => quota.statut }))
 vi.mock('../../services/billingService', () => ({ startCheckout: vi.fn() }))
-const ai = vi.hoisted(() => ({ startAnalysis: vi.fn(), startAnalysisFromImage: vi.fn() }))
+const ai = vi.hoisted(() => ({ startAnalysis: vi.fn(), startAnalysisFromImage: vi.fn(), startAnalysisFromImages: vi.fn() }))
+// happy-dom ne décode pas les images : la réduction rend la page telle quelle.
+vi.mock('../../utils/downscaleImage', () => ({ downscaleDataUrl: async d => d }))
+vi.mock('../../components/revizplus/RevizPlusOffre', () => ({
+  DecouvrirRevizPlus: ({ lieu }) => <div role="dialog" aria-label={`offre ${lieu}`} />,
+  PaiementPasAbouti: () => null,
+}))
 vi.mock('../../services/aiService', () => ai)
 // happy-dom fait 1024 px de large : on choisit explicitement mobile ou ordinateur par test.
 const screenMode = vi.hoisted(() => ({ desktop: false }))
@@ -38,7 +44,7 @@ const colle = (texte) => {
 describe('<Scan /> — Scanner une leçon', () => {
   beforeEach(() => {
     localStorage.clear()
-    nav.mockReset(); ai.startAnalysis.mockReset(); ai.startAnalysisFromImage.mockReset()
+    nav.mockReset(); ai.startAnalysis.mockReset(); ai.startAnalysisFromImage.mockReset(); ai.startAnalysisFromImages.mockReset()
     screenMode.desktop = false
     auth.guest = false; auth.plus = false
     quota.statut = LIBRE
@@ -116,5 +122,65 @@ describe('<Scan /> — Scanner une leçon', () => {
     expect(screen.getByRole('heading', { name: 'Garde tes leçons' })).toBeInTheDocument()
     fireEvent.click(screen.getByRole('button', { name: 'Créer mon compte gratuit' }))
     expect(nav).toHaveBeenCalledWith('/inscription')
+  })
+
+  // ── Leçon en plusieurs pages ──
+  const photos = n => Array.from({ length: n }, (_, i) => new File([`page${i + 1}`], `p${i + 1}.png`, { type: 'image/png' }))
+  const importe = (n) => fireEvent.change(document.querySelector('input[type="file"]'), { target: { files: photos(n) } })
+
+  it('une photo : « Vérifie ta photo », et la case pour ajouter une page', async () => {
+    renderAt()
+    importe(1)
+    expect(await screen.findByRole('heading', { name: 'Vérifie ta photo' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Ajouter une page' })).toBeInTheDocument()
+    expect(screen.getByText('Ce scan utilise 1 de tes 2 scans restants.')).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: 'C’est bon, analyse' }))
+    expect(ai.startAnalysisFromImages.mock.calls[0][0]).toHaveLength(1)
+    expect(nav).toHaveBeenCalledWith('/analyse', { replace: true, state: { depuisScan: true, ensuite: 'fiche' } })
+  })
+
+  it('gratuit : 3 pages au plus, la 4e ouvre l’offre Réviz+', async () => {
+    renderAt()
+    importe(4)
+    expect(await screen.findByRole('heading', { name: 'Vérifie tes pages' })).toBeInTheDocument()
+    expect(screen.getByText('3 sur 3')).toBeInTheDocument()
+    expect(screen.getByText(/J’ai gardé les 3 premières pages/)).toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: 'Ajouter une page' })).toBeNull()
+    expect(screen.getByText('Tes 3 pages comptent pour 1 seul scan.')).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: /Plus de pages/ }))
+    expect(screen.getByRole('dialog', { name: 'offre scan_pages' })).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: 'Analyser les 3 pages' }))
+    expect(ai.startAnalysisFromImages.mock.calls[0][0]).toHaveLength(3)
+  })
+
+  it('retirer une page : la leçon repasse à 2 pages, on peut en ajouter', async () => {
+    renderAt()
+    importe(3)
+    await screen.findByRole('heading', { name: 'Vérifie tes pages' })
+    fireEvent.click(screen.getByRole('button', { name: 'Voir la page 2' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Retirer la page 2' }))
+    await waitFor(() => expect(screen.getByText('2 sur 3')).toBeInTheDocument())
+    expect(screen.getByRole('button', { name: 'Ajouter une page' })).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: 'Analyser les 2 pages' }))
+    expect(ai.startAnalysisFromImages.mock.calls[0][0]).toHaveLength(2)
+  })
+
+  it('Réviz+ : jusqu’à 10 pages, sans offre', async () => {
+    auth.plus = true
+    renderAt()
+    importe(12)
+    expect(await screen.findByText('10 sur 10')).toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: /Plus de pages/ })).toBeNull()
+    expect(screen.queryByRole('button', { name: 'Ajouter une page' })).toBeNull()
+  })
+
+  it('retour avec plusieurs pages : on demande avant de tout retirer', async () => {
+    renderAt()
+    importe(2)
+    await screen.findByRole('heading', { name: 'Vérifie tes pages' })
+    fireEvent.click(screen.getByRole('button', { name: 'Retour' }))
+    expect(screen.getByRole('dialog', { name: 'Recommencer la leçon ?' })).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: 'Garder mes pages' }))
+    expect(screen.getByText('2 sur 3')).toBeInTheDocument()
   })
 })
