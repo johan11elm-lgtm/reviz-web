@@ -15,7 +15,7 @@ vi.mock('../_firebaseAdmin.js', () => ({
   }),
 }))
 vi.mock('../_quota.js', () => ({
-  FREE_LIMIT: 5,
+  FREE_LIMIT: 3,
   consumeQuota: (...a) => consumeQuota(...a),
   refundQuota: (...a) => refundQuota(...a),
 }))

@@ -65,7 +65,7 @@ export function Fenetre({ label, pose, onClose, children }) {
 // Le titre reprend ce qui a bloqué l'élève (11/11, repris de Knowunity : un titre par blocage).
 const TITRES = {
   limite_exercices: ['Continue tes exercices', 'Tes 3 séances du jour sont faites. Avec Réviz+, pas de limite.'],
-  limite_scan: ['Scanne toutes tes leçons', 'Tes 5 scans de la semaine sont faits. Avec Réviz+, pas de limite.'],
+  limite_scan: ['Scanne toutes tes leçons', 'Tes 3 scans de la semaine sont faits. Avec Réviz+, pas de limite.'],
   limite_ia: ['Pose toutes tes questions', 'Tes 10 questions de la semaine sont posées. Avec Réviz+, 50 par jour.'],
   fin_essai: ['Garde Réviz+', 'Ta semaine offerte est finie. Garde tes exercices sans limite.'],
   black_friday: ['Black Friday', 'Réviz+ à prix réduit jusqu’au lundi 30 novembre.'],
@@ -159,7 +159,7 @@ export function DecouvrirRevizPlus({ onClose, lieu = 'autre' }) {
       <thead><tr><th scope="col"><span className="rpo-sur">Ce que ça change</span></th><th scope="col">Gratuit</th><th scope="col"><span className="rpo-plus">Réviz+</span></th></tr></thead>
       <tbody>
         <tr><th scope="row">Séances d’exercices</th><td>3 par jour</td><td>Illimitées</td></tr>
-        <tr><th scope="row">Scans de leçons</th><td>5 par semaine</td><td>Illimités</td></tr>
+        <tr><th scope="row">Scans de leçons</th><td>3 par semaine</td><td>Illimités</td></tr>
         <tr><th scope="row">Pages par leçon</th><td>3</td><td>10</td></tr>
         <tr><th scope="row">Questions à Réviz IA</th><td>10 par semaine</td><td>50 par jour</td></tr>
         <tr><th scope="row">Thèmes</th><td>1</td><td>4</td></tr>
@@ -558,7 +558,7 @@ export function AnnonceBlackFriday({ uid, classe, onClose }) {
       <p className="rpa-texte">{prix.detail.charAt(0).toUpperCase() + prix.detail.slice(1)}. Jusqu’au {BLACK_FRIDAY.dernierJour} à minuit.</p>
       <ul className="rpa-liste">
         <li><span className="rpa-rond rpa-rond--menthe" aria-hidden="true"><BoltIcon /></span><b>Exercices illimités</b><span>au lieu de 3 séances par jour</span></li>
-        <li><span className="rpa-rond rpa-rond--lavande" aria-hidden="true"><CameraIcon /></span><b>Scans de leçons illimités</b><span>au lieu de 5 par semaine</span></li>
+        <li><span className="rpa-rond rpa-rond--lavande" aria-hidden="true"><CameraIcon /></span><b>Scans de leçons illimités</b><span>au lieu de 3 par semaine</span></li>
         <li><span className="rpa-rond rpa-rond--peche" aria-hidden="true"><ChatIcon /></span><b>Réviz IA chaque jour</b><span>50 questions par jour au lieu de 10 par semaine</span></li>
       </ul>
       {erreur && <p className="rpo-erreur" role="alert">{erreur}</p>}
@@ -606,7 +606,7 @@ export function FinEssaiPlus({ uid, onClose }) {
       <p className="rpa-texte">Tu gardes tout ce que tu as révisé. La version gratuite reprend ses limites :</p>
       <ul className="rpa-liste">
         <li><span className="rpa-rond rpa-rond--menthe" aria-hidden="true"><BoltIcon /></span><b>3 séances d’exercices</b><span>par jour</span></li>
-        <li><span className="rpa-rond rpa-rond--lavande" aria-hidden="true"><CameraIcon /></span><b>5 scans de leçons</b><span>par semaine</span></li>
+        <li><span className="rpa-rond rpa-rond--lavande" aria-hidden="true"><CameraIcon /></span><b>3 scans de leçons</b><span>par semaine</span></li>
         <li><span className="rpa-rond rpa-rond--peche" aria-hidden="true"><ChatIcon /></span><b>10 questions à Réviz IA</b><span>par semaine</span></li>
       </ul>
       {ACHAT_DANS_L_APP && remise && <p className="rpa-texte"><b>Pour toi, {tempsRestant(remise.jusquau) ?? 'aujourd’hui'} :</b> le 1er mois de Réviz+ à {remise.prix} au lieu de {remise.base}.</p>}
@@ -621,7 +621,7 @@ const LIMITES = {
   scan: {
     pose: 'sleeping', teinte: 'lavande', points: 5,
     bulle: ['Belle semaine de travail.', 'Je fais une pause jusqu’à lundi.'],
-    texte: 'Tu as utilisé tes 5 scans de la semaine. Ils reviennent lundi.',
+    texte: 'Tu as utilisé tes 3 scans de la semaine. Ils reviennent lundi.',
     action: 'Scans illimités avec Réviz+',
   },
   ia: {
@@ -726,7 +726,7 @@ export function CadeauEssaiPlus({ fin, onContinuer }) {
       <p className="rpa-texte">Jusqu’au {jusquau}. Rien à payer, rien à activer.</p>
       <ul className="rpa-liste">
         <li><span className="rpa-rond rpa-rond--menthe" aria-hidden="true"><BoltIcon /></span><b>Exercices illimités</b><span>au lieu de 3 séances par jour</span></li>
-        <li><span className="rpa-rond rpa-rond--lavande" aria-hidden="true"><CameraIcon /></span><b>Scans illimités</b><span>au lieu de 5 par semaine</span></li>
+        <li><span className="rpa-rond rpa-rond--lavande" aria-hidden="true"><CameraIcon /></span><b>Scans illimités</b><span>au lieu de 3 par semaine</span></li>
         <li><span className="rpa-rond rpa-rond--peche" aria-hidden="true"><ChatIcon /></span><b>Réviz IA chaque jour</b><span>50 questions par jour au lieu de 10 par semaine</span></li>
       </ul>
       <button type="button" className="rpo-btn" onClick={onContinuer}>Continuer ma séance</button>

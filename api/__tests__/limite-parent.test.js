@@ -49,7 +49,7 @@ describe('limite atteinte — le mot au parent', () => {
     const m = envoyer.mock.calls[0][0]
     expect(m.to).toBe('parent-lea@test.fr')
     expect(m.replyTo).toBe(REPONDRE_A)
-    expect(m.subject).toBe('Léa a utilisé ses 5 scans de la semaine')
+    expect(m.subject).toBe('Léa a utilisé ses 3 scans de la semaine')
     expect(m.headers['List-Unsubscribe']).toContain('op=desabonner')
     expect(users.lea.limiteParentLe).toBe(MAINTENANT)
     // Le lendemain, même limite : rien (au plus un par semaine).
@@ -93,7 +93,7 @@ describe('limite atteinte — le mot au parent', () => {
 describe('limite atteinte — le contenu du mail', () => {
   it('scans : ce qui est arrivé, le programme gratuit, les prix, comment activer', () => {
     const { subject, html } = mailLimiteParent({ prenom: 'Léa', type: 'scan', desabo: 'https://x/desabo' })
-    expect(subject).toBe('Léa a utilisé ses 5 scans de la semaine')
+    expect(subject).toBe('Léa a utilisé ses 3 scans de la semaine')
     expect(html).toContain('Ses scans reviennent lundi')
     expect(html).toContain('restent gratuits et sans limite')
     expect(html).toContain('6,99 € par mois')

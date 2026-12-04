@@ -122,10 +122,10 @@ for (const [appareil, viewport] of APPAREILS) {
     await expect(page.getByRole('button', { name: 'Voir Réviz+' })).toBeVisible()
     await capture('02-themes-verrouilles')
 
-    // Scan : 5 par semaine, avec la porte vers Réviz+
+    // Scan : 3 par semaine, avec la porte vers Réviz+
     await page.goto('/scan')
     await expect(page.getByText('Scans illimités')).toHaveCount(0)
-    await expect(page.getByText('5 scans restants cette semaine')).toBeVisible()
+    await expect(page.getByText('3 scans restants cette semaine')).toBeVisible()
     await expect(page.getByRole('button', { name: /Illimité avec Réviz\+/ })).toBeVisible()
     await capture('03-scan')
 

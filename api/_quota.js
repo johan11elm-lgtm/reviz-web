@@ -1,10 +1,10 @@
 // -------------------------------------------------------
 // Réviz — Quota de scans CÔTÉ SERVEUR (source de vérité)
-// Free : 5 scans / semaine (lundi → dimanche, UTC). Premium : illimité.
+// Free : 3 scans / semaine (lundi → dimanche, UTC ; 5 jusqu'au 04/12/2026). Premium : illimité.
 // Logique pure (testable) + wrappers transaction Firestore.
 // -------------------------------------------------------
 
-export const FREE_LIMIT = 5
+export const FREE_LIMIT = 3
 
 // Scan d'essai : un compte dont l'email n'est pas encore confirmé peut analyser
 // une leçon (une seule fois, jamais remise à zéro) avant qu'on lui demande de

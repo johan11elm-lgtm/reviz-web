@@ -119,7 +119,7 @@ export function mailDemandePlus({ prenom = null, activite, lien }) {
               <td style="padding:6px 0; font-family:${POLICE}; font-size:12px; font-weight:700; color:${C.encre}; text-align:center;">Réviz+</td>
             </tr>
             ${ligne('Séances d\'exercices', `${LIMITE_EXERCICES_GRATUIT} par jour`, 'Illimitées')}
-            ${ligne('Scans de leçons', '5 par semaine', 'Illimités')}
+            ${ligne('Scans de leçons', '3 par semaine', 'Illimités')}
             ${ligne('Questions à Réviz IA', '10 par semaine', '50 par jour')}
           </table>
           ${p(`Le programme, les cours et les fiches restent gratuits. Réviz+ coûte <b>${annuel.montant} par an</b> (soit ${annuel.parMois} par mois) ou <b>${mensuel.montant} par mois</b>, sans engagement et sans publicité.`, ' font-size:15px;')}

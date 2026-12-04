@@ -11,7 +11,7 @@ vi.mock('../_firebaseAdmin.js', () => ({
   getDb: () => ({ collection: () => ({ doc: () => ({ get: async () => ({ exists: true, data: () => ({ plan: etat.plan }) }) }) }) }),
 }))
 vi.mock('../_quota.js', () => ({
-  FREE_LIMIT: 5,
+  FREE_LIMIT: 3,
   consumeQuota: (...a) => consumeQuota(...a),
   refundQuota: (...a) => refundQuota(...a),
 }))

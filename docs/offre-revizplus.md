@@ -27,12 +27,12 @@ Réviz+ », branche `stripe-live`).
 | Coach | 10 messages par semaine (depuis le 29/10, avant 10 par jour) | 50 par jour (décision de Johan du 29/10, avant « illimité » avec un garde-fou à 200) |
 | Coach : mode « Interroge-moi » | — | Inclus |
 | Coach qui connaît ses contrôles et ses erreurs | — | Inclus |
-| Scan de leçons | 5 par semaine | Illimité (garde-fou anti-abus pendant l'offre de lancement : 100 par semaine) |
+| Scan de leçons | 3 par semaine (5 jusqu'au 04/12/2026) | Illimité (garde-fou anti-abus pendant l'offre de lancement : 100 par semaine) |
 | Pages par leçon scannée | 3 | 10 (une leçon = un scan, quel que soit le nombre de pages) |
 | Thèmes | Crème, Sombre | Nuit d'encre, Abricot, Sauge, Prune |
 | Progrès | Vue d'ensemble | Bilan détaillé par chapitre |
 
-Les chiffres (3 quiz, 3 séances, 10 messages, 5 scans) sont des points de
+Les chiffres (3 quiz, 3 séances, 10 messages, 3 scans) sont des points de
 départ, à ajuster avec les données PostHog.
 
 ## Agenda et coach : comment ça se relie

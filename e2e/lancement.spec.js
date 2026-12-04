@@ -93,7 +93,7 @@ test.describe('Lancement : Réviz+ offert, puis payant', () => {
     await decouvrir.click()
     const feuille = page.getByRole('dialog', { name: 'Réviz+' })
     await expect(feuille).toBeVisible()
-    await expect(feuille.getByText('5 par semaine')).toBeVisible()
+    await expect(feuille.getByText('3 par semaine')).toBeVisible()
     await expect(feuille.getByRole('radio', { name: /À l’année.*49.€/ })).toBeVisible()
     await expect(feuille.getByRole('radio', { name: /Au mois.*6,99.€/ })).toBeVisible()
     await expect(feuille.getByText('Membre fondateur')).toHaveCount(0)

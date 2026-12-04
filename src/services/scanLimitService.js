@@ -1,11 +1,12 @@
 // -------------------------------------------------------
 // Réviz — Service de limite de scans hebdomadaire
 // -------------------------------------------------------
-// Free : 5 scans / semaine (lundi → dimanche) ; Réviz+ (offert ou payé) : illimité
+// Free : FREE_LIMIT scans / semaine (lundi → dimanche) ; Réviz+ (offert ou payé) : illimité
 // Premium : illimité
 // -------------------------------------------------------
 
 import { LANCEMENT_OFFERT, LANCEMENT_SCAN_LIMIT } from '../../api/_lancement.js'
+import { FREE_LIMIT } from '../../api/_quota.js'
 
 let _uid = null
 let _isPremium = false
@@ -13,7 +14,7 @@ let _isPremium = false
 // par AuthContext, comme le statut premium.
 let _offert = LANCEMENT_OFFERT
 
-const limiteGratuite = () => (_offert ? LANCEMENT_SCAN_LIMIT : 5)
+const limiteGratuite = () => (_offert ? LANCEMENT_SCAN_LIMIT : FREE_LIMIT)
 
 export function setScanLimitUser(uid) { _uid = uid }
 export function setPremiumStatus(isPremium) { _isPremium = isPremium }
