@@ -122,7 +122,7 @@ const CONSEILS_ILLISIBLE = {
   sombre: { lignes: ['Ta photo est trop sombre.', 'Mets-toi près d’une fenêtre.'], texte: 'Pose ta feuille à plat sous une bonne lumière, sans ton ombre dessus.' },
   reflets: { lignes: ['Il y a des reflets sur la page.', 'Penche un peu le téléphone.'], texte: 'Évite la lumière d’une lampe juste au-dessus d’une page brillante : décale-toi un peu.' },
   trop_loin: { lignes: ['Ta photo est prise de trop loin.', 'Rapproche-toi du texte.'], texte: 'Approche le téléphone jusqu’à ce que les lettres soient bien nettes à l’écran.' },
-  ecriture: { lignes: ['J’ai du mal à lire l’écriture.', 'Tu peux aussi coller le texte.'], texte: 'Reprends la photo bien à plat et de près, ou tape les points importants dans « Coller le texte ».' },
+  ecriture: { lignes: ['J’ai du mal à lire l’écriture.', 'Tu peux aussi l’écrire.'], texte: 'Reprends la photo bien à plat et de près, ou tape les points importants dans « Écrire ma leçon ».' },
 };
 
 const POSE_ETAPE = { '/resume': 'reading', '/flashcards': 'flashcard', '/quiz': 'quiz', '/exercices': 'muscu' };
@@ -303,7 +303,7 @@ export default function Analyse() {
     titre: parPhoto ? 'On recommence la photo ?' : 'On réessaie ?',
     texte: conseil ? conseil.texte : parPhoto ? 'Pose ta feuille à plat, près d’une fenêtre ou sous une lampe, et approche-toi jusqu’à ce que les lettres soient nettes.' : 'Recolle le texte de ta leçon, ou prends-la directement en photo.',
     action: [parPhoto ? 'Reprendre la photo' : 'Modifier le texte', verScan],
-    autre: [parPhoto ? 'Coller le texte' : 'Prendre une photo', () => navigate(parPhoto ? '/scan?mode=texte' : '/scan', { replace: true })],
+    autre: [parPhoto ? 'Écrire ma leçon' : 'Prendre une photo', () => navigate(parPhoto ? '/scan?mode=texte' : '/scan', { replace: true })],
   } : error === 'EMAIL_NOT_VERIFIED' ? {
     // La carte d'activation est dans l'écran (adresse, messagerie, renvoi, correction).
     humeur: emailConfirme ? 'content' : 'determine',

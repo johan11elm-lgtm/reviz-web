@@ -347,10 +347,20 @@ export function Phrase({ ex, verdict, onValider, grand }) {
 
 // ── Mémory : retourner deux cartes, un mot et sa définition ──
 
+/** Durée pendant laquelle les cartes du Mémory restent visibles avant de se retourner. */
+export const MEMORY_APERCU_MS = 3000
+
 export function Memory({ ex, verdict, onValider, grand }) {
   const [ouvertes, setOuvertes] = useState([]) // indices retournés en ce moment (2 au plus)
   const [trouvees, setTrouvees] = useState([]) // numéros de paires trouvées
   const [erreurs, setErreurs] = useState(0)
+  // Les cartes se montrent d'abord quelques secondes (avis d'élève du 08/11 : sans les avoir
+  // vues, les premières paires se jouaient au hasard et comptaient comme des erreurs).
+  const [apercu, setApercu] = useState(true)
+  useEffect(() => {
+    const t = setTimeout(() => setApercu(false), MEMORY_APERCU_MS)
+    return () => clearTimeout(t)
+  }, [])
   const fini = trouvees.length === 3
   useEffect(() => {
     if (ouvertes.length !== 2) return undefined
@@ -365,7 +375,7 @@ export function Memory({ ex, verdict, onValider, grand }) {
   }, [ouvertes, ex.cartes])
   useEffect(() => { if (fini && !verdict) onValider(erreurs <= ex.erreursPermises, { erreurs }) }, [fini]) // eslint-disable-line react-hooks/exhaustive-deps
   const retourner = i => {
-    if (verdict || ouvertes.length === 2 || ouvertes.includes(i) || trouvees.includes(ex.cartes[i].paire)) return
+    if (apercu || verdict || ouvertes.length === 2 || ouvertes.includes(i) || trouvees.includes(ex.cartes[i].paire)) return
     setOuvertes(o => [...o, i])
   }
   const rate = ouvertes.length === 2 && ex.cartes[ouvertes[0]].paire !== ex.cartes[ouvertes[1]].paire
@@ -374,10 +384,10 @@ export function Memory({ ex, verdict, onValider, grand }) {
       <div className="ex-memo-grille">
         {ex.cartes.map((c, i) => {
           const trouvee = trouvees.includes(c.paire)
-          const visible = trouvee || ouvertes.includes(i)
+          const visible = apercu || trouvee || ouvertes.includes(i)
           return (
             <button key={i} type="button" className={`ex-memo${visible ? ' is-visible' : ''}${trouvee ? ' is-trouvee' : ''}${rate && ouvertes.includes(i) ? ' is-rate' : ''} ex-memo--${c.cote}`}
-              disabled={!!verdict || trouvee} onClick={() => retourner(i)}
+              disabled={!!verdict || trouvee || apercu} onClick={() => retourner(i)}
               aria-label={visible ? c.texte : `Carte ${i + 1}, face cachée`}>
               {visible ? (
                 <>
@@ -389,7 +399,8 @@ export function Memory({ ex, verdict, onValider, grand }) {
           )
         })}
       </div>
-      {!verdict && <p className="ex-aide" aria-live="polite">{trouvees.length} paire{trouvees.length > 1 ? 's' : ''} sur 3{erreurs ? ` · ${erreurs} erreur${erreurs > 1 ? 's' : ''}` : ''}</p>}
+      {!verdict && apercu && <p className="ex-aide" aria-live="polite">Regarde bien, elles vont se retourner.</p>}
+      {!verdict && !apercu && <p className="ex-aide" aria-live="polite">{trouvees.length} paire{trouvees.length > 1 ? 's' : ''} sur 3{erreurs ? ` · ${erreurs} erreur${erreurs > 1 ? 's' : ''}` : ''}</p>}
     </CadreExercice>
   )
 }

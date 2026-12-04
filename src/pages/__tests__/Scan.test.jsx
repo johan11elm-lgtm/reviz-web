@@ -37,7 +37,7 @@ const renderAt = (path = '/scan') => render(
 
 const LIBRE = { canScan: true, remaining: 2, used: 1, limit: 3, isPremium: false }
 const colle = (texte) => {
-  fireEvent.click(screen.getByRole('button', { name: /Coller le texte/ }))
+  fireEvent.click(screen.getByRole('button', { name: /Écrire ma leçon/ }))
   fireEvent.change(screen.getByLabelText('Texte de ta leçon'), { target: { value: texte } })
 }
 

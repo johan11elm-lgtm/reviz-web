@@ -294,7 +294,7 @@ export default function Scan() {
                 <b>{camera === 'denied' ? 'Accès caméra refusé' : 'Pas de caméra ici'}</b>
                 <span>{camera === 'denied'
                   ? 'Pour l’autoriser, ouvre les réglages de ton téléphone (ou de ton navigateur), puis active l’appareil photo pour Réviz. Tu peux aussi importer une photo.'
-                  : 'Importe une photo ou colle le texte de ta leçon.'}</span>
+                  : 'Importe une photo, ou écris ta leçon.'}</span>
                 <button type="button" className="sc-btn sc-btn--petit" onClick={() => fichier.current?.click()}>Importer une photo</button>
               </div>
             )}
@@ -306,7 +306,7 @@ export default function Scan() {
             <button type="button" className="sc-bouton-rond sc-bouton-rond--lavande" onClick={() => fichier.current?.click()} aria-label="Importer une photo"><Image /></button>
             <span className="sc-legende">Importer</span>
             <button type="button" className="sc-declencheur" onClick={declencher} disabled={camera !== 'active'} aria-label="Prendre la photo" />
-            <button type="button" className="sc-bouton-rond sc-bouton-rond--menthe" onClick={() => setEcran('texte')} aria-label="Coller le texte"><Lignes /></button>
+            <button type="button" className="sc-bouton-rond sc-bouton-rond--menthe" onClick={() => setEcran('texte')} aria-label="Écrire ou coller ma leçon"><Lignes /></button>
             <span className="sc-legende">Texte</span>
           </div>
         </div>
@@ -394,7 +394,7 @@ export default function Scan() {
         className="scan-textarea"
         value={texte}
         onChange={e => setTexte(e.target.value)}
-        placeholder="Colle ici le texte de ta leçon…"
+        placeholder="Écris ou colle ici ta leçon…"
         aria-label="Texte de ta leçon"
         autoFocus={ecran === 'texte'}
       />
@@ -418,10 +418,10 @@ export default function Scan() {
       <div className={`${racine} sc-page--outil`}>
         <div className="sc-barre">
           <button type="button" className="sc-rond" onClick={() => setEcran('choix')} aria-label="Retour"><Chevron /></button>
-          <h1>Coller le texte</h1>
+          <h1>Écrire ma leçon</h1>
         </div>
         <div className="sc-outil">
-          <PetitReviz expression="content" lignes={['Colle ta leçon ici.', `${MIN} caractères au moins.`]} />
+          <PetitReviz expression="content" lignes={['Écris ou colle ta leçon ici.', `${MIN} caractères au moins.`]} />
           {champTexte}
           {choixEnsuite}
           {boutonAnalyser}
@@ -463,13 +463,13 @@ export default function Scan() {
               {aCamera ? (
                 <button type="button" className="sc-camera" onClick={() => setEcran('viseur')}><Appareil taille={18} /><b>Ta leçon est devant toi ?</b> Utiliser la caméra<PetitChevron /></button>
               ) : (
-                <p className="sc-camera sc-camera--sans"><SansCamera /><b>Pas de caméra ici.</b> Importe une photo ou colle le texte.</p>
+                <p className="sc-camera sc-camera--sans"><SansCamera /><b>Pas de caméra ici.</b> Importe une photo ou écris ta leçon.</p>
               )}
             </section>
-            <section className="sc-carte sc-texte-carte" aria-label="Coller le texte">
+            <section className="sc-carte sc-texte-carte" aria-label="Écrire ou coller ma leçon">
               <div className="sc-texte-tete">
                 <span className="sc-mini-rond sc-mini-rond--menthe" aria-hidden="true"><Lignes taille={20} /></span>
-                <span><b>Coller le texte</b><span>Au moins {MIN} caractères.</span></span>
+                <span><b>Écrire ou coller ma leçon</b><span>Au moins {MIN} caractères.</span></span>
               </div>
               {champTexte}
               <div className="sc-texte-action">{choixEnsuite}{boutonAnalyser}</div>
@@ -511,7 +511,7 @@ export default function Scan() {
           </button>
           <button type="button" className="sc-carte sc-petite-carte" onClick={() => setEcran('texte')}>
             <span className="sc-mini-rond sc-mini-rond--menthe" aria-hidden="true"><Lignes /></span>
-            <b>Coller le texte</b><span>{MIN} caractères minimum</span>
+            <b>Écrire ma leçon</b><span>Ou coller le texte</span>
           </button>
         </div>
         <div className="sc-carte sc-quota-carte">{quota}</div>

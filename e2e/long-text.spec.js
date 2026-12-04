@@ -61,7 +61,7 @@ test.describe('Leçon trop longue (mode texte)', () => {
       // ── Retour au texte : texte coupé restauré (téléphone : l'écran « Coller le texte » s'ouvre tout seul) ──
       await page.getByRole('button', { name: 'Modifier mon texte' }).click()
       await expect(page).toHaveURL(/scan\?mode=texte/)
-      if (!estOrdinateur(page)) await expect(page.getByRole('heading', { name: 'Coller le texte' })).toBeVisible()
+      if (!estOrdinateur(page)) await expect(page.getByRole('heading', { name: 'Écrire ma leçon' })).toBeVisible()
       const restaure = await page.getByLabel('Texte de ta leçon').inputValue()
       expect(restaure.length).toBe(longueurs[0])
       expect(restaure.endsWith('organique.')).toBe(true)

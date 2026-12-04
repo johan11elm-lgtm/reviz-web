@@ -466,10 +466,10 @@ export function estOrdinateur(page) {
 
 /**
  * Sur /scan, rend le champ « Texte de ta leçon » prêt à remplir : sur ordinateur il est déjà là
- * (deux panneaux), sur téléphone il faut d'abord « Coller le texte ». Renvoie le champ.
+ * (deux panneaux), sur téléphone il faut d'abord « Écrire ma leçon ». Renvoie le champ.
  */
 export async function ouvrirSaisieTexte(page) {
-  if (!estOrdinateur(page)) await page.getByRole('button', { name: /Coller le texte/ }).click()
+  if (!estOrdinateur(page)) await page.getByRole('button', { name: /Écrire ma leçon/ }).click()
   const champ = page.getByLabel('Texte de ta leçon')
   await expect(champ).toBeVisible()
   return champ
