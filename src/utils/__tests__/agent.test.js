@@ -176,6 +176,12 @@ describe('chapitres des autres classes', () => {
     expect(melange.erreur).toBe(true)
   })
 
+  it('un chapitre qui porte le même identifiant qu’un chapitre de sa classe est écarté (même leçon, même progression)', async () => {
+    const r = await cherche(sixieme(), 'décrire un mouvement')
+    expect(r.some(x => x.id === 'decrire-un-mouvement')).toBe(true)
+    expect(r.some(x => x.id === '5eme:decrire-un-mouvement')).toBe(false)
+  })
+
   it('un id préfixé inconnu est refusé, sans retomber sur la classe de l’élève', async () => {
     expect((await sixieme().executer('lire_chapitre', { id: '5eme:nexiste-pas' })).erreur).toBe(true)
   })

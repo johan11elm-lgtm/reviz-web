@@ -5,14 +5,16 @@
 // telle quelle à Réviz IA sans leçon, qui connaît ses contrôles et ses erreurs),
 // puis les chapitres de son programme et ses cours scannés qui correspondent,
 // trouvés comme les trouve Réviz IA (chercherChapitres). Entrée : Réviz IA.
+// S'il tape une notion d'une autre classe (un 6e interrogé sur un chapitre de 5e), elle
+// arrive après les siens, avec sa classe : jamais proposée d'elle-même, trouvée s'il la cherche.
 // -------------------------------------------------------
 import { useEffect, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { EtoileIA } from './BottomNav'
-import { openChapter } from '../services/programmeService'
+import { openChapter, loadCatalogue } from '../services/programmeService'
 import { restoreLesson } from '../services/historyService'
 import { track } from '../services/statsService'
-import { chercherChapitres } from '../utils/agent'
+import { chercherChapitres, chercherAilleurs } from '../utils/agent'
 
 const Loupe = () => (
   <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
@@ -72,6 +74,19 @@ export function RechercheAccueil({ classe, catalogue, lecons = [] }) {
   const resultats = texte.length >= 2
     ? chercherChapitres({ catalogue, lecons: lecons.map(l => ({ id: l.id, titre: l.metadata?.title ?? 'Leçon', matiere: l.metadata?.subject ?? '' })), recherche: texte, max: 5 })
     : []
+  // Les chapitres des autres classes dont le titre répond : cherchés une fois la frappe posée.
+  const [ailleurs, setAilleurs] = useState({ pour: '', chapitres: [] })
+  useEffect(() => {
+    if (texte.length < 3 || !catalogue) return undefined
+    let vivant = true
+    const t = setTimeout(() => {
+      chercherAilleurs({ classe, catalogue, charger: loadCatalogue, recherche: texte })
+        .then(chapitres => { if (vivant) setAilleurs({ pour: texte, chapitres }) })
+        .catch(() => {})
+    }, 200)
+    return () => { vivant = false; clearTimeout(t) }
+  }, [texte, classe, catalogue])
+  const autres = ailleurs.pour === texte ? ailleurs.chapitres : []
 
   function demander() {
     if (!texte) return
@@ -79,9 +94,9 @@ export function RechercheAccueil({ classe, catalogue, lecons = [] }) {
     navigate('/coach', { state: { question: texte, envoyer: true } })
   }
   async function ouvrir(r) {
-    track('recherche_accueil', { vers: r.type === 'programme' ? 'programme' : 'scan' })
+    track('recherche_accueil', { vers: r.classe ? 'autre_classe' : r.type === 'programme' ? 'programme' : 'scan' })
     try {
-      if (r.type === 'programme') await openChapter(classe, r.programme, { id: r.id, titre: r.titre })
+      if (r.type === 'programme') await openChapter(r.classe ?? classe, r.programme, { id: r.id, titre: r.titre })
       else if (!restoreLesson(r.id)) throw new Error('COURS_EFFACE')
       navigate('/analyse')
     } catch {
@@ -129,6 +144,11 @@ export function RechercheAccueil({ classe, catalogue, lecons = [] }) {
           {resultats.map(r => (
             <button key={`${r.type}-${r.id}`} type="button" className="nm-recherche-item" onClick={() => ouvrir(r)}>
               <span><b>{r.titre}</b><small>{r.type === 'programme' ? r.programme : 'Ton cours scanné'}</small></span>
+            </button>
+          ))}
+          {autres.map(r => (
+            <button key={`${r.classe}-${r.id}`} type="button" className="nm-recherche-item" onClick={() => ouvrir(r)}>
+              <span><b>{r.titre}</b><small>{r.programme} · programme de {r.classe.replace('ème', 'e')}</small></span>
             </button>
           ))}
           {erreur && <p className="nm-recherche-erreur" role="alert">{erreur}</p>}

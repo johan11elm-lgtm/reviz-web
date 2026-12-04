@@ -124,8 +124,8 @@ function Session({ controle, uid, onRefaire }) {
     Promise.all(chs.map(async ch => {
       const deja = historique.find(l => l.id === (ch.scan ? ch.id : chapterLessonId(ch.id)));
       if (deja || ch.scan) return deja ?? null;
-      const aiData = await loadChapterContent(controle.classe ?? PROGRAMME_FALLBACK, controle.programme ?? m.slug, ch.id).catch(() => null);
-      return aiData && { id: chapterLessonId(ch.id), metadata: { title: ch.titre, subject: controle.programme ?? m.label }, aiData };
+      const aiData = await loadChapterContent(ch.classe ?? controle.classe ?? PROGRAMME_FALLBACK, ch.programme ?? controle.programme ?? m.slug, ch.id).catch(() => null);
+      return aiData && { id: chapterLessonId(ch.id), metadata: { title: ch.titre, subject: ch.programme ?? controle.programme ?? m.label }, aiData };
     })).then(ls => {
       if (!vivant) return;
       const prets = ls.filter(l => l?.aiData?.quiz?.length);

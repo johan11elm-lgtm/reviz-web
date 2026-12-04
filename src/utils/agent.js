@@ -204,6 +204,36 @@ export function chercherChapitres({ catalogue, lecons = [], recherche, matiere =
   return trouves.sort((a, b) => b.s - a.s).slice(0, max).map(({ s, ...t }) => t)
 }
 
+/** Les autres classes du collège, les plus proches de celle de l'élève d'abord. */
+export function classesVoisines(classe) {
+  const rang = PROGRAMME_CLASSES.indexOf(classe)
+  if (rang < 0) return []
+  return PROGRAMME_CLASSES.filter(c => c !== classe).sort((a, b) => Math.abs(PROGRAMME_CLASSES.indexOf(a) - rang) - Math.abs(PROGRAMME_CLASSES.indexOf(b) - rang))
+}
+
+/**
+ * Les chapitres des autres classes qui répondent à une recherche (un élève de 6e interrogé sur une
+ * notion de 5e) : au plus `max` en tout, les classes voisines d'abord, et seulement ceux dont le
+ * titre répond. Un chapitre qui porte le même identifiant qu'un chapitre de la classe de l'élève
+ * (`catalogue`) est écarté : les deux partageraient la même leçon et la même progression.
+ * `charger(classe)` rend le catalogue d'une classe (loadCatalogue). Chaque résultat porte sa `classe`.
+ */
+export async function chercherAilleurs({ classe, catalogue = null, charger, recherche, matiere = null, max = AUTRES_CLASSES_MAX }) {
+  const pris = new Set((catalogue?.matieres ?? []).flatMap(m => m.chapitres.map(ch => ch.id)))
+  const trouves = []
+  for (const c of classesVoisines(classe)) {
+    if (trouves.length >= max) break
+    const ailleurs = await Promise.resolve().then(() => charger(c)).catch(() => null)
+    for (const t of chercherChapitres({ catalogue: ailleurs, recherche, matiere, max: max + pris.size, titreSeul: true })) {
+      if (trouves.length >= max) break
+      if (pris.has(t.id)) continue
+      pris.add(t.id)
+      trouves.push({ ...t, classe: c })
+    }
+  }
+  return trouves
+}
+
 /**
  * Ce que Réviz IA dit en premier, sans qu'on lui demande rien (accueil de /coach sans leçon) :
  * les questions ratées hier (« Bats ton toi d'hier », 3 questions), sinon l'étape du jour du plan
@@ -253,10 +283,7 @@ export function creerOutils({ sources, level, aujourdhui }) {
   // Les autres classes du collège, de la plus proche à la plus lointaine (demande du 04/12 : un élève
   // de 6e qui a un contrôle sur une notion de 5e doit trouver le chapitre). Leurs id sont préfixés
   // par la classe (« 5eme:thales ») : un même id existe dans plusieurs classes.
-  const rang = PROGRAMME_CLASSES.indexOf(classe)
-  const autresClasses = classe
-    ? PROGRAMME_CLASSES.filter(c => c !== classe).sort((a, b) => Math.abs(PROGRAMME_CLASSES.indexOf(a) - rang) - Math.abs(PROGRAMME_CLASSES.indexOf(b) - rang))
-    : []
+  const autresClasses = classesVoisines(classe)
   const catalogues = new Map()
   const catalogueDe = c => {
     if (c === classe) return catalogue()
@@ -331,13 +358,9 @@ export function creerOutils({ sources, level, aujourdhui }) {
       const trouves = chercherChapitres({ catalogue: await catalogue(), lecons: await lecons(), recherche, matiere })
       // Les autres classes : au plus AUTRES_CLASSES_MAX chapitres en tout, les classes voisines d'abord,
       // et seulement ceux dont le titre répond (pas un simple mot-clé en commun).
-      for (const c of autresClasses) {
-        if (trouves.filter(t => t.autre_classe).length >= AUTRES_CLASSES_MAX) break
-        const ailleurs = chercherChapitres({ catalogue: await catalogueDe(c), recherche, matiere, max: 2, titreSeul: true })
-        for (const t of ailleurs) {
-          if (trouves.filter(x => x.autre_classe).length >= AUTRES_CLASSES_MAX) break
-          trouves.push({ ...t, id: `${classeSlug(c)}:${t.id}`, autre_classe: c })
-        }
+      if (classe) {
+        const ailleurs = await chercherAilleurs({ classe, catalogue: await catalogue(), charger: catalogueDe, recherche, matiere })
+        for (const { classe: c, ...t } of ailleurs) trouves.push({ ...t, id: `${classeSlug(c)}:${t.id}`, autre_classe: c })
       }
       if (!trouves.length) return ok(classe ? 'Aucun chapitre trouvé : essaie d\'autres mots, ou demande à l\'élève.' : "Pas de programme pour la classe de l'élève dans l'appli, et aucun cours scanné ne correspond.")
       return ok(trouves.map(({ programme, ...t }) => t))

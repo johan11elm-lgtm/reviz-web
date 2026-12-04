@@ -18,6 +18,7 @@ import { apiFetch } from './apiClient'
 import { planifierRappelsControles } from './reminderService'
 import { controlesAVenir, intituleChapitres, jourIso } from '../utils/agenda'
 import { coursDemo, estLienDemo } from '../utils/edtDemo'
+import { PROGRAMME_CLASSES } from '../utils/programme'
 
 const cleAgenda = uid => `reviz-agenda-${uid}`
 const cleCours = uid => `reviz-agenda-cours-${uid}`
@@ -79,7 +80,12 @@ export { intituleChapitres }
  */
 export async function ajouterControle(user, { matiere, titre, date, chapitres = [], classe = null, programme = null, brevet = false }) {
   const agenda = agendaLocal(user.uid)
-  const chs = (chapitres ?? []).filter(c => c?.id).slice(0, 12).map(c => ({ id: String(c.id), titre: String(c.titre ?? '').slice(0, 120), ...(c.scan ? { scan: true } : {}) }))
+  // Un chapitre pris dans une autre classe (cherché dans la feuille d'ajout) garde sa classe et sa
+  // matière : c'est là qu'est son contenu.
+  const chs = (chapitres ?? []).filter(c => c?.id).slice(0, 12).map(c => ({
+    id: String(c.id), titre: String(c.titre ?? '').slice(0, 120), ...(c.scan ? { scan: true } : {}),
+    ...(!c.scan && PROGRAMME_CLASSES.includes(c.classe) && c.classe !== classe ? { classe: c.classe, ...(c.programme ? { programme: String(c.programme).slice(0, 40) } : {}) } : {}),
+  }))
   const controle = {
     id: `c${Date.now().toString(36)}`,
     matiere,

@@ -195,7 +195,8 @@ for (const [appareil, viewport] of APPAREILS) {
       await thales.click()
       await expect(thales).toHaveAttribute('aria-checked', 'true')
       if (viewport.width >= 1024) await feuille.getByRole('button', { name: jourEnClair(jour(1)), exact: true }).click()
-      else await feuille.getByRole('button', { name: /^Demain/ }).click()
+      // La première tuile de date : « Demain » n'existe pas la veille d'un week-end (jours d'école seulement).
+      else await feuille.locator('.ag-date-tuile').first().click()
       await sansDebordement(page, `ajout d’un contrôle ${appareil}`)
       await feuille.getByRole('button', { name: 'Ajouter', exact: true }).click()
 
@@ -231,7 +232,8 @@ for (const [appareil, viewport] of APPAREILS) {
       const feuille = page.getByRole('dialog', { name: 'Ajouter un contrôle' })
       await feuille.getByRole('button', { name: 'Maths', exact: true }).click()
       if (viewport.width >= 1024) await feuille.getByRole('button', { name: jourEnClair(jour(2)), exact: true }).click()
-      else await feuille.getByRole('button', { name: /^Demain/ }).click()
+      // La première tuile de date : « Demain » n'existe pas la veille d'un week-end (jours d'école seulement).
+      else await feuille.locator('.ag-date-tuile').first().click()
       // Le chapitre est obligatoire : sinon le plan ferait réviser ce qui n'est pas au contrôle.
       await expect(feuille.getByText('Coche au moins un chapitre du contrôle.')).toBeVisible()
       await expect(feuille.getByRole('button', { name: 'Ajouter', exact: true })).toBeDisabled()
@@ -269,7 +271,8 @@ for (const [appareil, viewport] of APPAREILS) {
       await expect(feuille.getByText(/Pas encore le programme de ta classe dans Réviz/)).toBeVisible()
       await expect(feuille.getByRole('checkbox', { name: 'Le théorème de Thalès' })).toHaveCount(0)
       if (viewport.width >= 1024) await feuille.getByRole('button', { name: jourEnClair(jour(2)), exact: true }).click()
-      else await feuille.getByRole('button', { name: /^Demain/ }).click()
+      // La première tuile de date : « Demain » n'existe pas la veille d'un week-end (jours d'école seulement).
+      else await feuille.locator('.ag-date-tuile').first().click()
       // Rien à cocher : l'intitulé dit sur quoi porte le contrôle.
       await expect(feuille.getByText('Écris sur quoi porte le contrôle.')).toBeVisible()
       await expect(feuille.getByRole('button', { name: 'Ajouter', exact: true })).toBeDisabled()

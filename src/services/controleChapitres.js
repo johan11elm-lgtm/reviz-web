@@ -32,7 +32,8 @@ export async function ouvrirChapitreDuControle(controle, chapitre) {
     if (!restoreLesson(chapitre.id)) throw new Error('COURS_EFFACE')
     return
   }
-  return openChapter(controle.classe ?? PROGRAMME_FALLBACK, controle.programme ?? controle.matiere, chapitre)
+  // Un chapitre d'une autre classe porte sa classe et sa matière ; les autres, celles du contrôle.
+  return openChapter(chapitre.classe ?? controle.classe ?? PROGRAMME_FALLBACK, chapitre.programme ?? controle.programme ?? controle.matiere, chapitre)
 }
 
 /** « Réviser » et l'étape J-5 : la fiche du chapitre à travailler, sinon le programme de la matière. */

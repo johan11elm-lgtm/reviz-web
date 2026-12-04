@@ -11,6 +11,7 @@ import { MATIERES_CONTROLE, jourIso, ajouterJours, jourCourt, jourEnClair, matie
 import { loadCatalogue } from '../services/programmeService';
 import { hasProgramme, isProgrammeLessonId } from '../utils/programme';
 import { loadLessons } from '../services/historyService';
+import { chercherAilleurs } from '../utils/agent';
 import '../pages/Agenda.css';
 
 // Fond et tranche de chaque matière (handoff Agenda du 21/10).
@@ -116,9 +117,18 @@ function LigneChapitre({ coche, onClick, marque, nom, sous }) {
  * obligatoire. `classe` nulle (lycée, classe inconnue) : pas de programme à proposer — surtout pas
  * celui de 3e montré ailleurs par défaut —, seulement les cours scannés. `onChoix` reçoit le nombre
  * de choix possibles (null tant qu'on charge).
+ *
+ * Le champ « Chercher » filtre la liste, et va aussi voir dans les autres classes (un 6e interrogé
+ * sur une notion de 5e) : ces chapitres ne sont jamais proposés d'eux-mêmes, seulement trouvés. Un
+ * chapitre coché ailleurs porte sa classe et sa matière ({ id, titre, classe, programme }).
  */
+const simple = s => String(s ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+const classeCourte = c => c.replace('ème', 'e');
+
 function ChoixChapitres({ classe, matiere, choisis, onChange, onChoix, defiler }) {
-  const [etat, setEtat] = useState({ pour: null, chapitres: [], programme: null });
+  const [etat, setEtat] = useState({ pour: null, chapitres: [], programme: null, catalogue: null });
+  const [q, setQ] = useState('');
+  const [ailleurs, setAilleurs] = useState({ pour: '', chapitres: [] });
   const titre = useRef(null);
   const scans = useMemo(() => (matiere ? coursScannes(matiere) : []), [matiere]);
   useEffect(() => {
@@ -127,15 +137,28 @@ function ChoixChapitres({ classe, matiere, choisis, onChange, onChoix, defiler }
     loadCatalogue(classe)
       .then(c => {
         const m = c?.matieres?.find(x => x.slug === matiere);
-        if (vivant) setEtat({ pour: matiere, chapitres: m?.chapitres ?? [], programme: m?.matiere ?? null });
+        if (vivant) setEtat({ pour: matiere, chapitres: m?.chapitres ?? [], programme: m?.matiere ?? null, catalogue: c });
       })
-      .catch(() => { if (vivant) setEtat({ pour: matiere, chapitres: [], programme: null }); });
+      .catch(() => { if (vivant) setEtat({ pour: matiere, chapitres: [], programme: null, catalogue: null }); });
     return () => { vivant = false; };
   }, [classe, matiere]);
   const sansProgramme = matiere === 'autre' || !classe;
   const charge = sansProgramme || (Boolean(matiere) && etat.pour === matiere);
   const programme = !sansProgramme && etat.pour === matiere ? etat.chapitres : [];
   const nbChoix = charge ? programme.length + scans.length : null;
+  const texte = q.trim();
+  const catalogue = etat.pour === matiere ? etat.catalogue : null;
+  useEffect(() => { setQ(''); }, [matiere]);
+  useEffect(() => {
+    if (texte.length < 3 || !catalogue) return undefined;
+    let vivant = true;
+    const t = setTimeout(() => {
+      chercherAilleurs({ classe, catalogue, charger: loadCatalogue, recherche: texte, matiere, max: 4 })
+        .then(chapitres => { if (vivant) setAilleurs({ pour: `${matiere} ${texte}`, chapitres }); })
+        .catch(() => {});
+    }, 200);
+    return () => { vivant = false; clearTimeout(t); };
+  }, [texte, classe, matiere, catalogue]);
   useEffect(() => { onChoix?.(nbChoix); }, [nbChoix, onChoix]);
   useEffect(() => {
     if (!nbChoix || !defiler) return;
@@ -158,16 +181,31 @@ function ChoixChapitres({ classe, matiere, choisis, onChange, onChoix, defiler }
   const basculer = ch => {
     onChange(estCoche(ch.id) ? choisis.filter(c => c.id !== ch.id) : [...choisis, ch], !sansProgramme && etat.pour === matiere ? etat.programme : null);
   };
-  const deuxListes = scans.length > 0 && programme.length > 0;
+  // Ailleurs : ce qui est déjà coché dans une autre classe reste à l'écran, puis ce que la recherche trouve.
+  const cochesAilleurs = choisis.filter(c => c.classe && c.classe !== classe);
+  const trouvesAilleurs = ailleurs.pour === `${matiere} ${texte}` && texte.length >= 3 ? ailleurs.chapitres : [];
+  const autres = [...cochesAilleurs, ...trouvesAilleurs.filter(t => !cochesAilleurs.some(c => c.id === t.id))];
+  const garde = titreCh => !texte || simple(titreCh).includes(simple(texte));
+  const scansVus = scans.filter(l => garde(l.metadata?.title ?? 'Cours scanné'));
+  const programmeVu = programme.map((ch, i) => ({ ch, i })).filter(({ ch }) => garde(ch.titre));
+  const deuxListes = (scansVus.length > 0) + (programmeVu.length > 0) + (autres.length > 0) > 1;
   return (
     <>
       {entete}
       <p className="ag-champ-aide">Coche ce qui tombe : ton plan et ton contrôle blanc porteront dessus, et seulement dessus.</p>
-      {scans.length > 0 && (
+      {catalogue && (
+        <input className="ag-input ag-chercher" type="search" value={q} onChange={e => setQ(e.target.value)}
+          onKeyDown={e => { if (e.key === 'Enter') e.preventDefault(); }}
+          placeholder="Chercher un chapitre, même d’une autre classe" aria-label="Chercher un chapitre" autoComplete="off" enterKeyHint="search" />
+      )}
+      {texte && !scansVus.length && !programmeVu.length && !autres.length && (
+        <p className="ag-chapitres-vide" role="status">Aucun chapitre pour « {texte} ». Essaie un autre mot, ou écris le sujet dans l’intitulé.</p>
+      )}
+      {scansVus.length > 0 && (
         <>
           {deuxListes && <span className="ag-groupe">Tes cours scannés</span>}
           <ul className="ag-chapitres ag-chapitres--scans" aria-label="Tes cours scannés">
-            {scans.map(l => (
+            {scansVus.map(l => (
               <LigneChapitre key={l.id} coche={estCoche(l.id)} onClick={() => basculer({ id: l.id, titre: l.metadata?.title ?? 'Cours scanné', scan: true })}
                 marque={<span className="ag-chapitre-scan" aria-hidden="true"><CameraIcon /></span>}
                 nom={l.metadata?.title ?? 'Cours scanné'} sous={scanneLe(l.scannedAt)} />
@@ -175,18 +213,30 @@ function ChoixChapitres({ classe, matiere, choisis, onChange, onChoix, defiler }
           </ul>
         </>
       )}
-      {programme.length > 0 && (
+      {programmeVu.length > 0 && (
         <>
           {deuxListes && <span className="ag-groupe">Programme de {classe.replace('ème', 'e')}</span>}
           <ul className="ag-chapitres" aria-label="Chapitres du programme">
-            {programme.map((ch, i) => (
+            {programmeVu.map(({ ch, i }) => (
               <LigneChapitre key={ch.id} coche={estCoche(ch.id)} onClick={() => basculer({ id: ch.id, titre: ch.titre })}
                 marque={<span className="ag-chapitre-num" aria-hidden="true">{i + 1}</span>} nom={ch.titre} />
             ))}
           </ul>
         </>
       )}
-      {!scans.length && <p className="ag-chapitres-astuce">Ton cours est en photo ? Scanne-le : il s’ajoutera ici pour tes prochains contrôles.</p>}
+      {autres.length > 0 && (
+        <>
+          {deuxListes && <span className="ag-groupe">Autres classes</span>}
+          <ul className="ag-chapitres ag-chapitres--ailleurs" aria-label="Chapitres des autres classes">
+            {autres.map(ch => (
+              <LigneChapitre key={`${ch.classe}-${ch.id}`} coche={estCoche(ch.id)} onClick={() => basculer({ id: ch.id, titre: ch.titre, classe: ch.classe, programme: ch.programme })}
+                marque={<span className="ag-chapitre-classe" aria-hidden="true">{classeCourte(ch.classe)}</span>}
+                nom={ch.titre} sous={`Programme de ${classeCourte(ch.classe)}`} />
+            ))}
+          </ul>
+        </>
+      )}
+      {!scans.length && !texte && <p className="ag-chapitres-astuce">Ton cours est en photo ? Scanne-le : il s’ajoutera ici pour tes prochains contrôles.</p>}
     </>
   );
 }
