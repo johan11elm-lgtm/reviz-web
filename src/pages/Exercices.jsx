@@ -15,6 +15,7 @@ import { FORMATS, NOMS_FORMATS } from './exercices/formats'
 import { mesurer } from '../services/mesure'
 import { useCombo } from '../hooks/useCombo'
 import { PastilleCombo, BilanXp } from '../components/xp/Xp'
+import { apresSeance as noteApresSeance } from '../services/demandeDeNote'
 import { gainDeSeance } from '../services/xpService'
 import { xpSeance } from '../utils/xp'
 import { noterErreurs } from '../services/erreursService'
@@ -168,6 +169,8 @@ function Seance({ ai, seance, premiere, nouvelle }) {
       // La séance a remplacé le quiz : elle compte comme un quiz terminé dans les statistiques d'activation.
       track('quiz_termine', { source: lessonId?.startsWith('prog-') ? 'programme' : 'scan', format: 'exercices' })
       if (premiere) mesurer('premiere_revision', { etape: 'terminee', score: nbJustes, total })
+      // App iPhone : après une bonne séance, la feuille de note de l'App Store.
+      if (noteApresSeance({ score: nbJustes, total, premiere })) mesurer('note_demandee', { score: nbJustes, total })
       setFin(true)
       return
     }
