@@ -25,11 +25,13 @@ import {
 } from './chatPrompts.js'
 import { planRevision, etatPreparation } from './planRevision.js'
 import { MATIERES_CONTROLE, matiereControle, controlesAVenir, joursEntre, jourEnClair, compteARebours, intituleChapitres, intituleControle, matiereDuCours, ajouterJours } from './agenda.js'
-import { classeSlug, hasProgramme, isProgrammeLessonId, chapterLessonId } from './programme.js'
+import { classeSlug, hasProgramme, isProgrammeLessonId, chapterLessonId, PROGRAMME_CLASSES } from './programme.js'
 
 // Tours d'outils par message de l'élève : au-delà, il doit répondre avec ce qu'il a.
 export const AGENT_MAX_TOURS = 4
 export const AGENT_MAX_CARTES = 2
+/** Chapitres d'autres classes que chercher_chapitre ajoute à ceux de l'élève. */
+export const AUTRES_CLASSES_MAX = 3
 
 const SLUGS = MATIERES_CONTROLE.map(m => m.slug)
 export const FORMATS_REVISION = {
@@ -67,7 +69,7 @@ export const OUTILS_AGENT = [
   outil('mes_controles', "Les contrôles à venir de l'élève, notés dans son agenda : date, chapitres, étapes du plan de révision calculé par l'appli (flashcards à J-5, quiz sur les erreurs à J-3, contrôle blanc à J-1) et où il en est."),
   outil('mes_erreurs', 'Les questions de quiz que l\'élève a ratées ces 7 derniers jours, par chapitre.'),
   outil('mes_revisions', "Les dernières révisions de l'élève : format, chapitre, score, jour."),
-  outil('chercher_chapitre', "Cherche des chapitres dans le programme de la classe de l'élève et dans les cours qu'il a scannés. Renvoie leur id, à passer à lire_chapitre et aux cartes.", {
+  outil('chercher_chapitre', "Cherche des chapitres dans le programme de la classe de l'élève et dans les cours qu'il a scannés, puis dans le programme des autres classes du collège (résultats marqués autre_classe). Renvoie leur id, à passer tel quel à lire_chapitre et aux cartes.", {
     recherche: { type: 'string', description: 'Les mots du sujet, par exemple « digestion » ou « théorème de Pythagore ».' },
     matiere: { type: 'string', enum: SLUGS, description: 'Pour ne chercher que dans une matière.' },
   }, ['recherche']),
@@ -116,7 +118,8 @@ TES OUTILS :
 - Nouveau contrôle : retrouve ses chapitres avec chercher_chapitre, prends la date dans la liste des jours, puis appelle proposer_controle. S'il manque la matière, la date ou le sujet, demande-le en une question au lieu de deviner.
 - Pour faire réviser, appelle proposer_revision : l'élève voit une carte avec un bouton pour commencer. Une carte au bon endroit vaut mieux qu'une longue explication.
 - Un schéma, une frise ou une carte mentale demandés s'écrivent dans ta réponse, avec des flèches (→) ou des étapes numérotées ; une carte peut venir en plus, jamais à la place.
-- Si chercher_chapitre ne trouve rien, ne dis pas que ce n'est pas au programme : réponds avec ce que tu sais du programme de sa classe.
+- Un résultat marqué autre_classe est un chapitre d'une autre classe du collège (un professeur peut traiter une notion avant ou après l'année prévue) : sers-t'en comme d'un chapitre de l'élève, lis-le, explique-le et propose ses cartes. Dis en une courte phrase de quelle classe il vient, sans jamais dire que ce n'est pas pour lui. Si un chapitre de sa classe répond aussi à la demande, préfère-le.
+- Si chercher_chapitre ne trouve rien, ne dis pas que ce n'est pas au programme : réponds avec ce que tu sais du programme du collège.
 - Une carte n'est qu'une proposition : ne dis jamais « c'est noté » ou « c'est ajouté », dis « touche Ajouter » ou « touche Commencer ». Deux cartes au plus par réponse.
 - Les lignes « [carte : …] » de la conversation rappellent les cartes déjà montrées à l'élève. Ne les écris jamais toi-même.
 - Si un outil renvoie une erreur, corrige ton appel ou pose la question à l'élève, sans recopier l'erreur.
@@ -173,12 +176,15 @@ const refus = message => ({ contenu: message, erreur: true })
  * Le titre compte triple, les notions et mots-clés une fois. Sert l'outil chercher_chapitre et la
  * recherche de l'accueil (components/RechercheAccueil.jsx) : les deux trouvent les mêmes chapitres.
  */
-export function chercherChapitres({ catalogue, lecons = [], recherche, matiere = null, max = 6 }) {
+export function chercherChapitres({ catalogue, lecons = [], recherche, matiere = null, max = 6, titreSeul = false }) {
   const q = mots(recherche)
   if (!q.length) return []
   const score = (titre, extra) => {
     const t = mots(titre), e = mots(extra)
-    return q.reduce((s, m) => s + (t.some(x => racine(x) === racine(m)) ? 3 : 0) + (e.some(x => racine(x) === racine(m)) ? 1 : 0), 0)
+    const titre_ = q.reduce((s, m) => s + (t.some(x => racine(x) === racine(m)) ? 3 : 0), 0)
+    // titreSeul (autres classes) : un mot-clé en commun ne suffit pas, le titre doit répondre.
+    if (titreSeul && !titre_) return 0
+    return titre_ + q.reduce((s, m) => s + (e.some(x => racine(x) === racine(m)) ? 1 : 0), 0)
   }
   const trouves = []
   for (const m of catalogue?.matieres ?? []) {
@@ -244,6 +250,19 @@ export function creerOutils({ sources, level, aujourdhui }) {
   const classe = hasProgramme(level) ? level.classe : null
   const memo = f => { let p; return () => (p ??= Promise.resolve().then(f)) }
   const catalogue = memo(async () => (classe ? (await sources.catalogue(classeSlug(classe))) ?? null : null))
+  // Les autres classes du collège, de la plus proche à la plus lointaine (demande du 04/12 : un élève
+  // de 6e qui a un contrôle sur une notion de 5e doit trouver le chapitre). Leurs id sont préfixés
+  // par la classe (« 5eme:thales ») : un même id existe dans plusieurs classes.
+  const rang = PROGRAMME_CLASSES.indexOf(classe)
+  const autresClasses = classe
+    ? PROGRAMME_CLASSES.filter(c => c !== classe).sort((a, b) => Math.abs(PROGRAMME_CLASSES.indexOf(a) - rang) - Math.abs(PROGRAMME_CLASSES.indexOf(b) - rang))
+    : []
+  const catalogues = new Map()
+  const catalogueDe = c => {
+    if (c === classe) return catalogue()
+    if (!catalogues.has(c)) catalogues.set(c, Promise.resolve().then(() => sources.catalogue(classeSlug(c))).then(x => x ?? null, () => null))
+    return catalogues.get(c)
+  }
   const lecons = memo(async () => (await sources.lecons()) ?? [])
   const agenda = memo(async () => (await sources.agenda()) ?? { controles: [] })
   const erreurs = Array.isArray(sources.erreurs) ? sources.erreurs : []
@@ -252,11 +271,16 @@ export function creerOutils({ sources, level, aujourdhui }) {
   /** Un id d'outil → chapitre du programme de la classe (« thales » ou « prog-thales ») ou cours scanné. */
   async function resoudre(id) {
     if (typeof id !== 'string' || !id) return null
-    const brut = isProgrammeLessonId(id) ? id.slice(chapterLessonId('').length) : id
-    for (const m of (await catalogue())?.matieres ?? []) {
+    // « 5eme:thales » : un chapitre d'une autre classe, tel que chercher_chapitre l'a renvoyé.
+    const autre = autresClasses.find(c => id.startsWith(`${classeSlug(c)}:`))
+    const sansClasse = autre ? id.slice(classeSlug(autre).length + 1) : id
+    const brut = isProgrammeLessonId(sansClasse) ? sansClasse.slice(chapterLessonId('').length) : sansClasse
+    const de = autre ?? classe
+    for (const m of (de ? await catalogueDe(de) : null)?.matieres ?? []) {
       const ch = m.chapitres.find(c => c.id === brut)
-      if (ch) return { type: 'programme', id: ch.id, titre: ch.titre, matiere: m.slug, programme: m.matiere, notions: ch.notions ?? [], motsCles: ch.motsCles ?? [] }
+      if (ch) return { type: 'programme', id: ch.id, titre: ch.titre, matiere: m.slug, programme: m.matiere, classe: de, notions: ch.notions ?? [], motsCles: ch.motsCles ?? [] }
     }
+    if (autre) return null
     const l = (await lecons()).find(x => x.id === id && !isProgrammeLessonId(x.id))
     return l ? { type: 'scan', id: l.id, titre: l.titre, matiere: matiereDuCours(l.matiere ?? '') ?? null, programme: null } : null
   }
@@ -305,6 +329,16 @@ export function creerOutils({ sources, level, aujourdhui }) {
     async chercher_chapitre({ recherche, matiere }) {
       if (!mots(recherche).length) return refus('Donne des mots du sujet à chercher.')
       const trouves = chercherChapitres({ catalogue: await catalogue(), lecons: await lecons(), recherche, matiere })
+      // Les autres classes : au plus AUTRES_CLASSES_MAX chapitres en tout, les classes voisines d'abord,
+      // et seulement ceux dont le titre répond (pas un simple mot-clé en commun).
+      for (const c of autresClasses) {
+        if (trouves.filter(t => t.autre_classe).length >= AUTRES_CLASSES_MAX) break
+        const ailleurs = chercherChapitres({ catalogue: await catalogueDe(c), recherche, matiere, max: 2, titreSeul: true })
+        for (const t of ailleurs) {
+          if (trouves.filter(x => x.autre_classe).length >= AUTRES_CLASSES_MAX) break
+          trouves.push({ ...t, id: `${classeSlug(c)}:${t.id}`, autre_classe: c })
+        }
+      }
       if (!trouves.length) return ok(classe ? 'Aucun chapitre trouvé : essaie d\'autres mots, ou demande à l\'élève.' : "Pas de programme pour la classe de l'élève dans l'appli, et aucun cours scanné ne correspond.")
       return ok(trouves.map(({ programme, ...t }) => t))
     },
@@ -313,7 +347,7 @@ export function creerOutils({ sources, level, aujourdhui }) {
       const r = await resoudre(id)
       if (!r) return refus('Chapitre inconnu : prends un id renvoyé par chercher_chapitre.')
       if (r.type === 'programme') {
-        const contenu = await sources.chapitre(classeSlug(classe), r.matiere, r.id)
+        const contenu = await sources.chapitre(classeSlug(r.classe), r.matiere, r.id)
         if (!contenu) return ok({ titre: r.titre, notions: r.notions })
         return ok(buildChatLessonContext({ metadata: { title: r.titre, subject: r.programme }, aiData: contenu }))
       }
@@ -341,6 +375,9 @@ export function creerOutils({ sources, level, aujourdhui }) {
       if (!chs.length && !titre) return refus("Il faut au moins un chapitre (chercher_chapitre) ou, s'il n'y en a aucun, un intitulé.")
       if (++cartes > AGENT_MAX_CARTES) return refus('Deux cartes suffisent pour cette réponse.')
       const programme = chs.find(c => c.type === 'programme')?.programme ?? null
+      // Un contrôle garde une seule classe (c'est elle qui rouvre ses chapitres dans l'appli).
+      const classes = [...new Set(chs.filter(c => c.type === 'programme').map(c => c.classe))]
+      if (classes.length > 1) return refus(`Ces chapitres viennent de plusieurs classes (${classes.join(', ')}) : garde ceux d'une seule classe pour ce contrôle.`)
       const carte = {
         type: 'controle',
         matiere: m.slug,
@@ -348,7 +385,7 @@ export function creerOutils({ sources, level, aujourdhui }) {
         jour: jourEnClair(date),
         titre: titre || intituleChapitres(chs),
         chapitres: chs.map(c => ({ id: c.id, titre: c.titre, ...(c.type === 'scan' ? { scan: true } : {}) })),
-        classe: programme ? classe : null,
+        classe: programme ? classes[0] : null,
         programme,
       }
       carte.resume = `${intituleControle({ matiere: m.slug })} du ${carte.jour} à ajouter (${carte.titre})`
@@ -373,7 +410,7 @@ export function creerOutils({ sources, level, aujourdhui }) {
           type: 'revision',
           format,
           chapitre: { id: r.id, titre: r.titre, ...(r.type === 'scan' ? { scan: true } : {}) },
-          classe: r.type === 'programme' ? classe : null,
+          classe: r.type === 'programme' ? r.classe : null,
           programme: r.programme,
           titre: FORMATS_REVISION[format],
           sous: r.titre,

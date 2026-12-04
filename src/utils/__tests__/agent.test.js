@@ -139,3 +139,45 @@ describe('requête', () => {
     for (const o of OUTILS_AGENT) expect(LIBELLES_OUTILS[o.name]).toBeTruthy()
   })
 })
+
+// Demande du 04/12 : un élève de 6e qui a un contrôle sur une notion de 5e ou de 4e doit trouver le chapitre.
+describe('chapitres des autres classes', () => {
+  const sixieme = (sources = eleve()) => creerOutils({ sources, level: { cycle: 'college', classe: '6ème' }, aujourdhui: AUJ })
+  const cherche = async (o, recherche) => JSON.parse((await o.executer('chercher_chapitre', { recherche })).contenu)
+
+  it('une notion absente de sa classe est trouvée dans une autre, marquée et préfixée', async () => {
+    const r = await cherche(sixieme(), 'théorème de Pythagore')
+    expect(r[0]).toMatchObject({ id: '4eme:theoreme-de-pythagore', autre_classe: '4ème', matiere: 'maths' })
+  })
+
+  it('les chapitres de sa classe restent en tête, les autres classes viennent après (3 au plus)', async () => {
+    const r = await cherche(sixieme(), 'fractions')
+    const premierAilleurs = r.findIndex(x => x.autre_classe)
+    expect(r[0].autre_classe).toBeUndefined()
+    expect(r.slice(premierAilleurs).every(x => x.autre_classe)).toBe(true)
+    expect(r.filter(x => x.autre_classe).length).toBeLessThanOrEqual(3)
+    expect(r.find(x => x.autre_classe).autre_classe).toBe('5ème')
+  })
+
+  it('le chapitre d’une autre classe se lit, et sa carte porte sa classe', async () => {
+    const o = sixieme()
+    const lu = await o.executer('lire_chapitre', { id: '4eme:theoreme-de-pythagore' })
+    expect(lu.erreur).toBeUndefined()
+    expect(lu.contenu).toContain('Pythagore')
+    const { carte } = await o.executer('proposer_revision', { format: 'quiz', chapitre: '4eme:theoreme-de-pythagore' })
+    expect(carte).toMatchObject({ classe: '4ème', chapitre: { id: 'theoreme-de-pythagore' } })
+  })
+
+  it('un contrôle sur un chapitre d’une autre classe garde cette classe ; pas de mélange de classes', async () => {
+    const o = sixieme()
+    const { carte } = await o.executer('proposer_controle', { matiere: 'maths', date: '2026-12-20', chapitres: ['4eme:theoreme-de-pythagore'] })
+    expect(carte).toMatchObject({ classe: '4ème', chapitres: [{ id: 'theoreme-de-pythagore' }] })
+    const melange = await o.executer('proposer_controle', { matiere: 'maths', date: '2026-12-21', chapitres: ['4eme:theoreme-de-pythagore', '5eme:fractions'] })
+    expect(melange.erreur).toBe(true)
+  })
+
+  it('un id préfixé inconnu est refusé, sans retomber sur la classe de l’élève', async () => {
+    expect((await sixieme().executer('lire_chapitre', { id: '5eme:nexiste-pas' })).erreur).toBe(true)
+  })
+})
+
