@@ -1,0 +1,67 @@
+[
+ {
+  "chap": "2nde/maths/algorithmique-et-programmation",
+  "contexte": "Maths — Algorithmique et programmation en Python",
+  "type": "devinette",
+  "ref": "devinettes[1]",
+  "cible": "Argument",
+  "q": "Qui suis-je ? Indices : (1) Je suis une donnée d'entrée. (2) On me place entre parenthèses quand on définit une fonction. (3) Dans l'appel aire(5, 3), je suis 5 ou 3. Réponds par le nom ou le mot, en toutes lettres.",
+  "cle": "Argument",
+  "n": 1582,
+  "reponseEleve": "argument",
+  "verdict": "ambigue",
+  "raison": "argument ou paramètre, les deux se défendent"
+ },
+ {
+  "chap": "2nde/maths/algorithmique-et-programmation",
+  "contexte": "Maths — Algorithmique et programmation en Python",
+  "type": "etapes",
+  "ref": "etapes[0]",
+  "cible": "Traduire un énoncé en programme Python",
+  "q": "Traduire un énoncé en programme Python : remets ces étapes dans l'ordre. 1) Repérer les données : ce sont les arguments de la fonction   2) Initialiser les variables utiles puis écrire le corps   3) Repérer le résultat attendu : c'est ce que renvoie return   4) Choisir la structure : for, while ou if   5) Tester sur une valeur simple dont on connaît le résultat Réponds par la suite des numéros (ex. 3142).",
+  "cle": "13425",
+  "n": 1590,
+  "reponseEleve": "13425",
+  "verdict": "ambigue",
+  "raison": "étapes 1 et 3 (données, résultat) interchangeables"
+ },
+ {
+  "chap": "2nde/maths/tableaux-croises-et-probabilites-conditionnelles",
+  "contexte": "Maths — Tableaux croisés et probabilités conditionnelles",
+  "type": "etapes",
+  "ref": "etapes[1]",
+  "cible": "Calculer une probabilité conditionnelle",
+  "q": "Calculer une probabilité conditionnelle : remets ces étapes dans l'ordre. 1) On repère la condition avec « parmi » ou « sachant »   2) On calcule le quotient avec la condition au dénominateur   3) On vérifie que le résultat est entre 0 et 1   4) On relève les effectifs ou les probabilités utiles   5) On nomme les événements A et B Réponds par la suite des numéros (ex. 3142).",
+  "cle": "15423",
+  "n": 2025,
+  "reponseEleve": "51423",
+  "verdict": "ambigue",
+  "raison": "étapes 5 et 1 interchangeables"
+ },
+ {
+  "chap": "2nde/svt/cerveau-plaisir-sexualite",
+  "contexte": "SVT — Cerveau, plaisir et sexualité",
+  "type": "categorie",
+  "ref": "categories[2].cartes[3]",
+  "cible": "L'activité sexuelle humaine n'est pas uniquement tournée vers la reproduction",
+  "q": "Dans quelle catégorie ranger la carte « L'activité sexuelle humaine n'est pas uniquement tournée vers la reproduction » ? A) Le rôle du système nerveux   B) Le circuit cérébral du plaisir   C) Comparaison avec les autres mammifères   D) Dimensions affectives, sociales et éthiques",
+  "cle": "C",
+  "n": 3553,
+  "reponseEleve": "D",
+  "verdict": "ambigue",
+  "raison": "D ou C (comparaison avec les autres mammifères) défendables"
+ },
+ {
+  "chap": "2nde/svt/metabolisme-cellules",
+  "contexte": "SVT — Le métabolisme des cellules",
+  "type": "etapes",
+  "ref": "etapes[0]",
+  "cible": "Interpréter une expérience ExAO sur des algues",
+  "q": "Interpréter une expérience ExAO sur des algues : remets ces étapes dans l'ordre. 1) On relie ces observations aux bilans des deux réactions   2) On repère les grandeurs mesurées et les conditions   3) À la lumière, le CO₂ diminue et l'O₂ augmente : photosynthèse   4) À l'obscurité, l'O₂ diminue : seule la respiration a lieu Réponds par la suite des numéros (ex. 3142).",
+  "cle": "2341",
+  "n": 3836,
+  "reponseEleve": "2431",
+  "verdict": "ambigue",
+  "raison": "ordre des étapes 3 et 4 interchangeable"
+ }
+]
