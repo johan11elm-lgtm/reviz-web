@@ -1,0 +1,511 @@
+{
+  "classe": "Terminale",
+  "matiere": "Physique-Chimie",
+  "programme": "Programme de l'enseignement de spécialité de physique-chimie de la classe terminale de la voie générale (6 h par semaine), arrêté du 19-7-2019 (JO du 23-7-2019), NOR MENE1921249A, BO spécial n° 8 du 25 juillet 2019, en vigueur depuis la rentrée 2020. Toujours le programme en vigueur : la page Éduscol « Programmes et ressources en physique-chimie - voie GT » (mise à jour de mars 2026), consultée le 5 décembre 2026, le donne pour la spécialité de terminale ; aucune révision publiée trouvée. Annexe lue en entier. Épreuve 2027 (note de service du 11-9-2026, BO spécial n° 4 du 17-9-2026, NOR MENE2622644N, à compter de la session 2027), qui abroge et remplace la note de service du 11-2-2020 modifiée (NOR MENE2001798N) : partie écrite de 3 h 30 (trois exercices indépendants, dont 2 points sur 20 pour la maîtrise de la langue) et partie pratique (ECE) de 1 h ; note finale = 0,8 × écrit + 0,2 × ECE ; coefficient 16. L'écrit porte sur tout le programme de terminale ; les notions de première non approfondies en terminale doivent être connues et mobilisables mais ne peuvent pas constituer un ressort essentiel du sujet. Aucune partie n'est exclue de l'écrit : le programme d'examen restreint de la session 2023 (note de service du 29-9-2022) a été abrogé par la note de service du 26-9-2023 (BO n° 36 du 28-9-2023) à compter de la session 2024. De même, la liste des capacités expérimentales exclues de l'ECE en 2023 n'a plus cours : l'ECE s'appuie sur les capacités expérimentales du cycle terminal ; banque nationale de situations (organisation de la session 2027 fixée par une note publiée au BO n° 46 du 3-12-2026 ; le candidat tire au sort sa situation parmi plusieurs situations à dominante physique ou chimie). Calendrier 2027 (BO spécial n° 2 du 25-8-2026) : ECE du mardi 1er au vendredi 4 juin 2027, écrits de spécialité les 16, 17 et 18 juin 2027 ; physique-chimie le mercredi 16 ou le jeudi 17 juin 2027, de 8 h à 11 h 30, selon la combinaison de spécialités. Les mentions « session 2023 » dans les fiches servent à lire les annales : en 2023, certaines parties étaient hors sujet. Ordre des chapitres : proposition (le programme laisse l'ordre libre), qui alterne chimie et physique.",
+  "modele": "claude-opus-5-5 (abonnement)",
+  "genereLe": "2026-12-05",
+  "relu": false,
+  "chapitres": [
+    {
+      "id": "incertitudes-composees",
+      "titre": "Mesure et incertitudes : incertitudes composées et comparaison à une valeur de référence",
+      "ordre": 1,
+      "periode": "T1",
+      "notions": [
+        "Exploiter une série de mesures indépendantes : histogramme, moyenne, écart-type",
+        "Évaluer une incertitude-type de type A (statistique) et de type B (autre que statistique)",
+        "Évaluer une incertitude-type composée à l'aide d'une formule fournie",
+        "Simuler en Python un processus aléatoire illustrant les incertitudes composées",
+        "Écrire un résultat avec un nombre adapté de chiffres significatifs",
+        "Comparer un résultat à une valeur de référence avec le quotient |m − mref| / u(m)"
+      ],
+      "motsCles": [
+        "variabilité",
+        "écart-type",
+        "incertitude-type",
+        "type A",
+        "type B",
+        "incertitude composée",
+        "chiffres significatifs",
+        "valeur de référence",
+        "z-score",
+        "simulation Monte-Carlo"
+      ],
+      "reference": "Partie transversale, travaillée toute l'année et mobilisée dans tous les exercices et à l'ECE.\nRappels de première : la meilleure estimation d'une série de n mesures est la moyenne ; u(x̄) = s/√n (type A) ; pour une mesure unique, u se déduit de l'instrument (type B).\nNouveau en terminale : incertitude-type composée. Quand une grandeur se calcule à partir d'autres grandeurs mesurées, son incertitude-type se calcule avec une formule fournie par le sujet. Exemple de formule donnée : pour R = U/I, u(R)/R = √[(u(U)/U)² + (u(I)/I)²].\nCapacité numérique : simuler en Python (tirages aléatoires) un grand nombre de valeurs des grandeurs d'entrée, calculer la grandeur de sortie pour chaque tirage et prendre l'écart-type des résultats comme incertitude-type (méthode dite de Monte-Carlo).\nÉcriture : valeur, incertitude-type (un ou deux chiffres significatifs) et unité, la valeur arrondie au même rang que l'incertitude.\nComparaison quantitative (nouveau en terminale) : on calcule le quotient |mmes − mref| / u(m), souvent appelé z-score. Le programme ne fixe pas de seuil ; les manuels et sujets retiennent en général qu'un quotient inférieur ou égal à 2 rend le résultat compatible avec la référence (seuil à vérifier dans chaque sujet).\nExemple : g mesuré = 9,74 m·s⁻², u(g) = 0,05 m·s⁻², gref = 9,81 m·s⁻² ; quotient = 0,07/0,05 = 1,4 : résultat compatible avec le seuil usuel de 2.\nBac 2027 : partie transversale du programme, mobilisable dans tous les exercices de l'écrit et à l'épreuve pratique (ECE, 1 h, 20 % de la note de spécialité)."
+    },
+    {
+      "id": "acides-bases-ph",
+      "titre": "Réactions acide-base et pH",
+      "ordre": 2,
+      "periode": "T1",
+      "notions": [
+        "Identifier un transfert d'ion hydrogène H+, les couples acide-base mis en jeu et écrire l'équation d'une réaction acide-base",
+        "Connaître les couples de l'eau, de l'acide carbonique, des acides carboxyliques et des amines",
+        "Représenter le schéma de Lewis d'un acide carboxylique, d'un ion carboxylate, d'une amine et d'un ion ammonium",
+        "Identifier le caractère amphotère d'une espèce",
+        "Calculer le pH à partir de [H3O+] et inversement",
+        "Utiliser la fonction logarithme décimal et sa réciproque"
+      ],
+      "motsCles": [
+        "acide de Brönsted",
+        "base de Brönsted",
+        "couple acide-base",
+        "ion oxonium",
+        "ion hydroxyde",
+        "amphotère",
+        "acide carboxylique",
+        "ion carboxylate",
+        "amine",
+        "ion ammonium",
+        "pH",
+        "logarithme décimal"
+      ],
+      "reference": "Selon Brönsted, un acide est une espèce capable de céder un ion hydrogène H+ ; une base est une espèce capable de capter un ion H+. Un couple acide-base AH/A− est lié par la demi-équation AH = A− + H+.\nUne réaction acide-base est un transfert d'ion H+ de l'acide d'un couple vers la base d'un autre couple : AH + B → A− + BH+.\nCouples à connaître : H3O+/H2O et H2O/HO− (couples de l'eau) ; CO2,H2O/HCO3− et HCO3−/CO3²− (acide carbonique) ; RCOOH/RCOO− (acide carboxylique / ion carboxylate) ; RNH3+/RNH2 (ion ammonium / amine).\nUne espèce amphotère est l'acide d'un couple et la base d'un autre : l'eau (H3O+/H2O et H2O/HO−) et l'ion hydrogénocarbonate HCO3−.\nSchémas de Lewis : le groupe carboxyle –COOH porte une double liaison C=O et une liaison O–H ; dans l'ion carboxylate –COO−, l'oxygène qui a perdu H+ porte trois doublets non liants et une charge négative ; l'azote d'une amine porte un doublet non liant, qui capte H+ pour donner l'ion ammonium (charge +).\nDéfinition du pH : pH = −log([H3O+]/c°), avec c° = 1 mol·L⁻¹ ; réciproquement [H3O+] = c° × 10^(−pH).\nExemple : [H3O+] = 2,0 × 10⁻³ mol·L⁻¹ donne pH = 2,7. Une solution d'acide chlorhydrique diluée 10 fois voit son pH augmenter d'une unité (vérifié expérimentalement par dilutions successives).\nUn pH se donne en général avec une ou deux décimales ; la mesure au pH-mètre exige un étalonnage préalable.\nBac 2027, écrit : au programme. Depuis la session 2024, l'épreuve porte sur tout le programme de terminale (note de service du 26-9-2023, BO n° 36 du 28-9-2023, qui abroge le programme d'examen restreint de 2023), ce que reprend la note de service du 11-9-2026 (BO spécial n° 4 du 17-9-2026) pour la session 2027.\nECE : capacités expérimentales du programme concernées : réaliser des mesures de pH en s'aidant d'une notice ; préparer une solution par dilution."
+    },
+    {
+      "id": "analyser-un-systeme-dosages",
+      "titre": "Analyser un système : lois physiques, spectroscopies et titrages",
+      "ordre": 3,
+      "periode": "T1",
+      "notions": [
+        "Exploiter la loi de Beer-Lambert, la loi de Kohlrausch ou l'équation d'état du gaz parfait pour déterminer une concentration ou une quantité de matière",
+        "Mesurer une conductance et tracer une courbe d'étalonnage",
+        "Exploiter un spectre infrarouge ou UV-visible pour identifier un groupe caractéristique ou une espèce",
+        "Préparer une solution à partir d'un titre massique et d'une densité",
+        "Établir la composition du système au cours d'un titrage et exploiter l'équivalence",
+        "Réaliser un titrage avec suivi pH-métrique ou conductimétrique et justifier l'évolution des pentes"
+      ],
+      "motsCles": [
+        "absorbance",
+        "loi de Beer-Lambert",
+        "conductance",
+        "conductivité",
+        "loi de Kohlrausch",
+        "conductivité ionique molaire",
+        "spectroscopie infrarouge",
+        "spectre UV-visible",
+        "titre massique",
+        "densité",
+        "titrage pH-métrique",
+        "titrage conductimétrique",
+        "équivalence"
+      ],
+      "reference": "Dosage par étalonnage : on mesure une grandeur physique proportionnelle à la concentration sur des solutions de concentrations connues (courbe d'étalonnage), puis on lit la concentration de la solution inconnue.\nLoi de Beer-Lambert : A = ε × ℓ × c (ε coefficient d'absorption molaire, ℓ longueur de solution traversée), valable pour des solutions assez diluées et une lumière monochromatique.\nConductance G = 1/R (en siemens, S) ; conductivité σ (S·m⁻¹), proportionnelle à G pour une cellule donnée. Loi de Kohlrausch : σ = Σ λi [Xi], avec λi la conductivité ionique molaire de chaque ion (concentrations en mol·m⁻³ dans cette formule) ; valable pour des solutions diluées.\nGaz parfait : P V = n R T permet de calculer une quantité de matière de gaz (P en Pa, V en m³, T en K, R = 8,314 J·mol⁻¹·K⁻¹).\nSpectroscopie IR : on repère des bandes caractéristiques à l'aide de tables fournies : O–H d'alcool (bande large vers 3200-3400 cm⁻¹), O–H d'acide (très large, 2500-3200 cm⁻¹), C=O (vers 1650-1750 cm⁻¹), N–H (vers 3100-3500 cm⁻¹). Valeurs indicatives des tables usuelles ; les sujets fournissent les leurs. Spectroscopie UV-visible : la longueur d'onde du maximum d'absorption aide à identifier une espèce.\nTitre massique t = m(soluté)/m(solution) ; densité d = ρ(solution)/ρ(eau). Concentration en masse de soluté : t × d × ρ(eau) ; concentration en quantité de matière : t × d × ρ(eau) / M.\nTitrage : la réaction support doit être rapide, totale et unique. À l'équivalence, réactif titré et réactif titrant ont été introduits dans les proportions stœchiométriques : n(titré)/a = n(titrant versé)/b. Attention aux notations : grandeurs à l'équivalence (VE) et grandeurs à l'équilibre sont différentes.\nSuivi pH-métrique : l'équivalence correspond au saut de pH (méthode des tangentes ou maximum de la dérivée dpH/dV). Suivi conductimétrique : l'équivalence correspond à la rupture de pente ; les pentes s'expliquent par les ions qui apparaissent ou disparaissent et par leurs conductivités ioniques molaires (H3O+ et HO− ont des λ nettement plus grandes que les autres ions).\nCapacité numérique : représenter en Python l'évolution des quantités de matière en fonction du volume versé.\nBac 2027, écrit : au programme. Depuis la session 2024, l'épreuve porte sur tout le programme de terminale (note de service du 26-9-2023, BO n° 36 du 28-9-2023, qui abroge le programme d'examen restreint de 2023), ce que reprend la note de service du 11-9-2026 (BO spécial n° 4 du 17-9-2026) pour la session 2027.\nECE : capacités concernées : préparer une solution par dissolution ou dilution ; réaliser un spectre UV-visible ; mesurer absorbance, pH, conductivité ; tracer une courbe d'étalonnage ; mettre en œuvre un titrage ; test de reconnaissance d'une espèce."
+    },
+    {
+      "id": "decrire-mouvement-newton",
+      "titre": "Décrire un mouvement et deuxième loi de Newton",
+      "ordre": 4,
+      "periode": "T1",
+      "notions": [
+        "Définir les vecteurs vitesse et accélération comme dérivées par rapport au temps",
+        "Établir les coordonnées cartésiennes des vecteurs vitesse et accélération",
+        "Exploiter les coordonnées de l'accélération dans le repère de Frenet pour un mouvement circulaire",
+        "Caractériser l'accélération des mouvements rectilignes et circulaires, uniformes ou non",
+        "Discuter du caractère galiléen d'un référentiel",
+        "Utiliser la deuxième loi de Newton pour trouver l'accélération ou la somme des forces"
+      ],
+      "motsCles": [
+        "vecteur position",
+        "vecteur vitesse",
+        "vecteur accélération",
+        "dérivée",
+        "repère de Frenet",
+        "mouvement rectiligne uniformément accéléré",
+        "mouvement circulaire uniforme",
+        "centre de masse",
+        "référentiel galiléen",
+        "deuxième loi de Newton",
+        "équilibre"
+      ],
+      "reference": "Vecteur vitesse : v = dOM/dt ; vecteur accélération : a = dv/dt (en m·s⁻²). En coordonnées cartésiennes : vx = dx/dt, ax = dvx/dt, etc.\nMouvement rectiligne uniforme : a = 0. Mouvement rectiligne uniformément accéléré : a constant, colinéaire à la trajectoire ; v(t) = a t + v0 et x(t) = ½ a t² + v0 t + x0.\nRepère de Frenet (mouvement circulaire de rayon R) : a = (dv/dt) t + (v²/R) n, où t est tangent à la trajectoire et n dirigé vers le centre. Mouvement circulaire uniforme : dv/dt = 0, l'accélération est centripète, de valeur v²/R.\nMéthode expérimentale : à partir d'une vidéo ou d'une chronophotographie, on relève les positions, puis on calcule des vitesses approchées (vi ≈ (Mi+1 − Mi−1)/(2Δt)) et des accélérations ; capacité numérique : tracer ces vecteurs en Python.\nCentre de masse : point dont le mouvement est le plus simple ; sa position est donnée et l'élève la justifie qualitativement (symétries, répartition des masses).\nRéférentiel galiléen : référentiel où le principe d'inertie est vérifié. Le référentiel terrestre convient pour des mouvements courts ; on choisit le référentiel géocentrique pour les satellites de la Terre et le référentiel héliocentrique pour les planètes.\nDeuxième loi de Newton : dans un référentiel galiléen, Σ F_ext = m a_G (système de masse constante). Elle sert dans les deux sens : forces connues → accélération ; mouvement connu → somme des forces.\nÉquilibre : si le centre de masse est immobile ou en mouvement rectiligne uniforme, Σ F = 0.\nMéthode type : définir le système, choisir le référentiel, faire le bilan des forces, appliquer la loi, projeter sur les axes (attention aux signes des projections).\nBac 2027, écrit : au programme. Depuis la session 2024, l'épreuve porte sur tout le programme de terminale (note de service du 26-9-2023, BO n° 36 du 28-9-2023, qui abroge le programme d'examen restreint de 2023), ce que reprend la note de service du 11-9-2026 (BO spécial n° 4 du 17-9-2026) pour la session 2027.\nECE : capacité concernée : collecter des données sur un mouvement (vidéo, chronophotographie), puis les exploiter (pointage, tableur, Python)."
+    },
+    {
+      "id": "mouvement-champ-uniforme",
+      "titre": "Mouvement dans un champ uniforme : pesanteur et champ électrique",
+      "ordre": 5,
+      "periode": "T1",
+      "notions": [
+        "Montrer que le mouvement dans un champ uniforme est plan",
+        "Établir et exploiter les équations horaires du mouvement et l'équation de la trajectoire",
+        "Discuter de l'influence des grandeurs sur le champ électrique d'un condensateur plan",
+        "Décrire le principe d'un accélérateur linéaire de particules chargées",
+        "Exploiter la conservation de l'énergie mécanique ou le théorème de l'énergie cinétique",
+        "Résoudre une équation différentielle simple et déterminer une primitive"
+      ],
+      "motsCles": [
+        "champ de pesanteur",
+        "chute libre",
+        "équations horaires",
+        "trajectoire parabolique",
+        "condensateur plan",
+        "champ électrique",
+        "force électrique",
+        "particule chargée",
+        "accélérateur linéaire",
+        "énergie mécanique",
+        "théorème de l'énergie cinétique"
+      ],
+      "reference": "Chute libre dans un champ de pesanteur uniforme : seul le poids agit ; la deuxième loi de Newton donne a = g.\nLancer avec une vitesse initiale v0 faisant un angle α avec l'horizontale, depuis l'origine : ax = 0, az = −g ; vx = v0 cos α, vz = −g t + v0 sin α ; x(t) = v0 cos α × t, z(t) = −½ g t² + v0 sin α × t. Le mouvement reste dans le plan vertical contenant v0 : il est plan.\nTrajectoire : on élimine t entre x(t) et z(t) : z = −g x² / (2 v0² cos² α) + x tan α (parabole).\nCondensateur plan : deux armatures parallèles séparées d'une distance d et soumises à une tension U créent entre elles un champ électrique uniforme, perpendiculaire aux armatures, dirigé vers l'armature négative, de valeur E = U/d (expression donnée dans les sujets). E augmente quand U augmente ou quand d diminue.\nParticule de charge q dans ce champ : F = q E ; le poids est en général négligeable devant la force électrique (à justifier par un calcul d'ordre de grandeur). a = q E / m.\nAccélérateur linéaire : une particule chargée traverse des zones de champ électrique qui l'accélèrent ; le gain d'énergie cinétique vaut |q| U pour chaque tension U traversée. Partant du repos : ½ m v² = |q| U, soit v = √(2|q|U/m).\nAspects énergétiques : Ec = ½ m v² ; énergie potentielle de pesanteur Epp = m g z ; Em = Ec + Ep se conserve si seules des forces conservatives travaillent. Théorème de l'énergie cinétique : ΔEc = Σ W(F).\nCapacités mathématiques : intégrer (primitives) l'accélération pour obtenir vitesse puis position, en utilisant les conditions initiales ; représentation paramétrique d'une courbe.\nBac 2027, écrit : au programme. Depuis la session 2024, l'épreuve porte sur tout le programme de terminale (note de service du 26-9-2023, BO n° 36 du 28-9-2023, qui abroge le programme d'examen restreint de 2023), ce que reprend la note de service du 11-9-2026 (BO spécial n° 4 du 17-9-2026) pour la session 2027.\nECE : capacités concernées : collecter et exploiter des données de mouvement (vidéo, capteurs) et suivre les énergies ; illustrer l'interaction électrostatique et repérer la direction d'un champ électrostatique."
+    },
+    {
+      "id": "cinetique-chimique",
+      "titre": "Cinétique chimique : suivre et modéliser l'évolution temporelle d'une transformation",
+      "ordre": 6,
+      "periode": "T1",
+      "notions": [
+        "Justifier le choix d'un capteur de suivi temporel",
+        "Identifier des facteurs cinétiques et un catalyseur à partir de données expérimentales",
+        "Déterminer une vitesse volumique de disparition ou d'apparition et un temps de demi-réaction",
+        "Identifier si l'évolution d'une concentration suit une loi de vitesse d'ordre 1",
+        "À partir d'un mécanisme fourni, identifier intermédiaire réactionnel et catalyseur et représenter les flèches courbes",
+        "Interpréter l'influence de la concentration et de la température en termes de chocs efficaces"
+      ],
+      "motsCles": [
+        "transformation lente",
+        "transformation rapide",
+        "facteur cinétique",
+        "catalyseur",
+        "catalyse",
+        "vitesse volumique",
+        "temps de demi-réaction",
+        "loi de vitesse d'ordre 1",
+        "mécanisme réactionnel",
+        "acte élémentaire",
+        "intermédiaire réactionnel",
+        "flèche courbe",
+        "chocs efficaces"
+      ],
+      "reference": "Une transformation est rapide si elle semble achevée dès le contact des réactifs, lente si son évolution dure de quelques secondes à plusieurs heures ou plus. On suit son évolution par une méthode physique (absorbance, conductivité, pression, volume de gaz) ou chimique (titrages de prélèvements après trempe).\nFacteurs cinétiques : la température et la concentration des réactifs (une transformation est en général plus rapide si elles augmentent). Un catalyseur accélère une transformation sans figurer dans son équation et se retrouve intact en fin de réaction ; il ne change pas l'état final. Catalyse homogène (même phase), hétérogène (phase différente), enzymatique.\nVitesse volumique de disparition d'un réactif R : v = −d[R]/dt ; d'apparition d'un produit P : v = d[P]/dt (mol·L⁻¹·s⁻¹). Graphiquement : pente (au signe près) de la tangente à la courbe de concentration à la date t. La « vitesse de réaction » (dérivée de l'avancement) n'est pas au programme.\nTemps de demi-réaction t1/2 : durée au bout de laquelle l'avancement atteint la moitié de sa valeur finale.\nLoi de vitesse d'ordre 1 : v = k [R]. La concentration suit alors [R](t) = [R]0 e^(−k t) et t1/2 = ln 2 / k, indépendant de la concentration initiale. Test : la vitesse est proportionnelle à [R] (droite passant par l'origine) ou ln[R] décroît linéairement avec t.\nCapacité numérique : tracer en Python l'évolution d'une concentration et d'une vitesse volumique, et tester une relation entre vitesse et concentration.\nModèle microscopique : un mécanisme réactionnel est une suite d'actes élémentaires. Un intermédiaire réactionnel est formé puis consommé ; un catalyseur est consommé puis régénéré. Une flèche courbe part d'un site donneur de doublet (doublet non liant ou liaison) vers un site accepteur. Plus les chocs entre entités sont fréquents (concentration) et efficaces (température), plus l'acte élémentaire est rapide ; un catalyseur ouvre un autre mécanisme, plus rapide.\nBac 2027, écrit : au programme. Depuis la session 2024, l'épreuve porte sur tout le programme de terminale (note de service du 26-9-2023, BO n° 36 du 28-9-2023, qui abroge le programme d'examen restreint de 2023), ce que reprend la note de service du 11-9-2026 (BO spécial n° 4 du 17-9-2026) pour la session 2027. Les sujets de la session 2023 n'incluaient que le suivi temporel et la modélisation macroscopique ; la modélisation microscopique (mécanismes) y était exclue.\nECE : mettre en œuvre une méthode physique de suivi (spectrophotomètre, conductimètre) ; mettre en évidence des facteurs cinétiques et l'effet d'un catalyseur."
+    },
+    {
+      "id": "champ-de-gravitation-kepler",
+      "titre": "Mouvement dans un champ de gravitation : satellites, planètes et lois de Kepler",
+      "ordre": 7,
+      "periode": "T2",
+      "notions": [
+        "Déterminer les vecteurs vitesse et accélération d'un corps en orbite circulaire autour d'un astre",
+        "Montrer qu'un mouvement circulaire dans un champ de gravitation est uniforme",
+        "Énoncer les trois lois de Kepler",
+        "Établir et exploiter la troisième loi de Kepler pour une orbite circulaire",
+        "Connaître les caractéristiques d'un satellite géostationnaire",
+        "Tester les lois de Kepler en Python à partir de données astronomiques"
+      ],
+      "motsCles": [
+        "force gravitationnelle",
+        "constante de gravitation",
+        "orbite circulaire",
+        "mouvement circulaire uniforme",
+        "période de révolution",
+        "lois de Kepler",
+        "loi des aires",
+        "satellite géostationnaire",
+        "référentiel géocentrique",
+        "référentiel héliocentrique"
+      ],
+      "reference": "Force de gravitation exercée par un astre de masse M sur un corps de masse m à la distance r de son centre : F = G m M / r², attractive, G = 6,67 × 10⁻¹¹ N·m²·kg⁻².\nOrbite circulaire de rayon r (r = rayon de l'astre + altitude) : dans le référentiel adapté (géocentrique pour un satellite terrestre, héliocentrique pour une planète), la deuxième loi de Newton donne a = G M / r², dirigée vers le centre. Dans le repère de Frenet, la composante tangentielle dv/dt est nulle : le mouvement est uniforme, et v²/r = G M / r², d'où v = √(G M / r).\nPériode de révolution : T = 2π r / v = 2π √(r³ / (G M)).\nTroisième loi de Kepler : T² / r³ = 4π² / (G M), constante pour tous les corps qui tournent autour du même astre ; elle permet de calculer la masse de l'astre central.\nLois de Kepler (orbites elliptiques) : 1) les planètes décrivent des ellipses dont le Soleil occupe un foyer ; 2) le segment Soleil-planète balaie des aires égales pendant des durées égales (la planète va plus vite près du Soleil) ; 3) T²/a³ est la même pour toutes les planètes (a : demi-grand axe).\nSatellite géostationnaire : immobile par rapport au sol ; orbite circulaire dans le plan de l'équateur, même sens de rotation que la Terre, période égale à la période de rotation de la Terre (jour sidéral, environ 23 h 56 min) ; altitude d'environ 36 000 km (valeur usuelle, à recalculer avec les données du sujet).\nMasse indépendante : la vitesse sur orbite ne dépend pas de la masse du satellite.\nCapacité numérique : tester les deuxième et troisième lois de Kepler en Python à partir de données astronomiques ou satellitaires.\nBac 2027, écrit : au programme. Depuis la session 2024, l'épreuve porte sur tout le programme de terminale (note de service du 26-9-2023, BO n° 36 du 28-9-2023, qui abroge le programme d'examen restreint de 2023), ce que reprend la note de service du 11-9-2026 (BO spécial n° 4 du 17-9-2026) pour la session 2027.\nECE : pas de capacité expérimentale propre à ce chapitre dans la liste du programme ; il se prête surtout à l'exploitation de données et à la simulation."
+    },
+    {
+      "id": "equilibre-chimique",
+      "titre": "Équilibre chimique : quotient de réaction et sens d'évolution spontanée",
+      "ordre": 8,
+      "periode": "T2",
+      "notions": [
+        "Relier le caractère non total d'une transformation à la présence de tous les réactifs et produits à l'état final",
+        "Mettre en évidence la présence des réactifs à l'état final par un nouvel ajout",
+        "Exprimer le quotient de réaction Qr",
+        "Déterminer un taux d'avancement final",
+        "Montrer que Qr à l'équilibre ne dépend pas de la composition initiale à température donnée",
+        "Déterminer le sens d'évolution spontanée d'un système"
+      ],
+      "motsCles": [
+        "transformation non totale",
+        "équilibre chimique",
+        "équilibre dynamique",
+        "quotient de réaction",
+        "constante d'équilibre",
+        "K(T)",
+        "taux d'avancement final",
+        "critère d'évolution spontanée",
+        "sens direct",
+        "sens indirect"
+      ],
+      "reference": "Transformation non totale : à l'état final, l'avancement final xf est inférieur à l'avancement maximal xmax et tous les réactifs et produits sont présents. Taux d'avancement final : τ = xf / xmax (τ = 1 pour une transformation totale).\nModèle de l'équilibre dynamique : la transformation est modélisée par deux réactions opposées qui se poursuivent ; à l'équilibre, leurs vitesses sont égales et la composition ne varie plus à l'échelle macroscopique.\nQuotient de réaction, pour a A + b B = c C + d D en solution : Qr = ([C]/c°)^c × ([D]/c°)^d / (([A]/c°)^a × ([B]/c°)^b). Il est sans dimension. Le solvant (l'eau) et les solides n'apparaissent pas (activité égale à 1). La notion de pression partielle n'étant pas au programme, on se limite aux espèces dissoutes, liquides ou solides.\nConstante d'équilibre : à l'équilibre, Qr,éq = K(T). K ne dépend que de la température, pas de la composition initiale.\nCritère d'évolution spontanée : si Qr,i < K, le système évolue dans le sens direct (formation des produits) ; si Qr,i > K, dans le sens indirect ; si Qr,i = K, il est à l'équilibre et n'évolue pas.\nUne transformation totale s'arrête par disparition d'un réactif alors que Qr n'a pas atteint K. Les manuels considèrent souvent une transformation comme totale quand K est très grand (seuil usuel de 10⁴, non fixé par le programme).\nExemple : ajouter un réactif à un système à l'équilibre fait baisser Qr sous K : le système évolue à nouveau dans le sens direct, ce qui prouve que la transformation n'était pas totale.\nApplications : critère appliqué aux piles (chapitre piles et électrolyse) et aux systèmes acide-base (chapitre force des acides).\nBac 2027, écrit : au programme. Depuis la session 2024, l'épreuve porte sur tout le programme de terminale (note de service du 26-9-2023, BO n° 36 du 28-9-2023, qui abroge le programme d'examen restreint de 2023), ce que reprend la note de service du 11-9-2026 (BO spécial n° 4 du 17-9-2026) pour la session 2027.\nECE : capacité concernée : mettre en évidence la présence de tous les réactifs dans l'état final par un nouvel ajout de réactif ; mesures de pH ou de conductivité pour déterminer une composition finale."
+    },
+    {
+      "id": "force-acides-bases",
+      "titre": "Comparer la force des acides et des bases : Ka, pKa et diagrammes de prédominance",
+      "ordre": 9,
+      "periode": "T2",
+      "notions": [
+        "Associer Ka et Ke aux équations de réaction correspondantes",
+        "Estimer la constante d'acidité d'un couple à l'aide d'une mesure de pH",
+        "Associer le caractère fort d'un acide ou d'une base à sa réaction quasi totale avec l'eau",
+        "Prévoir la composition finale d'une solution d'acide fort ou faible",
+        "Représenter et exploiter un diagramme de prédominance ou de distribution",
+        "Justifier le choix d'un indicateur coloré et citer les propriétés d'une solution tampon"
+      ],
+      "motsCles": [
+        "constante d'acidité",
+        "Ka",
+        "pKa",
+        "produit ionique de l'eau",
+        "Ke",
+        "acide fort",
+        "acide faible",
+        "base forte",
+        "diagramme de prédominance",
+        "diagramme de distribution",
+        "indicateur coloré",
+        "zone de virage",
+        "acide alpha-aminé",
+        "solution tampon"
+      ],
+      "reference": "Constante d'acidité du couple AH/A− : c'est la constante de la réaction de l'acide avec l'eau, AH + H2O = A− + H3O+ : Ka = [A−]éq × [H3O+]éq / ([AH]éq × c°). pKa = −log Ka.\nProduit ionique de l'eau : constante de l'autoprotolyse 2 H2O = H3O+ + HO− : Ke = [H3O+][HO−]/c°² = 1,0 × 10⁻¹⁴ à 25 °C (pKe = 14).\nRelation utile : pH = pKa + log([A−]/[AH]).\nAcide fort : sa réaction avec l'eau est quasi totale : pH = −log(c/c°) pour une concentration apportée c. Acide faible : réaction limitée (τ < 1), pH > −log(c/c°). Même logique pour les bases. Plus Ka est grand (pKa petit), plus l'acide est fort ; plus pKa est grand, plus la base conjuguée est forte.\nPour un acide faible, on trouve xf en résolvant une équation du second degré issue de l'expression de Ka (capacité mathématique) ; capacité numérique : calculer τ en Python.\nSolutions courantes : acide chlorhydrique (H3O+, Cl−), acide nitrique (H3O+, NO3−), acide éthanoïque CH3COOH (acide faible), soude (Na+, HO−), ammoniac NH3 (base faible).\nDiagramme de prédominance : AH prédomine si pH < pKa, A− si pH > pKa, égalité à pH = pKa. Diagramme de distribution : pourcentages de AH et A− en fonction du pH (tracé possible en Python).\nIndicateur coloré : couple dont les formes acide et basique n'ont pas la même couleur ; sa zone de virage s'étend environ sur pKa ± 1. On le choisit pour que sa zone de virage contienne le pH à l'équivalence du titrage.\nAcides α-aminés : ils portent un groupe carboxyle et un groupe amine ; l'espèce qui prédomine dépend du pH (formes cationique, amphion, anionique).\nSolution tampon : son pH varie peu par ajout modéré d'acide ou de base, ou par dilution. Exemple : le sang, dont le pH reste proche de 7,4.\nBac 2027, écrit : au programme. Depuis la session 2024, l'épreuve porte sur tout le programme de terminale (note de service du 26-9-2023, BO n° 36 du 28-9-2023, qui abroge le programme d'examen restreint de 2023), ce que reprend la note de service du 11-9-2026 (BO spécial n° 4 du 17-9-2026) pour la session 2027.\nECE : capacité concernée : mesurer le pH de solutions d'acide ou de base de concentration donnée pour en déduire le caractère fort ou faible ; titrages avec indicateur coloré ou pH-mètre."
+    },
+    {
+      "id": "ondes-diffraction-interferences-doppler",
+      "titre": "Phénomènes ondulatoires : intensité sonore, diffraction, interférences, effet Doppler",
+      "ordre": 10,
+      "periode": "T2",
+      "notions": [
+        "Exploiter l'expression du niveau d'intensité sonore et illustrer l'atténuation",
+        "Caractériser la diffraction et exploiter la relation θ = λ/a",
+        "Caractériser les interférences et établir les conditions d'interférences constructives ou destructives",
+        "Prévoir les lieux d'interférences pour les trous d'Young et établir l'expression de l'interfrange",
+        "Décrire l'effet Doppler et établir l'expression du décalage Doppler",
+        "Exploiter le décalage Doppler pour déterminer une vitesse"
+      ],
+      "motsCles": [
+        "intensité sonore",
+        "niveau d'intensité sonore",
+        "décibel",
+        "atténuation",
+        "diffraction",
+        "angle caractéristique",
+        "interférences",
+        "différence de chemin optique",
+        "trous d'Young",
+        "interfrange",
+        "effet Doppler",
+        "décalage Doppler"
+      ],
+      "reference": "Intensité sonore I (W·m⁻²) : puissance reçue par unité de surface. Niveau d'intensité sonore : L = 10 log(I/I0), en dB, avec I0 = 1,0 × 10⁻¹² W·m⁻² (seuil d'audibilité à 1 kHz). Doubler I ajoute environ 3 dB ; multiplier I par 10 ajoute 10 dB.\nAtténuation : A = L1 − L2 (en dB). Atténuation géométrique : l'intensité diminue avec la distance car l'énergie se répartit sur une surface plus grande ; atténuation par absorption : le milieu absorbe une partie de l'énergie (isolants phoniques).\nDiffraction : une onde qui rencontre une ouverture ou un obstacle de taille a change de direction de propagation ; le phénomène est marqué quand a est du même ordre de grandeur que λ ou plus petit. Angle caractéristique (demi-largeur angulaire de la tache centrale) : θ = λ / a (θ en radians, petits angles). Conséquence : limite de résolution des instruments, son entendu derrière un mur.\nInterférences : superposition de deux ondes de même fréquence avec un déphasage constant (sources cohérentes). Pour deux sources en phase : interférences constructives si la différence de marche δ = k λ (k entier), destructives si δ = (k + ½) λ.\nTrous (ou fentes) d'Young : la différence de chemin optique linéarisée est donnée (δ = b x / D, b distance entre les trous, D distance à l'écran). Les franges brillantes sont équidistantes ; interfrange i = λ D / b. Capacité numérique : sommer deux sinusoïdes synchrones en faisant varier la phase.\nEffet Doppler : la fréquence reçue diffère de la fréquence émise quand l'émetteur et le récepteur sont en mouvement relatif ; elle augmente quand l'émetteur se rapproche (son plus aigu), diminue quand il s'éloigne.\nObservateur fixe, émetteur à la vitesse v, onde de célérité c, à une dimension : fR = fE × c / (c − v) quand l'émetteur se rapproche, fR = fE × c / (c + v) quand il s'éloigne. Pour v très petit devant c : Δf / fE ≈ v / c. On en déduit une vitesse (radars, échographie Doppler du sang, vitesse des étoiles par décalage spectral).\nBac 2027, écrit : au programme. Depuis la session 2024, l'épreuve porte sur tout le programme de terminale (note de service du 26-9-2023, BO n° 36 du 28-9-2023, qui abroge le programme d'examen restreint de 2023), ce que reprend la note de service du 11-9-2026 (BO spécial n° 4 du 17-9-2026) pour la session 2027. Dans les sujets de la session 2023, l'effet Doppler était exclu de l'écrit.\nECE : capacités concernées : mesurer un niveau d'intensité sonore ; étudier diffraction et interférences ; étudier l'effet Doppler en acoustique. Cette dernière capacité était exclue de l'ECE en 2023 ; elle est de nouveau évaluable."
+    },
+    {
+      "id": "decroissance-radioactive",
+      "titre": "Décroissance radioactive et applications",
+      "ordre": 11,
+      "periode": "T2",
+      "notions": [
+        "Déterminer les isotopes radioactifs d'un élément à partir d'un diagramme (N, Z)",
+        "Écrire l'équation d'une réaction nucléaire et identifier le type de radioactivité",
+        "Établir l'expression de l'évolution temporelle d'une population de noyaux radioactifs",
+        "Exploiter la loi et une courbe de décroissance radioactive",
+        "Expliquer le principe de la datation et dater un événement",
+        "Citer des applications médicales et des méthodes de protection contre les rayonnements ionisants"
+      ],
+      "motsCles": [
+        "noyau",
+        "isotope",
+        "diagramme (N,Z)",
+        "radioactivité alpha",
+        "radioactivité bêta moins",
+        "radioactivité bêta plus",
+        "lois de conservation",
+        "constante radioactive",
+        "loi de décroissance",
+        "temps de demi-vie",
+        "activité",
+        "becquerel",
+        "datation",
+        "rayonnements ionisants"
+      ],
+      "reference": "Un noyau A Z X contient Z protons et N = A − Z neutrons ; des isotopes ont le même Z et des A différents. Dans le diagramme (N, Z), les noyaux stables forment la « vallée de stabilité » ; les autres sont radioactifs.\nLois de conservation (Soddy) : conservation du nombre de masse A et du nombre de charge Z.\nRadioactivité α : émission d'un noyau d'hélium 4 2 He ; A diminue de 4, Z de 2 (noyaux lourds). Radioactivité β− : émission d'un électron 0 −1 e (un neutron devient un proton), Z augmente de 1 ; noyaux en excès de neutrons. Radioactivité β+ : émission d'un positon 0 +1 e (un proton devient un neutron), Z diminue de 1. La désexcitation du noyau fils peut s'accompagner d'un rayonnement γ.\nLa désintégration est aléatoire à l'échelle d'un noyau. Pour une population de N noyaux : dN/dt = −λ N (λ constante radioactive, s⁻¹), d'où N(t) = N0 e^(−λ t) (capacité mathématique : résoudre une équation différentielle du premier ordre).\nTemps de demi-vie : t1/2 = ln 2 / λ ; au bout de n demi-vies, il reste N0 / 2^n noyaux.\nActivité : A(t) = −dN/dt = λ N(t), en becquerels (1 Bq = 1 désintégration par seconde) ; elle décroît selon la même loi.\nDatation : on mesure le rapport entre noyaux restants et noyaux initiaux (ou l'activité) et on calcule t = (1/λ) ln(N0/N). Carbone 14 pour les restes organiques jusqu'à quelques dizaines de milliers d'années (t1/2 voisin de 5 700 ans, valeur usuelle à reprendre des données du sujet) ; d'autres chronomètres pour les roches.\nApplications médicales : imagerie (scintigraphie, tomographie par émission de positons), radiothérapie. Protection : augmenter la distance, réduire la durée d'exposition, interposer un écran (épaisseur et matériau adaptés au rayonnement : papier contre α, aluminium contre β, plomb ou béton contre γ).\nBac 2027, écrit : au programme. Depuis la session 2024, l'épreuve porte sur tout le programme de terminale (note de service du 26-9-2023, BO n° 36 du 28-9-2023, qui abroge le programme d'examen restreint de 2023), ce que reprend la note de service du 11-9-2026 (BO spécial n° 4 du 17-9-2026) pour la session 2027. Cette partie (« transformation nucléaire ») était exclue des sujets de la session 2023 : les annales de 2023 n'en contiennent pas.\nECE : aucune capacité expérimentale propre dans la liste du programme ; capacité numérique possible (simuler une décroissance)."
+    },
+    {
+      "id": "thermodynamique-bilans-energie",
+      "titre": "Gaz parfait, premier principe et transferts thermiques",
+      "ordre": 12,
+      "periode": "T2",
+      "notions": [
+        "Exploiter l'équation d'état du gaz parfait et en connaître les limites",
+        "Citer les contributions microscopiques à l'énergie interne",
+        "Distinguer variation d'énergie du système et transferts d'énergie dans un bilan",
+        "Exploiter ΔU = C ΔT pour un système incompressible",
+        "Exploiter la relation entre flux thermique, résistance thermique et écart de température",
+        "Établir l'évolution de la température d'un système au contact d'un thermostat (loi de Newton)"
+      ],
+      "motsCles": [
+        "gaz parfait",
+        "équation d'état",
+        "température thermodynamique",
+        "énergie interne",
+        "premier principe",
+        "transfert thermique",
+        "travail",
+        "capacité thermique",
+        "capacité thermique massique",
+        "conduction",
+        "convection",
+        "rayonnement",
+        "flux thermique",
+        "résistance thermique",
+        "loi de Stefan-Boltzmann",
+        "loi de Newton",
+        "temps caractéristique"
+      ],
+      "reference": "Modèle du gaz parfait : entités ponctuelles sans interactions entre elles. Équation d'état : P V = n R T (P en Pa, V en m³, T en kelvins, T(K) = θ(°C) + 273,15, R = 8,314 J·mol⁻¹·K⁻¹). Limites : le modèle s'écarte des mesures à haute pression ou basse température.\nÉnergie interne U : somme des énergies microscopiques (énergie cinétique d'agitation des entités et énergie potentielle d'interaction entre elles).\nPremier principe (système au repos macroscopique) : ΔU = W + Q, où W est le travail et Q le transfert thermique reçus par le système (comptés positivement s'ils sont reçus). Un transfert thermique se fait spontanément du corps chaud vers le corps froid.\nSystème incompressible (solide, liquide) : ΔU = C ΔT = m c ΔT, c capacité thermique massique (eau liquide : environ 4,18 × 10³ J·kg⁻¹·K⁻¹).\nModes de transfert : conduction (de proche en proche, sans déplacement de matière), convection (mouvement de fluide), rayonnement (ondes électromagnétiques, même dans le vide).\nFlux thermique Φ (W) à travers une paroi : Φ = (T1 − T2) / Rth, Rth résistance thermique (K·W⁻¹), d'expression donnée (pour une paroi plane : e / (λ S)). Les résistances de couches successives s'additionnent.\nBilan Terre-atmosphère : à l'équilibre, la puissance solaire absorbée (fraction 1 − albédo) égale la puissance rayonnée, donnée par la loi de Stefan-Boltzmann P = σ S T⁴ (σ = 5,67 × 10⁻⁸ W·m⁻²·K⁻⁴, loi fournie). Sans effet de serre, le calcul donne une température moyenne d'environ −18 °C contre environ +15 °C observés (valeurs usuelles des manuels). Un albédo plus faible ou un effet de serre plus fort augmentent la température.\nLoi phénoménologique de Newton (fournie) : Φ = h S (Text − T). Bilan : m c dT/dt = h S (Text − T), d'où T(t) = Text + (T0 − Text) e^(−t/τ), avec τ = m c / (h S). À t = τ, 63 % de l'écart initial est comblé ; vers 5τ, l'équilibre est atteint.\nBac 2027, écrit : au programme. Depuis la session 2024, l'épreuve porte sur tout le programme de terminale (note de service du 26-9-2023, BO n° 36 du 28-9-2023, qui abroge le programme d'examen restreint de 2023), ce que reprend la note de service du 11-9-2026 (BO spécial n° 4 du 17-9-2026) pour la session 2027. Dans les sujets de la session 2023, le bilan thermique Terre-atmosphère et la loi de Newton étaient exclus.\nECE : capacités concernées : réaliser un bilan énergétique et suivre l'évolution de la température d'un système (le suivi de température était exclu de l'ECE en 2023, il est de nouveau évaluable) ; estimer une énergie transférée électriquement ; utiliser un multimètre."
+    },
+    {
+      "id": "piles-electrolyse",
+      "titre": "Oxydoréduction spontanée et forcée : piles, électrolyse et stockage d'énergie",
+      "ordre": 13,
+      "periode": "T3",
+      "notions": [
+        "Illustrer un transfert spontané d'électrons par contact direct et par circuit extérieur",
+        "Justifier la séparation des réactifs dans deux demi-piles et le rôle du pont salin",
+        "Modéliser et schématiser le fonctionnement d'une pile ; déterminer sa capacité électrique",
+        "Citer des oxydants et des réducteurs usuels ; justifier le caractère réducteur des métaux du bloc s",
+        "Identifier les produits d'une électrolyse et relier durée, intensité et quantités de matière",
+        "Citer des dispositifs de stockage et de conversion d'énergie chimique et leurs enjeux"
+      ],
+      "motsCles": [
+        "oxydant",
+        "réducteur",
+        "demi-pile",
+        "pont salin",
+        "électrode",
+        "anode",
+        "cathode",
+        "tension à vide",
+        "capacité électrique",
+        "constante de Faraday",
+        "électrolyseur",
+        "transformation forcée",
+        "accumulateur",
+        "stockage d'énergie"
+      ],
+      "reference": "Une transformation d'oxydoréduction spontanée peut se faire par contact direct des réactifs (ex. zinc plongé dans une solution d'ions cuivre II) ou par transfert d'électrons à travers un circuit extérieur : c'est le principe de la pile. Le sens d'évolution suit le critère Qr < K.\nPile : deux demi-piles (un métal plongeant dans une solution de ses ions, par exemple) reliées par un pont salin ou une membrane, qui assure la conduction par les ions et la neutralité électrique des solutions. Les électrons circulent dans le circuit extérieur du pôle − vers le pôle +.\nAu pôle − (anode) se produit l'oxydation ; au pôle + (cathode), la réduction. Exemple : pile Daniell, Zn | Zn²+ || Cu²+ | Cu ; Zn = Zn²+ + 2 e− (pôle −) et Cu²+ + 2 e− = Cu (pôle +) ; bilan Zn + Cu²+ → Zn²+ + Cu.\nTension à vide : tension mesurée entre les pôles quand la pile ne débite pas. Usure : quand la pile débite, Qr évolue vers K ; la pile est usée quand Qr = K ou quand un réactif est épuisé.\nCapacité électrique : charge maximale débitée, Q = n(e−) × F, avec F = 9,65 × 10⁴ C·mol⁻¹ (constante de Faraday) ; n(e−) se calcule à partir du réactif limitant. Q = I × Δt pour un courant constant.\nOxydants usuels : eau de Javel (ion hypochlorite ClO−), dioxygène, dichlore. Réducteurs usuels : acide ascorbique (vitamine C), dihydrogène, métaux. Les métaux du bloc s (colonnes 1 et 2) perdent facilement leurs électrons de valence pour former des cations : ce sont de bons réducteurs.\nÉlectrolyse : un générateur impose un courant qui force une transformation dans le sens inverse du sens spontané. Oxydation à l'anode (reliée au pôle + du générateur), réduction à la cathode (pôle −). Exemple : électrolyse de l'eau, dihydrogène à la cathode, dioxygène à l'anode. Quantité d'électrons échangés : n(e−) = I Δt / F.\nStockage : piles et accumulateurs (la recharge d'un accumulateur est une électrolyse), production de dihydrogène, organismes chlorophylliens qui stockent l'énergie lumineuse sous forme chimique. Enjeux : ressources (métaux), recyclage, rendement.\nBac 2027, écrit : au programme. Depuis la session 2024, l'épreuve porte sur tout le programme de terminale (note de service du 26-9-2023, BO n° 36 du 28-9-2023, qui abroge le programme d'examen restreint de 2023), ce que reprend la note de service du 11-9-2026 (BO spécial n° 4 du 17-9-2026) pour la session 2027. Dans les sujets de la session 2023, seuls « transformation spontanée modélisée par une réaction d'oxydo-réduction » et « oxydants et réducteurs usuels » restaient ; le fonctionnement et la capacité des piles, l'électrolyse et le stockage en étaient exclus.\nECE : capacité concernée : réaliser une pile et un circuit électrique intégrant un électrolyseur (capacité exclue de l'ECE en 2023, de nouveau évaluable)."
+    },
+    {
+      "id": "synthese-organique",
+      "titre": "Stratégies de synthèse organique",
+      "ordre": 14,
+      "periode": "T3",
+      "notions": [
+        "Exploiter des règles de nomenclature fournies et représenter des formules topologiques",
+        "Reconnaître esters, amines, amides et halogénoalcanes ; squelettes insaturés et cycliques",
+        "Représenter des isomères de constitution",
+        "Identifier le motif d'un polymère et citer des polymères naturels et synthétiques",
+        "Justifier les choix faits pour optimiser la vitesse et le rendement d'une synthèse",
+        "Élaborer une séquence réactionnelle à partir d'une banque de réactions et identifier les types de réactions",
+        "Discuter l'impact environnemental d'une synthèse"
+      ],
+      "motsCles": [
+        "formule topologique",
+        "ester",
+        "amine",
+        "amide",
+        "halogénoalcane",
+        "isomérie de constitution",
+        "polymère",
+        "motif",
+        "polymérisation",
+        "rendement",
+        "excès de réactif",
+        "substitution",
+        "addition",
+        "élimination",
+        "protection",
+        "déprotection",
+        "chimie verte"
+      ],
+      "reference": "Formule topologique : la chaîne carbonée est une ligne brisée ; chaque extrémité ou sommet porte un atome de carbone ; les H liés aux carbones ne sont pas écrits ; les hétéroatomes (O, N, halogènes) et leurs H sont écrits.\nFamilles nouvelles : ester (–COO– entre deux chaînes), amine (atome N lié à des carbones), amide (–CO–N–), halogénoalcane (halogène lié à un carbone tétragonal). S'ajoutent les squelettes insaturés (doubles liaisons C=C) et cycliques. Les règles de nomenclature sont fournies.\nIsomères de constitution : même formule brute, enchaînement des atomes différent (chaîne, position d'un groupe, fonction).\nPolymère : macromolécule formée par la répétition d'un motif. Naturels : cellulose, amidon, protéines, ADN, caoutchouc naturel ; synthétiques : polyéthylène, PVC, polyamides (nylon), polyesters (PET).\nOptimiser la vitesse : chauffer (souvent à reflux, sans perte de matière), utiliser un catalyseur, augmenter les concentrations. Optimiser le rendement d'une transformation non totale (ex. estérification, lente et limitée) : introduire un réactif en excès ou éliminer un produit au fur et à mesure (eau ou ester retiré par distillation) ; le critère Qr < K explique ce déplacement.\nRendement : η = n(produit obtenu) / n(produit maximal attendu).\nSynthèse multi-étapes : modification de groupe caractéristique ou de chaîne carbonée, polymérisation. Types de réactions : acide-base, oxydoréduction, substitution (un atome ou groupe en remplace un autre), addition (deux molécules en donnent une, souvent sur une C=C ou C=O), élimination (une molécule en perd une petite, formation d'une liaison multiple).\nProtection / déprotection : on bloque temporairement un groupe caractéristique pour qu'il ne réagisse pas lors d'une étape, puis on le régénère.\nSynthèse écoresponsable : limiter l'énergie, les déchets et les solvants nocifs, valoriser les sous-produits, choisir réactifs et catalyseurs (critères des données fournies).\nBac 2027, écrit : au programme. Depuis la session 2024, l'épreuve porte sur tout le programme de terminale (note de service du 26-9-2023, BO n° 36 du 28-9-2023, qui abroge le programme d'examen restreint de 2023), ce que reprend la note de service du 11-9-2026 (BO spécial n° 4 du 17-9-2026) pour la session 2027. Dans les sujets de la session 2023, la stratégie de synthèse multi-étapes était exclue (seules « structure et propriétés » et « optimisation » restaient).\nECE : capacités concernées : chauffage à reflux, distillation fractionnée, extraction liquide-liquide, filtration (simple ou sous pression réduite), lavage, séchage, chromatographie sur couche mince, température de changement d'état, modèles moléculaires, règles de sécurité et d'élimination des déchets."
+    },
+    {
+      "id": "ecoulement-fluides",
+      "titre": "Modéliser l'écoulement d'un fluide : poussée d'Archimède et relation de Bernoulli",
+      "ordre": 15,
+      "periode": "T3",
+      "notions": [
+        "Expliquer qualitativement l'origine de la poussée d'Archimède",
+        "Utiliser l'expression vectorielle de la poussée d'Archimède",
+        "Exploiter la conservation du débit volumique d'un fluide incompressible",
+        "Exploiter la relation de Bernoulli fournie, qualitativement puis quantitativement",
+        "Interpréter l'effet Venturi"
+      ],
+      "motsCles": [
+        "poussée d'Archimède",
+        "masse volumique",
+        "fluide incompressible",
+        "régime permanent",
+        "débit volumique",
+        "conservation du débit",
+        "relation de Bernoulli",
+        "effet Venturi",
+        "pression"
+      ],
+      "reference": "Poussée d'Archimède : un corps immergé dans un fluide subit de la part du fluide une force verticale, vers le haut, de valeur égale au poids du fluide déplacé : Π = −ρ(fluide) × V(immergé) × g (vecteur opposé à g). Origine : la pression du fluide augmente avec la profondeur, donc les forces pressantes sur la face inférieure l'emportent sur celles de la face supérieure (lien avec la loi de la statique des fluides vue en première).\nFlottaison : un corps flotte à l'équilibre quand la poussée d'Archimède compense son poids (deuxième loi de Newton avec a = 0).\nRégime permanent : la vitesse du fluide en chaque point ne dépend pas du temps. Débit volumique : Dv = S × v (m³·s⁻¹), S section, v vitesse moyenne. Fluide incompressible : le débit se conserve, S1 v1 = S2 v2 : le fluide accélère quand la section diminue.\nRelation de Bernoulli (fournie) pour un fluide incompressible en régime permanent, le long d'une ligne de courant, sans frottement : P + ½ ρ v² + ρ g z = constante.\nEffet Venturi : dans un rétrécissement horizontal, la vitesse augmente donc la pression diminue. Applications citées dans les manuels : trompe à eau, vaporisateur, sténose d'une artère, portance d'une aile (interprétation simplifiée).\nExemple qualitatif : vidange d'un réservoir, la vitesse de sortie à une profondeur h sous la surface libre vaut √(2 g h) si la surface libre descend lentement (formule de Torricelli, conséquence de Bernoulli).\nBac 2027, écrit : au programme. Depuis la session 2024, l'épreuve porte sur tout le programme de terminale (note de service du 26-9-2023, BO n° 36 du 28-9-2023, qui abroge le programme d'examen restreint de 2023), ce que reprend la note de service du 11-9-2026 (BO spécial n° 4 du 17-9-2026) pour la session 2027. Cette partie était entièrement exclue des sujets de la session 2023.\nECE : capacités concernées : utiliser un dispositif pour étudier la poussée d'Archimède ; mesurer une pression et une vitesse d'écoulement dans un gaz et dans un liquide ; tester la relation de Bernoulli. Ces capacités étaient exclues de l'ECE en 2023 ; elles sont de nouveau évaluables."
+    },
+    {
+      "id": "lunette-photons",
+      "titre": "Former des images avec une lunette et décrire la lumière par des photons",
+      "ordre": 16,
+      "periode": "T3",
+      "notions": [
+        "Représenter le schéma d'une lunette afocale et identifier objectif et oculaire",
+        "Représenter le faisceau issu d'un point objet à l'infini traversant la lunette",
+        "Établir l'expression du grossissement d'une lunette afocale",
+        "Décrire et interpréter l'effet photoélectrique avec le modèle particulaire",
+        "Établir la relation entre l'énergie cinétique des électrons émis et la fréquence",
+        "Déterminer le rendement d'une cellule photovoltaïque"
+      ],
+      "motsCles": [
+        "lunette astronomique",
+        "lunette afocale",
+        "objectif",
+        "oculaire",
+        "image intermédiaire",
+        "grossissement",
+        "photon",
+        "énergie d'un photon",
+        "effet photoélectrique",
+        "travail d'extraction",
+        "cellule photovoltaïque",
+        "rendement"
+      ],
+      "reference": "Lunette astronomique modélisée par deux lentilles minces convergentes : l'objectif L1 (grande distance focale f'1) donne d'un objet à l'infini une image intermédiaire A1B1 dans son plan focal image ; l'oculaire L2 (petite distance focale f'2) sert de loupe pour observer cette image.\nLunette afocale : le foyer image de l'objectif est confondu avec le foyer objet de l'oculaire (F'1 = F2) : l'image définitive est à l'infini et l'œil observe sans accommoder. Un faisceau parallèle entrant ressort parallèle.\nGrossissement : G = α' / α, α angle sous lequel on voit l'objet à l'œil nu, α' angle sous lequel on voit l'image à travers la lunette. Pour une lunette afocale (petits angles) : G = f'1 / f'2.\nExemple : f'1 = 900 mm, f'2 = 10 mm, G = 90.\nPhoton : particule de masse nulle, se déplaçant à la vitesse c, transportant l'énergie E = h ν = h c / λ (h = 6,63 × 10⁻³⁴ J·s).\nEffet photoélectrique (observé par Hertz en 1887, expliqué par Einstein en 1905) : une lumière peut arracher des électrons à un métal, mais seulement si sa fréquence dépasse un seuil, quelle que soit son intensité. Le modèle ondulatoire ne l'explique pas ; le modèle particulaire oui : un photon cède toute son énergie à un électron.\nBilan d'énergie : h ν = W + Ec,max, où W est le travail d'extraction du métal ; émission seulement si h ν ≥ W, soit ν ≥ W / h (fréquence seuil). Ec,max augmente linéairement avec ν ; l'intensité lumineuse fait varier le nombre d'électrons émis, pas leur énergie.\nInteraction photon-matière : capteurs de lumière, cellules photovoltaïques, diodes électroluminescentes, spectroscopies UV-visible et IR.\nRendement d'une cellule photovoltaïque : η = P(électrique fournie) / P(lumineuse reçue), avec P(électrique) = U × I et P(lumineuse) = éclairement (W·m⁻²) × surface.\nBac 2027, écrit : au programme. Depuis la session 2024, l'épreuve porte sur tout le programme de terminale (note de service du 26-9-2023, BO n° 36 du 28-9-2023, qui abroge le programme d'examen restreint de 2023), ce que reprend la note de service du 11-9-2026 (BO spécial n° 4 du 17-9-2026) pour la session 2027. Dans les sujets de la session 2023, la partie « décrire la lumière par un flux de photons » était exclue ; seule la formation des images restait.\nECE : capacités concernées : réaliser un montage optique à une ou deux lentilles, estimer une distance focale ; utiliser une cellule photovoltaïque (exclue de l'ECE en 2023, de nouveau évaluable) ; utiliser un luxmètre."
+    },
+    {
+      "id": "circuit-rc",
+      "titre": "Dynamique d'un système électrique : condensateur et circuit RC",
+      "ordre": 17,
+      "periode": "T3",
+      "notions": [
+        "Relier l'intensité d'un courant au débit de charges",
+        "Identifier des situations où des charges s'accumulent et tester le comportement capacitif d'un dipôle",
+        "Citer des ordres de grandeur de capacités usuelles",
+        "Établir et résoudre l'équation différentielle de charge et de décharge d'un condensateur",
+        "Déterminer le temps caractéristique d'un dipôle RC",
+        "Expliquer le principe de capteurs capacitifs"
+      ],
+      "motsCles": [
+        "intensité",
+        "débit de charges",
+        "condensateur",
+        "capacité",
+        "farad",
+        "charge",
+        "décharge",
+        "circuit RC",
+        "équation différentielle",
+        "temps caractéristique",
+        "régime transitoire",
+        "régime permanent",
+        "capteur capacitif"
+      ],
+      "reference": "Intensité en régime variable : i = dq/dt (débit de charges).\nComportement capacitif : accumulation de charges opposées sur deux surfaces conductrices en regard séparées par un isolant. Modèle du condensateur : q = C × uC, C capacité en farads (F). Ordres de grandeur usuels : du picofarad au millifarad pour les composants courants ; les supercondensateurs atteignent plusieurs farads. La capacité augmente avec la surface des armatures et diminue quand leur écartement augmente (illustration qualitative).\nEn convention récepteur : i = C duC/dt.\nCharge par une source idéale de tension E à travers R : loi des mailles E = R i + uC, d'où R C duC/dt + uC = E. Solution avec uC(0) = 0 : uC(t) = E (1 − e^(−t/τ)), avec τ = R C (en secondes).\nDécharge dans R : R C duC/dt + uC = 0, uC(t) = E e^(−t/τ).\nLecture de τ : à t = τ, uC atteint 63 % de E en charge (37 % en décharge) ; la tangente à l'origine coupe l'asymptote à t = τ. Le régime permanent est pratiquement atteint au bout de 5τ (plus de 99 %). En régime permanent, le courant est nul.\nCapacité mathématique : résoudre une équation différentielle linéaire du premier ordre à coefficients constants avec second membre constant (même forme que la loi de Newton thermique et la décroissance radioactive).\nCapteurs capacitifs : écrans tactiles, accéléromètres (MEMS), détecteurs de niveau ou de proximité : la grandeur à mesurer modifie la capacité, donc τ ou la tension mesurée.\nBac 2027, écrit : au programme. Depuis la session 2024, l'épreuve porte sur tout le programme de terminale (note de service du 26-9-2023, BO n° 36 du 28-9-2023, qui abroge le programme d'examen restreint de 2023), ce que reprend la note de service du 11-9-2026 (BO spécial n° 4 du 17-9-2026) pour la session 2027.\nECE : capacités concernées : réaliser un montage RC pour étudier charge et décharge ; utiliser un oscilloscope, une carte d'acquisition ou un microcontrôleur pour déterminer τ."
+    }
+  ]
+}

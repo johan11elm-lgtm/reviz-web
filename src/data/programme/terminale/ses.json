@@ -1,0 +1,387 @@
+{
+  "classe": "Terminale",
+  "matiere": "SES",
+  "programme": "Sciences économiques et sociales, enseignement de spécialité de terminale générale (arrêté du 19-7-2019, JO du 23-7-2019, NOR MENE1921253A, BO spécial n° 8 du 25 juillet 2019), en vigueur depuis la rentrée 2020 ; aucun nouveau programme ni modification trouvés pour la rentrée 2026 (vérifié sur le BO le 05/12/2026). 12 questionnements (5 en science économique, 5 en sociologie et science politique, 2 en regards croisés) et objectifs sur les données quantitatives ; 6 heures par semaine. Épreuve écrite de 4 heures, coefficient 16, définie par la note de service du 11-9-2026 (NOR MENE2622656N, BO spécial n° 4 du 17 septembre 2026, à compter de la session 2027) : 3 questionnements sont exclus de l'écrit et de l'oral de contrôle (crises financières, École, justice sociale) ; les 9 autres sont évaluables. L'exclusion est indiquée en tête du champ reference de chaque chapitre",
+  "modele": "claude-opus-5-5 (abonnement)",
+  "genereLe": "2026-12-05",
+  "relu": false,
+  "chapitres": [
+    {
+      "id": "methodes-epreuve-ses",
+      "titre": "Méthodes : outils quantitatifs, dissertation et épreuve composée",
+      "ordre": 1,
+      "periode": "T1",
+      "notions": [
+        "Calculer et interpréter proportions, pourcentages de répartition, taux de variation, coefficient multiplicateur, indice simple",
+        "Transformer une table de mobilité en tables de destinée et de recrutement",
+        "Lire une médiane, un rapport interquantile, un coefficient de Gini, une courbe de Lorenz, un taux de variation moyen",
+        "Distinguer corrélation et causalité, valeur nominale et valeur réelle",
+        "Construire une problématique et un plan de dissertation à partir d'un dossier documentaire",
+        "Réussir les trois parties de l'épreuve composée (mobilisation des connaissances, étude d'un document, raisonnement)"
+      ],
+      "motsCles": [
+        "taux de variation",
+        "coefficient multiplicateur",
+        "indice",
+        "taux de variation moyen",
+        "médiane",
+        "rapport interquantile",
+        "coefficient de Gini",
+        "corrélation",
+        "causalité",
+        "problématique",
+        "dissertation",
+        "épreuve composée"
+      ],
+      "reference": "Concerne toutes les questions du programme ; méthodes évaluées à l'écrit du bac 2027.\nProgramme de SES de terminale (arrêté du 19-7-2019, NOR MENE1921253A), « Objectifs d'apprentissage concernant l'utilisation des données quantitatives et des représentations graphiques » : calcul, lecture, interprétation de la proportion et du pourcentage de répartition (y compris pour transformer une table de mobilité en tables de destinée et de recrutement), du taux de variation, du taux de variation cumulé, du coefficient multiplicateur, de l'indice simple, de la moyenne arithmétique simple et pondérée ; lecture et interprétation de l'indice synthétique, de la médiane, de l'écart et du rapport interquantile, du coefficient de Gini, de la corrélation et de la causalité, du taux de variation moyen, des valeurs nominale et réelle, du tableau à double entrée, des diagrammes, séries chronologiques, courbe de Lorenz, fonctions simples d'offre, de demande et de coût. Compétences de fin de terminale : construction d'une problématique ; construction d'une dissertation.\nFormules : taux de variation = (VA - VD) / VD × 100 ; coefficient multiplicateur = VA / VD = 1 + t ; indice = VA / VB × 100 ; taux de variation moyen sur n périodes = (CM global)^(1/n) - 1 ; valeur réelle ≈ valeur nominale corrigée de l'inflation (taux réel ≈ taux nominal - taux d'inflation).\nÉpreuve écrite (note de service du 11-9-2026, en vigueur à compter de la session 2027) : 4 heures ; au choix, une dissertation s'appuyant sur un dossier documentaire (trois ou quatre documents strictement factuels, surtout statistiques, 120 données chiffrées maximum par document) ou une épreuve composée : partie 1 mobilisation des connaissances (3,5 points, sans document), partie 2 étude d'un document statistique (5,5 points, deux questions), partie 3 raisonnement s'appuyant sur un dossier documentaire (9 points, deux ou trois documents). Deux points sur vingt sont dédiés à la maîtrise des normes orthographiques et syntaxiques. Les trois parties portent sur trois questions différentes et au moins deux champs du programme. Le sujet de dissertation et celui de la partie 3 portent sur des champs différents. Dans le dossier, un texte ne dépasse pas 2 500 signes. À l'oral, deux sujets au choix : une question principale sur 10 points (deux documents courts) et trois questions simples sur 10 points (6 points de notions, 4 points de savoir-faire). Les notions de première non approfondies en terminale doivent être connues mais ne peuvent être le ressort essentiel du sujet. Coefficient 16. Oral de contrôle : 20 minutes, 30 minutes de préparation, même programme que l'écrit.\nDissertation : analyser les termes du sujet, formuler une problématique, plan en deux ou trois parties équilibrées, paragraphes argumentés (affirmation, explication, illustration chiffrée tirée du dossier), introduction (accroche, définitions, problématique, annonce du plan) et conclusion."
+    },
+    {
+      "id": "croissance-sources-defis",
+      "titre": "Quels sont les sources et les défis de la croissance économique ?",
+      "ordre": 2,
+      "periode": "T1",
+      "notions": [
+        "Expliquer le processus de croissance : accumulation des facteurs et hausse de la productivité globale des facteurs (PGF)",
+        "Comprendre le lien entre progrès technique et PGF, et le caractère endogène du progrès technique",
+        "Montrer comment les institutions, notamment les droits de propriété, incitent à investir et innover",
+        "Expliquer la destruction créatrice qui accompagne l'innovation",
+        "Comprendre comment le progrès technique peut engendrer des inégalités de revenus",
+        "Montrer que la croissance soutenable se heurte à des limites écologiques que l'innovation peut aider à reculer"
+      ],
+      "motsCles": [
+        "croissance économique",
+        "PIB",
+        "facteurs de production",
+        "productivité globale des facteurs",
+        "progrès technique",
+        "croissance endogène",
+        "innovation",
+        "institutions",
+        "droits de propriété",
+        "brevet",
+        "destruction créatrice",
+        "croissance soutenable"
+      ],
+      "reference": "Écrit du bac 2027 : ÉVALUABLE (annexe I de la note de service du 11-9-2026, NOR MENE2622656N, BO spécial n° 4 du 17-9-2026).\nProgramme de SES de terminale (arrêté du 19-7-2019, NOR MENE1921253A), science économique, questionnement « Quels sont les sources et les défis de la croissance économique ? ».\nCroissance : augmentation soutenue, sur longue période, de la production de biens et services, mesurée par le taux de variation du PIB en volume. Fonction de production : facteurs travail et capital ; résidu de Solow (1957) : part de la croissance non expliquée par la quantité de facteurs, assimilée à la PGF.\nCroissance endogène (Paul Romer, 1986 ; Robert Lucas, 1988 ; Robert Barro, 1990) : le progrès technique résulte d'investissements en recherche-développement, en capital humain et en infrastructures publiques, avec des externalités positives. Romer, prix Nobel 2018.\nInstitutions (Douglass North, Nobel 1993) : droits de propriété, brevets (protection d'environ 20 ans), stabilité juridique ; Daron Acemoglu et James Robinson (Why Nations Fail, 2012, Nobel 2024 avec Simon Johnson) : institutions inclusives ou extractives.\nDestruction créatrice : Joseph Schumpeter (Capitalisme, socialisme et démocratie, 1942) ; grappes d'innovations ; innovations de produit, de procédé, d'organisation ; Philippe Aghion (Le Pouvoir de la destruction créatrice, 2020, prix Nobel 2025 avec Peter Howitt et Joel Mokyr).\nInégalités : progrès technique biaisé en faveur du travail qualifié ; polarisation des emplois ; rentes d'innovation des « superstars ».\nLimites écologiques : épuisement des ressources, pollution, réchauffement climatique ; rapport Meadows (Les Limites à la croissance, 1972) ; rapport Brundtland (1987) : développement durable ; capital naturel ; soutenabilité faible (substituabilité des capitaux) contre soutenabilité forte ; innovations vertes (énergies renouvelables, efficacité énergétique). Effet rebond (paradoxe de Jevons)."
+    },
+    {
+      "id": "commerce-international",
+      "titre": "Quels sont les fondements du commerce international et de l'internationalisation de la production ?",
+      "ordre": 3,
+      "periode": "T1",
+      "notions": [
+        "Expliquer le rôle des dotations factorielles et technologiques (avantages comparatifs) dans la spécialisation",
+        "Comprendre le commerce entre pays comparables : différenciation et qualité des produits, fragmentation de la chaîne de valeur",
+        "Montrer que la productivité des firmes sous-tend la compétitivité d'un pays",
+        "Expliquer et illustrer l'internationalisation de la chaîne de valeur",
+        "Présenter les effets du commerce : baisse des prix, réduction des inégalités entre pays, hausse des inégalités internes",
+        "Comprendre les termes du débat entre libre-échange et protectionnisme"
+      ],
+      "motsCles": [
+        "avantage comparatif",
+        "Ricardo",
+        "dotations factorielles",
+        "spécialisation",
+        "commerce intra-branche",
+        "différenciation des produits",
+        "compétitivité-prix",
+        "compétitivité hors-prix",
+        "chaîne de valeur mondiale",
+        "firme multinationale",
+        "libre-échange",
+        "protectionnisme"
+      ],
+      "reference": "Écrit du bac 2027 : ÉVALUABLE (annexe I de la note de service du 11-9-2026, NOR MENE2622656N, BO spécial n° 4 du 17-9-2026).\nProgramme de SES de terminale (arrêté du 19-7-2019, NOR MENE1921253A), science économique, questionnement « Quels sont les fondements du commerce international et de l'internationalisation de la production ? ».\nAvantages comparatifs : David Ricardo (Des principes de l'économie politique et de l'impôt, 1817), exemple du drap anglais et du vin portugais ; chaque pays gagne à se spécialiser dans la production où il est relativement le plus efficace. Modèle HOS (Heckscher, Ohlin, Samuelson) : spécialisation selon l'abondance relative des facteurs. Dotations technologiques.\nCommerce entre pays comparables : commerce intra-branche ; différenciation horizontale (variétés) et verticale (qualité) ; goût des consommateurs pour la variété ; Paul Krugman (Nobel 2008) : économies d'échelle et concurrence imparfaite.\nCompétitivité : prix (coût du travail, taux de change, productivité) et hors-prix (qualité, innovation, image, service après-vente) ; seules les firmes les plus productives exportent (Marc Melitz, 2003).\nChaîne de valeur mondiale : décomposition internationale du processus productif ; exemple de l'iPhone (conception en Californie, composants coréens, japonais et taïwanais, assemblage en Chine puis en Inde) ; courbe du sourire (la valeur se concentre en amont et en aval) ; firmes multinationales et IDE ; environ 70 % du commerce mondial lié aux chaînes de valeur selon l'OCDE (OCDE).\nEffets : gains pour les consommateurs (baisse des prix, variété) ; rattrapage de pays émergents ; « éléphant de Milanovic » ; perdants dans les pays avancés (ouvriers peu qualifiés, « choc chinois » étudié par Autor, Dorn et Hanson).\nDébat : libre-échange (OMC, 1995) contre protectionnisme (droits de douane, quotas, normes, subventions) ; protectionnisme éducateur (Friedrich List, 1841) ; risques de représailles ; guerre commerciale sino-américaine depuis 2018 et hausses de droits de douane américains en 2025 (droit plancher de 10 %, 15 % sur la plupart des produits européens après l'accord de l'été 2025)."
+    },
+    {
+      "id": "lutter-contre-chomage",
+      "titre": "Comment lutter contre le chômage ?",
+      "ordre": 4,
+      "periode": "T1",
+      "notions": [
+        "Définir le chômage (BIT) et le sous-emploi ; connaître le taux de chômage et le taux d'emploi",
+        "Expliquer le chômage structurel par les problèmes d'appariement (frictions, inadéquations spatiales et de qualification)",
+        "Expliquer le chômage structurel par les asymétries d'information (salaire d'efficience)",
+        "Analyser les effets des institutions sur le chômage structurel (salaire minimum, protection de l'emploi)",
+        "Expliquer le chômage conjoncturel lié aux fluctuations de l'activité",
+        "Présenter les politiques de lutte contre le chômage : soutien de la demande, allègement du coût du travail, formation, flexibilisation"
+      ],
+      "motsCles": [
+        "chômage au sens du BIT",
+        "sous-emploi",
+        "halo du chômage",
+        "taux de chômage",
+        "taux d'emploi",
+        "appariement",
+        "chômage frictionnel",
+        "salaire d'efficience",
+        "SMIC",
+        "protection de l'emploi",
+        "chômage conjoncturel",
+        "flexibilité"
+      ],
+      "reference": "Écrit du bac 2027 : ÉVALUABLE (annexe I de la note de service du 11-9-2026, NOR MENE2622656N, BO spécial n° 4 du 17-9-2026).\nProgramme de SES de terminale (arrêté du 19-7-2019, NOR MENE1921253A), science économique, questionnement « Comment lutter contre le chômage ? ».\nDéfinitions : chômeur au sens du BIT : personne de 15 ans ou plus, sans emploi la semaine de référence, disponible dans les deux semaines et ayant cherché activement un emploi dans le mois précédent. Taux de chômage = chômeurs / population active. Taux d'emploi = personnes en emploi / population en âge de travailler (15-64 ans). Sous-emploi : temps partiel subi, chômage technique. Halo autour du chômage.\nOrdres de grandeur France (Insee) : taux de chômage autour de 7,5 % en 2025 et taux d'emploi des 15-64 ans proche de 69 %, au plus haut depuis que l'Insee le mesure ; plus de 10 % en 2015.\nChômage structurel : appariement imparfait (courbe de Beveridge, frictions : Diamond, Mortensen, Pissarides, Nobel 2010) ; inadéquations de qualification et spatiales ; asymétries d'information et salaire d'efficience (Shapiro et Stiglitz, 1984 ; l'exemple de Ford et du five dollars day en 1914) ; institutions : salaire minimum (SMIC créé en 1970) qui peut exclure les moins productifs ou au contraire soutenir la demande ; règles de protection de l'emploi (coût des licenciements) ; débat entre insiders et outsiders.\nChômage conjoncturel : insuffisance de la demande globale (Keynes, 1936 : demande effective) lors des récessions (2008-2009, 2020).\nPolitiques : soutien de la demande (relance budgétaire, baisse des taux d'intérêt) ; allègements de cotisations sur les bas salaires (depuis 1993, CICE de 2013 transformé en baisse de cotisations en 2019) ; formation (compte personnel de formation, apprentissage : environ 850 000 contrats commencés en 2023, Dares) ; flexibilisation (ordonnances Travail de 2017 : barème des indemnités prud'homales, rupture conventionnelle collective) ; flexicurité danoise ; réformes de l'assurance chômage (2019, 2023 : modulation selon la conjoncture) ; France Travail (1er janvier 2024)."
+    },
+    {
+      "id": "crises-financieres-regulation",
+      "titre": "Comment expliquer les crises financières et réguler le système financier ?",
+      "ordre": 5,
+      "periode": "T2",
+      "notions": [
+        "Connaître les principales caractéristiques des crises de 1929 et de 2008",
+        "Expliquer la formation et l'éclatement d'une bulle spéculative (mimétisme, prophéties autoréalisatrices)",
+        "Comprendre les paniques bancaires et les faillites bancaires en chaîne",
+        "Connaître les canaux de transmission à l'économie réelle : effets de richesse, baisse du prix du collatéral, contraction du crédit",
+        "Comprendre l'aléa moral des banques",
+        "Connaître les instruments de régulation : supervision par la banque centrale, ratio de solvabilité"
+      ],
+      "motsCles": [
+        "crise financière",
+        "bulle spéculative",
+        "comportement mimétique",
+        "prophétie autoréalisatrice",
+        "subprimes",
+        "panique bancaire",
+        "faillites en chaîne",
+        "effet de richesse",
+        "collatéral",
+        "credit crunch",
+        "aléa moral",
+        "ratio de solvabilité"
+      ],
+      "reference": "Écrit du bac 2027 : EXCLU de l'épreuve écrite et de l'oral de contrôle, dont le programme est identique (absent de l'annexe I de la note de service du 11-9-2026, NOR MENE2622656N, BO spécial n° 4 du 17-9-2026). Reste au programme de l'année, utile pour le grand oral et réutilisable comme exemple dans une copie.\nProgramme de SES de terminale (arrêté du 19-7-2019, NOR MENE1921253A), science économique, questionnement « Comment expliquer les crises financières et réguler le système financier ? ».\n1929 : bulle boursière, krach du 24 octobre 1929, faillites bancaires (environ 9 000 banques américaines disparaissent entre 1930 et 1933), chute du PIB américain d'environ un quart, chômage d'environ 25 %. Glass-Steagall Act (1933) séparant banques de dépôt et d'investissement.\n2008 : bulle immobilière américaine, prêts subprimes titrisés ; faillite de Lehman Brothers (15 septembre 2008) ; gel du marché interbancaire ; sauvetages publics (AIG, plan Paulson) ; récession mondiale de 2009 ; crise des dettes souveraines en zone euro (2010-2012).\nBulles : prix d'un actif durablement supérieur à sa valeur fondamentale ; comportements mimétiques (concours de beauté de Keynes) ; prophéties autoréalisatrices ; tulipomanie (Provinces-Unies, 1637) ; bulle internet (2000). Hyman Minsky : instabilité financière endogène.\nPanique bancaire : retraits massifs de dépôts (bank run) ; Northern Rock (2007) ; Silicon Valley Bank (mars 2023) ; contagion par les engagements interbancaires.\nTransmission : effet de richesse négatif (baisse de la consommation) ; baisse de la valeur des garanties (collatéral) et ventes forcées (fire sales) ; contraction du crédit (credit crunch) ; baisse de l'investissement et hausse du chômage.\nRégulation : aléa moral (« too big to fail ») ; supervision par la banque centrale (mécanisme de surveillance unique de la BCE depuis novembre 2014 dans l'union bancaire) ; accords de Bâle (Bâle I 1988 : ratio Cooke de 8 % ; Bâle III 2010 : fonds propres renforcés, ratios de liquidité et de levier) ; ratio de solvabilité = fonds propres / actifs pondérés par les risques ; prêteur en dernier ressort ; garantie des dépôts jusqu'à 100 000 euros par déposant et par banque dans l'UE."
+    },
+    {
+      "id": "politiques-economiques-europe",
+      "titre": "Quelles politiques économiques dans le cadre européen ?",
+      "ordre": 6,
+      "periode": "T2",
+      "notions": [
+        "Connaître les caractéristiques de l'intégration européenne : marché unique et zone euro",
+        "Comprendre les effets du marché unique sur la croissance",
+        "Expliquer les objectifs, les modalités et les limites de la politique européenne de la concurrence",
+        "Comprendre comment politique monétaire et politique budgétaire agissent sur la conjoncture",
+        "Savoir que la politique monétaire de la zone euro est unique et conduite de façon indépendante par la BCE",
+        "Comprendre les difficultés d'une politique budgétaire nationale contrainte : défaut de coordination, chocs asymétriques"
+      ],
+      "motsCles": [
+        "marché unique",
+        "zone euro",
+        "union économique et monétaire",
+        "politique de la concurrence",
+        "abus de position dominante",
+        "aide d'État",
+        "BCE",
+        "taux directeur",
+        "politique budgétaire",
+        "pacte de stabilité",
+        "choc asymétrique",
+        "coordination"
+      ],
+      "reference": "Écrit du bac 2027 : ÉVALUABLE (annexe I de la note de service du 11-9-2026, NOR MENE2622656N, BO spécial n° 4 du 17-9-2026).\nProgramme de SES de terminale (arrêté du 19-7-2019, NOR MENE1921253A), science économique, questionnement « Quelles politiques économiques dans le cadre européen ? ».\nIntégration (Bela Balassa, 1961) : zone de libre-échange, union douanière (1968), marché commun, marché unique (Acte unique de 1986, effectif le 1er janvier 1993 : libre circulation des biens, services, capitaux et personnes), union économique et monétaire (euro en 1999). Effets du marché unique : économies d'échelle, concurrence, baisse des prix, innovation ; débat sur l'ampleur des gains.\nConcurrence : la Commission contrôle les ententes (art. 101 TFUE), les abus de position dominante (art. 102), les concentrations et les aides d'État ; amendes à Google (plus de 8 milliards d'euros au total entre 2017 et 2019) ; refus de la fusion Alstom-Siemens (2019) ; règlement sur les marchés numériques (DMA, 2022). Limites : émergence de « champions européens » face aux géants américains et chinois (rapport Draghi, septembre 2024).\nPolitique monétaire : BCE (Francfort), indépendante, objectif de stabilité des prix (inflation de 2 % à moyen terme, cible symétrique depuis la révision de stratégie de 2021) ; taux directeurs (taux de la facilité de dépôt) ; politiques non conventionnelles (assouplissement quantitatif à partir de 2015) ; hausse rapide des taux de juillet 2022 à septembre 2023 face à l'inflation, puis baisses à partir de juin 2024 (le taux de la facilité de dépôt revenant à 2 % en 2025).\nPolitique budgétaire : stabilisateurs automatiques et politiques discrétionnaires ; multiplicateur keynésien ; nationale mais encadrée : critères de Maastricht (déficit public 3 % du PIB, dette 60 %) ; pacte de stabilité et de croissance (1997), suspendu en 2020-2023 (clause dérogatoire), réformé en avril 2024 (trajectoires de dépenses nettes sur quatre à sept ans). France : déficit public de 5,8 % du PIB en 2024 (Insee), procédure pour déficit excessif ouverte en juillet 2024.\nDifficultés : choc asymétrique (zone monétaire optimale, Robert Mundell, 1961) ; politique monétaire unique inadaptée à certains pays ; passager clandestin budgétaire ; défaut de coordination ; budget européen limité (environ 1 % du RNB de l'UE) ; plan NextGenerationEU (2020) financé par un endettement commun."
+    },
+    {
+      "id": "structure-societe-francaise",
+      "titre": "Comment est structurée la société française actuelle ?",
+      "ordre": 7,
+      "periode": "T2",
+      "notions": [
+        "Identifier les facteurs de structuration et de hiérarchisation de l'espace social (PCS, revenu, diplôme, ménage, âge, sexe, lieu de résidence)",
+        "Décrire les évolutions de la structure socioprofessionnelle depuis 1950 : salarisation, tertiarisation, élévation des qualifications, féminisation",
+        "Connaître la théorie des classes de Marx",
+        "Connaître l'approche de la stratification sociale de Weber",
+        "Comprendre les débats sur la pertinence de l'approche en termes de classes sociales",
+        "Analyser l'articulation avec les rapports sociaux de genre et les identifications subjectives"
+      ],
+      "motsCles": [
+        "structure sociale",
+        "PCS",
+        "stratification sociale",
+        "classe sociale",
+        "conscience de classe",
+        "Marx",
+        "Weber",
+        "ordre économique",
+        "statut",
+        "salarisation",
+        "tertiarisation",
+        "moyennisation"
+      ],
+      "reference": "Écrit du bac 2027 : ÉVALUABLE (annexe I de la note de service du 11-9-2026, NOR MENE2622656N, BO spécial n° 4 du 17-9-2026).\nProgramme de SES de terminale (arrêté du 19-7-2019, NOR MENE1921253A), sociologie et science politique, questionnement « Comment est structurée la société française actuelle ? ».\nPCS : nomenclature de l'Insee (1954, rénovée en 1982, 2003 et 2020) : agriculteurs exploitants, artisans-commerçants-chefs d'entreprise, cadres et professions intellectuelles supérieures, professions intermédiaires, employés, ouvriers. Ordres de grandeur (Insee, enquête Emploi, valeurs arrondies) : environ 22 % de cadres et 25 % de professions intermédiaires dans l'emploi, environ 25 % d'employés et 19 % d'ouvriers ; agriculteurs autour de 1,5 % (contre près d'un tiers des actifs au début des années 1950).\nÉvolutions : salarisation (près de 88 % des actifs occupés sont salariés) ; tertiarisation (environ trois emplois sur quatre dans les services) ; élévation du niveau de qualification ; féminisation (les femmes représentent environ la moitié de la population active).\nMarx : classes définies par la place dans les rapports de production (bourgeoisie propriétaire des moyens de production, prolétariat) ; classe « en soi » et classe « pour soi » (conscience de classe) ; lutte des classes. Weber (Économie et société, 1922) : approche pluridimensionnelle : ordre économique (classes selon les chances d'accès aux biens), ordre social (groupes de statut, prestige), ordre politique (partis).\nDébats : moyennisation (Henri Mendras, La Seconde Révolution française, 1988 : « toupie ») ; persistance des classes (Louis Chauvel, retour des classes sociales ; distances inter- et intra-classes) ; classes populaires (ouvriers et employés environ 45 % des actifs) ; Bourdieu : capitaux économique, culturel, social ; rapports sociaux de genre (ségrégation professionnelle, écart de salaire d'environ 14 % en équivalent temps plein dans le privé (Insee, 2023)) ; identifications subjectives (sentiment d'appartenance à la classe moyenne) ; individualisation."
+    },
+    {
+      "id": "ecole-destins-individuels",
+      "titre": "Quelle est l'action de l'École sur les destins individuels et sur l'évolution de la société ?",
+      "ordre": 8,
+      "periode": "T2",
+      "notions": [
+        "Comprendre que l'École transmet des savoirs et vise l'égalité des chances",
+        "Décrire l'évolution des indicateurs d'accès à l'école et au supérieur depuis les années 1950",
+        "Distinguer massification et démocratisation (uniforme, ségrégative)",
+        "Expliquer le rôle du capital culturel et des investissements familiaux dans la réussite scolaire",
+        "Analyser le rôle de l'École et de la socialisation selon le genre dans les inégalités de réussite",
+        "Expliquer les effets des stratégies des ménages (choix d'établissement, d'options)"
+      ],
+      "motsCles": [
+        "égalité des chances",
+        "massification",
+        "démocratisation",
+        "démocratisation ségrégative",
+        "taux de scolarisation",
+        "taux d'accès au baccalauréat",
+        "capital culturel",
+        "reproduction",
+        "Bourdieu",
+        "Boudon",
+        "socialisation genrée",
+        "stratégies des ménages"
+      ],
+      "reference": "Écrit du bac 2027 : EXCLU de l'épreuve écrite et de l'oral de contrôle, dont le programme est identique (absent de l'annexe I de la note de service du 11-9-2026, NOR MENE2622656N, BO spécial n° 4 du 17-9-2026). Reste au programme de l'année, utile pour le grand oral et réutilisable comme exemple dans une copie.\nProgramme de SES de terminale (arrêté du 19-7-2019, NOR MENE1921253A), sociologie et science politique, questionnement « Quelle est l'action de l'École sur les destins individuels et sur l'évolution de la société ? ».\nIndicateurs : environ 5 % d'une génération obtenait le baccalauréat au début des années 1950, près de 80 % aujourd'hui (proportion de bacheliers dans une génération, DEPP) ; collège unique (1975) ; objectif de 80 % au niveau du bac (1985) ; bac professionnel (1985).\nMassification : hausse des effectifs scolarisés ; démocratisation : réduction des écarts d'accès selon l'origine sociale ; Pierre Merle : démocratisation uniforme, égalisatrice ou ségrégative (les enfants d'ouvriers accèdent au bac mais surtout aux filières professionnelles et technologiques). Les enfants de cadres restent nettement surreprésentés dans les grandes écoles et en classes préparatoires.\nCapital culturel : Pierre Bourdieu et Jean-Claude Passeron (Les Héritiers, 1964 ; La Reproduction, 1970) : l'École valorise une culture proche de celle des classes favorisées, transforme des inégalités sociales en inégalités scolaires. Raymond Boudon (L'Inégalité des chances, 1973) : calculs coûts-avantages différents selon la position sociale. Bernard Lahire : configurations familiales, réussites « improbables ». Investissements familiaux : aide aux devoirs, cours particuliers, activités extrascolaires.\nRôle de l'École : effet établissement, effet maître, orientation ; évaluations PISA (la France parmi les pays où le lien entre origine sociale et performance est le plus fort, selon l'OCDE).\nGenre : les filles réussissent mieux (taux de réussite au bac supérieur) mais s'orientent moins vers les filières scientifiques sélectives (Christian Baudelot et Roger Establet, Allez les filles !, 1992) ; Marie Duru-Bellat : socialisation différenciée. Stratégies des ménages : choix d'établissement, contournement de la carte scolaire, enseignement privé, options rares, ségrégation scolaire."
+    },
+    {
+      "id": "mobilite-sociale",
+      "titre": "Quels sont les caractéristiques contemporaines et les facteurs de la mobilité sociale ?",
+      "ordre": 9,
+      "periode": "T2",
+      "notions": [
+        "Distinguer mobilité sociale intergénérationnelle, mobilité géographique et mobilité professionnelle",
+        "Comprendre la construction, les intérêts et les limites des tables de mobilité",
+        "Distinguer mobilité observée, mobilité structurelle et fluidité sociale",
+        "Lire des tables de destinée et de recrutement : mobilité ascendante, reproduction, déclassement",
+        "Comparer la mobilité sociale des hommes et celle des femmes",
+        "Expliquer les facteurs de mobilité : structure socioprofessionnelle, niveau de formation, ressources et configurations familiales"
+      ],
+      "motsCles": [
+        "mobilité intergénérationnelle",
+        "mobilité intragénérationnelle",
+        "table de mobilité",
+        "table de destinée",
+        "table de recrutement",
+        "mobilité observée",
+        "mobilité structurelle",
+        "fluidité sociale",
+        "reproduction sociale",
+        "déclassement",
+        "mobilité ascendante",
+        "odds ratio"
+      ],
+      "reference": "Écrit du bac 2027 : ÉVALUABLE (annexe I de la note de service du 11-9-2026, NOR MENE2622656N, BO spécial n° 4 du 17-9-2026).\nProgramme de SES de terminale (arrêté du 19-7-2019, NOR MENE1921253A), sociologie et science politique, questionnement « Quels sont les caractéristiques contemporaines et les facteurs de la mobilité sociale ? ». Les objectifs quantitatifs du programme incluent la transformation d'une table de mobilité en tables de destinée et de recrutement (pourcentages de répartition).\nMobilité intergénérationnelle : comparaison de la position sociale d'un individu (ego) avec celle de son père ou de sa mère. Mobilité intragénérationnelle (professionnelle) : changement de position au cours de la carrière. Mobilité géographique.\nTables (enquête FQP de l'Insee ; dernière édition exploitée : 2014-2015) : table brute ; table de destinée (que deviennent les enfants d'un groupe d'origine ? lecture en ligne) ; table de recrutement (d'où viennent les membres d'un groupe ? lecture en colonne). Ordres de grandeur couramment cités (Insee, 2015, hommes de 35-59 ans) : environ la moitié des fils de cadres sont cadres, environ un fils d'ouvrier sur dix ; environ deux tiers des 35-59 ans appartiennent à une autre catégorie socioprofessionnelle que leur père. Limites : agrégation en six groupes, choix du père comme référence, âge, non-prise en compte de la mobilité à l'intérieur d'un groupe.\nMobilité structurelle : part de la mobilité imposée par l'évolution de la structure des emplois (déclin des agriculteurs et des ouvriers, essor des cadres) ; mobilité nette. Fluidité sociale : mobilité relative, indépendante des différences de structure, mesurée par les rapports de chances relatives (odds ratios) ; une société plus mobile n'est pas nécessairement plus fluide ; la fluidité progresse lentement en France.\nDéclassement intergénérationnel (Camille Peugny, Le Déclassement, 2009) ; paradoxe d'Anderson (diplôme plus élevé que le père sans position plus élevée) ; mobilité des femmes : plus souvent mobiles par rapport au père, mais mobilité horizontale vers les emplois d'employées.\nFacteurs : évolution de la structure socioprofessionnelle, niveaux de formation, ressources familiales (capitaux économique, culturel, social), configurations familiales (taille de la fratrie, rang, monoparentalité, homogamie)."
+    },
+    {
+      "id": "mutations-travail-emploi",
+      "titre": "Quelles mutations du travail et de l'emploi ?",
+      "ordre": 10,
+      "periode": "T2",
+      "notions": [
+        "Distinguer travail, activité, statut d'emploi (salarié, non-salarié) et chômage ; frontières floues entre emploi, chômage et inactivité",
+        "Connaître les descripteurs de la qualité des emplois",
+        "Caractériser les modèles d'organisation taylorien et post-taylorien et leurs effets sur les conditions de travail",
+        "Comprendre comment le numérique brouille les frontières du travail (télétravail, plateformes)",
+        "Expliquer le risque de polarisation des emplois",
+        "Montrer que le travail est source d'intégration et que certaines évolutions affaiblissent ce pouvoir intégrateur"
+      ],
+      "motsCles": [
+        "travail",
+        "emploi",
+        "statut d'emploi",
+        "emploi atypique",
+        "CDD",
+        "qualité de l'emploi",
+        "taylorisme",
+        "fordisme",
+        "post-taylorisme",
+        "télétravail",
+        "polarisation des emplois",
+        "précarisation"
+      ],
+      "reference": "Écrit du bac 2027 : ÉVALUABLE (annexe I de la note de service du 11-9-2026, NOR MENE2622656N, BO spécial n° 4 du 17-9-2026).\nProgramme de SES de terminale (arrêté du 19-7-2019, NOR MENE1921253A), sociologie et science politique, questionnement « Quelles mutations du travail et de l'emploi ? ».\nNotions : travail (activité de production, rémunérée ou non) ; emploi (travail rémunéré, encadré juridiquement) ; statuts : salarié (contrat de travail, lien de subordination) ou non-salarié (indépendant, micro-entrepreneur) ; halo autour du chômage ; formes particulières d'emploi (CDD, intérim, apprentissage, temps partiel subi). En France, environ 85 % des salariés sont en CDI, mais la grande majorité des embauches se font en CDD (ordres de grandeur Insee/Dares).\nQualité des emplois : conditions de travail, niveau de salaire, sécurité économique, horizon de carrière, potentiel de formation, variété des tâches.\nTaylorisme (Frederick W. Taylor, Principes d'organisation scientifique du travail, 1911) : division horizontale (tâches parcellisées) et verticale (conception et exécution séparées), salaire au rendement, hiérarchie stricte ; fordisme (chaîne de montage, 1913 ; five dollars day). Post-taylorisme : toyotisme (juste-à-temps, polyvalence, équipes autonomes, cercles de qualité), management participatif, flexibilité ; effets ambivalents : enrichissement des tâches mais intensification, stress, troubles musculo-squelettiques ; « néo-taylorisme » des centres d'appels et des entrepôts logistiques.\nNumérique : télétravail (pratiqué par environ un salarié sur cinq au moins occasionnellement (Dares, 2023)) ; droit à la déconnexion (loi de 2016) ; plateformes (Uber, Deliveroo), requalification de travailleurs en salariés par la Cour de cassation (arrêt Uber, 4 mars 2020) ; directive européenne sur le travail via des plateformes (2024) ; algorithmes de management ; polarisation : progression des emplois très qualifiés et peu qualifiés au détriment des emplois intermédiaires routiniers (David Autor).\nIntégration : Émile Durkheim (De la division du travail social, 1893 : solidarité organique) ; Robert Castel (Les Métamorphoses de la question sociale, 1995 : désaffiliation) ; Serge Paugam (Le Salarié de la précarité, 2000 : intégration assurée, incertaine, laborieuse, disqualifiante)."
+    },
+    {
+      "id": "engagement-politique",
+      "titre": "Comment expliquer l'engagement politique dans les sociétés démocratiques ?",
+      "ordre": 11,
+      "periode": "T3",
+      "notions": [
+        "Identifier les formes variées de l'engagement politique : vote, militantisme, engagement associatif, consommation engagée",
+        "Expliquer le paradoxe de l'action collective (Olson)",
+        "Expliquer pourquoi les individus s'engagent malgré tout : incitations sélectives, rétributions symboliques, structure des opportunités politiques",
+        "Montrer que l'engagement dépend de variables sociodémographiques (PCS, diplôme, âge et génération, sexe)",
+        "Décrire la diversité des objets de l'action collective : conflits du travail, nouveaux enjeux, luttes minoritaires",
+        "Analyser les acteurs (partis, syndicats, associations, groupements) et leurs répertoires d'action"
+      ],
+      "motsCles": [
+        "engagement politique",
+        "participation électorale",
+        "abstention",
+        "militantisme",
+        "consommation engagée",
+        "paradoxe de l'action collective",
+        "passager clandestin",
+        "incitations sélectives",
+        "rétributions symboliques",
+        "structure des opportunités politiques",
+        "répertoire d'action collective",
+        "nouveaux mouvements sociaux"
+      ],
+      "reference": "Écrit du bac 2027 : ÉVALUABLE (annexe I de la note de service du 11-9-2026, NOR MENE2622656N, BO spécial n° 4 du 17-9-2026).\nProgramme de SES de terminale (arrêté du 19-7-2019, NOR MENE1921253A), sociologie et science politique, questionnement « Comment expliquer l'engagement politique dans les sociétés démocratiques ? ».\nFormes : vote (participation électorale), militantisme dans un parti ou un syndicat, engagement associatif (environ 20 millions de bénévoles en France ordre de grandeur couramment cité), consommation engagée (boycott, buycott, commerce équitable), pétitions, manifestations.\nParadoxe de l'action collective : Mancur Olson (La Logique de l'action collective, 1965) : un individu rationnel a intérêt à se comporter en passager clandestin car il bénéficie du bien collectif sans en supporter le coût ; d'où des incitations sélectives (avantages réservés aux membres : closed shop, services). Rétributions symboliques du militantisme (Daniel Gaxie, 1977 : sociabilité, estime, compétences). Structure des opportunités politiques (Peter Eisinger, Sidney Tarrow) : ouverture du système politique, alliés, répression.\nVariables : la participation électorale augmente avec le diplôme et la position sociale ; abstention plus forte chez les jeunes et les classes populaires ; vote intermittent ; écarts entre hommes et femmes réduits pour le vote, persistants pour certaines formes de militantisme ; effet de génération (Anne Muxel).\nObjets et acteurs : conflits du travail (grèves ; taux de syndicalisation de 10,3 % en 2019, Dares) ; nouveaux mouvements sociaux (Alain Touraine, Ronald Inglehart : valeurs post-matérialistes ; féminisme, écologie, LGBT) ; luttes minoritaires ; mouvements récents : Gilets jaunes (2018-2019), marches pour le climat (2019), mobilisations contre la réforme des retraites (2023).\nRépertoires (Charles Tilly) : répertoire local-patronné (charivari) puis national-autonome (grève, manifestation, pétition) ; répertoire transnational et numérique (pétitions en ligne, #MeToo en 2017) ; actions spectaculaires et désobéissance civile."
+    },
+    {
+      "id": "inegalites-justice-sociale",
+      "titre": "Quelles inégalités sont compatibles avec les différentes conceptions de la justice sociale ?",
+      "ordre": 12,
+      "periode": "T3",
+      "notions": [
+        "Connaître les grandes tendances des inégalités économiques depuis le début du XXe siècle et leur caractère multiforme et cumulatif",
+        "Interpréter les outils de mesure statique : rapport interquantiles, courbe de Lorenz, coefficient de Gini, part du top 1 %",
+        "Interpréter un outil de mesure dynamique : la corrélation de revenu parents-enfants",
+        "Distinguer égalité des droits, des chances et des situations",
+        "Présenter les conceptions de la justice sociale : utilitarisme, libertarisme, égalitarisme libéral, égalitarisme strict",
+        "Analyser l'action des pouvoirs publics (fiscalité, protection sociale, services collectifs, lutte contre les discriminations) et ses débats"
+      ],
+      "motsCles": [
+        "inégalités économiques",
+        "rapport interdécile",
+        "courbe de Lorenz",
+        "coefficient de Gini",
+        "top 1 %",
+        "élasticité intergénérationnelle",
+        "égalité des chances",
+        "justice sociale",
+        "utilitarisme",
+        "libertarisme",
+        "Rawls",
+        "redistribution"
+      ],
+      "reference": "Écrit du bac 2027 : EXCLU de l'épreuve écrite et de l'oral de contrôle, dont le programme est identique (absent de l'annexe I de la note de service du 11-9-2026, NOR MENE2622656N, BO spécial n° 4 du 17-9-2026). Reste au programme de l'année, utile pour le grand oral et réutilisable comme exemple dans une copie.\nProgramme de SES de terminale (arrêté du 19-7-2019, NOR MENE1921253A), regards croisés, questionnement « Quelles inégalités sont compatibles avec les différentes conceptions de la justice sociale ? ».\nTendances : forte baisse des inégalités de revenus et surtout de patrimoine entre 1914 et les années 1970 (guerres, crises, fiscalité progressive), puis remontée, forte aux États-Unis et plus modérée en France (Thomas Piketty, Le Capital au XXIe siècle, 2013 ; World Inequality Database). Inégalités multiformes (revenu, patrimoine, santé, logement, éducation) et cumulatives.\nMesures : rapport interdécile D9/D1 du niveau de vie (environ 3,4 à 3,5 en France, Insee) ; rapport S80/S20 ; courbe de Lorenz ; coefficient de Gini (0 = égalité parfaite, 1 = inégalité maximale ; environ 0,29-0,30 pour le niveau de vie en France, Insee) ; part du revenu du top 1 % ; patrimoine nettement plus concentré que le revenu (les 10 % les plus dotés détiennent près de la moitié du patrimoine brut, Insee, 2021). Mesure dynamique : corrélation ou élasticité intergénérationnelle des revenus (« courbe de Gatsby le magnifique », Alan Krueger, 2012).\nFormes d'égalité : égalité des droits (DDHC, 1789), des chances (méritocratie), des situations (résultats).\nConceptions : utilitarisme (Jeremy Bentham, John Stuart Mill : maximiser le bien-être total) ; libertarisme (Robert Nozick, Anarchie, État et utopie, 1974 : justice des processus, État minimal ; Friedrich Hayek) ; égalitarisme libéral (John Rawls, Théorie de la justice, 1971 : voile d'ignorance, principe de liberté, égalité équitable des chances, principe de différence) ; égalitarisme strict (égalité des situations). Amartya Sen : capabilités.\nAction publique : fiscalité progressive (impôt sur le revenu, 1914), prélèvements obligatoires d'environ 43 % du PIB en France (42,8 % en 2024, Insee) ; protection sociale (assurance et assistance : RSA, prime d'activité) ; services collectifs ; lutte contre les discriminations (Défenseur des droits, discrimination positive). Débats : efficacité, légitimité (consentement à l'impôt, Gilets jaunes), effets pervers (désincitation au travail, trappes à inactivité, courbe de Laffer)."
+    },
+    {
+      "id": "action-publique-environnement",
+      "titre": "Quelle action publique pour l'environnement ?",
+      "ordre": 13,
+      "periode": "T3",
+      "notions": [
+        "Identifier les acteurs qui font de l'environnement un problème public et le mettent à l'agenda politique",
+        "Comprendre que ces acteurs entretiennent des relations de coopération et de conflit",
+        "Montrer que l'action publique pour l'environnement articule les échelles locale, nationale, européenne et mondiale",
+        "Connaître les instruments face aux externalités négatives : réglementation, marchés de quotas, taxation, subvention à l'innovation verte",
+        "Comprendre les avantages et les limites de ces instruments et les dysfonctionnements de l'action publique",
+        "Expliquer pourquoi les négociations climatiques sont contraintes par le passager clandestin et les inégalités de développement"
+      ],
+      "motsCles": [
+        "problème public",
+        "mise à l'agenda",
+        "ONG",
+        "lobbying",
+        "externalité négative",
+        "bien commun",
+        "réglementation",
+        "marché de quotas",
+        "taxe carbone",
+        "subvention",
+        "passager clandestin",
+        "COP"
+      ],
+      "reference": "Écrit du bac 2027 : ÉVALUABLE (annexe I de la note de service du 11-9-2026, NOR MENE2622656N, BO spécial n° 4 du 17-9-2026).\nProgramme de SES de terminale (arrêté du 19-7-2019, NOR MENE1921253A), regards croisés, questionnement « Quelle action publique pour l'environnement ? » ; le programme prend l'exemple du changement climatique pour les instruments et les négociations.\nProblème public : construction et mise à l'agenda (John Kingdon, fenêtre d'opportunité) ; acteurs : pouvoirs publics, ONG (Greenpeace, WWF, Réseau Action Climat), entreprises (lobbying, écoblanchiment), experts (GIEC créé en 1988 ; sixième rapport d'évaluation en 2021-2023), partis écologistes, mouvements citoyens (Fridays for Future, Greta Thunberg depuis 2018 ; « L'Affaire du siècle » : l'État condamné pour carence fautive en 2021). Coopérations et conflits.\nÉchelles : locale (plans climat, zones à faibles émissions), nationale (loi Climat et résilience, 2021 ; stratégie nationale bas-carbone), européenne (pacte vert de 2019, objectif de neutralité carbone en 2050 et de -55 % d'émissions en 2030 par rapport à 1990), mondiale (CCNUCC, 1992 ; protocole de Kyoto, 1997 ; accord de Paris, COP21, 2015 : limiter le réchauffement bien en dessous de 2 °C, viser 1,5 °C ; contributions nationales volontaires).\nInstruments : externalité négative (Arthur Pigou, taxe pigouvienne, 1920) ; réglementation (normes, interdictions) ; marché de quotas (Ronald Coase, 1960 : droits de propriété ; SEQE-UE depuis 2005, prix de la tonne de CO2 entre 60 et 100 euros depuis 2022 ; second marché ETS2 pour le bâtiment et le transport, d'abord prévu en 2027, dont les Européens ont décidé de repousser le démarrage) ; taxation (contribution climat-énergie de 2014, gel en 2018 après les Gilets jaunes) ; subventions à l'innovation verte (bonus écologique, MaPrimeRénov') ; mécanisme d'ajustement carbone aux frontières de l'UE (phase définitive en 2026).\nLimites : coûts, acceptabilité sociale, fuites de carbone, effets anti-redistributifs, capture réglementaire.\nNégociations : climat comme bien commun (Elinor Ostrom, Nobel 2009) ; passager clandestin ; « responsabilités communes mais différenciées » ; financement climat (100 milliards de dollars par an promis à Copenhague en 2009, nouvel objectif de 300 milliards par an d'ici 2035 à la COP29 de Bakou en 2024) ; retraits américains de l'accord de Paris."
+    }
+  ]
+}

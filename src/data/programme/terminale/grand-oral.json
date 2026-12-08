@@ -1,0 +1,213 @@
+{
+  "classe": "Terminale",
+  "matiere": "Grand oral",
+  "programme": "Pas de programme propre : épreuve orale terminale du baccalauréat général, définie à partir de la session 2027 par la note de service du 10-9-2026 (NOR MENE2622694N, BO spécial n° 4 du 17 septembre 2026), qui abroge la note du 27-7-2021 modifiée. Coefficient 8 (au lieu de 10), 20 minutes de préparation, 20 minutes d'épreuve en deux temps de 10 minutes (exposé, puis échange) ; le temps sur le projet d'orientation est supprimé. Questions adossées au programme du cycle terminal des deux enseignements de spécialité. Dates : du 21 juin au 2 juillet 2027 selon les académies (BO spécial n° 2 du 25 août 2026). Ressources : page Eduscol « Présentation du Grand oral » et FAQ « Grand oral » de septembre 2026. Catalogue de méthode, pour la voie générale seulement.",
+  "modele": "claude-opus-5-5 (abonnement)",
+  "genereLe": "2026-12-05",
+  "relu": false,
+  "chapitres": [
+    {
+      "id": "grand-oral-2027-ce-qui-change",
+      "titre": "Le grand oral 2027 : le format et ce qui change",
+      "ordre": 1,
+      "periode": "T1",
+      "notions": [
+        "Connaître le format : 20 minutes de préparation, 20 minutes d'épreuve, coefficient 8, noté sur 20",
+        "Connaître les deux temps : 10 minutes d'exposé debout, 10 minutes d'échange avec le jury",
+        "Savoir ce qui disparaît en 2027 : le temps sur le projet d'orientation et le coefficient 10",
+        "Connaître la composition du jury : deux professeurs, dont un d'une de tes spécialités",
+        "Savoir ce qui est autorisé : le support papier préparé sur place et le tableau",
+        "Connaître les dates : du 21 juin au 2 juillet 2027 selon l'académie"
+      ],
+      "motsCles": [
+        "grand oral",
+        "session 2027",
+        "coefficient 8",
+        "20 minutes",
+        "préparation",
+        "exposé",
+        "échange",
+        "jury",
+        "deux questions",
+        "spécialités",
+        "grille d'évaluation",
+        "projet d'orientation"
+      ],
+      "reference": "Note de service du 10-9-2026 (NOR MENE2622694N, BO spécial n° 4 du 17 septembre 2026), « Épreuve orale terminale dite « Grand oral » du baccalauréat général », applicable à partir de la session 2027 ; elle abroge la note du 27-7-2021 modifiée (NOR MENE2121378N). Lue en entier sur education.gouv.fr le 05/12/2026, avec ses deux annexes.\nFormat 2027 : préparation 20 minutes, épreuve 20 minutes, coefficient 8 (sur 100), note sur 20. Premier temps (10 minutes) : le candidat, debout, explique pourquoi il a choisi de préparer la question retenue par le jury, puis la développe et y répond. Deuxième temps (10 minutes) : le jury l'interroge pour l'amener à préciser et approfondir sa pensée, sur toute partie du programme du cycle terminal de ses spécialités, en lien avec le premier temps ; le candidat est assis ou debout, au choix.\nCe qui change par rapport à la note de 2021 (comparaison faite avec le texte publié au BO n° 31 du 26 août 2021) : (1) coefficient 8 au lieu de 10 ; (2) deux temps au lieu de trois : l'exposé passe de 5 à 10 minutes et le troisième temps de 5 minutes sur le projet d'orientation est supprimé, comme la mention du projet de poursuite d'études dans la finalité de l'épreuve ; (3) les combinaisons de questions autorisées sont écrites noir sur blanc ; (4) un candidat sans questions, avec une seule question ou avec des questions non conformes ne passe pas l'épreuve et est convoqué à la session de remplacement ; s'il recommence, il a 0 ; (5) « La formulation et la pertinence de la question ne sont pas des critères de l'évaluation » ; (6) « Aucun matériel n'est autorisé pour cette épreuve hormis le nécessaire d'écriture » ; le candidat dispose d'un tableau s'il le souhaite ; (7) en LLCER, la part en langue étrangère est limitée à la moitié de chaque temps, soit 5 minutes au maximum par temps.\nCe qui ne change pas : 20 + 20 minutes, deux questions préparées avec les professeurs, choix de la question par le jury, support facultatif non évalué, jury de deux professeurs de disciplines différentes, grille indicative à cinq critères.\nJury : deux professeurs de disciplines différentes, l'un représentant une des deux spécialités du candidat, l'autre une autre discipline ou professeur-documentaliste. Selon la FAQ, le candidat ne connaît pas leur discipline et doit parler à la fois pour un spécialiste et pour un non-spécialiste. Les examinateurs ne sont pas ses professeurs.\nDates : du lundi 21 juin au vendredi 2 juillet 2027 au plus tard, à l'initiative des académies (note de service du calendrier 2027, BO spécial n° 2 du 25 août 2026). Eduscol (« Présentation du Grand oral », septembre 2026) donne le coefficient 8 en voie générale et 12 en voie technologique.\nFAQ Eduscol « Grand oral », version de septembre 2026 (PDF lu en entier le 05/12/2026). Elle confirme : pas de calculatrice, pas de support numérique, pas de réalisation préparée pendant l'année ; évaluation globale, sans répartir les points entre les deux temps."
+    },
+    {
+      "id": "choisir-ses-questions",
+      "titre": "Choisir et formuler ses deux questions",
+      "ordre": 2,
+      "periode": "T1",
+      "notions": [
+        "Connaître les trois combinaisons autorisées en voie générale",
+        "Savoir qu'une question doit s'adosser au programme de première ou de terminale d'une ou des deux spécialités",
+        "Transformer un thème qui t'intéresse en une vraie question problématisée",
+        "Choisir une question sur laquelle tu peux argumenter, pas seulement réciter",
+        "Préparer les deux questions avec le même sérieux, puisque le jury choisit",
+        "Savoir que la feuille des questions doit être signée par tes professeurs et porter le cachet du lycée"
+      ],
+      "motsCles": [
+        "question",
+        "problématique",
+        "spécialité",
+        "question transversale",
+        "enjeu",
+        "programme du cycle terminal",
+        "feuille signée",
+        "cachet",
+        "conformité",
+        "choix du jury",
+        "thème",
+        "angle"
+      ],
+      "reference": "Note de service du 10-9-2026 (NOR MENE2622694N, BO spécial n° 4 du 17 septembre 2026), « Épreuve orale terminale dite « Grand oral » du baccalauréat général », applicable à partir de la session 2027 ; elle abroge la note du 27-7-2021 modifiée (NOR MENE2121378N). Lue en entier sur education.gouv.fr le 05/12/2026, avec ses deux annexes.\nRègles : le candidat présente deux questions adossées à ses deux enseignements de spécialité, traités isolément ou de façon transversale. Trois combinaisons possibles : une question sur une spécialité et une question sur l'autre ; une question sur une spécialité et une question transversale ; deux questions transversales. Les deux questions ne peuvent pas porter sur la même spécialité (FAQ, question 7). Les questions « mettent en lumière un des grands enjeux » du ou des programmes et sont adossées à tout ou partie du programme du cycle terminal (première et terminale).\nElles sont préparées avec les professeurs, seul ou avec d'autres élèves ; plusieurs élèves peuvent présenter la même question, mais la réponse est individuelle (FAQ, question 19). La feuille est signée par les professeurs de spécialité et porte le cachet de l'établissement ; la signature garantit seulement la conformité, pas la qualité de la question (FAQ, question 22).\nLe jury choisit une des deux questions, selon les spécialités de ses membres. « La formulation et la pertinence de la question ne sont pas des critères de l'évaluation » ; la FAQ ajoute : « Il n'y a pas de mauvaise question » (question 31). Une question absente, unique ou non conforme entraîne la non-passation et une convocation à la session de remplacement, puis 0 en cas de récidive.\nEduscol, FAQ (question 16) : la réflexion sur les questions commence dès la classe de première. Un guide Eduscol « Grand oral et enseignements de spécialité » (version de novembre 2023, antérieure à la réforme de 2027) donne des pistes par spécialité ; il n'a pas été relu pour ce catalogue.\nLes conseils pratiques de ce chapitre sont des conseils de méthode, pas des textes officiels. Une bonne question appelle une réponse argumentée (« Pourquoi… ? », « Dans quelle mesure… ? », « Faut-il… ? »), pas une définition ; elle est assez précise pour être traitée en 10 minutes ; elle s'appuie sur des notions du programme que tu maîtrises, car le jury peut t'interroger sur tout le programme lié. Exemple de passage d'un thème à une question : « le sommeil » devient « Pourquoi manquer de sommeil fait-il baisser nos résultats scolaires ? » (SVT). Éviter les questions fermées (réponse oui ou non sans débat) et les sujets trop vastes."
+    },
+    {
+      "id": "construire-l-expose",
+      "titre": "Construire l'exposé de 10 minutes et utiliser les 20 minutes de préparation",
+      "ordre": 3,
+      "periode": "T2",
+      "notions": [
+        "Organiser l'exposé : pourquoi cette question, présentation, réponse argumentée, conclusion",
+        "Gérer 10 minutes de parole : environ une minute d'accroche et de motivation, huit minutes d'argumentation, une minute de conclusion",
+        "Utiliser les 20 minutes de préparation pour faire un plan et un support papier, pas pour tout rédiger",
+        "Savoir ce que le support peut contenir : notes, plan, mots-clés, schéma, courbe, formule",
+        "Savoir que le support n'est pas évalué ni conservé par le jury",
+        "Parler à un jury qui n'est pas forcément spécialiste : définir et reformuler"
+      ],
+      "motsCles": [
+        "exposé",
+        "plan",
+        "accroche",
+        "motivation",
+        "argument",
+        "exemple",
+        "conclusion",
+        "support",
+        "brouillon",
+        "mots-clés",
+        "schéma",
+        "gestion du temps"
+      ],
+      "reference": "Note de service du 10-9-2026 (NOR MENE2622694N, BO spécial n° 4 du 17 septembre 2026), « Épreuve orale terminale dite « Grand oral » du baccalauréat général », applicable à partir de la session 2027 ; elle abroge la note du 27-7-2021 modifiée (NOR MENE2121378N). Lue en entier sur education.gouv.fr le 05/12/2026, avec ses deux annexes.\nTexte officiel : pendant les 20 minutes de préparation, le candidat met en ordre ses idées et réalise, s'il le souhaite, un support pour son exposé ; ce support n'est pas évalué. Pendant le premier temps (10 minutes), il explique pourquoi il a choisi de préparer cette question pendant sa formation, puis la développe et y répond. Le jury évalue les capacités argumentatives et les qualités oratoires.\nEduscol, « Présentation du Grand oral » (septembre 2026) et FAQ (question 6) : le support est préparé sur papier ; c'est une aide pour la parole, il « n'a pas vocation à être donné à lire au jury » : notes, plan, trame, mots-clés, idées directrices, mais aussi schéma, courbe, diagramme, tableau ou formule mathématique. Le candidat peut le montrer au jury pendant les deux temps, mais pas le lui remettre ; le jury ne le garde pas et ne l'évalue pas. Pas de support numérique, pas de réalisation préparée pendant l'année, pas de calculatrice. Le tableau est disponible pendant le second temps.\nGrille indicative (annexe 1), critère « prise de parole en continu » : au niveau très satisfaisant, un « discours fluide, efficace, tirant pleinement profit du temps et développant ses propositions ». Critère « construction de l'argumentation » : « maîtrise des enjeux du sujet, capacité à conduire et exprimer une argumentation personnelle, bien construite et raisonnée ».\nLes conseils pratiques de ce chapitre sont des conseils de méthode, pas des textes officiels. Plan type : 1) accroche (un fait, un chiffre, une situation) et pourquoi tu as choisi cette question ; 2) définition des termes et annonce de ton plan en deux ou trois parties ; 3) chaque partie : une idée, une explication, un exemple ou une donnée du programme ; 4) conclusion qui répond clairement à la question, éventuellement une ouverture. Pendant la préparation : ne pas rédiger de phrases complètes, sauf la première et la dernière ; écrire le plan en gros caractères, lisible debout. S'entraîner chez soi avec un chronomètre : 10 minutes, c'est environ 1 300 à 1 500 mots à l'oral, à vérifier avec son propre débit."
+    },
+    {
+      "id": "motivation-et-orientation",
+      "titre": "Expliquer pourquoi tu as choisi ta question (et ce qu'il reste du projet d'orientation)",
+      "ordre": 4,
+      "periode": "T2",
+      "notions": [
+        "Savoir que le temps sur le projet d'orientation a été supprimé à partir de la session 2027",
+        "Savoir que l'exposé commence toujours par les raisons du choix de la question",
+        "Présenter une motivation personnelle et précise en une minute environ",
+        "Relier la question à ton parcours : cours, lectures, expériences, spécialités",
+        "Parler de ton projet d'études seulement s'il éclaire vraiment ton choix",
+        "Éviter les motivations vagues ou récitées"
+      ],
+      "motsCles": [
+        "motivation",
+        "choix de la question",
+        "parcours",
+        "projet d'orientation",
+        "poursuite d'études",
+        "Parcoursup",
+        "expérience personnelle",
+        "curiosité",
+        "engagement",
+        "authenticité",
+        "spécialités",
+        "session 2027"
+      ],
+      "reference": "Note de service du 10-9-2026 (NOR MENE2622694N, BO spécial n° 4 du 17 septembre 2026), « Épreuve orale terminale dite « Grand oral » du baccalauréat général », applicable à partir de la session 2027 ; elle abroge la note du 27-7-2021 modifiée (NOR MENE2121378N). Lue en entier sur education.gouv.fr le 05/12/2026, avec ses deux annexes.\nCe qui a changé : la note de 2021 prévoyait un troisième temps de 5 minutes, « échange sur le projet d'orientation du candidat », où il expliquait en quoi la question éclairait son projet de poursuite d'études. La note de 2026 supprime ce temps et retire de la finalité de l'épreuve la mention du projet de poursuite d'études. Les ressources qui parlent encore de « 5 minutes sur l'orientation » sont périmées pour la session 2027.\nCe qui reste : « Le candidat explique pourquoi il a choisi de préparer cette question pendant sa formation, puis il la développe et y répond. » La FAQ (question 21) précise que les questions doivent être construites sur la base d'une réflexion personnelle, puisque le candidat doit expliquer pourquoi il les a choisies ; et (question 19) que la réponse « doit notamment présenter les raisons qui ont conduit le candidat à son choix de question et de réponse ».\nUn lien avec le projet d'études reste possible s'il explique le choix de la question, mais le texte ne l'exige plus et il n'est plus évalué à part. Rien dans la note n'interdit au jury d'en parler pendant l'échange ; le texte ne le prévoit pas non plus.\nLa grille indicative valorise l'engagement : au niveau très satisfaisant, « le candidat est pleinement engagé dans sa parole » ; l'interaction très satisfaisante consiste à s'engager dans sa parole et à prendre l'initiative dans l'échange.\nLes conseils pratiques de ce chapitre sont des conseils de méthode, pas des textes officiels. Une bonne motivation est précise et vraie : un cours qui t'a surpris, un livre, un documentaire, un stage, une expérience familiale ou associative, une question restée sans réponse en classe. À éviter : « j'ai toujours été passionné par… », « c'est un sujet d'actualité », ou un projet d'orientation plaqué sans lien avec la question."
+    },
+    {
+      "id": "la-voix-et-le-corps",
+      "titre": "La voix et le corps : parler debout, gérer le trac",
+      "ordre": 5,
+      "periode": "T2",
+      "notions": [
+        "Parler debout pendant l'exposé, sauf aménagement",
+        "Travailler la voix : volume, débit, articulation, pauses, variations",
+        "Regarder les deux membres du jury et occuper l'espace sans s'agiter",
+        "Utiliser ses notes sans les lire",
+        "Gérer le stress avant et pendant l'épreuve : respiration, préparation, ancrage",
+        "Connaître les critères de la grille sur la qualité orale"
+      ],
+      "motsCles": [
+        "voix",
+        "débit",
+        "articulation",
+        "pause",
+        "intonation",
+        "regard",
+        "posture",
+        "gestes",
+        "trac",
+        "respiration",
+        "qualité orale",
+        "aménagements"
+      ],
+      "reference": "Note de service du 10-9-2026 (NOR MENE2622694N, BO spécial n° 4 du 17 septembre 2026), « Épreuve orale terminale dite « Grand oral » du baccalauréat général », applicable à partir de la session 2027 ; elle abroge la note du 27-7-2021 modifiée (NOR MENE2121378N). Lue en entier sur education.gouv.fr le 05/12/2026, avec ses deux annexes.\nTexte officiel : le candidat fait sa présentation du premier temps debout, sauf aménagements pour les candidats à besoins spécifiques ; pour le second temps, il est assis ou debout selon son choix. Les aménagements possibles (annexe 2) incluent notamment une majoration du temps, une brève pause, des aides techniques ou humaines, une transcription écrite de la présentation.\nGrille indicative (annexe 1), critère « qualité orale de l'épreuve » : très insuffisant, « difficilement audible », le candidat « ne parvient pas à capter l'attention » ; insuffisant, voix plus audible « mais demeure monocorde », vocabulaire limité ; satisfaisant, « quelques variations dans l'utilisation de la voix ; prise de parole affirmée », lexique adapté, le candidat « parvient à susciter l'intérêt » ; très satisfaisant, « la voix soutient efficacement le discours », « qualités prosodiques marquées (débit, fluidité, variations et nuances pertinentes, etc.) », vocabulaire riche et précis.\nCritère « prise de parole en continu » : très insuffisant, énoncés courts « ponctués de pauses et de faux démarrages » ou phrases longues mal construites ; satisfaisant, « discours articulé et pertinent, énoncés bien construits ».\nFAQ Eduscol (question 4) : l'épreuve vise notamment à savoir « se sentir à l'aise pour parler en public » et « disposer de techniques pour gérer son stress ». FAQ (question 28) : pour un candidat ayant des troubles du langage, la qualité de la prestation orale n'est pas prise en compte.\nLes conseils pratiques de ce chapitre sont des conseils de méthode, pas des textes officiels. Ralentir : sous le stress, on parle trop vite. Faire des pauses après chaque partie et avant une idée importante. Pieds ancrés au sol, mains libres ou tenant la feuille, éviter de se balancer. Regarder les deux examinateurs, pas seulement celui qui semble spécialiste. Respiration lente (expirer plus longtemps qu'on inspire) pendant la préparation. S'entraîner à voix haute, debout, devant quelqu'un ou en se filmant, au moins plusieurs fois avant l'épreuve."
+    },
+    {
+      "id": "l-echange-avec-le-jury",
+      "titre": "L'échange de 10 minutes avec le jury",
+      "ordre": 6,
+      "periode": "T3",
+      "notions": [
+        "Savoir sur quoi le jury peut t'interroger : tout le programme de première et de terminale de la ou des spécialités liées à la question",
+        "Comprendre que c'est un entretien, pas une interrogation de connaissances",
+        "Écouter la question jusqu'au bout, la reformuler si besoin, puis répondre de façon argumentée",
+        "Savoir dire « je ne sais pas » intelligemment et rebondir",
+        "Prendre l'initiative dans l'échange et utiliser le tableau si c'est utile",
+        "Réviser les notions du programme proches de ta question"
+      ],
+      "motsCles": [
+        "échange",
+        "entretien",
+        "jury",
+        "relance",
+        "reformuler",
+        "approfondir",
+        "connaissances",
+        "argumenter",
+        "tableau",
+        "interaction",
+        "programme",
+        "question transversale"
+      ],
+      "reference": "Note de service du 10-9-2026 (NOR MENE2622694N, BO spécial n° 4 du 17 septembre 2026), « Épreuve orale terminale dite « Grand oral » du baccalauréat général », applicable à partir de la session 2027 ; elle abroge la note du 27-7-2021 modifiée (NOR MENE2121378N). Lue en entier sur education.gouv.fr le 05/12/2026, avec ses deux annexes.\nTexte officiel : le jury interroge le candidat « pour l'amener à préciser et à approfondir sa pensée ». Il peut l'interroger « sur toute partie du programme du cycle terminal de ses enseignements de spécialité, en lien avec le premier temps de l'épreuve ». Il évalue « la solidité des connaissances et les capacités argumentatives ».\nFAQ Eduscol (questions 33 à 35) : le candidat peut être interrogé sur l'ensemble du programme du cycle terminal de la spécialité support de la question (ou des deux spécialités si la question est transversale) ; mais « il s'agit donc d'un entretien avec le candidat et non d'une interrogation de connaissances », mené en réaction à l'exposé. Selon la composition du jury, les deux spécialités peuvent être mobilisées. Les questions ne sont pas préparées à l'avance : le jury construit ses relances pendant l'exposé.\nEduscol (« Présentation du Grand oral ») et FAQ (question 11) : le candidat peut utiliser le tableau pendant le second temps, mais le jury ne peut pas lui demander d'écrire (ni sur une feuille ni au tableau) pour répondre à des questions ou faire des exercices. Le candidat peut montrer son support, à son initiative ou à la demande du jury.\nGrille indicative, critère « qualité de l'interaction » : très insuffisant, « la communication repose principalement sur l'évaluateur » ; satisfaisant, « répond, contribue, réagit. Se reprend, reformule en s'aidant des propositions du jury » ; très satisfaisant, « s'engage dans sa parole, réagit de façon pertinente. Prend l'initiative dans l'échange. Exploite judicieusement les éléments fournis par la situation d'interaction ». Critère « qualité des connaissances » : au niveau satisfaisant, des connaissances précises mobilisées dans les réponses, avec éventuellement quelques relances.\nFAQ (question 25) : l'examinateur qui n'est pas de la spécialité est attentif aux compétences orales transversales et pose des questions pour faire préciser le propos.\nLes conseils pratiques de ce chapitre sont des conseils de méthode, pas des textes officiels. Préparer à l'avance les questions probables : définitions des termes de ta question, limites de ta réponse, contre-arguments, chapitres voisins du programme. Répondre en deux temps : une réponse directe, puis une justification ou un exemple. Si tu ne sais pas, le dire simplement et proposer ce que tu sais de proche, ou raisonner à voix haute."
+    },
+    {
+      "id": "erreurs-frequentes",
+      "titre": "Les erreurs fréquentes au grand oral",
+      "ordre": 7,
+      "periode": "T3",
+      "notions": [
+        "Arriver avec des questions non conformes : une seule question, ou deux questions sur la même spécialité",
+        "Réciter un texte appris par cœur au lieu de parler",
+        "Lire ses notes ou s'appuyer sur des consignes périmées (5 minutes d'exposé, 5 minutes d'orientation)",
+        "Mal gérer le temps : exposé de 4 minutes ou coupé avant la conclusion",
+        "Donner un exposé d'informations sans argumentation ni réponse claire",
+        "Négliger la révision du programme pour l'échange"
+      ],
+      "motsCles": [
+        "erreurs",
+        "conformité",
+        "récitation",
+        "par cœur",
+        "lecture des notes",
+        "gestion du temps",
+        "hors sujet",
+        "exposé descriptif",
+        "réponse claire",
+        "révisions",
+        "consignes 2027",
+        "session de remplacement"
+      ],
+      "reference": "Note de service du 10-9-2026 (NOR MENE2622694N, BO spécial n° 4 du 17 septembre 2026), « Épreuve orale terminale dite « Grand oral » du baccalauréat général », applicable à partir de la session 2027 ; elle abroge la note du 27-7-2021 modifiée (NOR MENE2121378N). Lue en entier sur education.gouv.fr le 05/12/2026, avec ses deux annexes.\nErreurs qui viennent des textes officiels : (1) se présenter sans questions, avec une seule question ou avec des questions qui ne représentent pas les deux spécialités : le jury déclare que l'épreuve ne peut avoir lieu, le candidat est convoqué à la session de remplacement et obtient 0 s'il recommence (note de service et FAQ, question 32) ; (2) venir avec une calculatrice, une tablette ou un objet préparé pendant l'année : interdits (FAQ, questions 9 et 10 ; « aucun matériel […] hormis le nécessaire d'écriture ») ; (3) préparer un exposé de 5 minutes et un passage sur l'orientation : c'était le format de 2021 à 2026, l'exposé dure désormais 10 minutes et le temps d'orientation est supprimé.\nErreurs repérées par la grille indicative (annexe 1) : voix « difficilement audible » ou « monocorde » ; énoncés « ponctués de pauses et de faux démarrages » ; « connaissances imprécises » ; « réponses courtes ou rares » où la communication repose sur l'évaluateur ; « discours non argumenté et décousu », « raisonnement lacunaire », « discours insuffisamment structuré ».\nLa FAQ (question 31) rappelle que la question elle-même n'est pas évaluée : passer trop de temps à chercher la question « parfaite » au détriment de l'entraînement à l'oral est une erreur de préparation (« On évite ainsi la course à la « meilleure » question »).\nLes conseils pratiques de ce chapitre sont des conseils de méthode, pas des textes officiels. Autres erreurs courantes : apprendre l'exposé mot à mot (au moindre trou, tout s'effondre ; mieux vaut retenir le plan et les exemples) ; faire un exposé qui décrit sans répondre à la question ; employer un vocabulaire technique sans l'expliquer à l'examinateur non spécialiste ; ne pas s'entraîner en conditions réelles (debout, chronométré, devant quelqu'un) ; se fier à des vidéos ou des sites antérieurs à septembre 2026."
+    }
+  ]
+}

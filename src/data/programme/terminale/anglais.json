@@ -1,0 +1,358 @@
+{
+  "classe": "Terminale",
+  "matiere": "Anglais",
+  "programme": "Programme d'anglais du lycée général et technologique, classe terminale, LVA (niveau visé en fin d'année : B2 ; LVB : B1 ; LVC : A2+ / B1) : arrêté du 5-5-2025, JO du 28-5-2025, BO n° 22 du 29 mai 2025 (NOR MENE2504621A, annexe 4), en application en première et en terminale générales et technologiques à la rentrée 2026 (article 4 de l'arrêté, vérifié sur le BO le 05/12/2026) ; il remplace le programme de 2019 (cycle terminal, « Gestes fondateurs et mondes en mouvement »). Six axes de terminale (1. Espace privé et espace public ; 2. Territoire et mémoire ; 3. Fictions et réalités ; 4. Enjeux et formes de la communication ; 5. Citoyenneté et mondes virtuels ; 6. Le Royaume-Uni et ses nations), dont cinq à traiter en voie générale, l'axe 6 étant obligatoire ; objets d'étude indicatifs ; grammaire B1 / B2. Évaluée en contrôle continu",
+  "modele": "claude-opus-5-5 (abonnement)",
+  "genereLe": "2026-12-05",
+  "relu": false,
+  "chapitres": [
+    {
+      "id": "espace-prive-espace-public",
+      "titre": "Axe 1 — Espace privé et espace public (women's bodies, witch hunts, workplaces, housing)",
+      "ordre": 1,
+      "periode": "T1",
+      "notions": [
+        "Débattre du corps des femmes entre sphère privée et domaine public (abortion rights in the US)",
+        "Raconter les chasses aux sorcières, de Salem au maccarthysme, et le tribunal médiatique",
+        "Décrire les nouveaux espaces de travail et d'habitat (remote work, co-working, gated communities)",
+        "Aborder le fait religieux dans les sociétés anglophones",
+        "Employer le lexique B2 de la justice, des droits et des lieux publics",
+        "Argumenter sur la frontière entre vie privée et vie publique"
+      ],
+      "motsCles": [
+        "public sphere",
+        "private sphere",
+        "Supreme Court",
+        "Roe v. Wade",
+        "pro-choice",
+        "pro-life",
+        "Salem witch trials",
+        "McCarthyism",
+        "witch hunt",
+        "trial by public opinion",
+        "remote work",
+        "gated community"
+      ],
+      "reference": "Programme 2025 (terminale, LVA niveau visé B2), axe 1 « Espace privé et espace public » : quels sont les espaces de rencontre et les transitions entre l'espace privé et l'espace public ? Dans quelle mesure la sphère privée peut-elle résister à l'intrusion de la sphère publique ? L'axe permet de traiter du fait religieux. Objets d'étude possibles : le corps des femmes, entre domaine public et sphère privée ; les chasses aux sorcières, de Salem à Hollywood, tribunal médiatique et procès d'intentions ; les espaces de travail, privés ou publics (conseillé en LVC) ; nouvelles formes d'habitat urbain et espaces transitionnels. Lexique B2 cité : pro-choice, pro-life, surrogacy, ruling, bigotry ; whistle-blower, media court, to prosecute, wrongfully convicted of, Witch Hunt, trial by public opinion ; to socialise, to intermingle, gated communities, community gardens, remote work, to commute.\nRepères : Roe v. Wade (1973) reconnaît un droit fédéral à l'avortement ; Dobbs v. Jackson Women's Health Organization (24 juin 2022) l'annule et renvoie la question aux États. Au Royaume-Uni, Abortion Act (1967) ; en Irlande, référendum de 2018 abrogeant le huitième amendement.\nSalem (Massachusetts, 1692) : 19 personnes pendues pour sorcellerie ; The Crucible d'Arthur Miller (1953), allégorie du maccarthysme. Maccarthysme : sénateur Joseph McCarthy (discours de Wheeling, 1950) ; House Un-American Activities Committee ; Hollywood Ten (1947), listes noires ; condamnation de McCarthy par le Sénat (1954). Tribunal médiatique contemporain : cancel culture, #MeToo (2017).\nEspaces de travail et habitat : essor du télétravail après la pandémie de 2020 ; gated communities aux États-Unis ; front porch comme espace de transition dans la maison américaine ; community gardens.\nFait religieux : Premier amendement (1791) : non-establishment clause et liberté religieuse aux États-Unis ; « In God We Trust » ; Église d'Angleterre dont le monarque est le gouverneur suprême."
+    },
+    {
+      "id": "territoire-et-memoire",
+      "titre": "Axe 2 — Territoire et mémoire (slavery, Commonwealth, memorials, Indigenous lands)",
+      "ordre": 2,
+      "periode": "T1",
+      "notions": [
+        "Retracer l'histoire et la mémoire de l'esclavage et de la colonisation dans le monde anglophone",
+        "Présenter les commémorations au sein du Commonwealth (Remembrance Day, ANZAC Day)",
+        "Analyser la construction des lieux de mémoire et les débats sur les statues",
+        "Débattre de l'intégration, l'assimilation ou l'appropriation des territoires autochtones",
+        "Employer le lexique B2 du pouvoir, de la résistance et de la mémoire",
+        "Exprimer un point de vue nuancé sur la réparation et la réconciliation"
+      ],
+      "motsCles": [
+        "slavery",
+        "enslavement",
+        "emancipation",
+        "Juneteenth",
+        "civil rights",
+        "reparations",
+        "Commonwealth",
+        "Remembrance Day",
+        "ANZAC Day",
+        "memorial",
+        "Indigenous peoples",
+        "land rights"
+      ],
+      "reference": "Programme 2025 (terminale, LVA niveau visé B2), axe 2 « Territoire et mémoire » : des peuples et des sociétés cherchent à faire entendre leur voix et à se réapproprier leur passé ; comment appréhender l'histoire pour construire un héritage collectif ? Objets d'étude possibles : histoire et mémoire de l'esclavage et de la colonisation dans les sociétés du monde anglophone ; les commémorations au sein du Commonwealth ; la construction des lieux de mémoire (conseillé en LVC) ; territoires autochtones, intégration, assimilation ou appropriation ? Lexique B2 cité : close-knit, enslavement, disfranchisement, Deep South, to subjugate, emancipation proclamation, empowerment, to right wrongs, to make amends, to atone for, to reclaim one's traditions/lands ; to leave as a legacy, to uphold, recollections.\nEsclavage : arrivée des premiers Africains réduits en esclavage en Virginie (1619) ; abolition de la traite dans l'Empire britannique (1807) et de l'esclavage (1833) ; Emancipation Proclamation de Lincoln (1er janvier 1863) ; 13e amendement (1865) ; Juneteenth (19 juin 1865, jour férié fédéral depuis 2021) ; ségrégation et lois Jim Crow ; mouvement des droits civiques (Rosa Parks, 1955 ; Martin Luther King, « I Have a Dream », 28 août 1963 ; Civil Rights Act 1964, Voting Rights Act 1965) ; National Museum of African American History and Culture (2016) ; statue d'Edward Colston déboulonnée à Bristol (7 juin 2020) pendant les manifestations Black Lives Matter.\nCommonwealth : 56 États membres (dont le Gabon et le Togo admis en 2022) ; Remembrance Day (11 novembre, coquelicots) ; ANZAC Day (25 avril, Gallipoli 1915) en Australie et Nouvelle-Zélande ; Windrush Day (22 juin).\nPeuples autochtones : Native Americans (Trail of Tears, 1830s ; réserves ; Standing Rock, 2016) ; Australie : « Stolen Generations », excuses officielles de Kevin Rudd (13 février 2008), arrêt Mabo (1992), rejet du référendum sur la Voice to Parliament (14 octobre 2023) ; Canada : pensionnats autochtones (residential schools), commission de vérité et réconciliation (rapport de 2015), excuses du pape François (2022) ; Nouvelle-Zélande : traité de Waitangi (1840), Māori."
+    },
+    {
+      "id": "temps-aspects-b2",
+      "titre": "Temps et aspects au niveau B2 : be + -ing à tous les temps, used to, would, could / was able to",
+      "ordre": 3,
+      "periode": "T1",
+      "notions": [
+        "Maîtriser les valeurs de be + -ing à tous les temps (present perfect, futur, modaux)",
+        "Distinguer used to + base verbale et be used to + V-ing",
+        "Exprimer une habitude passée avec would",
+        "Distinguer could (capacité passée) et was / were able to (réussite ponctuelle)",
+        "Choisir entre prétérit, present perfect et past perfect simples ou en be + -ing",
+        "Utiliser des marqueurs temporels étendus (no sooner... than, hardly... when, for the time being)"
+      ],
+      "motsCles": [
+        "present perfect continuous",
+        "past perfect continuous",
+        "future continuous",
+        "used to",
+        "be used to",
+        "get used to",
+        "would",
+        "could",
+        "was able to",
+        "no sooner than",
+        "hardly when",
+        "for the time being"
+      ],
+      "reference": "Programme 2025 (terminale, LVA niveau visé B2), grammaire B1 / B2, « Le verbe » : (B2) maîtriser les valeurs de be + ing à tous les temps (They could have been waiting for him / People will be living in new places) ; (B2) exprimer des habitudes dans le passé (would) ; (B2) exprimer un passé révolu (used to V ≠ be used to) ; (B2) faire la distinction entre could (capacité passée) et was/were able to (réalisation de l'évènement passé) ; effectuer des choix entre les temps (présent simple et be + ing, prétérit simple et be + ing, present perfect, past perfect). « Adverbes et groupes prépositionnels » : (B2) marqueurs temporels très étendus (whilst, once, formerly, on one occasion, immediately, for the time being, from now on, up to now, hardly ... when, no sooner ... than, within, over the past ..., during the course of).\nRègles : be + -ing exprime une action en cours, envisagée dans son déroulement ou commentée : She has been working there for ten years (bilan d'une activité qui dure) ; He had been driving for hours when the accident happened ; This time next week, I'll be sitting my exam ; They must have been sleeping.\nUsed to + base verbale : habitude ou état révolu (I used to live in Leeds). Be used to + V-ing : être habitué à (I'm used to getting up early) ; get used to : s'habituer à. Would : habitude passée répétée, souvent dans un récit (Every Sunday, we would go to the beach), pas pour les états (on ne dit pas « I would live in Leeds » au sens d'habitude).\nCould / was able to : could pour une capacité générale passée (She could swim at five) ; was able to / managed to pour une réussite ponctuelle (Despite the storm, they were able to reach the shore). À la forme négative, couldn't convient dans les deux cas.\nMarqueurs : No sooner had she arrived than the phone rang ; Hardly had he left when it started raining (inversion après l'adverbe restrictif placé en tête)."
+    },
+    {
+      "id": "fictions-et-realites",
+      "titre": "Axe 3 — Fictions et réalités (dystopia, class society, science fiction, the American Dream)",
+      "ordre": 4,
+      "periode": "T1",
+      "notions": [
+        "Analyser la dystopie comme catharsis sociétale (Orwell, Atwood, Black Mirror)",
+        "Étudier la représentation de la société de classes britannique dans la fiction",
+        "Montrer comment la science-fiction nourrit l'innovation scientifique",
+        "Questionner le mythe du rêve américain à travers la fiction",
+        "Employer le lexique B2 de l'anticipation, de la représentation et de la dénonciation",
+        "Rédiger une critique argumentée d'une œuvre"
+      ],
+      "motsCles": [
+        "dystopia",
+        "utopia",
+        "totalitarian",
+        "surveillance",
+        "Big Brother",
+        "class society",
+        "working class",
+        "upper class",
+        "science fiction",
+        "breakthrough",
+        "American Dream",
+        "to debunk"
+      ],
+      "reference": "Programme 2025 (terminale, LVA niveau visé B2), axe 3 « Fictions et réalités » : comment s'articulent réalité et fantasme dans la construction d'un récit national ? Dans quelle mesure la fiction se nourrit-elle du réel pour le questionner, le sublimer ou le réinventer ? Objets d'étude possibles : la dystopie, une catharsis sociétale ? ; la société de classes britannique dans la fiction (conseillé en LVC) ; quand la science-fiction nourrit l'innovation scientifique ; le rêve américain à travers la fiction, le questionnement d'un mythe. Lexique B2 cité : to threaten, to ward off, a bad omen, dysfunctional, to loom, to bode ill, harbinger ; to depict, to portray, to epitomise, the haves/the have-nots, underprivileged, to debunk ; breakthrough, applied research, to fuel innovation, pioneer.\nDystopies : Aldous Huxley, Brave New World (1932) ; George Orwell, Nineteen Eighty-Four (1949 : Big Brother, Newspeak, Thought Police) et Animal Farm (1945) ; Ray Bradbury, Fahrenheit 451 (1953) ; Margaret Atwood, The Handmaid's Tale (1985, série en 2017) ; Suzanne Collins, The Hunger Games (2008) ; série Black Mirror (créée par Charlie Brooker, 2011).\nSociété de classes : Charles Dickens, Oliver Twist (1837-1839) et Great Expectations (1861) ; Jane Austen, Pride and Prejudice (1813) ; J. B. Priestley, An Inspector Calls (1945) ; séries Upstairs, Downstairs et Downton Abbey (2010-2015) ; films de Ken Loach (I, Daniel Blake, Palme d'or 2016).\nScience-fiction et innovation : Mary Shelley, Frankenstein (1818) ; H. G. Wells ; Jules Verne (francophone) ; Arthur C. Clarke et l'idée du satellite géostationnaire (article de 1945) ; 2001: A Space Odyssey (Kubrick, 1968) ; communicateurs de Star Trek et téléphones à clapet ; Isaac Asimov et les trois lois de la robotique (1942).\nRêve américain : expression popularisée par James Truslow Adams (The Epic of America, 1931) ; F. Scott Fitzgerald, The Great Gatsby (1925) ; John Steinbeck, Of Mice and Men (1937) et The Grapes of Wrath (1939) ; Arthur Miller, Death of a Salesman (1949) ; Chris Gardner, The Pursuit of Happyness (film de 2006)."
+    },
+    {
+      "id": "modalite-passe-hypothese-regret",
+      "titre": "Modalité au passé, hypothèse passée et regret : must have, should have, if I had known, had they...",
+      "ordre": 5,
+      "periode": "T2",
+      "notions": [
+        "Exprimer la déduction, la probabilité et le reproche au passé (may / might / must / could / should have + V-EN)",
+        "Exprimer une hypothèse passée avec le conditionnel passé (if + past perfect, would have + V-EN)",
+        "Utiliser l'inversion du past perfect pour l'hypothèse (Had they knocked, I would have...)",
+        "Exprimer le regret : should have, if only I had, I wish I had",
+        "Employer le subjonctif (it is essential that they be equal)",
+        "Construire des conditionnelles mixtes"
+      ],
+      "motsCles": [
+        "must have",
+        "might have",
+        "can't have",
+        "should have",
+        "ought to have",
+        "third conditional",
+        "mixed conditional",
+        "inversion",
+        "if only",
+        "I wish I had",
+        "subjunctive",
+        "regret"
+      ],
+      "reference": "Programme 2025 (terminale, LVA niveau visé B2), grammaire B1 / B2, « Le verbe » : (B2) exprimer une hypothèse passée à l'aide du conditionnel passé et du past perfect inversé (I would have given the children some sweets had they knocked on the door for Halloween) ; (B2) maîtriser les auxiliaires de modalité dans un contexte passé (may/should/must/could have + V-EN) ; (B2) exprimer un regret (should have + V-EN, if only I had + V-EN, I wish I had + V-EN) ; (B2) le subjonctif (it is essential that they be equal). Rappels B1 : l'expression de l'hypothèse (if I went..., I would...), le prétérit pour le souhait ou le regret (I wish I knew).\nModaux + have + V-EN (participe passé) : degré de certitude sur le passé : He must have missed the bus (quasi-certitude) ; She can't have forgotten (impossibilité) ; They may / might / could have left (possibilité). Reproche ou regret : You should have told me / You ought to have told me ; You needn't have come (c'était inutile, mais tu es venu) ≠ You didn't need to come.\nHypothèse : If + present, will (réel) ; If + prétérit, would + base verbale (irréel du présent : If I were rich...) ; If + past perfect, would have + V-EN (irréel du passé : If we had left earlier, we wouldn't have missed the train). Inversion soutenue : Had we left earlier... ; Were I in your position... ; Should you need help... Conditionnelle mixte : If I had studied medicine, I would be a doctor now.\nRegret et souhait : I wish + prétérit (regret au présent : I wish I knew) ; I wish + past perfect (regret au passé : I wish I had listened) ; If only + même structure ; I wish you would stop (agacement). It's (high) time + prétérit.\nSubjonctif : après des verbes ou adjectifs de nécessité (it is essential / vital that ; they demanded / insisted / suggested that) : base verbale à toutes les personnes (that he be, that she go) ; plus fréquent en anglais américain ; en anglais britannique, should + base verbale est courant."
+    },
+    {
+      "id": "enjeux-formes-communication",
+      "titre": "Axe 4 — Enjeux et formes de la communication (global English, conspiracy theories, political speech, censorship)",
+      "ordre": 6,
+      "periode": "T2",
+      "notions": [
+        "Débattre du rôle de l'anglais langue-monde : rapprocher les peuples ou aplanir les singularités ?",
+        "Analyser le défi du complotisme et de la désinformation",
+        "Étudier la forme et la portée du discours politique, de Churchill aux réseaux sociaux",
+        "Discuter des précautions sémantiques dans les œuvres : inclusion, censure ou trahison ?",
+        "Analyser les procédés rhétoriques d'un discours (anaphore, ternaire, pathos)",
+        "Employer le lexique B2 de la vérité, de la manipulation et de l'éloquence"
+      ],
+      "motsCles": [
+        "global English",
+        "Globish",
+        "lingua franca",
+        "conspiracy theory",
+        "disinformation",
+        "post-truth",
+        "fake news",
+        "political speech",
+        "rhetoric",
+        "oratory skills",
+        "political correctness",
+        "sensitivity readers"
+      ],
+      "reference": "Programme 2025 (terminale, LVA niveau visé B2), axe 4 « Enjeux et formes de la communication » : quel rôle singulier pour l'anglais, langue-monde ? Dans quelle mesure cette langue est-elle capable de fédérer, de faire entendre des voix minoritaires, de saisir le monde dans sa complexité et sa diversité, mais aussi d'uniformiser ou de manipuler ? Objets d'étude possibles : l'anglophonie, nouvelle tour de Babel ? (conseillé en LVC) ; chacun sa vérité ? Le défi du complotisme ; forme et portée du discours politique, de Winston Churchill aux réseaux sociaux ; les précautions sémantiques dans les œuvres : inclusion, censure ou trahison ? Lexique B2 cité : to smooth/iron out differences, to standardise, colloquial English ; to call into question, post-truth era, to plot, biased, trumped-up facts, to tinker with the truth ; to mesmerise, to resort to, platform, motto ; to sanitise, brake on creativity, sensitivity readers, censorship, to ban.\nAnglais mondial : environ 1,5 milliard de locuteurs, dont environ 380 à 400 millions de natifs (ordre de grandeur) ; Globish (Jean-Paul Nerrière, 2004) ; Englishes (Indian English, Singlish) ; langues menacées.\nComplotisme : post-truth, mot de l'année 2016 du dictionnaire Oxford ; alternative facts (Kellyanne Conway, janvier 2017) ; QAnon ; assaut du Capitole (6 janvier 2021) ; deepfakes ; vérification des faits (Snopes, PolitiFact).\nDiscours politique : Churchill (« blood, toil, tears and sweat », 13 mai 1940 ; « We shall fight on the beaches », 4 juin 1940) ; Kennedy (« Ask not what your country can do for you », 20 janvier 1961) ; Martin Luther King (« I Have a Dream », 1963) ; Obama (« Yes we can », 2008) ; Malala Yousafzai à l'ONU (2013) ; communication politique sur X et TikTok. Procédés : anaphore, ternaire, antithèse, chiasme, appel à l'émotion.\nPrécautions sémantiques : réécriture des livres de Roald Dahl par Puffin (février 2023) puis publication parallèle des versions originales ; sensitivity readers ; trigger warnings ; réédition des romans d'Agatha Christie ; débats sur la censure dans les bibliothèques scolaires américaines (book bans)."
+    },
+    {
+      "id": "passif-causatives-b2",
+      "titre": "Le passif complexe et les structures causatives : passive with modals, have / get / make, it is said that",
+      "ordre": 7,
+      "periode": "T2",
+      "notions": [
+        "Construire la voix passive à tous les temps et avec les modaux (must be done, should have been done)",
+        "Mettre au passif des phrasal verbs et des verbes à double complément (She was given..., The plan was called off)",
+        "Employer les passifs à compléments complexes et les tournures impersonnelles (He is said to..., It is believed that...)",
+        "Exprimer la causation : have something done, get somebody to do, make somebody do, let somebody do",
+        "Choisir entre actif et passif selon le point de vue et l'information mise en valeur",
+        "Utiliser les structures infinitives (want / expect / would like somebody to do)"
+      ],
+      "motsCles": [
+        "passive voice",
+        "by-agent",
+        "modal passive",
+        "phrasal verb",
+        "double object",
+        "it is said that",
+        "be supposed to",
+        "have something done",
+        "get somebody to do",
+        "make somebody do",
+        "let somebody do",
+        "want somebody to"
+      ],
+      "reference": "Programme 2025 (terminale, LVA niveau visé B2), grammaire B1 / B2 : la voix passive ; (B2) construire la voix passive avec des auxiliaires modaux et des phrasal verbs ; (B2) maîtriser la voix passive avec compléments complexes (Women were not given the freedom they rightly claimed) ; (B2) maîtriser les structures causatives (have, get et make pour exprimer la consigne, la persuasion ou la contrainte) ; les structures infinitives (want sb to + BV, expect sb to + BV, would like sb to + BV).\nPassif : be (au temps voulu) + participe passé : The bridge is being repaired ; The results have been published ; It will have been finished by Monday. Avec modal : This law must be changed ; The decision should have been taken earlier ; It can't be done. Phrasal verbs : The meeting was called off ; The children were brought up by their grandparents (la particule reste après le participe). Double complément : They gave her a prize → She was given a prize (tournure la plus naturelle) ou A prize was given to her. Complément d'agent introduit par by, souvent omis.\nTournures impersonnelles : It is said / believed / reported that the president will resign → The president is said to be about to resign ; He is thought to have left the country (infinitif passé pour un fait antérieur). Be supposed to : être censé.\nCausatives : have + objet + participe passé (I had my hair cut : je me suis fait couper les cheveux ; service rendu par quelqu'un) ; get + objet + participe passé (plus familier, idée d'effort : I finally got the car repaired) ; have + personne + base verbale (I'll have my assistant call you) ; get + personne + to + base verbale (persuasion : She got him to sign) ; make + personne + base verbale (contrainte : They made us wait) ; au passif, make reprend to : We were made to wait ; let + personne + base verbale (permission : Let me explain).\nStructures infinitives : I want you to listen (pas de « that » en anglais) ; They expect us to be on time ; I'd like him to come."
+    },
+    {
+      "id": "citoyennete-mondes-virtuels",
+      "titre": "Axe 5 — Citoyenneté et mondes virtuels (connected life, video games, AI in education, social media)",
+      "ordre": 8,
+      "periode": "T2",
+      "notions": [
+        "Débattre : la vie connectée est-elle synonyme de vie exposée ? (données personnelles, vie privée)",
+        "Analyser le jeu vidéo comme nouvelle forme du soft power américain",
+        "Étudier les nouvelles modalités d'apprentissage à l'heure de l'intelligence artificielle",
+        "Évaluer la parole sur les réseaux sociaux : portée et limites du pouvoir horizontal",
+        "Employer le lexique B2 du numérique, de l'IA et du journalisme",
+        "Argumenter sur les enjeux démocratiques du numérique dans les aires anglophones"
+      ],
+      "motsCles": [
+        "digital footprint",
+        "privacy",
+        "data",
+        "surveillance capitalism",
+        "video games",
+        "soft power",
+        "artificial intelligence",
+        "generative AI",
+        "deepfake",
+        "social media",
+        "algorithm",
+        "Online Safety Act"
+      ],
+      "reference": "Programme 2025 (terminale, LVA niveau visé B2), axe 5 « Citoyenneté et mondes virtuels » : à l'heure des mondes virtuels, quels sont les enjeux démocratiques dans les aires anglophones ? Comment les citoyens peuvent-ils s'emparer des outils numériques et en garder la maîtrise ? Objets d'étude possibles : la vie connectée est-elle synonyme de vie exposée ? (conseillé en LVC) ; le jeu vidéo comme nouvelle forme du soft power américain ? ; nouvelles modalités d'apprentissage à l'heure de l'intelligence artificielle dans le monde éducatif anglophone ; la parole sur les réseaux sociaux, portée et limites du pouvoir horizontal. Lexique B2 cité : immersive experience, to live by proxy, digital anonymity, identity theft, to hack ; harmful, harmless, facial recognition, deep fake, conversational bots, generative writing, loopholes, ethics, to outpace, prescriptive ; reliable, trustworthy, to mislead, gutter press, media literacy.\nVie exposée : scandale Cambridge Analytica (révélé en mars 2018, données de près de 87 millions d'utilisateurs de Facebook) ; révélations d'Edward Snowden (2013) ; Shoshana Zuboff, The Age of Surveillance Capitalism (2019) ; reconnaissance faciale ; Online Safety Act britannique (2023) ; restrictions d'accès des moins de 16 ans aux réseaux sociaux en Australie (Online Safety Amendment (Social Media Minimum Age) Act, adopté fin novembre 2024, en application depuis le 10 décembre 2025).\nJeux vidéo et soft power : Pong (Atari, 1972) ; Fortnite (Epic Games, 2017) ; Minecraft (racheté par Microsoft en 2014) ; rachat d'Activision Blizzard par Microsoft (finalisé en octobre 2023, environ 69 milliards de dollars) ; concurrence japonaise et chinoise (Tencent) ; Joseph Nye, soft power (1990).\nIA et éducation : ChatGPT (OpenAI, novembre 2022) ; débats sur la triche, l'évaluation et les tuteurs IA ; AI Act européen (2024) ; usages dans les universités britanniques et américaines.\nRéseaux sociaux : printemps arabes (2011) ; #MeToo (2017) ; #BlackLivesMatter (2013, essor en 2020) ; rachat de Twitter par Elon Musk (octobre 2022) et changement de nom en X ; modération et liberté d'expression (Premier amendement) ; chambres d'écho."
+    },
+    {
+      "id": "groupe-nominal-pronoms-b2",
+      "titre": "Le groupe nominal et les pronoms au niveau B2 : fewer / less, formation des mots, relatives, réciproques",
+      "ordre": 9,
+      "periode": "T3",
+      "notions": [
+        "Distinguer comparatifs avec dénombrables et indénombrables (as many / as much, fewer / less)",
+        "Former des mots par dérivation, composition, affixation et conversion",
+        "Construire un groupe nominal complexe (génitifs en chaîne, adjectifs ordonnés, noms composés)",
+        "Employer les pronoms possessifs (mine, theirs) et les pronoms réciproques (each other, one another)",
+        "Maîtriser les relatives (whom, whose, of whom / of which, relatif zéro, relatives non restrictives)",
+        "Utiliser les déterminants distributifs (both, either, neither, each, every)"
+      ],
+      "motsCles": [
+        "countable",
+        "uncountable",
+        "fewer",
+        "less",
+        "prefix",
+        "suffix",
+        "compound noun",
+        "double genitive",
+        "possessive pronoun",
+        "each other",
+        "whom",
+        "relative clause"
+      ],
+      "reference": "Programme 2025 (terminale, LVA niveau visé B2), grammaire B1 / B2, « Le nom » : (B2) maîtriser les différences de formation du comparatif entre noms dénombrables et indénombrables (as many ... as / as much ... as, fewer ... than / less ... than) ; (B2) maîtriser les règles de formation des mots et familles de mots (dérivation, composition, affixation, conversion) ; (B2) maîtriser la construction du groupe nominal complexe (Mary's daughter's baby, a lock of brown curly hair) ; déterminants distributifs (both, either, every, each) ; comparatifs et superlatifs ; adjectifs composés (a ten-minute break). « Les pronoms » : (B2) pronoms possessifs (mine, theirs) ; (B2) pronoms réciproques, nuance entre réciprocité et réflexivité ; (B2) pronoms relatifs (The childhood memory ø he remembers most... / The students, two-thirds of whom graduated, celebrated with their friends).\nDénombrables / indénombrables : many, few, fewer, a number of + pluriel ; much, little, less, an amount of + singulier (information, advice, news, furniture, research sont indénombrables : a piece of advice). There were fewer protesters than expected ; We have less time than before.\nFormation des mots : préfixes (un-, dis-, mis-, over-, under-, re-), suffixes (-ness, -ment, -ity, -hood, -ship pour les noms ; -ful, -less, -able, -ous pour les adjectifs ; -ize / -ise, -en pour les verbes) ; conversion (to google, a must) ; accent qui change selon la nature : a récord / to recórd, an óbject / to objéct.\nGroupe nominal : génitif en 's pour les êtres animés et les expressions de temps (today's news, a week's holiday) ; ordre des adjectifs (opinion, taille, âge, forme, couleur, origine, matière : a beautiful old Italian leather bag) ; adjectif composé invariable (a five-year-old girl).\nRéciproque et réfléchi : They looked at each other (l'un l'autre) ≠ They looked at themselves (chacun soi-même).\nRelatives : who / which / that ; whom après préposition en registre soutenu (the people to whom I spoke) ; whose (the author whose novel...) ; relatif zéro quand le pronom est complément (the book ø I read) ; relatives non restrictives entre virgules, sans that ; of whom / of which après un quantifieur (some of whom, most of which)."
+    },
+    {
+      "id": "royaume-uni-et-ses-nations",
+      "titre": "Axe 6 — Le Royaume-Uni et ses nations (devolution, Scotland, Northern Ireland, the BBC)",
+      "ordre": 10,
+      "periode": "T3",
+      "notions": [
+        "Distinguer England, Great Britain et the United Kingdom ; présenter les quatre nations",
+        "Expliquer la dévolution et l'évolution des relations entre les nations (référendum écossais de 2014)",
+        "Analyser les effets du Brexit sur l'unité du Royaume-Uni",
+        "Comparer Glasgow et Édimbourg, deux visages de l'Écosse",
+        "Étudier l'Irlande du Nord : identités plurielles, Troubles, accord du Vendredi saint",
+        "Évaluer la BBC comme vecteur de soft power britannique"
+      ],
+      "motsCles": [
+        "United Kingdom",
+        "Great Britain",
+        "devolution",
+        "Scottish Parliament",
+        "Senedd",
+        "Stormont",
+        "independence referendum",
+        "Brexit",
+        "Good Friday Agreement",
+        "unionist",
+        "nationalist",
+        "BBC"
+      ],
+      "reference": "Programme 2025 (terminale, LVA niveau visé B2), axe 6 « Le Royaume-Uni et ses nations », obligatoire en terminale (cinq axes sur six à traiter, dont l'axe 6) : comment les relations entre les différentes nations composant le Royaume-Uni ont-elles évolué ? Comment les identités individuelles et collectives se définissent-elles par rapport aux nations ? Quels sont les vecteurs d'union ? Objets d'étude possibles : un Royaume toujours uni ? ; la BBC, vecteur de soft power britannique ? (conseillé en LVC) ; Glasgow et Édimbourg, deux visages de l'Écosse en mutation ; l'Irlande du Nord, identités plurielles ? Lexique B2 cité : shared culture, devolution, to break away from, Brexiteers, Labour, Tories, constituents, constituencies, parliamentary monarchy.\nFormation : union de l'Angleterre et du pays de Galles (1536-1543) ; Acts of Union avec l'Écosse (1707, Royaume de Grande-Bretagne) ; union avec l'Irlande (1801) ; indépendance de l'État libre d'Irlande (1922), l'Irlande du Nord restant britannique. Le Royaume-Uni compte environ 69 millions d'habitants, dont plus de 80 % en Angleterre.\nDévolution : référendums de 1997 ; Parlement écossais et Assemblée galloise (1999, devenue Senedd Cymru en 2020) ; Assemblée d'Irlande du Nord (Stormont, 1998). Référendum d'indépendance écossais (18 septembre 2014) : 55,3 % pour le maintien ; la Cour suprême refuse à Holyrood le droit d'organiser seul un second référendum (novembre 2022).\nBrexit : référendum du 23 juin 2016 (51,9 % pour la sortie ; mais 62 % pour le maintien en Écosse et 55,8 % en Irlande du Nord) ; sortie le 31 janvier 2020 ; protocole nord-irlandais puis cadre de Windsor (février 2023). Victoire travailliste aux élections du 4 juillet 2024 ; Keir Starmer devient Premier ministre le 5 juillet 2024.\nIrlande du Nord : Troubles (fin des années 1960-1998, environ 3 500 morts) ; Bloody Sunday (30 janvier 1972) ; accord du Vendredi saint (10 avril 1998) ; unionistes (DUP) et nationalistes (Sinn Féin) ; Michelle O'Neill, première Première ministre nationaliste (février 2024) ; peace walls de Belfast.\nÉcosse : Édimbourg, capitale politique, financière et touristique (festival) ; Glasgow, ancienne ville industrielle (chantiers de la Clyde), reconvertie (capitale européenne de la culture en 1990, COP26 en 2021).\nBBC : British Broadcasting Company fondée en 1922, devenue British Broadcasting Corporation par charte royale en 1927 ; redevance (licence fee) (licence fee) ; World Service (1932) ; « inform, educate and entertain » (John Reith)."
+    },
+    {
+      "id": "phrase-complexe-argumentation-b2",
+      "titre": "Articuler et nuancer son discours : inversion, interro-négative, connecteurs B2, emphase et discours rapporté",
+      "ordre": 11,
+      "periode": "T3",
+      "notions": [
+        "Employer l'inversion sujet / auxiliaire après un adverbe restrictif en tête (Not only..., Never..., Rarely...)",
+        "Utiliser la tournure interro-négative pour argumenter (Wouldn't it be surprising if...?)",
+        "Articuler les idées avec une gamme étendue de connecteurs (although, unless, whereas, all the more so, subsequently)",
+        "Exprimer l'emphase : auxiliaire do, phrases clivées (What I mean is..., It is... that...)",
+        "Rapporter des paroles et des questions indirectes avec la concordance des temps",
+        "Exprimer opposition, concession, cause et conséquence avec nuance"
+      ],
+      "motsCles": [
+        "inversion",
+        "not only",
+        "never before",
+        "negative question",
+        "although",
+        "whereas",
+        "unless",
+        "all the more so",
+        "nevertheless",
+        "cleft sentence",
+        "reported speech",
+        "indirect question"
+      ],
+      "reference": "Programme 2025 (terminale, LVA niveau visé B2), grammaire B1 / B2, « La phrase et son organisation » : (B2) maîtriser la tournure interro-négative (Wouldn't it be surprising if...?) ; (B2) maîtriser l'inversion sujet/verbe et l'introduction de l'auxiliaire lorsque les adverbes restrictifs sont placés en début de phrase (not only did he think that...) ; (B2) utiliser une gamme très étendue de connecteurs logiques (subsequently, although, unless, all the more so) ; exprimer l'intensité avec des adverbes de degré et l'emphase avec des auxiliaires (I do like / I did visit) ; relatives et circonstancielles ; passer du discours direct au discours rapporté ; questions indirectes (I wonder if/how/why). « Adverbes » : exprimer une opposition, une concession ou un contraste (yet, on the contrary, on the one hand / on the other hand).\nInversion : Not only did the government raise taxes, but it also cut spending ; Never before had so many people voted ; Rarely do we see such courage ; Under no circumstances should you... ; Little did they know... ; Only then did I understand.\nInterro-négative : Isn't it obvious that...? ; Shouldn't we ask ourselves whether...? (prise à témoin, argument).\nConnecteurs : addition (moreover, furthermore, in addition) ; opposition (whereas, while, on the other hand) ; concession (although, even though, despite + nom ou V-ing, nevertheless, admittedly) ; cause (since, as, owing to, due to) ; conséquence (therefore, consequently, as a result, thus) ; condition (unless = if not, provided that, as long as) ; renforcement (all the more so as).\nEmphase : I do believe this matters ; clivées : It was the BBC that broke the story ; What struck me most was the silence ; adverbes de degré (utterly, barely, undoubtedly).\nDiscours rapporté : say (sans complément de personne) / tell + personne ; recul des temps après un verbe introducteur au passé (present → prétérit, prétérit / present perfect → past perfect, will → would) ; changement des repères (here → there, tomorrow → the next day) ; questions indirectes sans inversion : She asked me where I lived ; He wondered whether it was true ; verbes introducteurs variés (claim, deny, admit, warn, urge, point out)."
+    },
+    {
+      "id": "methodes-b2-evaluation",
+      "titre": "Méthodes B2 : comprendre, synthétiser, argumenter, interagir et faire une médiation ; phonologie",
+      "ordre": 12,
+      "periode": "T3",
+      "notions": [
+        "Comprendre des documents longs et complexes : distinguer faits et points de vue, repérer ton, intention et ironie",
+        "Synthétiser des idées, parfois contradictoires, issues de plusieurs sources",
+        "Présenter et défendre un point de vue personnel, organisé et illustré d'exemples du monde anglophone",
+        "Interagir avec aisance : reformuler, vérifier, relancer, nuancer son accord ou son désaccord",
+        "Faire une médiation : transmettre avec précision une information détaillée pour autrui",
+        "Maîtriser la phonologie B2 : schémas intonatifs, accent de mot selon la nature (récord / recórd)"
+      ],
+      "motsCles": [
+        "B2",
+        "synthesis",
+        "note-taking",
+        "point of view",
+        "tone",
+        "irony",
+        "argumentative essay",
+        "oral presentation",
+        "interaction",
+        "mediation",
+        "intonation",
+        "word stress"
+      ],
+      "reference": "Programme 2025 (terminale, LVA niveau visé B2), activités langagières. Compréhension, niveau B2 : comprendre les principaux points de textes et d'interventions complexes et d'une certaine longueur, en distinguant faits et points de vue, en repérant la structuration chronologique, discursive et argumentative ; comprendre la plupart des reportages ou films en langue standard et identifier le ton, l'humeur, l'intention ou le point de vue du locuteur ; lire de manière autonome une grande variété de textes et en parcourir plusieurs en parallèle. Stratégies B2 : projet d'écoute ou de lecture, repérage des modes et temps complexes et des phrases complexes, distinction entre information et prise de position, repérage des marqueurs stylistiques (emphase, ironie). Expression : en terminale, présenter son point de vue de façon personnelle, organisée, argumentée et illustrée de faits ou d'exemples tirés du monde anglophone ; synthétiser des idées parfois contradictoires provenant de sources différentes ; contrôler et réguler sa production écrite a posteriori. Interaction et médiation : échanger, vérifier et confirmer des informations ; paraphraser pour autrui ; exposer différents points de vue ; transmettre avec précision une information détaillée. Phonologie B2 : maîtriser les schémas intonatifs, les lettres muettes, le /h/, les voyelles longues et courtes, les diphtongues, la plupart des règles d'accentuation, et l'accentuation selon la nature du mot (record nom / record verbe).\nNiveaux visés en fin de terminale : B2 en LVA, B1 en LVB, A2+ / B1 en LVC. Évaluation : la LVA est notée en contrôle continu (moyennes de première et de terminale, coefficient 6 sur le cycle terminal, voir CARTE-LYCEE.md) ; à partir de la session 2027, une attestation de langues vivantes est délivrée à tous les candidats au baccalauréat ; elle indique un niveau global par langue et s'appuie, pour les élèves scolarisés, sur le contrôle continu du cycle terminal.\nMéthode d'essai argumentatif : introduction (accroche, reformulation de la question, annonce), paragraphes « topic sentence + explanation + example », connecteurs variés, conclusion avec prise de position ; relecture ciblée (accords, temps, prépositions, articles). Oral en continu : notes réduites (mots-clés, schéma), plan annoncé, exemples précis, 3 à 5 minutes ; interaction : expressions pour relancer (Could you elaborate on...?), nuancer (I see your point, but...), reformuler (In other words...)."
+    }
+  ]
+}

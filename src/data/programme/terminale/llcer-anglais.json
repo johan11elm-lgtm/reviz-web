@@ -1,0 +1,242 @@
+{
+  "classe": "Terminale",
+  "matiere": "LLCER anglais",
+  "programme": "Programme de l'enseignement de spécialité de langues, littératures et cultures étrangères et régionales – anglais – de terminale générale (annexe 2), arrêté du 19-7-2019, BO spécial n° 8 du 25 juillet 2019 (6 h hebdomadaires ; annexe lue en entier sur Eduscol, document 23767, le 05/12/2026). Trois thématiques obligatoires, traitées de façon croisée : « Arts et débats d'idées », « Expression et construction de soi », « Voyages, territoires, frontières », chacune en trois axes d'étude indicatifs. Trois œuvres intégrales à étudier dans l'année, une par thématique (deux œuvres littéraires et une œuvre filmique), choisies dans le programme limitatif de terminale pour 2026-2027 et 2027-2028 : note de service du 28-4-2026 (NOR MENE2611474N, BO n° 21 du 21 mai 2026, annexe 2, lue sur le BO le 05/12/2026). Épreuve terminale (coefficient 16) : note de service du 23-7-2020 (NOR MENE2019311N) modifiée, version consolidée de mai 2024 publiée sur Eduscol ; aucune nouvelle note pour la LLCER dans le BO spécial n° 4 du 17 septembre 2026. Écrit de 3 h 30 (synthèse en anglais d'un dossier de 3 ou 4 documents, environ 500 mots, 16 points ; traduction d'environ 500 signes en français, 4 points ; dictionnaire unilingue autorisé ; deux sujets au choix, adossés à deux des trois thématiques) et oral de 20 minutes sans préparation sur un dossier personnel ; chaque partie compte pour moitié ; niveau attendu B2/C1. Exclusions de l'écrit de juin 2027 : aucune partie du programme n'est exclue, mais les œuvres du programme limitatif ne sont évaluées qu'à l'oral (pour toutes les LLCER sauf anglais monde contemporain) et chaque session ne propose que deux thématiques sur trois à l'écrit. Ne pas confondre avec la spécialité « anglais, monde contemporain ».",
+  "modele": "claude-opus-5-5 (abonnement)",
+  "genereLe": "2026-12-05",
+  "relu": false,
+  "chapitres": [
+    {
+      "id": "art-et-contestation-art-qui-fait-debat",
+      "titre": "Arts et débats d'idées (1) : art et contestation, l'art qui fait débat",
+      "ordre": 1,
+      "periode": "T1",
+      "notions": [
+        "Analyser comment une œuvre défend un point de vue ou dénonce une injustice",
+        "Distinguer l'art engagé et la contestation lue dans une œuvre par son public",
+        "Étudier des querelles esthétiques autour d'œuvres qui choquent",
+        "Comprendre la censure et les livres interdits dans le monde anglophone",
+        "Situer des artistes conservateurs ou nostalgiques dans le débat d'idées",
+        "Mobiliser le lexique de l'engagement et de la polémique en anglais"
+      ],
+      "motsCles": [
+        "protest art",
+        "dissent",
+        "satire",
+        "social novel",
+        "protest song",
+        "controversy",
+        "censorship",
+        "banned books",
+        "subversive",
+        "political correctness",
+        "street art",
+        "Banksy"
+      ],
+      "reference": "Écrit de juin 2027 : thématique évaluable (l'écrit propose deux sujets au choix, adossés à deux des trois thématiques). Programme de LLCER anglais de terminale, thématique « Arts et débats d'idées », axe 1 « Art et contestation » : l'art pour défendre un point de vue, témoigner, dénoncer ; satire (gravures de William Hogarth), chanson politique (Joan Baez, Pete Seeger), roman social (Defoe, Dickens) ou anticolonial (Naipaul, Achebe), détournement pictural (Warhol) ; pièces d'Oscar Wilde ou de Harold Pinter sur les classes sociales, Steinbeck et les photos de Dorothea Lange sur la Grande Dépression, Norman Rockwell sur la ségrégation, films de Ken Loach ou de Mike Leigh ; contestation sans engagement explicite (Elvis Presley dans les années 1950) ; contributions conservatrices ou nostalgiques (« Mandalay » de Kipling, Brideshead Revisited d'Evelyn Waugh). Axe 2 « L'art qui fait débat » : querelles esthétiques (Damien Hirst, Tracey Emin, Turner et les préraphaélites face à la Royal Academy, pop art) ; œuvres sulfureuses (Lady Chatterley's Lover) ou subversives (Gordimer, Brink et l'apartheid) ; censure (Brave New World interdit en Irlande, The Catcher in the Rye, The Absolutely True Diary of a Part-Time Indian) ; Banned Books Week, trigger warnings ; Banksy et Girl with a Balloon ; préface de The Picture of Dorian Gray ; autocensure d'E. M. Forster (Maurice).\nRepères : The Grapes of Wrath (Steinbeck, 1939) suit une famille de l'Oklahoma chassée vers la Californie ; Migrant Mother (Dorothea Lange, 1936) est devenue l'image de la Dépression ; The Problem We All Live With (Norman Rockwell, 1964) montre Ruby Bridges escortée vers une école déségréguée ; « Blowin' in the Wind » (Bob Dylan, 1963) accompagne le mouvement des droits civiques.\nŒuvres du programme limitatif qui peuvent se rattacher à cette thématique (rattachement non imposé par les textes) : Killers of the Flower Moon (Scorsese, 2023), qui dénonce les meurtres d'Osages ; The Handmaid's Tale (Atwood, 1985), roman souvent contesté dans des bibliothèques scolaires américaines ; The Caretaker (Pinter, 1960), Pinter étant cité par le programme dans cet axe.\nLexique : to denounce, to raise awareness, to take a stand, committed / engaged art, a controversial work, to spark a debate, to ban, to censor, outrage, a backlash, to challenge the status quo.\nLes œuvres et artistes cités par le programme ne sont que des exemples ; les axes d'étude sont indicatifs."
+    },
+    {
+      "id": "art-du-debat",
+      "titre": "Arts et débats d'idées (2) : l'art du débat",
+      "ordre": 2,
+      "periode": "T1",
+      "notions": [
+        "Analyser un discours persuasif et ses procédés rhétoriques",
+        "Distinguer persuasion et manipulation ou propagande",
+        "Étudier la parole judiciaire et politique dans les films de procès",
+        "Analyser les joutes verbales et le mot d'esprit (wit)",
+        "Connaître les traditions du débat (Chambre des communes, debating societies)",
+        "Prendre la parole en public en anglais avec assurance"
+      ],
+      "motsCles": [
+        "rhetoric",
+        "speech",
+        "persuasion",
+        "propaganda",
+        "wit",
+        "repartee",
+        "courtroom drama",
+        "jury",
+        "filibuster",
+        "House of Commons",
+        "debating society",
+        "public speaking"
+      ],
+      "reference": "Écrit de juin 2027 : thématique évaluable (deux thématiques sur trois proposées à l'écrit). Programme de LLCER anglais de terminale, thématique « Arts et débats d'idées », axe 3 « L'art du débat » : la maîtrise des mots peut convaincre (discours de Churchill, Susan B. Anthony, Kennedy, Martin Luther King) ou manipuler (Marc-Antoine dans Julius Caesar de Shakespeare, Major dans Animal Farm d'Orwell, Le Dictateur de Chaplin) ; parole politique et judiciaire, scènes de procès du cinéma américain (12 Angry Men, Philadelphia, Mississippi Burning, The Crucible), filibuster dans Mr Smith Goes to Washington de Capra ; joutes verbales pleines de witticisms (Jane Austen, Woody Allen, Tarantino), débats de la Chambre des communes, battles de hip-hop, debating societies (The Great Debaters) ; prise de parole en public (My Fair Lady, Singin' in the Rain, The King's Speech).\nRhétorique : ethos (crédibilité de l'orateur), pathos (émotion), logos (raisonnement). Procédés : anaphore (« I have a dream » répété, 1963), questions rhétoriques, rythme ternaire, antithèse (« Ask not what your country can do for you – ask what you can do for your country », Kennedy, 1961).\nChurchill, juin 1940 : « We shall fight on the beaches… we shall never surrender ».\n12 Angry Men (Sidney Lumet, 1957, œuvre filmique du programme limitatif 2026-2028 et citée par le programme dans cet axe) : douze jurés délibèrent dans une seule pièce sur le sort d'un jeune accusé du meurtre de son père ; seul le juré n° 8 (Henry Fonda) vote d'abord « non coupable » et, en semant le doute raisonnable (reasonable doubt), retourne un à un les autres jurés ; le film montre aussi les préjugés qui faussent le jugement.\nPride and Prejudice (Jane Austen, 1813, programme limitatif) : les dialogues d'Elizabeth Bennet et de Mr Darcy sont des joutes d'esprit ; le programme cite les witticisms de Jane Austen.\nMuch Ado About Nothing (film de Kenneth Branagh, 1993, programme limitatif, d'après Shakespeare) : la « merry war » de mots entre Beatrice et Benedick, et une calomnie qui manque de détruire Hero.\nRattachement des œuvres aux thématiques : indicatif, non imposé.\nLexique : to argue, to make a point, a counter-argument, to rebut, to sway the audience, a verdict, guilty / not guilty, beyond reasonable doubt, a witty remark, a heated debate, to manipulate."
+    },
+    {
+      "id": "expression-des-emotions-et-mise-en-scene-de-soi",
+      "titre": "Expression et construction de soi (1) : l'expression des émotions et la mise en scène de soi",
+      "ordre": 3,
+      "periode": "T1",
+      "notions": [
+        "Analyser l'expression des émotions dans la poésie romantique",
+        "Définir romantisme, transcendantalisme et expressionnisme",
+        "Étudier l'émotion dans les arts visuels, la danse et le cinéma",
+        "Analyser l'autoportrait et l'autobiographie comme construction de soi",
+        "Comprendre la mise en scène d'une identité collective (récits d'esclaves, hymnes)",
+        "Repérer les procédés d'une écriture de soi"
+      ],
+      "motsCles": [
+        "Romanticism",
+        "Wordsworth",
+        "transcendentalism",
+        "expressionism",
+        "emotion",
+        "self-portrait",
+        "autobiography",
+        "memoir",
+        "persona",
+        "alter ego",
+        "slave narrative",
+        "identity"
+      ],
+      "reference": "Écrit de juin 2027 : thématique évaluable (deux thématiques sur trois proposées à l'écrit). Programme de LLCER anglais de terminale, thématique « Expression et construction de soi » (l'expression révèle autant qu'elle engendre une identité ; romantisme britannique, transcendantalisme américain, expressionnisme ; mémoires, journaux intimes, romans épistolaires, autoportraits), axe 1 « L'expression des émotions » : Wordsworth (« I wandered lonely as a cloud »), Poe (« Annabel Lee »), Emily Brontë (Wuthering Heights), Keats dans Bright Star de Jane Campion ; le cinéma de Jane Campion et sa violence émotionnelle ; Martha Graham, danses amérindiennes, Dreamtime aborigène, Bill Viola ; monologues de Shakespeare, « I have a dream », discours de Robert F. Kennedy à l'annonce de la mort de King ; O'Neill, Tennessee Williams, Dickinson, Sylvia Plath, Joyce, Woolf, Turner, Francis Bacon ; émotions retenues chez Mary Cassatt, Edward Hopper, Grant Wood. Axe 2 « Mise en scène de soi » : autoportraits littéraires ou picturaux (Coleridge, David Hockney), Oscar Wilde dandy, alter ego (David Bowie) ; autobiographies politiques (Benjamin Franklin, Churchill, My Early Life) ; Why I Write (Orwell) ; récits d'esclaves (Frederick Douglass, 1845) et identités collectives (Sherman Alexie) ; hymnes et mémoriaux ; détournements (Jimi Hendrix et l'hymne américain à Woodstock, 1969 ; les Sex Pistols et « God Save the Queen », 1977).\nRomantisme anglais : Lyrical Ballads (Wordsworth et Coleridge, 1798) ; la poésie est « the spontaneous overflow of powerful feelings » (préface de 1800).\nTranscendantalisme : Emerson (Self-Reliance, 1841), Thoreau (Walden, 1854) : confiance en soi, communion avec la nature.\nThe Piano (Jane Campion, 1993, œuvre filmique du programme limitatif 2026-2028) : au XIXe siècle, Ada McGrath, muette depuis l'enfance, arrive en Nouvelle-Zélande avec sa fille Flora pour un mariage arrangé avec Stewart ; son piano, abandonné sur la plage puis racheté par Baines, est sa voix ; le film exprime le désir et la violence sans presque de mots ; Palme d'or 1993.\nBoyhood: Scenes from Provincial Life (J. M. Coetzee, 1997, programme limitatif) : récit autobiographique écrit à la troisième personne et au présent ; ce choix met à distance l'enfant qu'il a été (voir l'axe Initiation).\nRattachement des œuvres : indicatif, non imposé.\nLexique : to convey emotions, heartfelt, poignant, restraint, to bare one's soul, a self-portrait, to fashion an image, a public persona, a memoir, first-person narrative, to reinvent oneself."
+    },
+    {
+      "id": "initiation-apprentissage",
+      "titre": "Expression et construction de soi (2) : initiation et apprentissage",
+      "ordre": 4,
+      "periode": "T2",
+      "notions": [
+        "Définir le roman d'apprentissage (Bildungsroman)",
+        "Analyser l'enfance et l'école comme lieux de formation",
+        "Étudier les rites de passage et les tourments de l'adolescence",
+        "Analyser la construction de soi face aux normes sociales",
+        "Étudier le voyage et le mentor comme expériences formatrices",
+        "Comprendre comment l'épreuve et l'échec font grandir"
+      ],
+      "motsCles": [
+        "Bildungsroman",
+        "coming-of-age",
+        "initiation",
+        "rite of passage",
+        "childhood",
+        "boarding school",
+        "adolescence",
+        "mentor",
+        "road movie",
+        "loss of innocence",
+        "social norms",
+        "self-discovery"
+      ],
+      "reference": "Écrit de juin 2027 : thématique évaluable (deux thématiques sur trois proposées à l'écrit). Programme de LLCER anglais de terminale, thématique « Expression et construction de soi », axe 3 « Initiation, apprentissage » : roman d'apprentissage (Bildungsroman, novel of education), dont The History of Tom Jones, a Foundling de Henry Fielding est un prototype ; Oliver Twist, The Mill on the Floss ; visées édifiantes (Augustus Egg, Past and Present ; Pygmalion de G. B. Shaw) ; l'école (Tom Brown's School Days, Harry Potter, Jane Eyre, Boy de Roald Dahl, The Riot Club, Glee) ; rites de passage (walkabout aborigène) ; famille (Matilda), adolescence (The Breakfast Club, The Catcher in the Rye, Buffy the Vampire Slayer), normes sociales (The Custom of the Country d'Edith Wharton, Into the Wild) ; voyage (Grand Tour, On the Road de Kerouac, Thelma and Louise) ; mentor (Million Dollar Baby, Mississippi Burning) ; expérience professionnelle (Rosie the Riveter) et engagement ; épreuves douloureuses (Inside Out, Lord of the Flies, Mark Twain, Foundling Museum, enfants évacués pendant le Blitz, photos de Lewis Hine) ; échec surmonté (It's a Wonderful Life).\nThe Catcher in the Rye (Salinger, 1951) : Holden Caulfield, renvoyé de son pensionnat, erre dans New York et rejette l'hypocrisie (« phoniness ») du monde adulte.\nLord of the Flies (Golding, 1954) : des garçons échoués sur une île retombent dans la violence ; perte de l'innocence.\nBoyhood (J. M. Coetzee, 1997, programme limitatif 2026-2028) : l'enfance d'un garçon blanc à Worcester, petite ville de la province du Cap, puis au Cap, dans l'Afrique du Sud de l'apartheid, à la fin des années 1940 et dans les années 1950 ; il vit entre langue anglaise et monde afrikaner, cache ses secrets et ses peurs, et observe les injustices raciales ; récit écrit à la troisième personne et au présent.\nBrooklyn (Colm Tóibín, 2009, programme limitatif) : dans les années 1950, Eilis Lacey quitte Enniscorthy, en Irlande, pour Brooklyn ; elle y travaille, étudie la comptabilité et rencontre Tony, d'origine italienne ; la mort de sa sœur Rose la rappelle en Irlande, où elle doit choisir entre deux vies : roman d'émancipation d'une jeune femme (voir aussi Migration et exil).\nPride and Prejudice (Austen, 1813, programme limitatif) : Elizabeth apprend à reconnaître ses propres préjugés.\nRattachement des œuvres : indicatif, non imposé.\nLexique : to come of age, to grow up, a turning point, an ordeal, to lose one's innocence, peer pressure, to rebel against, to find one's way, a role model, to learn the hard way."
+    },
+    {
+      "id": "exploration-aventure-ancrage-heritage",
+      "titre": "Voyages, territoires, frontières (1) : exploration et aventure, ancrage et héritage",
+      "ordre": 5,
+      "periode": "T2",
+      "notions": [
+        "Situer l'expansion coloniale britannique et ses explorateurs",
+        "Comprendre le mythe américain de la Frontière et la « destinée manifeste »",
+        "Analyser les récits d'aventure et leur part de colonialisme",
+        "Étudier la célébration d'un héritage (fierté, patrimoine, traditions)",
+        "Analyser les luttes des peuples autochtones pour leur territoire",
+        "Repérer les dérives du repli identitaire"
+      ],
+      "motsCles": [
+        "exploration",
+        "Empire",
+        "colonialism",
+        "the Frontier",
+        "Manifest Destiny",
+        "Native Americans",
+        "heritage",
+        "roots",
+        "homeland",
+        "Indigenous peoples",
+        "national identity",
+        "segregation"
+      ],
+      "reference": "Écrit de juin 2027 : thématique évaluable (deux thématiques sur trois proposées à l'écrit). Programme de LLCER anglais de terminale, thématique « Voyages, territoires, frontières » (expansion et colonisation, frontière comme mythe fondateur aux États-Unis ou réalité destructrice pour les peuples premiers, empire britannique, territoires disputés comme Gibraltar ou les Malouines, classes sociales et ségrégation urbaine), axe 1 « Exploration et aventure » : explorateurs (David Livingstone, Mary Kingsley), repères sur l'impérialisme colonial (Kipling, Achebe, Conrad, expédition de Lewis et Clark), voyageurs (Stevenson, Gertrude Bell), expéditions polaires (Scott, Shackleton), Frontière et destinée manifeste aux dépens des peuples autochtones (Fenimore Cooper, Jim Harrison, films de John Ford), science-fiction (Dune, Avatar), New Frontier de Kennedy, aventure de l'enfance (Cider with Rosie, Huckleberry Finn), exploration scientifique (Darwin, Rosalind Franklin, Crick et Watson). Axe 2 « Ancrage et héritage » : célébrer sa culture (Walter Scott, Celtic revival, Highland Games, Poppy Day, National Trust, Notting Hill Carnival) ; lutte pour un héritage menacé (peuples autochtones d'Australie, de Nouvelle-Zélande, des États-Unis, du Canada ; frontière irlandaise) ; écrivains d'un territoire (le Sud de Faulkner, McCullers, Flannery O'Connor ; le New York de Paul Auster ; le Dublin de Joyce ; Frost et Hardy ; Do the Right Thing, The Wire) ; dérives (héritage confédéré, frontière américano-mexicaine, suprémacisme, Brexit).\nRepères : Manifest Destiny, expression de 1845 (John O'Sullivan) ; Frederick Jackson Turner, thèse de la Frontière (1893) ; Indian Removal Act (1830) et Trail of Tears.\nKillers of the Flower Moon (Martin Scorsese, 2023, œuvre filmique du programme limitatif 2026-2028, d'après le livre-enquête de David Grann, 2017) : dans l'Oklahoma des années 1920, les Osages, enrichis par le pétrole de leur réserve, sont assassinés pour leurs droits ; Ernest Burkhart (Leonardo DiCaprio) épouse Mollie (Lily Gladstone) sous l'influence de son oncle William Hale (Robert De Niro), qui organise les meurtres ; l'enquête fédérale (le Bureau of Investigation, ancêtre du FBI) démasque Hale. Territoire, héritage et dépossession.\nMoon Palace (Paul Auster, 1989, programme limitatif) : voir aussi Migration et exil ; le programme cite le New York de Paul Auster dans cet axe.\nRattachement des œuvres : indicatif, non imposé.\nLexique : to explore, uncharted territory, to settle, settlers, to conquer, to dispossess, a reservation, to be rooted in, ancestry, legacy, to commemorate, belonging."
+    },
+    {
+      "id": "migration-et-exil",
+      "titre": "Voyages, territoires, frontières (2) : migration et exil",
+      "ordre": 6,
+      "periode": "T2",
+      "notions": [
+        "Distinguer migration choisie et migration subie",
+        "Analyser l'exil comme rupture et entre-deux",
+        "Étudier le choc linguistique et culturel du migrant",
+        "Comprendre la mémoire de l'exil chez les enfants d'immigrés",
+        "Analyser l'exil intérieur, sans franchir de frontière",
+        "Discuter l'hybridité culturelle et le retour au pays"
+      ],
+      "motsCles": [
+        "migration",
+        "emigration",
+        "immigrant",
+        "exile",
+        "diaspora",
+        "American Dream",
+        "Ellis Island",
+        "uprooting",
+        "homesickness",
+        "assimilation",
+        "hybridity",
+        "postcolonial"
+      ],
+      "reference": "Écrit de juin 2027 : thématique évaluable (deux thématiques sur trois proposées à l'écrit). Programme de LLCER anglais de terminale, thématique « Voyages, territoires, frontières », axe 3 « Migration et exil » : la déterritorialisation et ses émotions contradictoires ; émigration choisie (colons, Rêve américain) ou subie (bagnards déportés en Australie, réfugiés), économique (diaspora irlandaise après la Grande Famine, « The City of Chicago » de Christy Moore), politique ou religieuse (Pilgrim Fathers) ; récits (Francine Prose, Call It Sleep d'Henry Roth) ; exil des auteurs postcoloniaux (Salman Rushdie, Arundhati Roy) ; choc linguistique et culturel (How the García Girls Lost Their Accents, American Born Chinese, Americanah de Chimamanda Ngozi Adichie) ; mémoire chez les enfants d'immigrés (Zadie Smith, Hanif Kureishi, Amy Tan) ; exil inversé du retour (Interpreter of Maladies de Jhumpa Lahiri) ; exil sans franchir de frontière (Trail of Tears, Grande Migration peinte par Jacob Lawrence, Jude the Obscure, The Grapes of Wrath, Moon Palace de Paul Auster) ou sans se déplacer (Coetzee, Brink, Gordimer ; The God of Small Things d'Arundhati Roy) ; migration positive (« Ellis Island » des Corrs, Brick Lane, Ae Fond Kiss) ; exilés volontaires (T. S. Eliot, Pound, Lawrence, Conrad, Joyce).\nAmericanah (Chimamanda Ngozi Adichie, 2013, programme limitatif 2026-2028, cité aussi par le programme) : Ifemelu quitte le Nigeria pour les États-Unis, où elle découvre qu'elle est « noire » ; elle tient un blog sur la race en Amérique ; Obinze, son amour de jeunesse, vit sans papiers à Londres ; des années plus tard, elle rentre à Lagos (« Americanah » désigne qui revient d'Amérique avec des manières américaines).\nBrooklyn (Colm Tóibín, 2009, programme limitatif) : émigration irlandaise des années 1950, mal du pays, double appartenance.\nThe God of Small Things (Arundhati Roy, 1997, programme limitatif, Booker Prize 1997, citée par le programme dans cet axe) : au Kerala, les jumeaux Estha et Rahel vivent en 1969 la mort de leur cousine anglaise Sophie Mol et le drame de Velutha, un intouchable aimé de leur mère Ammu ; les « Love Laws » décident « who should be loved, and how » ; récit non chronologique entre 1969 et le retour des jumeaux adultes.\nMoon Palace (Paul Auster, 1989, programme limitatif, cité par le programme) : à New York, à la fin des années 1960 (l'année des premiers pas sur la Lune), Marco Stanley Fogg, orphelin, se laisse sombrer dans la misère, puis devient le lecteur d'un vieil homme, Thomas Effing ; quête des origines et errance jusque dans l'Ouest américain.\nRattachement des œuvres : indicatif, non imposé.\nLexique : to emigrate / to immigrate, to flee, a refugee, to uproot, to settle in, to fit in, to feel torn between, homesick, a melting pot / a salad bowl, to assimilate, the land of opportunity."
+    },
+    {
+      "id": "programme-limitatif-2026-2028",
+      "titre": "Les œuvres du programme limitatif de terminale (2026-2027 et 2027-2028)",
+      "ordre": 7,
+      "periode": "T3",
+      "notions": [
+        "Connaître la liste officielle des huit œuvres littéraires et quatre films",
+        "Savoir que trois œuvres sont étudiées en classe, une par thématique",
+        "Résumer chaque œuvre étudiée et en présenter les personnages",
+        "Relier chaque œuvre à une thématique et à un axe",
+        "Préparer des extraits clés à commenter",
+        "Intégrer au moins une œuvre intégrale dans le dossier de l'oral"
+      ],
+      "motsCles": [
+        "programme limitatif",
+        "œuvre intégrale",
+        "Americanah",
+        "The Handmaid's Tale",
+        "Pride and Prejudice",
+        "Moon Palace",
+        "Boyhood",
+        "The Caretaker",
+        "The God of Small Things",
+        "Brooklyn",
+        "12 Angry Men",
+        "Killers of the Flower Moon"
+      ],
+      "reference": "Écrit de juin 2027 : non évalué. Les œuvres du programme limitatif ne sont évaluées qu'à l'oral (note de service relative à l'épreuve de LLCER, version consolidée de mai 2024 : « seul l'oral évalue les œuvres figurant au programme limitatif » pour les LLCER autres qu'anglais monde contemporain) ; le dossier de l'oral doit contenir au moins une des œuvres intégrales étudiées au cours du cycle terminal. Liste officielle (note de service du 28-4-2026, NOR MENE2611474N, BO n° 21 du 21 mai 2026, annexe 2) ; les trois œuvres intégrales étudiées en terminale sont choisies par les professeurs dans cette liste (deux littéraires, une filmique, une par thématique).\nŒuvres littéraires : Chimamanda Ngozi Adichie, Americanah (2013) ; Margaret Atwood, The Handmaid's Tale (1985) ; Jane Austen, Pride and Prejudice (1813) ; Paul Auster, Moon Palace (1989) ; J. M. Coetzee, Boyhood: Scenes from Provincial Life (1997) ; Harold Pinter, The Caretaker (1960) ; Arundhati Roy, The God of Small Things (1997) ; Colm Tóibín, Brooklyn (2009).\nŒuvres filmiques : Kenneth Branagh, Much Ado About Nothing (1993) ; Jane Campion, The Piano (1993) ; Sidney Lumet, 12 Angry Men (1957) ; Martin Scorsese, Killers of the Flower Moon (2023).\nRésumés des œuvres traités dans les autres chapitres : Americanah, The God of Small Things, Moon Palace, Brooklyn (Migration et exil) ; Boyhood (Initiation) ; The Piano (Expression des émotions) ; 12 Angry Men, Pride and Prejudice, Much Ado About Nothing (L'art du débat) ; Killers of the Flower Moon (Ancrage et héritage).\nThe Handmaid's Tale (Margaret Atwood, 1985) : dans la république de Gilead, théocratie installée par un coup d'État aux États-Unis, sur fond de chute de la natalité, Offred, une « Handmaid », est assignée au Commandant pour lui donner un enfant ; elle raconte au présent sa vie surveillée et ses souvenirs d'avant ; épilogue « Historical Notes » présentant son récit comme un document retrouvé. Dystopie sur le contrôle du corps des femmes, la censure et le langage.\nThe Caretaker (Harold Pinter, 1960) : pièce en trois actes ; dans une chambre encombrée d'une maison de Londres, Aston recueille Davies, un vagabond qui ment sur son nom et attend toujours de pouvoir aller à Sidcup chercher ses papiers ; Mick, le frère d'Aston, le manipule ; Davies, qui joue les deux frères l'un contre l'autre, finit chassé. Dialogues faits de silences et de pauses (« Pinteresque »), menace diffuse, pouvoir et territoire.\nPride and Prejudice (Austen, 1813) : la famille Bennet doit marier ses cinq filles ; Elizabeth juge Mr Darcy orgueilleux, Darcy méprise sa famille ; après la demande refusée et la lettre de Darcy, chacun corrige son jugement ; ironie et satire de la société de la gentry.\nÀ préparer pour chaque œuvre étudiée : contexte (auteur, date, pays), intrigue, personnages, trois à cinq passages ou scènes clés, citations courtes, lien avec une thématique et un axe, lexique de l'analyse (narrator, point of view, setting, plot, close-up, shot)."
+    },
+    {
+      "id": "methodes-synthese-traduction-oral",
+      "titre": "Méthodes du bac : synthèse, traduction et oral sur dossier",
+      "ordre": 8,
+      "periode": "T3",
+      "notions": [
+        "Connaître le format de l'épreuve (écrit 3 h 30 et oral 20 minutes, à parts égales)",
+        "Rédiger une synthèse guidée d'environ 500 mots en anglais",
+        "Croiser les documents au lieu de les résumer l'un après l'autre",
+        "Traduire un passage d'environ 500 signes en français correct",
+        "Construire un dossier personnel de quatre à six documents",
+        "Présenter son dossier en 10 minutes puis dialoguer 10 minutes"
+      ],
+      "motsCles": [
+        "synthèse",
+        "dossier documentaire",
+        "consignes",
+        "500 mots",
+        "écrit argumentatif",
+        "traduction",
+        "version",
+        "dictionnaire unilingue",
+        "dossier personnel",
+        "logique interne",
+        "interaction",
+        "B2/C1"
+      ],
+      "reference": "Épreuve terminale de LLCER (note de service du 23-7-2020, NOR MENE2019311N, modifiée ; version consolidée de mai 2024 publiée sur Eduscol ; aucune nouvelle note pour la LLCER dans le BO spécial n° 4 du 17-9-2026 : vérifier avant la session qu'aucun texte n'a changé le format). Écrit et oral comptent chacun pour moitié ; niveau attendu B2/C1.\nÉcrit (3 h 30, sur 20) : le candidat choisit entre deux sujets, qui prennent appui sur deux des trois thématiques de terminale. Partie 1, synthèse en anglais (16 points) : dossier de trois ou quatre documents de natures diverses (document iconographique, obligatoirement un texte littéraire pour la LLCER anglais, extrait d'essai, article…), 4 000 à 5 000 signes de textes au total ; synthèse guidée par deux ou trois questions ou consignes, en environ 500 mots ; elle peut être complétée par un écrit argumentatif, l'ensemble ne dépassant pas 500 mots. Partie 2 (4 points) : traduction en français d'un passage d'environ 500 signes d'un des textes (ou transposition selon les langues ; le sujet le précise). Dictionnaire unilingue non encyclopédique autorisé.\nMéthode de la synthèse : lire toutes les consignes avant les documents ; identifier la source, la date, le genre et le point de vue de chaque document ; relever les points communs et les oppositions ; organiser la réponse par idées, chaque paragraphe croisant plusieurs documents (« Both documents… whereas… ») ; ne pas donner son avis sauf si une consigne le demande ; compter ses mots.\nMéthode de la traduction : comprendre le passage en entier ; respecter les temps (le prétérit anglais se rend souvent par le passé simple ou l'imparfait selon le récit) ; éviter les faux amis (actually = en fait, eventually = finalement) ; traduire les idiomes par un équivalent ; relire le français pour lui-même.\nOral (20 minutes, sans préparation) : dossier personnel visé par le professeur, de quatre à six documents (étudiés ou non en classe) liés à une ou plusieurs thématiques du cycle terminal ; il comprend au moins une des œuvres intégrales étudiées (extrait ou illustration), au moins un texte littéraire, au plus deux œuvres d'art visuel, au moins un texte non littéraire. Le candidat présente le dossier en 10 minutes au plus (choix des documents, logique interne), puis échange 10 minutes au plus avec l'examinateur. Le dossier lui-même n'est pas noté. Sans dossier, l'examinateur remet trois documents à commenter.\nOral de contrôle : 20 minutes de préparation sur un document choisi parmi deux, prise de parole de 10 minutes puis entretien.\nGrilles d'évaluation : publiées sur la page Eduscol des modalités d'évaluation des langues vivantes."
+    }
+  ]
+}

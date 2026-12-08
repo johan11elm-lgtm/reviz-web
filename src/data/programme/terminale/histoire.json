@@ -1,0 +1,387 @@
+{
+  "classe": "Terminale",
+  "matiere": "Histoire",
+  "programme": "Histoire-géographie, enseignement commun de terminale générale : histoire « Les relations entre les puissances et l'opposition des modèles politiques, des années 1930 à nos jours » (arrêté du 19-7-2019, JO du 23-7-2019, NOR MENE1921243A, annexe 1, BO spécial n° 8 du 25 juillet 2019, en vigueur depuis la rentrée 2020 ; aucun nouveau programme ni modification trouvés pour la rentrée 2026, vérifié sur le BO le 05/12/2026) ; 4 thèmes, 11 chapitres ; évalué en contrôle continu (coefficient 6 pour l'histoire-géographie sur le cycle terminal). EMC : programme de 2024 (arrêté du 29-5-2024, JO du 12-6-2024, NOR MENE2413934A, BO n° 24 du 13 juin 2024, abrogeant l'arrêté du 19-7-2019 pour la terminale), thème de terminale « La vie démocratique : débat, délibération et prise de décision » (2 × 9 heures), en application en terminale à la rentrée 2026 (article 3 de l'arrêté, vérifié sur le BO le 05/12/2026) L'EMC est évalué à part en contrôle continu (coefficient 2 sur le cycle terminal, 1 en première et 1 en terminale).",
+  "modele": "claude-opus-5-5 (abonnement)",
+  "genereLe": "2026-12-05",
+  "relu": false,
+  "chapitres": [
+    {
+      "id": "crise-1929",
+      "titre": "L'impact de la crise de 1929 : déséquilibres économiques et sociaux",
+      "ordre": 1,
+      "periode": "T1",
+      "notions": [
+        "Expliquer les causes de la crise : spéculation, surproduction, crédit, krach d'octobre 1929",
+        "Montrer le passage d'une crise américaine à une crise mondiale (rapatriement des capitaux, protectionnisme, effondrement du commerce)",
+        "Décrire l'émergence d'un chômage de masse et ses conséquences sociales",
+        "Présenter le New Deal de Roosevelt comme une nouvelle politique économique",
+        "Analyser les conséquences de la crise en Amérique latine",
+        "Expliquer les accords Matignon de juin 1936 et la politique du Front populaire"
+      ],
+      "motsCles": [
+        "krach",
+        "Wall Street",
+        "Jeudi noir",
+        "spéculation",
+        "surproduction",
+        "déflation",
+        "chômage de masse",
+        "protectionnisme",
+        "New Deal",
+        "Roosevelt",
+        "Front populaire",
+        "accords Matignon"
+      ],
+      "reference": "Programme de terminale générale (arrêté du 19-7-2019, NOR MENE1921243A), thème 1 « Fragilités des démocraties, totalitarismes et Seconde Guerre mondiale (1929-1945) » (13-15 heures), chapitre 1. Objectifs : causes de la crise, passage d'une crise américaine à une crise mondiale, émergence d'un chômage de masse. Points de passage et d'ouverture : les conséquences de la crise de 1929 en Amérique latine ; 1933, un nouveau président des États-Unis, F. D. Roosevelt, pour une nouvelle politique économique, le New Deal ; juin 1936, les accords Matignon.\nAnnées 1920 aux États-Unis : prospérité, achat d'actions à crédit, surproduction agricole et industrielle. Krach de Wall Street : jeudi 24 octobre 1929 (« Jeudi noir »), puis 29 octobre (« Mardi noir »). Faillites bancaires en chaîne, contraction du crédit, chute de la production.\nMondialisation de la crise : les banques américaines rapatrient leurs capitaux (Allemagne et Autriche touchées dès 1931, faillite du Kreditanstalt de Vienne en mai 1931) ; tarif Hawley-Smoot (1930), dévaluation de la livre (1931), effondrement du commerce mondial (environ deux tiers en valeur entre 1929 et 1933). Chômage : environ 25 % de la population active aux États-Unis en 1933 ; environ 6 millions de chômeurs en Allemagne début 1932.\nAmérique latine : économies exportatrices de produits primaires (café brésilien, viande argentine, cuivre chilien) frappées par l'effondrement des cours ; coups d'État et régimes autoritaires (Getúlio Vargas au Brésil, 1930) ; politiques d'industrialisation par substitution aux importations.\nNew Deal : Roosevelt élu en novembre 1932, investi en mars 1933 ; « cent jours » : Emergency Banking Act, AAA (agriculture), NIRA, grands travaux (Tennessee Valley Authority, 1933) ; second New Deal : Social Security Act et Wagner Act (1935). Intervention de l'État fédéral, influence a posteriori des idées de Keynes (Théorie générale, 1936).\nFrance : crise plus tardive (1931) et plus longue ; politique de déflation (Laval, 1935) ; 6 février 1934 (manifestation antiparlementaire des ligues). Front populaire (SFIO, radicaux, PCF) vainqueur en mai 1936 ; Léon Blum président du Conseil ; grèves avec occupation d'usines ; accords Matignon (7-8 juin 1936) : hausse des salaires (7 à 15 %), conventions collectives, délégués du personnel ; lois sur les congés payés (deux semaines) et la semaine de 40 heures."
+    },
+    {
+      "id": "regimes-totalitaires",
+      "titre": "Les régimes totalitaires",
+      "ordre": 2,
+      "periode": "T1",
+      "notions": [
+        "Définir le totalitarisme : idéologie, parti unique, culte du chef, encadrement des masses, terreur",
+        "Caractériser le régime soviétique de Staline (collectivisation, planification, Goulag, Grande Terreur)",
+        "Caractériser le fascisme italien de Mussolini",
+        "Caractériser le national-socialisme allemand (idéologie raciste, mise au pas, persécutions antisémites)",
+        "Distinguer formes et degrés d'adhésion des populations et usage de la violence",
+        "Analyser les conséquences des totalitarismes sur l'ordre européen (guerre d'Espagne, expansionnisme)"
+      ],
+      "motsCles": [
+        "totalitarisme",
+        "Staline",
+        "Grande Terreur",
+        "Goulag",
+        "collectivisation",
+        "Mussolini",
+        "fascisme",
+        "Hitler",
+        "nazisme",
+        "nuit de Cristal",
+        "antisémitisme",
+        "guerre d'Espagne"
+      ],
+      "reference": "Programme de terminale générale (arrêté du 19-7-2019, NOR MENE1921243A), thème 1, chapitre 2. Objectifs : caractéristiques des régimes totalitaires (idéologie, formes et degrés d'adhésion, usage de la violence et de la terreur) et leurs conséquences sur l'ordre européen ; régime soviétique, fascisme italien, national-socialisme allemand. Points de passage et d'ouverture : 1937-1938, la Grande Terreur en URSS ; 9-10 novembre 1938, la nuit de Cristal ; 1936-1938, les interventions étrangères dans la guerre civile espagnole, géopolitique des totalitarismes.\nTotalitarisme : notion analysée notamment par Hannah Arendt (Les Origines du totalitarisme, 1951) ; un État qui prétend contrôler toute la société et former un « homme nouveau ».\nURSS : Staline seul maître après l'éviction de Trotski (exilé en 1929) ; premier plan quinquennal (1928) ; collectivisation forcée des terres (kolkhozes, sovkhozes), « dékoulakisation » ; famine de 1932-1933 (Holodomor en Ukraine) ; Goulag (camps de travail forcé) ; Grande Terreur (1937-1938) : environ 750 000 exécutions selon les archives soviétiques, procès de Moscou.\nItalie : marche sur Rome (octobre 1922), Mussolini président du Conseil ; assassinat du député socialiste Matteotti (1924) ; lois « fascistissimes » (1925-1926) ; Duce, squadristes, encadrement de la jeunesse (Balilla) ; accords du Latran (1929) ; conquête de l'Éthiopie (1935-1936).\nAllemagne : Hitler nommé chancelier le 30 janvier 1933 ; incendie du Reichstag (27 février 1933) ; loi des pleins pouvoirs (23 mars 1933) ; Dachau (mars 1933) ; parti unique (juillet 1933) ; nuit des Longs Couteaux (30 juin 1934) ; Führer après la mort de Hindenburg (août 1934) ; lois de Nuremberg (septembre 1935). Nuit de Cristal (9-10 novembre 1938) : pogrom, environ 90 morts, synagogues incendiées, près de 30 000 Juifs déportés en camps de concentration.\nGuerre d'Espagne (juillet 1936-avril 1939) : soulèvement de Franco contre le Frente popular ; aide de l'Allemagne (légion Condor, bombardement de Guernica le 26 avril 1937) et de l'Italie aux nationalistes, de l'URSS et des Brigades internationales aux républicains ; non-intervention de la France et du Royaume-Uni. Axe Rome-Berlin (1936), pacte anti-Komintern (1936), pacte germano-soviétique (23 août 1939)."
+    },
+    {
+      "id": "seconde-guerre-mondiale",
+      "titre": "La Seconde Guerre mondiale",
+      "ordre": 3,
+      "periode": "T1",
+      "notions": [
+        "Présenter les protagonistes, les phases et les théâtres d'opération d'un conflit mondial",
+        "Expliquer la guerre d'anéantissement à l'Est et l'opération Bagration",
+        "Décrire le processus menant au génocide des Juifs d'Europe (Shoah) et le génocide des Tsiganes",
+        "Expliquer la défaite de 1940 et le choix entre continuer ou arrêter la guerre",
+        "Distinguer occupation, collaboration, régime de Vichy, France libre et Résistance",
+        "Analyser le débarquement de Normandie et les bombardements d'Hiroshima et Nagasaki"
+      ],
+      "motsCles": [
+        "Blitzkrieg",
+        "Barbarossa",
+        "Stalingrad",
+        "guerre d'anéantissement",
+        "Shoah",
+        "Einsatzgruppen",
+        "centres de mise à mort",
+        "régime de Vichy",
+        "collaboration",
+        "France libre",
+        "Résistance",
+        "Hiroshima"
+      ],
+      "reference": "Programme de terminale générale (arrêté du 19-7-2019, NOR MENE1921243A), thème 1, chapitre 3. Objectifs : étendue et violence du conflit, processus menant au génocide des Juifs d'Europe, conséquences pour la France de la défaite de 1940 ; un conflit mondial ; crimes de guerre, violences et crimes de masse, Shoah, génocide des Tsiganes ; la France dans la guerre. Points de passage et d'ouverture : juin 1940 en France, continuer ou arrêter la guerre ; de Gaulle et la France libre ; le front de l'Est et la guerre d'anéantissement ; juin 1944, le débarquement en Normandie et l'opération Bagration ; 6 et 9 août 1945, les bombardements nucléaires d'Hiroshima et de Nagasaki.\nPhases : invasion de la Pologne (1er septembre 1939) ; « drôle de guerre » ; offensive allemande à l'Ouest (10 mai 1940) ; bataille d'Angleterre ; opération Barbarossa (22 juin 1941) ; Pearl Harbor (7 décembre 1941) ; tournants de 1942-1943 : Midway (juin 1942), El-Alamein (octobre-novembre 1942), Stalingrad (capitulation allemande le 2 février 1943) ; débarquement en Normandie (6 juin 1944) ; opération Bagration (à partir du 22 juin 1944) : offensive soviétique qui détruit le groupe d'armées Centre ; capitulation allemande (8 mai 1945) ; capitulation japonaise (2 septembre 1945). Environ 60 millions de morts, dont une majorité de civils.\nShoah : ghettos (Varsovie) ; « Shoah par balles » des Einsatzgruppen à l'Est (Babi Yar, 29-30 septembre 1941 : plus de 33 000 Juifs assassinés) ; conférence de Wannsee (20 janvier 1942) ; centres de mise à mort (Chelmno, Belzec, Sobibor, Treblinka, Auschwitz-Birkenau) ; près de 6 millions de Juifs assassinés. Génocide des Tsiganes : plusieurs centaines de milliers de victimes (chiffre débattu).\nFrance : appel du général de Gaulle (18 juin 1940) ; armistice (22 juin 1940) ; pleins pouvoirs à Pétain (10 juillet 1940) ; Révolution nationale ; entrevue de Montoire (24 octobre 1940) et collaboration d'État ; statuts des Juifs (octobre 1940, juin 1941) ; rafle du Vél' d'Hiv (16-17 juillet 1942) ; environ 74 000 Juifs déportés de France. Résistance : Jean Moulin, Conseil national de la Résistance (27 mai 1943) ; libération de Paris (25 août 1944).\nBombardements atomiques : Hiroshima (6 août 1945), Nagasaki (9 août 1945) ; plus de 100 000 morts immédiats au total, davantage dans les mois suivants."
+    },
+    {
+      "id": "nouvel-ordre-mondial-1945",
+      "titre": "La fin de la Seconde Guerre mondiale et les débuts d'un nouvel ordre mondial",
+      "ordre": 4,
+      "periode": "T1",
+      "notions": [
+        "Dresser le bilan matériel, humain et moral du conflit",
+        "Expliquer les bases de l'État-providence (programme du CNR, Sécurité sociale)",
+        "Présenter les bases d'un nouvel ordre international : ONU, procès de Nuremberg et de Tokyo, Bretton Woods",
+        "Expliquer les débuts de l'affrontement entre les États-Unis et l'URSS",
+        "Analyser le coup de Prague de 1948",
+        "Expliquer la naissance de l'État d'Israël et les premiers conflits au Proche-Orient"
+      ],
+      "motsCles": [
+        "bilan",
+        "programme du CNR",
+        "État-providence",
+        "Sécurité sociale",
+        "ONU",
+        "Conseil de sécurité",
+        "Nuremberg",
+        "crime contre l'humanité",
+        "Bretton Woods",
+        "doctrine Truman",
+        "coup de Prague",
+        "État d'Israël"
+      ],
+      "reference": "Programme de terminale générale (arrêté du 19-7-2019, NOR MENE1921243A), thème 2 « La multiplication des acteurs internationaux dans un monde bipolaire (de 1945 au début des années 1970) » (13-15 heures), chapitre 1. Objectifs : bilan matériel, humain et moral ; bases de l'État-providence ; bases d'un nouvel ordre international (ONU, procès de Nuremberg et de Tokyo, accords de Bretton Woods) ; nouvelles tensions entre les deux superpuissances et conflits au Proche-Orient. Points de passage et d'ouverture : 15 mars 1944, le programme du CNR ; 1948, naissance de l'État d'Israël ; 25 février 1948, le « coup de Prague ».\nProgramme du CNR (« Les Jours heureux ») : Sécurité sociale, nationalisations, retour à la démocratie. Mise en œuvre : ordonnances d'octobre 1945 créant la Sécurité sociale ; nationalisations (Renault, houillères, électricité et gaz en 1946) ; droit de vote des femmes (ordonnance du 21 avril 1944, premier vote en avril 1945). Royaume-Uni : rapport Beveridge (1942).\nNouvel ordre : conférence de Yalta (février 1945) ; Charte des Nations unies signée à San Francisco (26 juin 1945), cinq membres permanents avec droit de veto au Conseil de sécurité ; accords de Bretton Woods (juillet 1944) : FMI, Banque mondiale (BIRD), dollar convertible en or ; procès de Nuremberg (novembre 1945-octobre 1946) : notion de crime contre l'humanité ; procès de Tokyo (1946-1948) ; Déclaration universelle des droits de l'homme (10 décembre 1948).\nGuerre froide : discours de Churchill sur le « rideau de fer » (Fulton, 5 mars 1946) ; doctrine Truman d'endiguement (12 mars 1947) ; plan Marshall (juin 1947) ; doctrine Jdanov (septembre 1947) et Kominform ; coup de Prague (février 1948) : le Parti communiste tchécoslovaque prend tout le pouvoir ; blocus de Berlin (juin 1948-mai 1949) ; OTAN (avril 1949) ; deux Allemagnes (1949).\nProche-Orient : plan de partage de la Palestine voté par l'ONU (29 novembre 1947) ; proclamation de l'État d'Israël par David Ben Gourion (14 mai 1948) ; première guerre israélo-arabe (1948-1949) ; exode d'environ 700 000 Palestiniens (Nakba)."
+    },
+    {
+      "id": "bipolarisation-tiers-monde",
+      "titre": "Une nouvelle donne géopolitique : bipolarisation et émergence du tiers-monde",
+      "ordre": 5,
+      "periode": "T2",
+      "notions": [
+        "Comparer les modèles des deux superpuissances et expliquer la bipolarisation",
+        "Expliquer les décolonisations et l'affirmation des nouveaux États sur la scène internationale",
+        "Présenter la Chine de Mao comme nouvel acteur international",
+        "Analyser la crise des missiles de Cuba (1962)",
+        "Expliquer les guerres d'Indochine et du Vietnam",
+        "Décrire les conflits du Proche et du Moyen-Orient et l'année 1968 dans le monde"
+      ],
+      "motsCles": [
+        "bipolarisation",
+        "guerre froide",
+        "dissuasion nucléaire",
+        "décolonisation",
+        "tiers-monde",
+        "Bandung",
+        "non-alignement",
+        "Mao Zedong",
+        "crise de Cuba",
+        "Diên Biên Phu",
+        "guerre du Vietnam",
+        "1968"
+      ],
+      "reference": "Programme de terminale générale (arrêté du 19-7-2019, NOR MENE1921243A), thème 2, chapitre 2. Objectifs : la bipolarisation issue de la guerre froide interfère avec la décolonisation et conduit à l'émergence de nouveaux acteurs ; modèles des deux superpuissances ; nouveaux États ; la Chine de Mao ; conflits du Proche et du Moyen-Orient. Points de passage et d'ouverture : 1962, la crise des missiles de Cuba ; les guerres d'Indochine et du Vietnam ; l'année 1968 dans le monde.\nDeux modèles : démocratie libérale et économie de marché (États-Unis) contre démocratie populaire, parti unique et économie planifiée (URSS). Alliances : OTAN (1949) et pacte de Varsovie (1955). Bombe atomique soviétique (1949). Mur de Berlin (13 août 1961).\nDécolonisations : Inde et Pakistan (1947) ; Indonésie (1949) ; conférence de Bandung (avril 1955) : 29 pays d'Asie et d'Afrique ; Mouvement des non-alignés (Belgrade, 1961 : Tito, Nasser, Nehru) ; « tiers-monde » (expression d'Alfred Sauvy, 1952) ; nationalisation du canal de Suez par Nasser (1956) ; indépendances africaines (1960).\nChine : proclamation de la République populaire (1er octobre 1949) ; traité sino-soviétique (1950) ; guerre de Corée (1950-1953) ; Grand Bond en avant (1958-1960) et famine ; rupture sino-soviétique ; bombe atomique chinoise (1964) ; Révolution culturelle (1966) ; entrée à l'ONU et au Conseil de sécurité (1971) ; voyage de Nixon à Pékin (1972).\nCuba : révolution castriste (1959) ; débarquement manqué de la baie des Cochons (avril 1961) ; découverte de missiles soviétiques (octobre 1962), blocus américain, retrait des missiles contre l'engagement de ne pas envahir Cuba (et retrait discret des missiles américains de Turquie) ; « téléphone rouge » (1963) ; détente.\nIndochine : indépendance proclamée par Hô Chi Minh (2 septembre 1945) ; guerre contre la France (1946-1954) ; défaite de Diên Biên Phu (7 mai 1954) ; accords de Genève (juillet 1954). Vietnam : engagement américain croissant (plus de 500 000 soldats en 1968), offensive du Têt (1968), accords de Paris (1973), chute de Saïgon (30 avril 1975).\n1968 : mouvements étudiants (France, Mexique, États-Unis), Printemps de Prague écrasé en août, assassinat de Martin Luther King (4 avril). Proche-Orient : guerre des Six Jours (juin 1967), guerre du Kippour (octobre 1973)."
+    },
+    {
+      "id": "france-nouvelle-place-1945-1969",
+      "titre": "La France : une nouvelle place dans le monde",
+      "ordre": 6,
+      "periode": "T2",
+      "notions": [
+        "Présenter la IVe République entre décolonisation, guerre froide et construction européenne",
+        "Expliquer la crise algérienne et la naissance de la Ve République",
+        "Analyser la Constitution de 1958 et ses révisions de 1962",
+        "Comparer les conceptions de la République de Charles de Gaulle et de Pierre Mendès France",
+        "Expliquer la guerre d'Algérie et ses mémoires",
+        "Montrer le projet gaullien : indépendance nationale et modernisation du pays"
+      ],
+      "motsCles": [
+        "IVe République",
+        "CECA",
+        "traité de Rome",
+        "guerre d'Algérie",
+        "13 mai 1958",
+        "Constitution de 1958",
+        "Ve République",
+        "accords d'Évian",
+        "harkis",
+        "pieds-noirs",
+        "Mendès France",
+        "indépendance nationale"
+      ],
+      "reference": "Programme de terminale générale (arrêté du 19-7-2019, NOR MENE1921243A), thème 2, chapitre 3. Objectifs : la France s'engage dans la construction européenne, cesse d'être une puissance coloniale, retrouve un rôle international, réforme ses institutions et ouvre son économie. Points de passage et d'ouverture : la guerre d'Algérie et ses mémoires ; Charles de Gaulle et Pierre Mendès France, deux conceptions de la République ; la Constitution de 1958.\nIVe République (1946-1958) : régime parlementaire, instabilité gouvernementale ; plan Marshall ; déclaration Schuman (9 mai 1950) ; CECA (traité de Paris, 1951) ; échec de la CED (1954) ; traités de Rome (25 mars 1957) : CEE et Euratom. Mendès France président du Conseil (juin 1954-février 1955) : fin de la guerre d'Indochine (accords de Genève) ; autonomie interne de la Tunisie ; indépendances du Maroc et de la Tunisie (1956).\nAlgérie : Toussaint rouge (1er novembre 1954, FLN) ; envoi du contingent (1956) ; bataille d'Alger (1957), usage de la torture ; crise du 13 mai 1958 à Alger ; de Gaulle investi président du Conseil (1er juin 1958). Constitution approuvée par référendum (28 septembre 1958) : pouvoirs du président (art. 16, art. 11 référendum, dissolution), parlementarisme rationalisé (art. 49-3), Conseil constitutionnel. Révision de 1962 : élection du président au suffrage universel direct (référendum du 28 octobre 1962). Mendès France critique ce « pouvoir personnel » et défend une République parlementaire.\nFin de la guerre : autodétermination annoncée (16 septembre 1959) ; putsch des généraux (avril 1961) ; OAS ; massacre des manifestants algériens à Paris (17 octobre 1961) ; Charonne (8 février 1962) ; accords d'Évian (18 mars 1962) ; indépendance (5 juillet 1962) ; exode d'environ 800 000 pieds-noirs ; massacres de harkis. Mémoires plurielles et conflictuelles (appelés, pieds-noirs, harkis, Algériens) ; loi de 1999 reconnaissant l'expression « guerre d'Algérie » ; rapport de Benjamin Stora (janvier 2021).\nIndépendance nationale : force de frappe (première bombe atomique en 1960), retrait du commandement intégré de l'OTAN (1966), reconnaissance de la Chine populaire (1964), discours de Phnom Penh (1966). Modernisation : Trente Glorieuses, planification, ouverture du marché commun."
+    },
+    {
+      "id": "equilibres-mondiaux-1970-1991",
+      "titre": "La modification des grands équilibres économiques et politiques mondiaux (années 1970-1991)",
+      "ordre": 7,
+      "periode": "T2",
+      "notions": [
+        "Expliquer les chocs pétroliers de 1973 et 1979 et la crise économique occidentale",
+        "Décrire la libéralisation et la dérégulation des économies (Reagan, Thatcher)",
+        "Présenter Deng Xiaoping et le tournant de l'économie chinoise",
+        "Analyser la révolution islamique d'Iran et le rejet du modèle occidental",
+        "Expliquer la démocratisation de l'Europe méridionale et les élargissements de la CEE",
+        "Expliquer l'effondrement du bloc soviétique et de l'URSS (l'année 1989 dans le monde)"
+      ],
+      "motsCles": [
+        "choc pétrolier",
+        "OPEP",
+        "stagflation",
+        "néolibéralisme",
+        "dérégulation",
+        "Reagan",
+        "Deng Xiaoping",
+        "révolution iranienne",
+        "Khomeini",
+        "perestroïka",
+        "chute du mur de Berlin",
+        "fin de l'URSS"
+      ],
+      "reference": "Programme de terminale générale (arrêté du 19-7-2019, NOR MENE1921243A), thème 3 « Les remises en cause économiques, politiques et sociales des années 1970 à 1991 » (10-12 heures), chapitre 1. Objectifs : conséquences des chocs pétroliers (1973 et 1979) ; libéralisation et dérégulation ; révolution islamique d'Iran ; démocratisation de l'Europe méridionale et élargissements de la CEE ; effondrement du bloc soviétique et de l'URSS. Points de passage et d'ouverture : Ronald Reagan et Deng Xiaoping, deux acteurs majeurs d'un nouveau capitalisme ; l'année 1989 dans le monde.\nFin de la convertibilité du dollar en or (15 août 1971). Premier choc pétrolier (octobre 1973, guerre du Kippour) : le prix du baril est multiplié par environ quatre ; second choc (1979, révolution iranienne). Stagflation, hausse du chômage, désindustrialisation dans les pays occidentaux.\nNouveau capitalisme : Margaret Thatcher Première ministre (1979) ; Ronald Reagan président (1981-1989) : baisses d'impôts, déréglementation, monétarisme (Paul Volcker à la Fed) ; « le gouvernement n'est pas la solution, c'est le problème » (discours d'investiture, 1981). Deng Xiaoping : réformes à partir de décembre 1978, décollectivisation, zones économiques spéciales (Shenzhen, 1980), « socialisme de marché » ; répression de Tiananmen (4 juin 1989).\nIran : chute du shah ; retour de l'ayatollah Khomeini (1er février 1979) ; République islamique (référendum des 30-31 mars 1979, proclamation le 1er avril 1979) ; prise d'otages à l'ambassade américaine (novembre 1979-janvier 1981) ; guerre Iran-Irak (1980-1988).\nEurope méridionale : révolution des Œillets au Portugal (25 avril 1974) ; chute des colonels en Grèce (1974) ; mort de Franco (20 novembre 1975) et transition espagnole. Élargissements : Royaume-Uni, Irlande, Danemark (1973) ; Grèce (1981) ; Espagne et Portugal (1986). Acte unique (1986).\nURSS : Gorbatchev (1985) ; perestroïka et glasnost ; Tchernobyl (26 avril 1986) ; retrait d'Afghanistan (1989). 1989 : élections semi-libres en Pologne (juin), chute du mur de Berlin (9 novembre), révolution de Velours, chute de Ceaușescu (décembre). Réunification allemande (3 octobre 1990) ; dissolution du pacte de Varsovie (juillet 1991) ; putsch manqué (août 1991) ; démission de Gorbatchev et fin de l'URSS (25-26 décembre 1991)."
+    },
+    {
+      "id": "france-1974-1988",
+      "titre": "Un tournant social, politique et culturel : la France de 1974 à 1988",
+      "ordre": 8,
+      "periode": "T2",
+      "notions": [
+        "Expliquer l'alternance politique de 1981 et l'élection de François Mitterrand",
+        "Montrer l'évolution de la place et des droits des femmes (loi Veil de 1975)",
+        "Décrire la place des jeunes et la démocratisation de l'enseignement secondaire et supérieur",
+        "Présenter l'immigration et les débats sur l'intégration",
+        "Analyser l'abolition de la peine de mort (1981)",
+        "Décrire les transformations de l'audiovisuel, de la politique culturelle et la lutte contre le sida"
+      ],
+      "motsCles": [
+        "Giscard d'Estaing",
+        "majorité à 18 ans",
+        "loi Veil",
+        "IVG",
+        "alternance",
+        "Mitterrand",
+        "abolition de la peine de mort",
+        "Badinter",
+        "cohabitation",
+        "radios libres",
+        "Marche pour l'égalité",
+        "sida"
+      ],
+      "reference": "Programme de terminale générale (arrêté du 19-7-2019, NOR MENE1921243A), thème 3, chapitre 2. Objectifs : mutations sociales et culturelles de la société française ; alternance avec l'élection de François Mitterrand ; place et droits des femmes, jeunes et démocratisation de l'enseignement, immigration et intégration ; transformations du paysage audiovisuel, politique culturelle, nouvelles formes de culture populaire. Points de passage et d'ouverture : 1975, la légalisation de l'IVG ; 1981, l'abolition de la peine de mort ; l'épidémie du sida en France : recherche, prévention et luttes politiques.\nValéry Giscard d'Estaing président (1974-1981) : majorité à 18 ans (juillet 1974) ; loi Veil sur l'IVG (promulguée le 17 janvier 1975, définitive en 1979) ; divorce par consentement mutuel (1975) ; collège unique (loi Haby, 1975) ; arrêt de l'immigration de travail (juillet 1974) et regroupement familial (1976).\nMitterrand élu le 10 mai 1981 : première alternance de la Ve République ; gouvernement Mauroy avec des ministres communistes ; abolition de la peine de mort (loi du 9 octobre 1981, défendue par Robert Badinter) ; nationalisations (1982) ; retraite à 60 ans, cinquième semaine de congés payés, 39 heures (1982) ; lois Defferre de décentralisation (1982) ; dépénalisation de l'homosexualité (1982) ; remboursement de l'IVG (1982) ; tournant de la rigueur (mars 1983). Première cohabitation (1986-1988) avec Jacques Chirac Premier ministre.\nDémocratisation scolaire : objectif de 80 % d'une génération au niveau du bac (1985) ; bac professionnel (1985). Immigration : Marche pour l'égalité et contre le racisme (octobre-décembre 1983) ; SOS Racisme (1984) ; percée du Front national (Dreux 1983, européennes 1984).\nAudiovisuel et culture : radios libres autorisées (1981) ; Canal+ (1984) ; privatisation de TF1 (1987) ; Jack Lang ministre de la Culture, fête de la Musique (21 juin 1982) ; reconnaissance du rap, de la BD.\nSida : identification du virus à l'Institut Pasteur (1983, Luc Montagnier, Françoise Barré-Sinoussi, prix Nobel 2008) ; associations AIDES (1984) et Act Up-Paris (1989) ; légalisation de la publicité pour les préservatifs (1987) ; affaire du sang contaminé."
+    },
+    {
+      "id": "rapports-puissance-depuis-1990",
+      "titre": "Nouveaux rapports de puissance et enjeux mondiaux depuis les années 1990",
+      "ordre": 9,
+      "periode": "T3",
+      "notions": [
+        "Analyser le passage d'un monde unipolaire à un monde multipolaire",
+        "Expliquer les nouvelles formes de conflits : terrorisme, conflits asymétriques, retour de l'affrontement des puissances",
+        "Présenter les crimes de masse et génocides : guerres en ex-Yougoslavie, génocide des Tutsi",
+        "Analyser les attentats du 11 septembre 2001 et leurs conséquences",
+        "Expliquer la fin de l'apartheid en Afrique du Sud",
+        "Décrire les efforts de gouvernance mondiale (justice internationale, réfugiés, environnement)"
+      ],
+      "motsCles": [
+        "hyperpuissance",
+        "multipolarité",
+        "terrorisme",
+        "Al-Qaïda",
+        "11 septembre 2001",
+        "conflit asymétrique",
+        "Srebrenica",
+        "génocide des Tutsi",
+        "apartheid",
+        "Nelson Mandela",
+        "Cour pénale internationale",
+        "gouvernance mondiale"
+      ],
+      "reference": "Programme de terminale générale (arrêté du 19-7-2019, NOR MENE1921243A), thème 4 « Le monde, l'Europe et la France depuis les années 1990, entre coopérations et conflits » (8-10 heures), chapitre 1. Objectifs : tensions d'un monde devenu progressivement multipolaire ; nouvelles formes de conflits (terrorisme, conflits asymétriques et renouvellement de l'affrontement des puissances) ; crimes de masse et génocides (ex-Yougoslavie, génocide des Tutsi) ; gouvernance mondiale (justice internationale, réfugiés, environnement). Points de passage et d'ouverture : la fin de l'apartheid en Afrique du Sud ; le 11 septembre 2001.\nAprès 1991 : « hyperpuissance » américaine (Hubert Védrine) ; guerre du Golfe (1991) ; émergence de la Chine, de l'Inde, du Brésil (BRICS : premier sommet en 2009) ; retour de la Russie (Géorgie 2008, Crimée 2014, invasion de l'Ukraine le 24 février 2022).\nEx-Yougoslavie : guerres de 1991-1995 et 1998-1999 (Kosovo) ; siège de Sarajevo (1992-1996) ; massacre de Srebrenica (juillet 1995, environ 8 000 hommes et adolescents bosniaques tués), qualifié de génocide par le TPIY ; accords de Dayton (1995) ; TPIY créé en 1993. Rwanda : génocide des Tutsi (avril-juillet 1994), environ 800 000 morts selon l'ONU ; TPIR (1994).\n11 septembre 2001 : attentats d'Al-Qaïda (près de 3 000 morts) ; guerre en Afghanistan (octobre 2001) ; guerre d'Irak (2003) ; retour des talibans au pouvoir (août 2021). Daech : « califat » proclamé en 2014.\nAfrique du Sud : apartheid institutionnalisé à partir de 1948 ; libération de Nelson Mandela (11 février 1990) ; abolition des dernières lois d'apartheid (1991) ; élections multiraciales et Mandela président (1994) ; prix Nobel de la paix de Mandela et De Klerk (1993) ; commission Vérité et Réconciliation.\nGouvernance : Cour pénale internationale (statut de Rome 1998, en fonction en 2002) ; HCR et convention de Genève de 1951 ; protocole de Kyoto (1997) ; accord de Paris (COP21, décembre 2015) ; retrait américain sous Trump (effectif en novembre 2020, retour en 2021, nouveau retrait annoncé le 20 janvier 2025, effectif un an après sa notification, soit début 2026)."
+    },
+    {
+      "id": "construction-europeenne-depuis-1990",
+      "titre": "La construction européenne entre élargissement, approfondissement et remises en question",
+      "ordre": 10,
+      "periode": "T3",
+      "notions": [
+        "Expliquer le passage de la CEE à l'Union européenne (traité de Maastricht)",
+        "Décrire les élargissements successifs depuis 1995",
+        "Distinguer Europe des États et Europe des citoyens",
+        "Analyser les référendums et traités : Maastricht, traité constitutionnel de 2005, traité de Lisbonne",
+        "Présenter le tunnel sous la Manche comme projet de coopération",
+        "Expliquer la genèse, la mise en place de l'euro et les débats qu'il suscite"
+      ],
+      "motsCles": [
+        "traité de Maastricht",
+        "Union européenne",
+        "citoyenneté européenne",
+        "élargissement",
+        "approfondissement",
+        "Schengen",
+        "traité constitutionnel",
+        "traité de Lisbonne",
+        "euro",
+        "BCE",
+        "Brexit",
+        "tunnel sous la Manche"
+      ],
+      "reference": "Programme de terminale générale (arrêté du 19-7-2019, NOR MENE1921243A), thème 4, chapitre 2. Objectifs : évolutions, avancées et crises de la construction européenne ; passage de la CEE à l'UE ; élargissements ; Europe des États, Europe des citoyens : référendums et traités (Maastricht, traité constitutionnel de 2005, traité de Lisbonne). Points de passage et d'ouverture : le tunnel sous la Manche ; l'euro : genèse, mise en place et débats.\nTraité de Maastricht (signé le 7 février 1992, approuvé en France par référendum le 20 septembre 1992 avec 51,04 % de oui, en vigueur le 1er novembre 1993) : Union européenne, citoyenneté européenne, piliers (PESC, justice et affaires intérieures), calendrier de l'Union économique et monétaire et critères de convergence. Espace Schengen (accords de 1985, application en 1995).\nÉlargissements : Autriche, Finlande, Suède (1995) ; dix pays dont huit d'Europe centrale et orientale (1er mai 2004) ; Bulgarie et Roumanie (2007) ; Croatie (2013). Sortie du Royaume-Uni (référendum du 23 juin 2016, sortie effective le 31 janvier 2020) : l'UE compte 27 membres.\nTraité constitutionnel (2004) rejeté par référendum en France (29 mai 2005, 54,7 % de non) et aux Pays-Bas (1er juin 2005). Traité de Lisbonne (signé le 13 décembre 2007, en vigueur le 1er décembre 2009) : président stable du Conseil européen, haut représentant, codécision étendue, initiative citoyenne européenne, possibilité de retrait (art. 50 TUE).\nEuro : rapport Delors (1989) ; monnaie scripturale le 1er janvier 1999 (11 pays) ; pièces et billets le 1er janvier 2002 ; BCE à Francfort (1998) ; pacte de stabilité (déficit 3 %, dette 60 % du PIB) ; crise des dettes souveraines (Grèce, 2010) ; « whatever it takes » de Mario Draghi (2012). La zone euro compte 21 membres depuis l'entrée de la Bulgarie le 1er janvier 2026.\nTunnel sous la Manche : traité de Canterbury (1986), inauguré le 6 mai 1994 par la reine Élisabeth II et François Mitterrand ; 50 km environ, dont près de 38 km sous la mer ; financement privé (Eurotunnel) ; Eurostar."
+    },
+    {
+      "id": "republique-francaise-depuis-1990",
+      "titre": "La République française depuis les années 1990",
+      "ordre": 11,
+      "periode": "T3",
+      "notions": [
+        "Montrer que la Ve République est un régime stable qui connaît de nombreuses réformes institutionnelles",
+        "Expliquer le quinquennat (2000) et la révision constitutionnelle de 2008",
+        "Expliquer la réaffirmation du principe de laïcité (loi de 2004)",
+        "Présenter les combats pour l'égalité : parité, PACS, mariage pour tous",
+        "Analyser la parité, du principe aux applications",
+        "Expliquer l'approfondissement de la décentralisation"
+      ],
+      "motsCles": [
+        "cohabitation",
+        "quinquennat",
+        "révision constitutionnelle",
+        "QPC",
+        "laïcité",
+        "loi de 2004",
+        "parité",
+        "PACS",
+        "mariage pour tous",
+        "décentralisation",
+        "acte II",
+        "collectivités territoriales"
+      ],
+      "reference": "Programme de terminale générale (arrêté du 19-7-2019, NOR MENE1921243A), thème 4, chapitre 3. Objectifs : évolutions constitutionnelles et juridiques ; la Ve République, un régime stable qui connaît de nombreuses réformes institutionnelles ; réaffirmation du principe de laïcité (2004) ; combats pour l'égalité et évolution de la Constitution et du Code civil en faveur de nouveaux droits (parité, PACS, évolution du mariage). Points de passage et d'ouverture : la parité, du principe aux applications ; l'approfondissement de la décentralisation.\nRéformes institutionnelles : cohabitations (1986-1988, 1993-1995, 1997-2002) ; quinquennat adopté par référendum (24 septembre 2000), appliqué en 2002 ; inversion du calendrier électoral (présidentielle avant législatives) ; révision du 23 juillet 2008 : limitation à deux mandats présidentiels consécutifs, encadrement du 49-3, question prioritaire de constitutionnalité (QPC, en vigueur en 2010), Défenseur des droits. Inscription de la liberté de recourir à l'IVG dans la Constitution (4 mars 2024).\nLaïcité : commission Stasi (2003) ; loi du 15 mars 2004 interdisant les signes religieux ostensibles à l'école publique ; loi de 2010 interdisant la dissimulation du visage dans l'espace public ; charte de la laïcité à l'École (2013).\nParité : révision constitutionnelle du 8 juillet 1999 (art. 3 : la loi favorise l'égal accès des femmes et des hommes aux mandats) ; loi du 6 juin 2000 (listes paritaires) ; binômes paritaires aux départementales (2015) ; loi Copé-Zimmermann (2011) pour les conseils d'administration. Aux législatives de juillet 2024, environ 36 % de femmes élues à l'Assemblée nationale.\nNouveaux droits : PACS (loi du 15 novembre 1999) ; mariage pour tous (loi du 17 mai 2013) ; PMA pour toutes (loi de bioéthique du 2 août 2021).\nDécentralisation : lois Defferre (1982-1983) ; acte II : révision du 28 mars 2003 (« son organisation est décentralisée », art. 1er ; droit à l'expérimentation ; référendum local) ; loi de 2010 ; acte III : loi MAPTAM (2014, métropoles), réforme des régions (13 régions métropolitaines au 1er janvier 2016), loi NOTRe (2015) ; Collectivité européenne d'Alsace (2021) ; statut particulier de la Corse en débat."
+    },
+    {
+      "id": "emc-principes-espaces-debat",
+      "titre": "EMC – Les principes et les espaces du débat démocratique",
+      "ordre": 12,
+      "periode": "T2",
+      "notions": [
+        "Expliquer la culture du débat et l'éthique de la discussion en démocratie",
+        "Présenter le rôle des partis politiques et de la société civile organisée (art. 4 de la Constitution)",
+        "Analyser la construction de l'opinion publique et la fabrique des sondages",
+        "Présenter les dispositifs de démocratie participative (conventions citoyennes, budgets participatifs, RIP, ICE)",
+        "Évaluer le débat sur les réseaux sociaux et la fiabilité des sources",
+        "Expliquer l'accès aux responsabilités politiques et les possibilités d'engagement des jeunes"
+      ],
+      "motsCles": [
+        "éthique de la discussion",
+        "pluralisme",
+        "partis politiques",
+        "société civile",
+        "opinion publique",
+        "sondage",
+        "abstention",
+        "démocratie participative",
+        "convention citoyenne",
+        "CESE",
+        "référendum d'initiative partagée",
+        "éligibilité"
+      ],
+      "reference": "Programme d'EMC 2024 (arrêté du 29-5-2024, NOR MENE2413934A, BO n° 24 du 13 juin 2024), terminale « La vie démocratique : débat, délibération et prise de décision », première partie « Les principes et les espaces du débat démocratique » (9 heures en voies générale et technologique). Notions : culture du débat et éthique de la discussion ; partis politiques et société civile organisée ; opinion publique (vue en 3e) ; démocratie participative ; société numérique ; citoyenneté active (vue en 3e). Repères cités par le programme : Constitution de 1958, art. 4 (partis) et art. 11 (référendum) ; liberté de manifester inscrite dans le droit depuis 1935 ; conventions citoyennes sur le climat et sur la fin de vie ; référendum d'initiative citoyenne (UE) ou partagée (France) ; éligibilité au Sénat à partir de 24 ans.\nPartis : ils « concourent à l'expression du suffrage » (art. 4) ; loi du 6 juin 2000 sur la parité ; financement public encadré (lois de 1988 et 1990, Commission nationale des comptes de campagne). Abstention : environ 52,5 % au premier tour des législatives de 2022, environ 33 % au premier tour des législatives anticipées de juin 2024 (participation d'environ 66,7 %).\nSondages : loi du 19 juillet 1977, Commission des sondages ; publication interdite la veille et le jour du scrutin ; marge d'erreur liée à l'échantillon (méthode des quotas).\nDémocratie participative : Convention citoyenne pour le climat (150 citoyens tirés au sort, octobre 2019-juin 2020) ; Convention citoyenne sur la fin de vie (décembre 2022-avril 2023), organisées par le CESE (Conseil économique, social et environnemental, troisième assemblée constitutionnelle) ; référendum d'initiative partagée (révision de 2008, art. 11 : un cinquième des parlementaires soutenu par un dixième des électeurs, soit environ 4,8 millions de signatures) ; initiative citoyenne européenne (1 million de signatures dans au moins sept États, traité de Lisbonne) ; budgets participatifs (Paris depuis 2014) ; conseils de la vie lycéenne.\nSociété numérique : bulles de filtres, algorithmes de recommandation, désinformation ; critères de fiabilité d'une source (auteur identifié, recoupement, date, intention) ; règlement européen sur les services numériques (DSA, 2022) ; Arcom.\nÉligibilité : 18 ans pour député, conseiller municipal, président de la République ; 24 ans pour sénateur ; 18 ans pour le Parlement européen en France ; inéligibilité possible par décision de justice."
+    },
+    {
+      "id": "emc-deliberation-institutions",
+      "titre": "EMC – La délibération dans les institutions nationales, européennes et internationales",
+      "ordre": 13,
+      "periode": "T3",
+      "notions": [
+        "Expliquer ce qui fonde la légitimité des élus et des décisions (élection, taux de participation)",
+        "Distinguer décision par consensus et décision à la majorité ; présenter les modes de scrutin",
+        "Décrire le parcours de la loi et le contrôle de constitutionnalité",
+        "Analyser les procédures de résolution de blocage (vote bloqué, 49-3, majorité qualifiée au Conseil de l'UE)",
+        "Expliquer l'articulation entre droit national et droit européen (directives, subsidiarité)",
+        "Analyser la délibération internationale à l'ONU et dans les COP"
+      ],
+      "motsCles": [
+        "légitimité",
+        "consensus",
+        "majorité",
+        "mode de scrutin",
+        "navette parlementaire",
+        "Conseil constitutionnel",
+        "article 49-3",
+        "majorité qualifiée",
+        "directive",
+        "subsidiarité",
+        "Conseil de sécurité",
+        "COP"
+      ],
+      "reference": "Programme d'EMC 2024 (arrêté du 29-5-2024, NOR MENE2413934A), terminale, seconde partie « La délibération dans les institutions (nationales, européennes, internationales) » (9 heures en voies générale et technologique). Notions : légitimité ; consensus ou majorité ; droit européen ; droit international. Exemples cités : politiques migratoires française et européenne ; vote bloqué ; engagement de la responsabilité du gouvernement (art. 49-3) ; majorité qualifiée au Conseil de l'UE ; principe de subsidiarité ; objectifs de développement durable (ODD) ; conférences sur le climat (COP) ; réforme de l'ONU ; dispositif MNU (modélisation des Nations unies).\nModes de scrutin : majoritaire uninominal à deux tours (législatives) ; proportionnel de liste (européennes, une circonscription nationale depuis 2019) ; mixte (municipales : scrutin de liste à deux tours avec prime majoritaire, longtemps réservé aux communes de 1 000 habitants et plus, étendu à toutes les communes par une loi de 2025 pour les municipales de mars 2026).\nParcours de la loi : projet (gouvernement) ou proposition (parlementaires) ; examen en commission ; navette entre Assemblée nationale et Sénat ; commission mixte paritaire ; dernier mot possible à l'Assemblée ; saisine du Conseil constitutionnel (par 60 députés ou 60 sénateurs depuis 1974) ; promulgation par le président dans les 15 jours ; QPC depuis 2010.\nBlocages : vote bloqué (art. 44-3) ; art. 49-3 : le gouvernement engage sa responsabilité sur un texte, adopté sauf motion de censure votée à la majorité absolue des députés ; depuis 2008, un seul texte par session hors budget et financement de la Sécurité sociale. Exemple : réforme des retraites (mars 2023). Censure du gouvernement Barnier (4 décembre 2024), la première depuis 1962.\nUE : procédure législative ordinaire (Commission propose, Parlement européen et Conseil de l'UE codécident) ; majorité qualifiée au Conseil : 55 % des États représentant au moins 65 % de la population ; unanimité pour la fiscalité et la politique étrangère ; règlement (directement applicable) et directive (à transposer) ; subsidiarité (art. 5 TUE). Exemple environnemental : pacte vert, objectif de fin des ventes de voitures thermiques neuves en 2035, que la Commission a proposé d'assouplir fin 2025 (révision en discussion).\nONU : Assemblée générale (un État, une voix, 193 membres) contre Conseil de sécurité (15 membres dont 5 permanents avec droit de veto) ; projets de réforme (G4 : Allemagne, Brésil, Inde, Japon) ; Agenda 2030 et 17 ODD (2015) ; COP21 et accord de Paris (2015) ; COP dans la décision par consensus."
+    }
+  ]
+}

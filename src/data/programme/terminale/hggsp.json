@@ -1,0 +1,329 @@
+{
+  "classe": "Terminale",
+  "matiere": "HGGSP",
+  "programme": "Histoire-géographie, géopolitique et sciences politiques, enseignement de spécialité de terminale générale (arrêté du 19-7-2019, JO du 23-7-2019, NOR MENE1921254A, BO spécial n° 8 du 25 juillet 2019), en vigueur depuis la rentrée 2020 ; aucun nouveau programme ni modification trouvés pour la rentrée 2026 (vérifié sur le BO le 05/12/2026). « Analyser les grands enjeux du monde contemporain » : 6 thèmes (26-28 heures chacun), chacun avec une introduction, deux axes et un objet de travail conclusif ; les professeurs choisissent l'ordre des thèmes ; 6 heures par semaine. Épreuve écrite de 4 heures, coefficient 16, définie par la note de service du 11-9-2026 (NOR MENE2622655N, BO spécial n° 4 du 17 septembre 2026, à compter de la session 2027) avec rotation annuelle : en session impaire (2027), thèmes 2, 4, 5 et 6 évaluables, thèmes 1 (nouveaux espaces de conquête) et 3 (histoire et mémoires) exclus de l'écrit ; en session paire, thèmes 1, 2, 3 et 5. L'exclusion est indiquée en tête du champ reference de chaque chapitre. Découpage : un chapitre pour chacun des thèmes exclus en 2027, deux (axes, puis objet de travail conclusif) pour les thèmes évaluables, et un chapitre de méthode",
+  "modele": "claude-opus-5-5 (abonnement)",
+  "genereLe": "2026-12-05",
+  "relu": false,
+  "chapitres": [
+    {
+      "id": "methodes-epreuve-hggsp",
+      "titre": "Méthodes : la dissertation et l'étude critique de documents en HGGSP",
+      "ordre": 1,
+      "periode": "T1",
+      "notions": [
+        "Analyser un sujet de dissertation et élaborer une problématique",
+        "Construire un plan en plusieurs parties et rédiger introduction et conclusion",
+        "Mobiliser des exemples précis, datés et localisés à plusieurs échelles",
+        "Conduire une étude critique d'un ou deux documents : présenter, contextualiser, analyser, critiquer",
+        "Croiser les approches de l'histoire, de la géographie, de la science politique et de la géopolitique",
+        "Maîtriser la langue : vocabulaire précis, clarté et organisation de la réflexion"
+      ],
+      "motsCles": [
+        "dissertation",
+        "problématique",
+        "plan",
+        "introduction",
+        "conclusion",
+        "étude critique",
+        "contextualisation",
+        "source",
+        "point de vue",
+        "portée",
+        "multiscalaire",
+        "maîtrise de la langue"
+      ],
+      "reference": "Concerne tous les thèmes ; méthodes évaluées à l'écrit du bac 2027.\nNote de service du 11-9-2026 (NOR MENE2622655N, BO spécial n° 4 du 17 septembre 2026), en vigueur à compter de la session 2027 : épreuve écrite de 4 heures, coefficient 16. Deux exercices : une dissertation (au choix entre deux sujets portant chacun sur un thème distinct du programme) et une étude critique d'un ou deux documents portant sur un thème différent des deux sujets de dissertation. Rotation annuelle des thèmes évaluables : en session impaire (2027), thèmes 2, 4, 5 et 6 ; en session paire, thèmes 1, 2, 3 et 5. Les notions du programme de première peuvent être mobilisées. La clarté et la correction de l'expression sont prises en compte dans l'évaluation globale ; une copie défaillante sur l'ensemble des aspects de la maîtrise de la langue ne peut avoir la moyenne. Un candidat qui ne traite qu'un exercice ne peut pas dépasser 10/20. Une production graphique (croquis, schéma) peut valoriser la copie sans être exigée. Des échelles descriptives sont fournies en annexes II a et II b. Oral de contrôle défini par la même note.\nProgramme de spécialité HGGSP de terminale (arrêté du 19-7-2019, NOR MENE1921254A), capacités et méthodes : analyser, interroger, adopter une démarche réflexive ; se documenter ; travailler de manière autonome ; s'exprimer à l'oral (en terminale, prise de parole plus longue pour préparer le grand oral). Chaque thème, axe, objet de travail conclusif ou jalon peut servir de support au projet du grand oral.\nDissertation : définir les termes et les bornes (chronologiques, spatiales) ; dégager une problématique ; plan en deux ou trois parties (chronologique, thématique ou analytique) ; chaque partie annoncée, chaque paragraphe fondé sur un argument et un exemple précis ; introduction (accroche, définitions, contexte, problématique, annonce du plan) ; conclusion (réponse à la problématique, ouverture). Croquis ou schéma possible en appui.\nÉtude critique : présenter le document (nature, auteur, date, destinataire, contexte) ; analyser le contenu en suivant la consigne ; confronter avec les connaissances ; dégager l'intérêt, la portée et les limites (point de vue de l'auteur, silences du document)."
+    },
+    {
+      "id": "nouveaux-espaces-conquete",
+      "titre": "De nouveaux espaces de conquête : espace, océans et l'exemple de la Chine",
+      "ordre": 2,
+      "periode": "T1",
+      "notions": [
+        "Expliquer les spécificités de l'océan et de l'espace : une maîtrise en constante évolution, des « dernières frontières » ?",
+        "Analyser la course à l'espace des années 1950 à l'arrivée de nouveaux acteurs (Chine, Inde, entreprises privées)",
+        "Expliquer comment on affirme sa puissance à partir des mers : dissuasion nucléaire et forces de projection maritime",
+        "Présenter la Station spatiale internationale comme coopération scientifique",
+        "Analyser rivalités et coopérations autour des ressources marines : ZEE (Montego Bay) et traité BBNJ",
+        "Étudier la Chine à la conquête de l'espace, des mers et des océans"
+      ],
+      "motsCles": [
+        "conquête spatiale",
+        "Spoutnik",
+        "Apollo",
+        "New Space",
+        "SpaceX",
+        "dissuasion nucléaire",
+        "SNLE",
+        "porte-avions",
+        "ISS",
+        "Montego Bay",
+        "BBNJ",
+        "routes de la soie maritimes"
+      ],
+      "reference": "Écrit du bac 2027 : EXCLU (session impaire : seuls les thèmes 2, 4, 5 et 6 sont évaluables ; annexe I de la note de service du 11-9-2026, NOR MENE2622655N, BO spécial n° 4 du 17-9-2026). Ce thème revient à l'écrit les années de session paire (2028). Il reste au programme de l'année et peut servir au grand oral ; les notions peuvent être réutilisées comme exemples.\nProgramme de spécialité HGGSP de terminale (arrêté du 19-7-2019, NOR MENE1921254A), thème 1 « De nouveaux espaces de conquête » (26-28 heures). Introduction : océan et espace, quelles spécificités ? Axe 1 « Conquêtes, affirmations de puissance et rivalités » : la course à l'espace des années 1950 à l'arrivée de nouveaux acteurs ; la dissuasion nucléaire et les forces de projection maritimes. Axe 2 « Enjeux diplomatiques et coopérations » : la Station spatiale internationale ; rivalités et coopérations dans le partage, l'exploitation et la préservation des ressources des mers et des océans (Montego Bay ; le traité BBNJ, postérieur au programme, sert d'actualisation). Objet de travail conclusif : « La Chine : à la conquête de l'espace, des mers et des océans ».\nEspace : Spoutnik 1 (4 octobre 1957) ; Gagarine (12 avril 1961) ; NASA (1958) ; Apollo 11 (21 juillet 1969) ; traité de l'espace (1967) ; Agence spatiale européenne (1975), Ariane (1979) ; Station spatiale internationale (modules à partir de 1998 : États-Unis, Russie, Europe, Japon, Canada ; fin d'exploitation prévue vers 2030) ; New Space : SpaceX (Falcon 9 réutilisable, constellation Starlink), Blue Origin ; Inde (Chandrayaan-3 au pôle Sud lunaire, août 2023) ; programme Artemis.\nMers : dissuasion nucléaire océanique (SNLE ; la France dispose de 4 SNLE à l'Île Longue) ; porte-avions (11 en service aux États-Unis) ; Montego Bay (1982) : ZEE de 200 milles ; traité BBNJ sur la haute mer (adopté en juin 2023, entré en vigueur début 2026).\nChine : premier taïkonaute (Yang Liwei, 2003) ; Chang'e 4 sur la face cachée de la Lune (janvier 2019) ; rover Zhurong sur Mars (2021) ; station Tiangong (achevée en 2022) ; système de navigation Beidou ; marine de guerre la plus nombreuse du monde en nombre de bâtiments ; porte-avions Liaoning (2012), Shandong (2019), Fujian (mis en service en 2025) ; base de Djibouti (2017) ; « collier de perles » ; nouvelles routes de la soie (2013) ; revendications en mer de Chine méridionale (sentence arbitrale de 2016 rejetée)."
+    },
+    {
+      "id": "guerre-paix-formes-conflits",
+      "titre": "Faire la guerre, faire la paix : de Clausewitz aux guerres irrégulières, des traités à la sécurité collective",
+      "ordre": 3,
+      "periode": "T1",
+      "notions": [
+        "Dresser un panorama et une typologie des conflits armés actuels (nature, acteurs, modes de résolution)",
+        "Expliquer la définition de la guerre par Clausewitz, « continuation de la politique par d'autres moyens »",
+        "Illustrer ce modèle de la guerre de Sept Ans aux guerres napoléoniennes",
+        "Montrer les limites du modèle face aux guerres irrégulières : d'Al-Qaïda à Daech",
+        "Expliquer comment les traités de Westphalie (1648) fondent un ordre international",
+        "Analyser la sécurité collective et les actions de l'ONU sous Kofi Annan (1997-2006)"
+      ],
+      "motsCles": [
+        "Clausewitz",
+        "guerre interétatique",
+        "guerre irrégulière",
+        "conflit asymétrique",
+        "terrorisme",
+        "Al-Qaïda",
+        "Daech",
+        "traités de Westphalie",
+        "souveraineté",
+        "sécurité collective",
+        "ONU",
+        "opération de maintien de la paix"
+      ],
+      "reference": "Écrit du bac 2027 : ÉVALUABLE (session impaire : thèmes 2, 4, 5 et 6 ; annexe I de la note de service du 11-9-2026, NOR MENE2622655N, BO spécial n° 4 du 17-9-2026).\nProgramme de spécialité HGGSP de terminale (arrêté du 19-7-2019, NOR MENE1921254A), thème 2 « Faire la guerre, faire la paix : formes de conflits et modes de résolution » (26-28 heures). Introduction : panorama des conflits armés actuels ; essai de typologie. Axe 1 « La dimension politique de la guerre : des conflits interétatiques aux enjeux transnationaux », jalons : la guerre, « continuation de la politique par d'autres moyens » (Clausewitz), de la guerre de Sept Ans aux guerres napoléoniennes ; le modèle de Clausewitz à l'épreuve des « guerres irrégulières », d'Al-Qaïda à Daech. Axe 2 « Le défi de la construction de la paix », jalons : faire la paix par les traités, les traités de Westphalie (1648) ; faire la paix par la sécurité collective, les actions de l'ONU sous les mandats de Kofi Annan (1997-2006).\nClausewitz (De la guerre, publié en 1832, après sa mort) : « trinité » (peuple, armée, gouvernement), montée aux extrêmes, brouillard de la guerre. Guerre de Sept Ans (1756-1763), traité de Paris (1763) : la France perd le Canada. Guerres napoléoniennes : levée en masse, Iéna (1806), Waterloo (1815), congrès de Vienne.\nGuerres irrégulières : Al-Qaïda (fondée vers 1988 par Oussama Ben Laden, attentats du 11 septembre 2001) ; Daech (proclamation du « califat » par Abou Bakr al-Baghdadi à Mossoul, juin 2014 ; attentats du 13 novembre 2015 à Paris, 130 morts ; chute de Raqqa en 2017 et de Baghouz en mars 2019) ; acteurs non étatiques, absence de front, terrorisme.\nPanorama actuel : guerre en Ukraine depuis le 24 février 2022 (retour de la guerre interétatique de haute intensité en Europe) ; guerre à Gaza après l'attaque du Hamas du 7 octobre 2023 ; guerre civile au Soudan depuis avril 2023 ; Sahel ; Est de la RDC. La situation de ces conflits évolue : ne pas affirmer d'état des négociations postérieur à 2025.\nWestphalie (traités d'Osnabrück et de Münster, 24 octobre 1648) : fin de la guerre de Trente Ans ; souveraineté des États, équilibre des puissances, « ordre westphalien ».\nSécurité collective : SDN (1919) puis ONU (1945), chapitre VII de la Charte ; Kofi Annan, secrétaire général (1997-2006), prix Nobel de la paix 2001 avec l'ONU ; rapport sur Srebrenica (1999) ; Timor oriental (administration de l'ONU, indépendance en 2002) ; « responsabilité de protéger » (2005) ; guerre d'Irak de 2003 sans mandat du Conseil de sécurité, jugée « illégale » par Annan (2004)."
+    },
+    {
+      "id": "moyen-orient-conflits-paix",
+      "titre": "Le Moyen-Orient : conflits régionaux et tentatives de paix impliquant des acteurs internationaux",
+      "ordre": 4,
+      "periode": "T1",
+      "notions": [
+        "Retracer le passage du conflit israélo-arabe au conflit israélo-palestinien",
+        "Analyser les tentatives de résolution, de la création de l'État d'Israël à nos jours",
+        "Expliquer la guerre du Golfe de 1991 : une guerre interétatique sous mandat de l'ONU",
+        "Expliquer la guerre d'Irak de 2003 et sa transformation en conflit asymétrique",
+        "Identifier les acteurs internationaux étatiques et non étatiques impliqués",
+        "Évaluer les obstacles à la paix au Moyen-Orient aujourd'hui"
+      ],
+      "motsCles": [
+        "conflit israélo-arabe",
+        "conflit israélo-palestinien",
+        "guerre des Six Jours",
+        "accords de Camp David",
+        "OLP",
+        "intifada",
+        "accords d'Oslo",
+        "Hamas",
+        "guerre du Golfe",
+        "guerre d'Irak",
+        "conflit asymétrique",
+        "accords d'Abraham"
+      ],
+      "reference": "Écrit du bac 2027 : ÉVALUABLE (session impaire : thèmes 2, 4, 5 et 6 ; annexe I de la note de service du 11-9-2026, NOR MENE2622655N, BO spécial n° 4 du 17-9-2026).\nProgramme de spécialité HGGSP de terminale (arrêté du 19-7-2019, NOR MENE1921254A), thème 2, objet de travail conclusif « Le Moyen-Orient : conflits régionaux et tentatives de paix impliquant des acteurs internationaux (étatiques et non étatiques) ». Jalons : du conflit israélo-arabe au conflit israélo-palestinien, les tentatives de résolution, de la création de l'État d'Israël à nos jours ; les deux guerres du Golfe (1991 et 2003) et leurs prolongements, d'une guerre interétatique à un conflit asymétrique. Le thème 2 est évaluable chaque année (sessions paires et impaires).\nConflit israélo-arabe : plan de partage de l'ONU (29 novembre 1947) ; création d'Israël (14 mai 1948) et guerre de 1948-1949 ; crise de Suez (1956) ; guerre des Six Jours (juin 1967 : Sinaï, Gaza, Cisjordanie, Jérusalem-Est, Golan) ; résolution 242 ; guerre du Kippour (octobre 1973) ; accords de Camp David (1978) et traité de paix israélo-égyptien (1979) ; paix avec la Jordanie (1994) ; accords d'Abraham (2020 : Émirats arabes unis, Bahreïn, puis Maroc et Soudan).\nConflit israélo-palestinien : OLP (1964), Yasser Arafat ; première intifada (1987) ; Hamas (1987) ; accords d'Oslo (poignée de main Rabin-Arafat, 13 septembre 1993) : Autorité palestinienne ; assassinat de Rabin (4 novembre 1995) ; échec de Camp David (2000) ; seconde intifada (2000-2005) ; mur de séparation ; retrait israélien de Gaza (2005) ; prise de Gaza par le Hamas (2007) ; colonisation de la Cisjordanie ; attaque du Hamas du 7 octobre 2023 (environ 1 200 morts en Israël) et guerre à Gaza (plusieurs dizaines de milliers de morts selon le ministère de la Santé de Gaza) ; reconnaissance de l'État de Palestine par la France (septembre 2025) ; cessez-le-feu à Gaza entré en vigueur en octobre 2025 (plan américain), à l'application fragile.\nGuerre du Golfe (1991) : invasion du Koweït par l'Irak de Saddam Hussein (2 août 1990) ; résolution 678 ; coalition de 35 pays menée par les États-Unis, opération Tempête du désert (janvier-février 1991).\nGuerre d'Irak (2003) : intervention américano-britannique (20 mars 2003) sans mandat de l'ONU, opposition de la France (discours de Dominique de Villepin, 14 février 2003) ; prétexte des armes de destruction massive, jamais trouvées ; chute de Saddam Hussein ; insurrection, guerre civile confessionnelle, naissance de l'État islamique en Irak ; retrait américain (2011) ; Daech (2014) et coalition internationale."
+    },
+    {
+      "id": "histoire-et-memoires",
+      "titre": "Histoire et mémoires : conflits, justice et mémoire du génocide des Juifs et des Tsiganes",
+      "ordre": 5,
+      "periode": "T2",
+      "notions": [
+        "Distinguer histoire et mémoire, histoire et justice",
+        "Définir crime contre l'humanité et génocide et le contexte de leur élaboration",
+        "Analyser le débat historique sur les causes de la Première Guerre mondiale",
+        "Étudier les mémoires et l'histoire de la guerre d'Algérie",
+        "Comparer la justice locale (tribunaux gacaca au Rwanda) et la justice pénale internationale (TPIY)",
+        "Étudier les lieux de mémoire, les procès des crimes nazis après Nuremberg et la représentation du génocide"
+      ],
+      "motsCles": [
+        "histoire",
+        "mémoire",
+        "devoir de mémoire",
+        "crime contre l'humanité",
+        "génocide",
+        "Raphael Lemkin",
+        "article 231",
+        "guerre d'Algérie",
+        "gacaca",
+        "TPIY",
+        "procès Eichmann",
+        "lieux de mémoire"
+      ],
+      "reference": "Écrit du bac 2027 : EXCLU (session impaire : seuls les thèmes 2, 4, 5 et 6 sont évaluables ; annexe I de la note de service du 11-9-2026, NOR MENE2622655N, BO spécial n° 4 du 17-9-2026). Ce thème revient à l'écrit les années de session paire (2028). Il reste au programme de l'année et peut servir au grand oral ; les notions peuvent être réutilisées comme exemples.\nProgramme de spécialité HGGSP de terminale (arrêté du 19-7-2019, NOR MENE1921254A), thème 3 « Histoire et mémoires » (26-28 heures). Introduction : la différence entre histoire et mémoire ; les notions de crime contre l'humanité et de génocide. Axe 1 « Histoire et mémoires des conflits » : les causes de la Première Guerre mondiale ; la guerre d'Algérie. Axe 2 « Histoire, mémoire et justice » : les tribunaux gacaca face au génocide des Tutsi ; le TPIY. Objet de travail conclusif « L'histoire et les mémoires du génocide des Juifs et des Tsiganes » : lieux de mémoire ; juger les crimes nazis après Nuremberg ; le génocide dans la littérature et le cinéma.\nNotions : histoire (savoir critique fondé sur les sources) et mémoire (rapport affectif et sélectif d'un groupe à son passé, Pierre Nora, Les Lieux de mémoire, 1984-1992) ; génocide (mot forgé par Raphael Lemkin en 1944 ; convention de l'ONU du 9 décembre 1948) ; crime contre l'humanité (statut de Nuremberg, 1945 ; imprescriptible en France depuis 1964).\nCauses de 1914 : article 231 du traité de Versailles (responsabilité de l'Allemagne) ; thèse de Fritz Fischer (1961) sur les buts de guerre allemands ; Christopher Clark, Les Somnambules (2012).\nAlgérie : mémoires des appelés, pieds-noirs, harkis, Algériens ; loi du 18 octobre 1999 (expression « guerre d'Algérie ») ; reconnaissance de l'assassinat de Maurice Audin par l'État (2018) ; rapport Stora (2021).\nRwanda : génocide des Tutsi (avril-juillet 1994) ; environ 12 000 juridictions gacaca (2002-2012), près de 2 millions de dossiers jugés ; TPIR à Arusha. TPIY (La Haye, 1993-2017) : 161 personnes mises en accusation ; condamnations de Radovan Karadžić et Ratko Mladić (génocide de Srebrenica).\nGénocide des Juifs et des Tsiganes : Auschwitz-Birkenau (musée en 1947, patrimoine mondial en 1979) ; Yad Vashem (1953) ; Mémorial de la Shoah (Paris, 2005) ; procès Eichmann à Jérusalem (1961) ; procès d'Auschwitz à Francfort (1963-1965) ; procès Barbie (1987), Touvier (1994), Papon (1997-1998) ; discours de Jacques Chirac au Vél' d'Hiv (16 juillet 1995) ; Primo Levi, Si c'est un homme (1947) ; Nuit et Brouillard (Alain Resnais, 1956) ; Shoah (Claude Lanzmann, 1985) ; La Liste de Schindler (1993)."
+    },
+    {
+      "id": "patrimoine-usages-preservation",
+      "titre": "Identifier, protéger et valoriser le patrimoine : usages politiques, préservation et tensions",
+      "ordre": 6,
+      "periode": "T2",
+      "notions": [
+        "Expliquer la construction et l'élargissement de la notion de patrimoine",
+        "Analyser le patrimoine mondial de l'Unesco : une construction diversifiée mais spatialement concentrée",
+        "Étudier les usages politiques du patrimoine : Versailles de l'Empire à nos jours",
+        "Analyser un conflit de patrimoine : les frises du Parthénon",
+        "Montrer les tensions entre urbanisation, développement et préservation (Paris)",
+        "Étudier la destruction et la restauration du patrimoine au Mali et le tourisme culturel à Venise"
+      ],
+      "motsCles": [
+        "patrimoine",
+        "patrimoine matériel",
+        "patrimoine immatériel",
+        "Unesco",
+        "patrimoine mondial",
+        "patrimonialisation",
+        "Versailles",
+        "frises du Parthénon",
+        "restitution",
+        "Tombouctou",
+        "surtourisme",
+        "Venise"
+      ],
+      "reference": "Écrit du bac 2027 : ÉVALUABLE (session impaire : thèmes 2, 4, 5 et 6 ; annexe I de la note de service du 11-9-2026, NOR MENE2622655N, BO spécial n° 4 du 17-9-2026).\nProgramme de spécialité HGGSP de terminale (arrêté du 19-7-2019, NOR MENE1921254A), thème 4 « Identifier, protéger et valoriser le patrimoine : enjeux géopolitiques » (26-28 heures). Introduction : la construction et l'élargissement de la notion de patrimoine ; le patrimoine mondial de l'Unesco. Axe 1 « Usages sociaux et politiques du patrimoine » : les usages de Versailles de l'Empire à nos jours ; les frises du Parthénon depuis le XIXe siècle. Axe 2 « Patrimoine, la préservation entre tensions et concurrences » : Paris entre protection et nouvel urbanisme ; la question patrimoniale au Mali ; Venise entre valorisation touristique et protection.\nNotion : du patrimoine familial transmis à l'héritage de la nation (Révolution française : abbé Grégoire et le « vandalisme », 1794 ; inspection générale des monuments historiques créée en 1830 (Ludovic Vitet, puis Prosper Mérimée à partir de 1834) ; loi de 1913 sur les monuments historiques) puis de l'humanité. Convention de l'Unesco pour le patrimoine mondial culturel et naturel (16 novembre 1972) ; convention sur le patrimoine culturel immatériel (2003). Liste du patrimoine mondial : près de 1 250 biens en 2025, près de la moitié en Europe et Amérique du Nord.\nVersailles : château de Louis XIV ; musée de l'histoire de France voulu par Louis-Philippe (1837) ; proclamation de l'Empire allemand dans la galerie des Glaces (18 janvier 1871) ; traité de Versailles (28 juin 1919) ; réceptions de chefs d'État ; Congrès du Parlement ; sommet Choose France.\nParthénon : frises détachées par Lord Elgin (1801-1812), au British Museum depuis 1816 ; revendication grecque (Melina Mercouri, 1982) ; musée de l'Acropole (2009) ; débat sur les restitutions (rapport Sarr-Savoy en France, 2018 ; restitution de 26 œuvres au Bénin en 2021).\nParis : haussmannisation ; tour Montparnasse (1973) ; secteur sauvegardé du Marais (loi Malraux de 1962) ; bords de Seine inscrits à l'Unesco (1991) ; incendie de Notre-Dame (15 avril 2019) et réouverture (7-8 décembre 2024).\nMali : destruction de mausolées de Tombouctou par des groupes djihadistes (2012) ; Ahmad al-Faqi al-Mahdi condamné par la CPI (2016), première condamnation pour destruction de patrimoine ; reconstruction avec l'Unesco.\nVenise : environ 50 000 habitants dans le centre historique ; grands navires de croisière interdits dans le bassin de Saint-Marc depuis 2021 ; taxe d'accès pour les visiteurs à la journée testée depuis 2024."
+    },
+    {
+      "id": "france-patrimoine",
+      "titre": "La France et le patrimoine : des actions majeures de valorisation et de protection",
+      "ordre": 7,
+      "periode": "T2",
+      "notions": [
+        "Retracer l'évolution de la politique publique du patrimoine en France",
+        "Présenter les acteurs : État, ministère de la Culture, collectivités, associations, mécènes",
+        "Expliquer la patrimonialisation entre héritage culturel et reconversion",
+        "Étudier le bassin minier du Nord-Pas-de-Calais",
+        "Montrer que le patrimoine est un facteur de rayonnement culturel et un objet d'action diplomatique",
+        "Analyser l'exemple du repas gastronomique des Français, patrimoine immatériel"
+      ],
+      "motsCles": [
+        "monuments historiques",
+        "ministère de la Culture",
+        "Malraux",
+        "Journées du patrimoine",
+        "Loto du patrimoine",
+        "patrimonialisation",
+        "reconversion",
+        "bassin minier",
+        "Louvre-Lens",
+        "patrimoine immatériel",
+        "repas gastronomique des Français",
+        "diplomatie culturelle"
+      ],
+      "reference": "Écrit du bac 2027 : ÉVALUABLE (session impaire : thèmes 2, 4, 5 et 6 ; annexe I de la note de service du 11-9-2026, NOR MENE2622655N, BO spécial n° 4 du 17-9-2026).\nProgramme de spécialité HGGSP de terminale (arrêté du 19-7-2019, NOR MENE1921254A), thème 4, objet de travail conclusif « La France et le patrimoine, des actions majeures de valorisation et de protection ». Jalons : la gestion du patrimoine français, évolutions d'une politique publique ; la patrimonialisation, entre héritage culturel et reconversion, le bassin minier du Nord-Pas-de-Calais ; le patrimoine, facteur de rayonnement culturel de la France dans le monde et objet d'action diplomatique (le repas gastronomique des Français).\nPolitique publique : Commission des monuments historiques (1837) ; loi du 31 décembre 1913 sur les monuments historiques (classement et inscription) ; ministère des Affaires culturelles confié à André Malraux (1959) ; loi Malraux sur les secteurs sauvegardés (1962) ; Journées du patrimoine (1984, européennes depuis 1991) ; Code du patrimoine (2004) ; loi relative à la liberté de la création, à l'architecture et au patrimoine (LCAP, 2016) : sites patrimoniaux remarquables ; Loto du patrimoine et mission Stéphane Bern (depuis 2018) ; souscription nationale pour Notre-Dame (environ 846 millions d'euros de dons). Ordre de grandeur : environ 45 000 à 46 000 monuments historiques classés ou inscrits.\nBassin minier du Nord-Pas-de-Calais : exploitation du charbon du XVIIIe siècle à 1990 (dernière gaillette remontée à Oignies le 21 décembre 1990) ; inscrit au patrimoine mondial de l'Unesco le 30 juin 2012 comme « paysage culturel évolutif vivant » (109 éléments sur 120 000 hectares : terrils, chevalements, cités minières) ; Louvre-Lens (ouvert le 4 décembre 2012) ; centre historique minier de Lewarde ; site du 11/19 à Loos-en-Gohelle ; reconversion touristique et culturelle, mais territoire marqué par le chômage.\nRayonnement : la France compte plus de 50 biens inscrits au patrimoine mondial ; Louvre Abu Dhabi (2017) ; repas gastronomique des Français inscrit au patrimoine culturel immatériel de l'Unesco (16 novembre 2010), première pratique gastronomique inscrite ; autres inscriptions immatérielles : savoir-faire de la baguette (2022), savoir-faire des couvreurs-zingueurs et ornemanistes parisiens (2024). Le patrimoine sert l'attractivité touristique et la diplomatie d'influence."
+    },
+    {
+      "id": "environnement-exploitation-protection",
+      "titre": "L'environnement, entre exploitation et protection : histoire, climat et coopération internationale",
+      "ordre": 8,
+      "periode": "T3",
+      "notions": [
+        "Définir l'environnement comme construction historique, sociale et politique",
+        "Analyser l'exploitation et la protection de la forêt française depuis Colbert",
+        "Discuter les « révolutions » néolithique et industrielle comme ruptures dans l'évolution des milieux",
+        "Étudier les fluctuations climatiques en Europe du Moyen Âge au XIXe siècle et leurs effets",
+        "Analyser le climat comme enjeu des relations internationales (Sommets de la Terre, COP)",
+        "Expliquer les obstacles à la coopération climatique"
+      ],
+      "motsCles": [
+        "environnement",
+        "anthropocène",
+        "forêt",
+        "ordonnance de Colbert",
+        "ONF",
+        "révolution néolithique",
+        "révolution industrielle",
+        "optimum climatique médiéval",
+        "petit âge glaciaire",
+        "GIEC",
+        "Sommet de la Terre",
+        "accord de Paris"
+      ],
+      "reference": "Écrit du bac 2027 : ÉVALUABLE (session impaire : thèmes 2, 4, 5 et 6 ; annexe I de la note de service du 11-9-2026, NOR MENE2622655N, BO spécial n° 4 du 17-9-2026).\nProgramme de spécialité HGGSP de terminale (arrêté du 19-7-2019, NOR MENE1921254A), thème 5 « L'environnement, entre exploitation et protection : un enjeu planétaire » (26-28 heures). Introduction : qu'est-ce que l'environnement ? (définitions, représentations, évolutions ; histoire de l'environnement). Axe 1 « Exploiter, préserver et protéger » : la forêt française depuis Colbert ; « révolution néolithique » et « révolution industrielle », deux ruptures ? Axe 2 « Le changement climatique : approches historique et géopolitique » : l'évolution du climat en Europe du Moyen Âge au XIXe siècle ; le climat, enjeu des relations internationales (Sommets de la Terre, COP). Le thème 5 est évaluable chaque année.\nAnthropocène : notion proposée par Paul Crutzen (2000) ; rejet de l'officialisation comme époque géologique par l'Union internationale des sciences géologiques (2024).\nForêt : grande ordonnance de Colbert sur les Eaux et Forêts (1669), pour fournir du bois à la marine ; forêt de Tronçais ; Code forestier (1827) ; restauration des terrains en montagne (loi de 1860) ; plantation des Landes de Gascogne (loi de 1857) ; Office national des forêts (1964) ; la forêt couvre environ 31 % de la métropole, surface en hausse depuis le XIXe siècle (IGN) ; tempêtes de 1999 ; incendies de Gironde (2022) ; dépérissement lié aux sécheresses.\nNéolithique : domestication des plantes et des animaux (Croissant fertile, vers 10 000 ans avant notre ère), sédentarisation, défrichements. Révolution industrielle : charbon, machine à vapeur, hausse des émissions de CO2 depuis le XIXe siècle. Débat : ruptures ou transformations progressives ?\nClimat historique : optimum climatique médiéval (vers 900-1300) ; petit âge glaciaire (vers 1300-1850) ; hiver 1709 ; éruption du Tambora (1815) et « année sans été » (1816) ; travaux d'Emmanuel Le Roy Ladurie (Histoire du climat depuis l'an mil, 1967) : dates de vendanges, glaciers.\nRelations internationales : conférence de Stockholm (1972) ; GIEC (1988) ; Sommet de la Terre de Rio (1992) : CCNUCC ; protocole de Kyoto (1997) ; échec de Copenhague (2009) ; accord de Paris (COP21, 12 décembre 2015) ; COP28 de Dubaï (2023) : « transition hors des énergies fossiles » ; COP30 de Belém (novembre 2025) : accord final sans feuille de route sur la sortie des énergies fossiles. Le réchauffement moyen a dépassé 1,5 °C sur l'année 2024 (Copernicus, OMM)."
+    },
+    {
+      "id": "etats-unis-environnement",
+      "titre": "Les États-Unis et la question environnementale : tensions et contrastes",
+      "ordre": 9,
+      "periode": "T3",
+      "notions": [
+        "Retracer l'histoire de l'environnement aux États-Unis depuis le XIXe siècle : protection de la nature et exploitation des ressources",
+        "Présenter la création des parcs nationaux et la tradition de la wilderness",
+        "Expliquer les rôles respectifs de l'État fédéral et des États fédérés",
+        "Analyser la transformation des milieux (Dust Bowl, gaz de schiste)",
+        "Étudier la place des États-Unis dans les négociations climatiques internationales",
+        "Identifier le rôle des firmes transnationales et des ONG américaines"
+      ],
+      "motsCles": [
+        "wilderness",
+        "Yellowstone",
+        "parcs nationaux",
+        "Dust Bowl",
+        "EPA",
+        "Clean Air Act",
+        "gaz de schiste",
+        "fracturation hydraulique",
+        "Californie",
+        "protocole de Kyoto",
+        "accord de Paris",
+        "Inflation Reduction Act"
+      ],
+      "reference": "Écrit du bac 2027 : ÉVALUABLE (session impaire : thèmes 2, 4, 5 et 6 ; annexe I de la note de service du 11-9-2026, NOR MENE2622655N, BO spécial n° 4 du 17-9-2026).\nProgramme de spécialité HGGSP de terminale (arrêté du 19-7-2019, NOR MENE1921254A), thème 5, objet de travail conclusif « Les États-Unis et la question environnementale : tensions et contrastes ». Jalons : l'environnement aux États-Unis, entre protection de la nature, exploitation des ressources et transformation des milieux depuis le XIXe siècle ; les rôles respectifs de l'État fédéral et des États fédérés ; les États-Unis et l'environnement à l'échelle internationale (État, firmes transnationales, ONG).\nProtection : Henry David Thoreau (Walden, 1854) ; John Muir et le Sierra Club (1892) ; Yellowstone, premier parc national du monde (1er mars 1872) ; Theodore Roosevelt ; National Park Service (1916) ; Wilderness Act (1964) ; Rachel Carson, Printemps silencieux (1962) ; premier Jour de la Terre (22 avril 1970) ; Environmental Protection Agency (EPA, 1970) ; Clean Air Act (1970), Clean Water Act (1972), Endangered Species Act (1973).\nExploitation : conquête de l'Ouest, Dust Bowl (années 1930) ; barrage Hoover (1936) ; pétrole (Texas, Alaska) ; marée noire de l'Exxon Valdez (1989) et de Deepwater Horizon (2010) ; gaz et pétrole de schiste par fracturation hydraulique : les États-Unis premier producteur mondial de pétrole et de gaz naturel ; deuxième émetteur mondial de CO2 derrière la Chine, premier en émissions cumulées.\nFédéralisme : la Californie fixe ses propres normes d'émissions automobiles (dérogation du Clean Air Act), marché carbone californien (2013) ; alliance d'États pour le climat (United States Climate Alliance, 2017) ; États producteurs d'hydrocarbures opposés aux régulations fédérales.\nInternational : non-ratification du protocole de Kyoto (Sénat, résolution Byrd-Hagel de 1997 ; retrait de Bush en 2001) ; accord de Paris signé par Obama (2016) ; retrait sous Trump (effectif le 4 novembre 2020), retour sous Biden (2021), nouveau retrait annoncé le 20 janvier 2025, effectif un an après sa notification, soit début 2026 ; Inflation Reduction Act (2022) : environ 370 milliards de dollars pour la transition, dont une grande partie des crédits d'impôt verts a été supprimée ou réduite par la loi budgétaire de juillet 2025 (« One Big Beautiful Bill Act »). ONG : Sierra Club, Environmental Defense Fund, Greenpeace (fondée à Vancouver en 1971) ; firmes : ExxonMobil, Tesla, GAFAM et engagements de neutralité carbone."
+    },
+    {
+      "id": "enjeu-connaissance",
+      "titre": "L'enjeu de la connaissance : produire, diffuser, contrôler",
+      "ordre": 10,
+      "periode": "T3",
+      "notions": [
+        "Définir la « société de la connaissance » (Peter Drucker, 1969) et la communauté savante",
+        "Identifier les acteurs et les modalités de la circulation de la connaissance",
+        "Retracer les grandes étapes de l'alphabétisation des femmes du XVIe siècle à nos jours",
+        "Étudier la recherche sur la radioactivité de 1896 aux années 1950 comme exemple de communauté scientifique",
+        "Analyser le renseignement soviétique et américain pendant la guerre froide",
+        "Expliquer le lien entre circulation des étudiants, transferts de technologie et puissance économique : l'exemple de l'Inde"
+      ],
+      "motsCles": [
+        "société de la connaissance",
+        "communauté savante",
+        "alphabétisation",
+        "scolarisation des filles",
+        "radioactivité",
+        "Marie Curie",
+        "projet Manhattan",
+        "CIA",
+        "KGB",
+        "espionnage atomique",
+        "diaspora",
+        "Bangalore"
+      ],
+      "reference": "Écrit du bac 2027 : ÉVALUABLE (session impaire : thèmes 2, 4, 5 et 6 ; annexe I de la note de service du 11-9-2026, NOR MENE2622655N, BO spécial n° 4 du 17-9-2026).\nProgramme de spécialité HGGSP de terminale (arrêté du 19-7-2019, NOR MENE1921254A), thème 6 « L'enjeu de la connaissance » (26-28 heures). Introduction : la notion de « société de la connaissance » (Peter Drucker, 1969) ; la communauté savante, communauté scientifique en histoire des sciences ; les acteurs et modalités de la circulation de la connaissance. Axe 1 « Produire et diffuser des connaissances » : l'alphabétisation des femmes du XVIe siècle à nos jours dans le monde ; la radioactivité de 1896 aux années 1950. Axe 2 « La connaissance, enjeu politique et géopolitique » : les services secrets soviétiques et américains durant la guerre froide ; l'exemple de l'Inde.\nAlphabétisation : Réforme protestante et lecture de la Bible ; loi Guizot (1833) ; loi Falloux (1850, écoles de filles dans les communes de plus de 800 habitants) ; loi Camille Sée sur l'enseignement secondaire des filles (1880) ; lois Ferry (1881-1882) ; mixité en France (1975) ; aujourd'hui environ deux tiers des adultes analphabètes dans le monde sont des femmes (près des deux tiers des quelque 750 millions d'adultes analphabètes, Unesco) ; Malala Yousafzai, prix Nobel de la paix 2014.\nRadioactivité : Henri Becquerel (1896) ; Pierre et Marie Curie, polonium et radium (1898) ; Nobel de physique 1903 (Becquerel et les Curie) ; Nobel de chimie 1911 (Marie Curie) ; Rutherford ; congrès Solvay (1911) ; Irène et Frédéric Joliot-Curie, radioactivité artificielle (Nobel 1935) ; fission (Hahn, Strassmann, Meitner, 1938) ; lettre d'Einstein à Roosevelt (1939) ; projet Manhattan (Oppenheimer) ; CEA (1945) ; CERN (1954). Place des femmes (Lise Meitner).\nGuerre froide : CIA (1947), NSA (1952), KGB (1954) ; espionnage atomique (Klaus Fuchs, époux Rosenberg exécutés en 1953) ; « Cinq de Cambridge » ; avion espion U2 abattu en 1960 ; satellites espions ; projet Venona.\nInde : Instituts indiens de technologie (IIT, premier à Kharagpur en 1951) ; diaspora d'ingénieurs dans la Silicon Valley (Sundar Pichai chez Google, Satya Nadella chez Microsoft) ; « brain drain » puis « brain gain » ; Bangalore, pôle informatique ; Infosys, Tata Consultancy Services ; l'Inde, premier pays d'origine des étudiants internationaux aux États-Unis en 2023-2024 (rapport Open Doors 2024)."
+    },
+    {
+      "id": "cyberespace-conflictualite-cooperation",
+      "titre": "Le cyberespace : conflictualité et coopération entre les acteurs",
+      "ordre": 11,
+      "periode": "T3",
+      "notions": [
+        "Définir le cyberespace entre réseaux et territoires (couches physique, logique, sémantique)",
+        "Identifier les infrastructures et les acteurs du cyberespace (États, GAFAM, BATX, hackers)",
+        "Analyser les enjeux de liberté ou de contrôle des données",
+        "Expliquer les formes de la cyberconflictualité (espionnage, sabotage, rançongiciels, désinformation)",
+        "Présenter la cyberdéfense française (ANSSI, COMCYBER)",
+        "Montrer la tension entre coopération européenne et souveraineté nationale en matière de cyberdéfense"
+      ],
+      "motsCles": [
+        "cyberespace",
+        "câbles sous-marins",
+        "data centers",
+        "GAFAM",
+        "BATX",
+        "souveraineté numérique",
+        "RGPD",
+        "cyberattaque",
+        "Stuxnet",
+        "rançongiciel",
+        "ANSSI",
+        "COMCYBER"
+      ],
+      "reference": "Écrit du bac 2027 : ÉVALUABLE (session impaire : thèmes 2, 4, 5 et 6 ; annexe I de la note de service du 11-9-2026, NOR MENE2622655N, BO spécial n° 4 du 17-9-2026).\nProgramme de spécialité HGGSP de terminale (arrêté du 19-7-2019, NOR MENE1921254A), thème 6, objet de travail conclusif « Le cyberespace : conflictualité et coopération entre les acteurs ». Jalons : le cyberespace, entre réseaux et territoires (infrastructures, acteurs, liberté ou contrôle des données) ; cyberdéfense, entre coopération européenne et souveraineté nationale, le cas français.\nCyberespace : trois couches (physique : câbles sous-marins, data centers, satellites ; logique : protocoles, noms de domaine gérés par l'ICANN ; sémantique ou informationnelle : contenus). Plus de 95 % des communications intercontinentales passent par les câbles sous-marins. Acteurs : États, GAFAM (Google, Apple, Facebook/Meta, Amazon, Microsoft), BATX chinois (Baidu, Alibaba, Tencent, Xiaomi), hackers, cybercriminels, groupes liés à des États (APT).\nContrôle des données : révélations d'Edward Snowden sur la NSA (2013) ; « grande muraille numérique » chinoise ; RuNet souverain russe (loi de 2019) ; RGPD européen (25 mai 2018) ; arrêt Schrems II de la CJUE (2020) ; règlements DSA et DMA (2022).\nConflictualité : Estonie (2007) ; Stuxnet contre les centrifugeuses iraniennes (découvert en 2010) ; NotPetya (2017) ; rançongiciels contre des hôpitaux (Corbeil-Essonnes, 2022) ; cyberattaques autour de la guerre en Ukraine (Viasat, 24 février 2022) ; ingérences numériques étrangères (Viginum, 2021).\nCyberdéfense française : ANSSI (2009) ; Livre blanc de 2013 ; Commandement de la cyberdéfense (COMCYBER, 2017) ; doctrine de lutte informatique offensive (2019) ; revue stratégique de cyberdéfense (2018) ; Campus Cyber à La Défense (2022).\nCoopération européenne : ENISA (agence de l'UE pour la cybersécurité, 2004, renforcée en 2019) ; directive NIS (2016) puis NIS 2 (2022, transposition française engagée par le projet de loi sur la résilience des infrastructures critiques) ; cyber-sanctions de l'UE (2019) ; centre d'excellence de l'OTAN à Tallinn (2008) ; manuel de Tallinn ; Appel de Paris pour la confiance et la sécurité dans le cyberespace (novembre 2018). Tension : la cyberdéfense reste une compétence nationale liée à la souveraineté."
+    }
+  ]
+}

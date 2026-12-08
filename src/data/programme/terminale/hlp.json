@@ -1,0 +1,242 @@
+{
+  "classe": "Terminale",
+  "matiere": "HLP",
+  "programme": "Programme de l'enseignement de spécialité d'humanités, littérature et philosophie de terminale générale, arrêté du 19-7-2019, BO spécial n° 8 du 25 juillet 2019 (6 h hebdomadaires, à parts égales entre lettres et philosophie ; annexe lue en entier sur Eduscol, document 24331, le 05/12/2026). Semestre 1 : « La recherche de soi » (période de référence : du romantisme au XXe siècle) ; semestre 2 : « L'Humanité en question » (période contemporaine, XXe-XXIe siècles) ; trois entrées par semestre ; bibliographie indicative, qui « ne prédétermine en aucun cas le choix des textes » du bac. Épreuve terminale (coefficient 16) redéfinie par la note de service du 11-9-2026 (NOR MENE2622659N, BO spécial n° 4 du 17 septembre 2026), applicable à compter de la session 2027 : écrit de 4 h, deux questions sur un texte relatif à l'un des thèmes du programme, chacune notée sur 10 (une interprétation et un essai, l'une littéraire, l'autre philosophique), sur deux copies corrigées l'une par un professeur de lettres, l'autre par un professeur de philosophie ; la maîtrise de la langue entre dans l'évaluation globale (échelle descriptive en annexe ; une copie défaillante sur tous les aspects de la langue ne peut pas avoir la moyenne). L'épreuve porte sur le programme de terminale ; les notions de première non approfondies doivent être connues sans être le ressort essentiel du sujet. Aucune partie du programme n'est exclue de l'écrit de juin 2027 (la note de service du 11-9-2026 ne prévoit aucune exclusion).",
+  "modele": "claude-opus-5-5 (abonnement)",
+  "genereLe": "2026-12-05",
+  "relu": false,
+  "chapitres": [
+    {
+      "id": "education-transmission-emancipation",
+      "titre": "La recherche de soi (1) : éducation, transmission et émancipation",
+      "ordre": 1,
+      "periode": "T1",
+      "notions": [
+        "Situer la rupture des Lumières avec l'éducation humaniste",
+        "Comprendre l'éducation selon Rousseau dans l'Émile",
+        "Relier instruction publique, démocratie et liberté (Condorcet, Ferry)",
+        "Analyser les récits d'enfance et d'école du XIXe siècle",
+        "Réfléchir à ce que veut dire être adulte et devenir libre",
+        "Interroger la justice et l'équité d'un système éducatif"
+      ],
+      "motsCles": [
+        "éducation",
+        "transmission",
+        "émancipation",
+        "Lumières",
+        "Rousseau",
+        "Émile",
+        "Kant",
+        "Condorcet",
+        "instruction publique",
+        "roman d'apprentissage",
+        "Vallès",
+        "autorité"
+      ],
+      "reference": "Écrit de juin 2027 : évaluable (aucune partie exclue). Programme de HLP de terminale, semestre 1 « La recherche de soi », entrée « Éducation, transmission, émancipation » : les Lumières rompent avec les modèles hérités de l'humanisme (l'apprentissage des choses prime la culture des mots, l'éducation se centre sur l'utile, attention nouvelle aux manières de penser des enfants) ; les idées de Rousseau (Émile ou de l'éducation, 1762) essaiment jusqu'aux mouvements d'éducation nouvelle ; dans la lignée de Condorcet, l'instruction des enfants des deux sexes devient la clé de la démocratie ; récits d'écoliers du XIXe siècle ; pistes : âges de la vie, ce que veut dire être adulte, parts de la famille, de l'école et de la société, liberté face aux institutions et aux traditions, justice sociale et équité scolaire.\nRousseau, Émile (1762) : éducation « négative » dans l'enfance ; on protège l'enfant des préjugés et on le laisse apprendre par l'expérience des choses plutôt que par les livres ; l'enfant n'est pas un adulte en petit.\nKant, Qu'est-ce que les Lumières ? (1784) : les Lumières sont la sortie de l'homme hors de l'état de minorité dont il est lui-même responsable ; devise : « Sapere aude », aie le courage de te servir de ton propre entendement. L'émancipation est d'abord intellectuelle.\nCondorcet, Mémoires sur l'instruction publique (1791) : une instruction publique, égale pour tous et pour les deux sexes, est la condition de la liberté des citoyens ; elle doit rendre chacun capable de juger par lui-même.\nJules Ferry, Lettre aux instituteurs (1883) : l'école publique, laïque et obligatoire forme les citoyens de la République.\nRécits d'école et d'enfance : Vallès, L'Enfant (1878), enfance malheureuse sous l'autorité de parents et de maîtres brutaux ; Stendhal, Le Rouge et le Noir (1830), ascension et révolte de Julien Sorel ; Colette, Claudine à l'école (1900).\nXXe siècle : Durkheim définit l'éducation comme une socialisation de la jeune génération ; Hannah Arendt (« La crise de l'éducation », dans La Crise de la culture, 1961) défend l'autorité de l'adulte, qui présente le monde à l'enfant ; Beauvoir (Le Deuxième Sexe, 1949) : « On ne naît pas femme : on le devient », l'éducation fabrique aussi des rôles.\nTension centrale : transmettre un héritage tout en rendant l'élève capable de le juger, voire de s'en libérer ; l'émancipation passe par ce qu'on reçoit et par ce avec quoi on rompt.\nAuteurs et œuvres cités dans la bibliographie indicative du programme : Rousseau, Kant, Condorcet, Hegel, Stendhal, Balzac, Tocqueville, Sand, Chateaubriand, Tolstoï, Nietzsche, Vallès, Renan, Ferry, Gide, Dewey, Colette, Péguy, Durkheim, Alain, Beauvoir, Arendt, Freinet.\nPistes de sujets : faut-il obéir pour apprendre ? L'école libère-t-elle ? Devient-on soi-même grâce aux autres ou contre eux ?"
+    },
+    {
+      "id": "expressions-de-la-sensibilite",
+      "titre": "La recherche de soi (2) : les expressions de la sensibilité",
+      "ordre": 2,
+      "periode": "T1",
+      "notions": [
+        "Comprendre l'affirmation des droits de la sensibilité au XVIIIe siècle",
+        "Analyser l'expression du sentiment dans le romantisme",
+        "Étudier la restitution des perceptions et des pensées dans le roman",
+        "Réfléchir à l'expérience subjective et à la conscience",
+        "Interroger l'émotion esthétique et le sublime",
+        "Se demander si l'on peut communiquer une expérience intime"
+      ],
+      "motsCles": [
+        "sensibilité",
+        "sentiment",
+        "romantisme",
+        "Werther",
+        "lyrisme",
+        "mal du siècle",
+        "Rêveries",
+        "subjectivité",
+        "conscience",
+        "Bergson",
+        "sublime",
+        "flux de conscience"
+      ],
+      "reference": "Écrit de juin 2027 : évaluable (aucune partie exclue). Programme de HLP de terminale, semestre 1, entrée « Les expressions de la sensibilité » : la revendication des droits de la sensibilité s'affirme au XVIIIe siècle (Diderot, Rousseau, Goethe) et ouvre la voie aux romantismes européens ; restitution des perceptions subjectives, des passions et des pensées dans la littérature et les arts, y compris dans les courants réaliste et naturaliste ; la philosophie et la psychologie explorent les données de la conscience, l'expérience du corps, les liens entre sensibilité et intelligence, la formation des sentiments moraux, l'émotion esthétique ; questions : comment décrire le monde selon l'expérience d'un individu, peindre la vie intérieure d'un personnage, donner le même sens aux mots quand on communique une expérience privée ?\nRousseau, Les Rêveries du promeneur solitaire (1782) : la cinquième promenade décrit au lac de Bienne un bonheur fait du simple sentiment de l'existence, bercé par le mouvement de l'eau.\nGoethe, Les Souffrances du jeune Werther (1774) : roman par lettres, passion malheureuse de Werther pour Charlotte, jusqu'au suicide ; le livre devient un phénomène de mode en Europe.\nRomantisme français : Chateaubriand, René (1802), le « vague des passions » ; Lamartine, Méditations poétiques (1820), « Le Lac » ; Musset, La Confession d'un enfant du siècle (1836), le mal du siècle d'une jeunesse née après Napoléon ; Hugo, Les Contemplations (1856), le deuil de sa fille Léopoldine.\nBaudelaire : le spleen, les correspondances entre les sens ; Le Peintre de la vie moderne fait de la modernité un objet d'art.\nFlaubert, L'Éducation sentimentale (1869) : les illusions de Frédéric Moreau ; le style indirect libre fait entendre les pensées du personnage sans les citer.\nProust, À la recherche du temps perdu : la mémoire involontaire (la madeleine) fait revivre le passé par une sensation. Woolf, Les Vagues (1931) : le flux de conscience.\nPhilosophie : Kant, Observations sur le sentiment du beau et du sublime (1764) ; Bergson, Essai sur les données immédiates de la conscience (1889) : la durée vécue est qualitative et continue, et les mots, faits pour l'usage commun, figent nos états intérieurs ; Wittgenstein, Recherches philosophiques (1953) : il n'y a pas de langage purement privé, le sens des mots tient à leur usage partagé.\nPistes de sujets : peut-on dire ce que l'on ressent ? La sensibilité est-elle une faiblesse ou une connaissance ? L'art apprend-il à sentir ?"
+    },
+    {
+      "id": "metamorphoses-du-moi",
+      "titre": "La recherche de soi (3) : les métamorphoses du moi",
+      "ordre": 3,
+      "periode": "T1",
+      "notions": [
+        "Interroger l'unité et l'identité du moi",
+        "Se demander qui connaît le mieux le moi et comment le décrire",
+        "Analyser les figures du double et du moi divisé",
+        "Étudier l'écriture autobiographique et ses limites",
+        "Comprendre l'apport de la psychanalyse à la connaissance de soi",
+        "Réfléchir à la part de la société et du regard des autres dans le moi"
+      ],
+      "motsCles": [
+        "moi",
+        "identité",
+        "conscience de soi",
+        "autobiographie",
+        "Confessions",
+        "double",
+        "Jekyll et Hyde",
+        "Rimbaud",
+        "inconscient",
+        "Freud",
+        "mauvaise foi",
+        "Sartre"
+      ],
+      "reference": "Écrit de juin 2027 : évaluable (aucune partie exclue). Programme de HLP de terminale, semestre 1, entrée « Les métamorphoses du moi » : que désigne le mot « moi » ? A-t-il une réalité nette et stable, une unité, une identité ? Qui le connaît le mieux ? Quelle part accorder à la société et au regard des autres ? Toutes mes pensées émanent-elles de moi au même degré ? Questions anciennes (saint Augustin, Confessions : « Je suis devenu pour moi-même une énigme »), aiguisées par la société moderne ; figures multiples de la subjectivité dans le « long XIXe siècle » (1789-1914) ; déchirements de l'individualité moderne ; influence de la psychanalyse sur la culture du XXe siècle.\nRousseau, Confessions (publication posthume : livres I à VI en 1782, livres VII à XII en 1789) : projet de se montrer « tout entier » et dans toute la vérité de sa nature ; l'autobiographie moderne naît avec l'ambition de se connaître en se racontant.\nRimbaud, lettres dites du Voyant (1871) : « Je est un autre » ; le poète devient voyant par un « long, immense et raisonné dérèglement de tous les sens ».\nLe double : Stevenson, L'Étrange Cas du docteur Jekyll et de Mr Hyde (1886) ; Maupassant, Le Horla (1887), journal d'un homme persuadé d'être possédé par un être invisible ; Dostoïevski, Les Carnets du sous-sol (1864).\nNietzsche : le moi n'est pas une substance mais un jeu de pulsions ; la conscience n'est qu'une surface.\nFreud : l'inconscient ; « le moi n'est pas maître dans sa propre maison » (formule associée à sa conception de la blessure narcissique, 1917) ; Malaise dans la civilisation (écrit en 1929, publié en 1930).\nPirandello, Six personnages en quête d'auteur (1921) ; Un, personne et cent mille (1926) : chacun est perçu autrement par chaque autre, et l'identité se dissout.\nProust : le moi change avec le temps ; le moi qui écrit n'est pas le moi social.\nSartre, L'Être et le Néant (1943) : la mauvaise foi, se mentir à soi-même en se prenant pour une chose (le garçon de café qui joue au garçon de café) ; Huis clos (1944) : « L'enfer, c'est les autres », le regard d'autrui me fige.\nPessoa : écrit sous plusieurs hétéronymes, autant de moi poétiques.\nRepère philosophique classique (Locke, 1690) : l'identité personnelle repose sur la conscience et la mémoire.\nPistes de sujets : le moi est-il une illusion ? Se connaît-on mieux que les autres ne nous connaissent ? Peut-on changer et rester soi-même ?"
+    },
+    {
+      "id": "creation-continuites-ruptures",
+      "titre": "L'Humanité en question (1) : création, continuités et ruptures",
+      "ordre": 4,
+      "periode": "T2",
+      "notions": [
+        "Situer les avant-gardes du début du XXe siècle et leurs manifestes",
+        "Analyser le surréalisme et ses techniques (écriture automatique)",
+        "Comprendre l'idée d'une crise de la rationalité au XXe siècle",
+        "Étudier l'éclatement des formes (Nouveau Roman, théâtre de l'absurde)",
+        "Se demander si une rupture radicale est possible en art et en pensée",
+        "Réfléchir au rôle du patrimoine et de la tradition"
+      ],
+      "motsCles": [
+        "avant-garde",
+        "manifeste",
+        "futurisme",
+        "Dada",
+        "surréalisme",
+        "écriture automatique",
+        "modernisme",
+        "Apollinaire",
+        "théâtre de l'absurde",
+        "Nouveau Roman",
+        "tradition",
+        "patrimoine"
+      ],
+      "reference": "Écrit de juin 2027 : évaluable (aucune partie exclue). Programme de HLP de terminale, semestre 2 « L'Humanité en question », entrée « Création, continuités et ruptures » : le XXe siècle comme ère de ruptures et de transgressions ; avant-gardes (expressionnisme, futurisme, Dada, surréalisme) et leurs manifestes à la fois esthétiques et politiques ; volonté de rupture en philosophie (phénoménologie, empirisme logique, courants marxistes) ; bouleversements des savoirs (théorie des ensembles, relativité, physique quantique, anthropologie) et idée d'une crise de la rationalité ; techniques nouvelles (radio, cinéma) ; héritage du modernisme (éclatement des formes narratives, métissage des traditions, expérimentations) ; questions : y a-t-il des ruptures radicales en art, en littérature, en pensée ? L'ancien ne subsiste-t-il pas à côté du nouveau ou à travers lui ?\nMarinetti, Manifeste du futurisme (1909, daté 1908 dans la bibliographie du programme) : célébrer la vitesse, la machine, rompre avec les musées.\nApollinaire, Alcools (1913) : « Zone » s'ouvre sur « À la fin tu es las de ce monde ancien » ; vers libres, absence de ponctuation. L'Esprit nouveau et les poètes (1917).\nDada (Zurich, 1916, Tzara) puis surréalisme : Breton, Manifeste du surréalisme (1924) définit le surréalisme comme un « automatisme psychique pur » ; Breton et Soupault, Les Champs magnétiques (1920), premier texte en écriture automatique ; Nadja (1928).\nCendrars, « La Prose du Transsibérien » (1913, 1919 dans la bibliographie du programme) : poème-livre dépliant, illustré par Sonia Delaunay.\nThéâtre : Jarry, Ubu roi (1896) ; Ionesco, La Cantatrice chauve (1950) ; Beckett, Fin de partie (1957) : langage vidé, absence d'intrigue.\nRoman : Woolf, Mrs Dalloway (1925) ; Nouveau Roman (Robbe-Grillet, Pour un nouveau roman, 1963 ; Sarraute, L'Ère du soupçon, 1956 ; Butor, La Modification, 1957, écrite à la deuxième personne) : refus du personnage et de l'intrigue traditionnels.\nCésaire, Cahier d'un retour au pays natal (1939, édition de 1947 dans la bibliographie du programme) : la négritude, rupture poétique et politique ; Senghor, Éthiopiques (1956).\nContinuités : Yourcenar, Mémoires d'Hadrien (1951), réinvention de l'Antiquité ; Queneau, Cent mille milliards de poèmes (1961), contrainte formelle et jeu avec le sonnet.\nPhilosophie : Husserl, La Crise de l'humanité européenne et la philosophie (1935) ; Wittgenstein, Tractatus (1922) ; Foucault, « Qu'est-ce qu'un auteur ? » (1969).\nPistes de sujets : faut-il rompre avec le passé pour créer ? Peut-on tout faire en art ? Le nouveau a-t-il une valeur en soi ?"
+    },
+    {
+      "id": "histoire-et-violence",
+      "titre": "L'Humanité en question (2) : histoire et violence",
+      "ordre": 5,
+      "periode": "T2",
+      "notions": [
+        "Situer les violences de masse du XXe siècle (guerres mondiales, génocides, totalitarismes)",
+        "Distinguer les formes de violence (guerre de conquête, de libération, violence sociale)",
+        "Analyser la littérature de témoignage et son effort d'objectivation",
+        "Étudier la littérature engagée et la dénonciation",
+        "Se demander si l'histoire progresse vers la paix et le droit",
+        "Interroger le rapport entre violence et droit"
+      ],
+      "motsCles": [
+        "violence",
+        "guerre",
+        "Grande Guerre",
+        "témoignage",
+        "camps",
+        "génocide",
+        "totalitarisme",
+        "Arendt",
+        "engagement",
+        "progrès",
+        "droit",
+        "décolonisation"
+      ],
+      "reference": "Écrit de juin 2027 : évaluable (aucune partie exclue). Programme de HLP de terminale, semestre 2, entrée « Histoire et violence » : destructions et massacres sans précédent du XXe siècle, notamment lors des deux guerres mondiales ; peuples dominés qui revendiquent dignité et indépendance ; écrivains et philosophes confrontés à l'histoire, qui inventent des langages à la mesure de l'extrême ou soumettent à la critique la confiance humaniste dans le progrès ; questions : la violence est-elle irréductible ? L'histoire va-t-elle vers des relations pacifiées dans des États de droit et des institutions internationales ? Si la violence précède le droit, quel droit peut la limiter ? Distinguer les types de guerre, les régimes (un régime oppressif n'est pas nécessairement totalitaire), les formes de violence sociale ; pouvoirs propres de la littérature : témoignage, engagement et dénonciation, expression de l'inhumanité.\nKant, Idée d'une histoire universelle d'un point de vue cosmopolitique (1784) : l'« insociable sociabilité » des hommes, leurs conflits mêmes, pousseraient l'humanité vers une société des nations régie par le droit.\nHegel : la ruse de la raison ; l'histoire avance à travers les passions et les violences.\nWeber, Le Savant et le Politique (1919) : l'État revendique le monopole de la violence physique légitime.\nGrande Guerre : Remarque, À l'Ouest, rien de nouveau (1929) ; Céline, Voyage au bout de la nuit (1932) ; Giono, Le Grand Troupeau (1931) ; Giraudoux, La guerre de Troie n'aura pas lieu (1935).\nSimone Weil, L'Iliade ou le poème de la force (1940) : la force change en chose celui qui la subit et celui qui l'exerce.\nTémoignage des camps : Antelme, L'Espèce humaine (1947) ; Primo Levi, Le Système périodique (1975) ; Semprun, L'Écriture ou la vie (1994, 1996 dans la bibliographie du programme) : écrire ou survivre ; Chalamov, Récits de la Kolyma ; Soljenitsyne, L'Archipel du Goulag (1973).\nArendt, Les Origines du totalitarisme (1951 ; 1961 dans la bibliographie du programme) : le totalitarisme (nazisme, stalinisme) vise la domination totale par la terreur et l'idéologie ; « Sur la violence » (1970) : le pouvoir naît de l'action en commun, la violence est instrumentale et peut détruire le pouvoir, jamais le créer.\nCamus, La Peste (1947), allégorie de l'Occupation ; L'Homme révolté (1951) : la révolte qui refuse le meurtre. Sartre, Les Mains sales (1948) : la fin justifie-t-elle les moyens ?\nPerec, W ou le souvenir d'enfance (1975 ; 1974 dans la bibliographie du programme) : l'enfance d'un orphelin de la Shoah, racontée à travers les silences et une fiction.\nPistes de sujets : peut-on représenter l'horreur ? La littérature peut-elle agir sur l'histoire ? Le progrès moral existe-t-il ?"
+    },
+    {
+      "id": "l-humain-et-ses-limites",
+      "titre": "L'Humanité en question (3) : l'humain et ses limites",
+      "ordre": 6,
+      "periode": "T2",
+      "notions": [
+        "Interroger l'extension des capacités humaines par la technique",
+        "Analyser l'envers du progrès : dépendances, destruction, crise écologique",
+        "Étudier les dystopies et les imaginaires post-humains",
+        "Réfléchir aux interventions sur l'humain (biotechnologies, homme augmenté)",
+        "Penser la finitude humaine et la responsabilité envers l'avenir",
+        "Se demander ce que signifie aujourd'hui l'idée d'humanité"
+      ],
+      "motsCles": [
+        "technique",
+        "progrès",
+        "limite",
+        "finitude",
+        "dystopie",
+        "Le Meilleur des mondes",
+        "1984",
+        "transhumanisme",
+        "homme augmenté",
+        "écologie",
+        "principe responsabilité",
+        "intelligence artificielle"
+      ],
+      "reference": "Écrit de juin 2027 : évaluable (aucune partie exclue). Programme de HLP de terminale, semestre 2, entrée « L'humain et ses limites » : « Jusqu'où peut-on aller ? », question de l'âge moderne face à l'extension des capacités humaines par la technique (machines, médecine, atome, espace, numérique, génétique, intelligence artificielle) ; envers du progrès (nouvelles contraintes et dépendances, moyens de destruction, déséquilibres sociaux et écologiques, spectre d'un monde inhabitable) ; imaginaire contemporain (dystopies, mondes post-humains, univers parallèles) ; interventions sur l'homme lui-même et définition de l'humain ; finitude de l'homme ; questions : quel bonheur pour un homme « réparé » ou « augmenté » ? Quel équilibre entre exploitation et conservation de la nature ? Les réseaux numériques créent-ils une nouvelle sociabilité ?\nDystopies : Huxley, Le Meilleur des mondes (1932) : bonheur fabriqué par le conditionnement, la génétique et une drogue (le soma) ; Orwell, 1984 (1949) : surveillance totale, Big Brother, novlangue qui appauvrit la pensée ; Barjavel, Ravage (1943) : la civilisation s'effondre quand l'électricité disparaît.\nRobots et androïdes : Asimov, Les Robots (recueil de 1950 ; édition française de 1967 dans la bibliographie du programme) et les trois lois de la robotique ; Dick, Les androïdes rêvent-ils de moutons électriques ? (1968) : ce qui distingue l'humain de l'androïde serait l'empathie.\nHeidegger, « La question de la technique » (conférence de 1953, publiée en 1954 dans Essais et conférences) : la technique moderne « arraisonne » la nature, la somme de livrer de l'énergie stockable.\nArendt, Condition de l'homme moderne (1958) : le lancement de Spoutnik (1957) révèle le désir de s'arracher à la condition terrestre.\nJonas, Le Principe responsabilité (1979) : « Agis de façon que les effets de ton action soient compatibles avec la permanence d'une vie authentiquement humaine sur terre » ; heuristique de la peur.\nLévi-Strauss, Tristes Tropiques (1955) ; Leopold, Almanach d'un comté des sables (1949), éthique de la terre ; Saint-Exupéry, Terre des hommes (1939).\nDuras, Hiroshima mon amour (1960) : la mémoire de la bombe atomique.\nSerres, Petite Poucette (2012) : une génération transformée par le numérique.\nTranshumanisme : courant qui veut dépasser les limites biologiques (vieillissement, mort) par la technique ; ses critiques y voient la perte de ce qui fait l'humain (fragilité, finitude, égalité).\nPistes de sujets : tout ce qui est techniquement possible est-il souhaitable ? Nos limites nous définissent-elles ? Peut-on encore parler de progrès ?"
+    },
+    {
+      "id": "methode-interpretation-litteraire-et-philosophique",
+      "titre": "Méthode du bac : la question d'interprétation (littéraire ou philosophique)",
+      "ordre": 7,
+      "periode": "T3",
+      "notions": [
+        "Connaître le format de l'épreuve de juin 2027 (4 h, deux questions sur 10)",
+        "Repérer si la question est littéraire ou philosophique",
+        "Dégager l'enjeu majeur du texte à partir de la question posée",
+        "Organiser un développement qui suit une idée directrice",
+        "Citer et analyser le texte avec précision",
+        "Soigner la langue, prise en compte dans la note"
+      ],
+      "motsCles": [
+        "interprétation littéraire",
+        "interprétation philosophique",
+        "enjeu",
+        "problématique",
+        "citation",
+        "analyse",
+        "procédés",
+        "thèse",
+        "argument",
+        "concept",
+        "introduction",
+        "maîtrise de la langue"
+      ],
+      "reference": "Épreuve écrite de HLP, session 2027 (note de service du 11-9-2026, NOR MENE2622659N) : 4 heures ; un texte relatif à l'un des thèmes du programme de terminale ; deux questions, l'une intitulée « interprétation littéraire » ou « interprétation philosophique », qui appelle un développement exposant la compréhension et l'analyse d'un enjeu majeur du texte, l'autre intitulée « essai littéraire » ou « essai philosophique » ; l'intitulé indique toujours l'approche ; deux développements d'ampleur comparable, sur deux copies distinctes, corrigées l'une par un professeur de lettres, l'autre par un professeur de philosophie ; chaque question notée sur 10. La qualité de la langue (orthographe, syntaxe, vocabulaire, clarté, organisation) est prise en compte dans la note globale. La note abroge et remplace celle du 11-2-2020 (NOR MENE2001793N), qui prévoyait déjà deux questions sur un texte.\nLire la question : elle oriente vers un enjeu précis du texte ; elle n'est pas une invitation à tout dire. Reformuler la question avec ses mots et repérer ses termes clés.\nInterprétation littéraire : on montre comment le texte produit son sens (énonciation, genre, registres, images, rythme, composition, choix du lexique) ; chaque procédé relevé est relié à un effet et à l'enjeu.\nInterprétation philosophique : on dégage la thèse, l'argumentation, les concepts et leurs distinctions, les présupposés, les objections possibles ; on explique les exemples de l'auteur.\nStructure conseillée : brève introduction (situer le texte, citer la question, annoncer l'idée directrice et le plan), développement en deux ou trois parties qui suivent une progression, conclusion qui répond nettement à la question.\nCitations : courtes, entre guillemets, avec leur numéro de ligne, toujours commentées ; une citation non analysée ne prouve rien.\nPièges : paraphraser (répéter le texte sans l'expliquer) ; réciter son cours sans lien avec le texte ; traiter la question littéraire comme une question philosophique, ou l'inverse ; déséquilibrer les deux questions.\nGestion du temps (proposition, non officielle) : 30 minutes de lecture et d'analyse du texte communes aux deux questions, puis environ 1 h 40 par question ; relire 10 minutes.\nRessources officielles : les sujets des sessions passées sont publiés dans les annales Eduscol ; le format 2027 reste celui de deux questions sur 10.\nOral de contrôle (second groupe) : 20 minutes de préparation, 20 minutes d'épreuve, sur le même programme que l'écrit. L'examinateur pose une question de littérature ou de philosophie liée au thème de l'écrit ; le candidat y répond 10 minutes au plus, puis s'entretient avec l'examinateur. Note de 0 à 20."
+    },
+    {
+      "id": "methode-essai-litteraire-et-philosophique",
+      "titre": "Méthode du bac : l'essai littéraire ou philosophique",
+      "ordre": 8,
+      "periode": "T3",
+      "notions": [
+        "Analyser la question d'essai et la relier au texte",
+        "Formuler une problématique",
+        "Construire une réponse argumentée et progressive",
+        "Mobiliser des références précises (œuvres, auteurs, exemples)",
+        "Distinguer essai littéraire et essai philosophique",
+        "Conclure par une réponse personnelle et nuancée"
+      ],
+      "motsCles": [
+        "essai",
+        "essai littéraire",
+        "essai philosophique",
+        "problématique",
+        "argument",
+        "exemple",
+        "référence",
+        "plan dialectique",
+        "objection",
+        "nuance",
+        "transition",
+        "conclusion"
+      ],
+      "reference": "Épreuve écrite de HLP, session 2027 (note de service du 11-9-2026, NOR MENE2622659N) : la question « essai littéraire » ou « essai philosophique » conduit le candidat à rédiger une réponse étayée à une question soulevée par le texte ; notée sur 10 ; l'ensemble des connaissances acquises est mobilisable dans les deux parties ; la maîtrise de la langue est évaluée. Les notions de première non approfondies en terminale doivent être connues et mobilisables (pouvoirs de la parole, représentations du monde).\nLa question d'essai part du texte mais l'élargit : on n'explique plus le texte, on répond à la question en s'appuyant sur lui et sur d'autres références.\nAnalyser la question : définir chaque terme, repérer ce qu'elle présuppose, chercher la tension qu'elle contient (par exemple « La littérature peut-elle témoigner de l'inhumain ? » : pouvoir des mots / limite de l'indicible).\nProblématique : une question précise qui fait apparaître le problème ; elle ne recopie pas le sujet.\nPlan : deux ou trois parties qui avancent (thèse puis limites puis dépassement, ou approfondissement progressif) ; chaque partie a une idée directrice, des arguments, des exemples analysés ; des transitions.\nEssai littéraire : arguments appuyés sur des œuvres littéraires et artistiques précises (titre, auteur, date, passage) ; attention aux formes et aux effets.\nEssai philosophique : arguments appuyés sur des concepts, des distinctions et des thèses d'auteurs exposées exactement ; les exemples servent à illustrer ou à éprouver une idée.\nRéférences utiles : les auteurs étudiés dans les six entrées du programme de terminale (Rousseau, Kant, Condorcet, Arendt, Freud, Sartre, Camus, Huxley, Orwell, Jonas…) et de première (Platon, Montaigne, Descartes, Diderot…) ; mieux vaut trois références bien exploitées qu'une liste de noms.\nIntroduction : amorce, sujet cité, analyse des termes, problématique, annonce du plan. Conclusion : réponse claire, qui reprend le chemin parcouru, éventuellement une ouverture.\nPièges : hors-sujet par récitation d'une fiche ; oublier le texte de départ ; exemples sans analyse ; réponse catégorique sans examen des objections.\nEntraînement possible dans Réviz : questions sur la définition des termes, choix de la bonne problématique, association auteur-thèse-œuvre-date."
+    }
+  ]
+}
