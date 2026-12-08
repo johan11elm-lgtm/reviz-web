@@ -1,0 +1,432 @@
+{
+  "classe": "1ère",
+  "matiere": "Maths automatismes",
+  "programme": "Parcours d'entraînement à la première partie (automatismes, 6 points sur 20) de l'épreuve anticipée de mathématiques des voies générale et technologique : décret n° 2025-513 et arrêté du 10 juin 2025 ; note de service du 11-9-2026, BO spécial n° 4 du 17 septembre 2026, NOR MENE2622640N (épreuves à partir de 2026-2027, session 2028). Contenus : parties « Automatismes » des programmes de seconde GT et de première (spécialité et mathématiques intégrées, listes identiques), BO n° 14 du 2 avril 2026. Types de questions tirés des sujets zéro (Eduscol) et des sujets de juin 2026 (retranscrits par l'APMEP). Le découpage en chapitres est une proposition : le programme précise que les automatismes ne font pas l'objet d'un chapitre d'enseignement spécifique.",
+  "modele": "claude-opus-5-5 (abonnement)",
+  "genereLe": "2026-12-05",
+  "relu": false,
+  "chapitres": [
+    {
+      "id": "epreuve-automatismes-mode-d-emploi",
+      "titre": "La partie automatismes de l'épreuve anticipée",
+      "ordre": 1,
+      "periode": "T1",
+      "notions": [
+        "Connaître le format de l'épreuve anticipée de mathématiques : 2 h, coefficient 2, sans calculatrice",
+        "Savoir que la première partie (6 points sur 20) évalue les automatismes par des questions à réponses courtes",
+        "Savoir quel programme est évalué selon le parcours (spécialité, mathématiques intégrées, voie technologique)",
+        "Gérer son temps et contrôler ses réponses sans calculatrice (ordre de grandeur, vraisemblance)",
+        "Éliminer des propositions fausses dans un QCM"
+      ],
+      "motsCles": [
+        "épreuve anticipée",
+        "automatismes",
+        "QCM",
+        "questions à réponses courtes",
+        "sans calculatrice",
+        "6 points",
+        "coefficient 2",
+        "sujet zéro",
+        "ordre de grandeur",
+        "élimination"
+      ],
+      "reference": "Épreuve anticipée de mathématiques (fin de première, voies générale et technologique) : écrit de 2 h, coefficient 2, calculatrice interdite pour toute l'épreuve. Tous les élèves de première la passent, avec ou sans la spécialité.\nTrois sujets différents : spécialité mathématiques ; mathématiques intégrées à l'enseignement scientifique (« enseignement spécifique ») ; voie technologique.\nPremière partie, sur 6 points : automatismes, « questions à réponses courtes » (note de service du 11-9-2026, BO spécial n° 4 du 17 septembre 2026). Deuxième partie, sur 14 points : deux ou trois exercices indépendants.\nCette note de service s'applique à partir de l'année 2026-2027 (épreuves de juin 2027, session 2028). Elle ajoute la maîtrise de la langue, prise en compte à hauteur de 2 points sur 20 pour l'ensemble de la copie.\nSujets zéro (Eduscol) et sujets de juin 2026 : la première partie est un QCM à quatre propositions, une seule réponse juste, sans justification. Les sujets de juin 2026 précisent qu'une réponse fausse ou l'absence de réponse n'enlève aucun point : il vaut mieux toujours répondre.\nNombre de questions observé : 12 dans les sujets zéro ; 8 à 12 dans les sujets de juin 2026 (8 dans la plupart des sujets de spécialité).\nProgramme évalué : les automatismes de seconde (programme de 2026) et ceux de première. La liste de première est la même en spécialité et en mathématiques intégrées : évolutions et variations, calcul numérique et algébrique, fonctions et représentations, statistiques, probabilités.\nMéthode : estimer un ordre de grandeur avant de choisir ; tester une proposition sur une valeur simple (x = 0, x = 1) ; éliminer les propositions incohérentes (une probabilité supérieure à 1, un prix final plus grand après une baisse).\nNon confirmé à ce jour : la note de service de 2026 parle de « questions à réponses courtes » sans imposer le QCM ; le format exact des sujets de juin 2027 (QCM ou réponses à écrire, nombre de questions, barème par question) reste à vérifier sur les prochains sujets publiés."
+    },
+    {
+      "id": "fractions-et-priorites",
+      "titre": "Fractions, priorités et comparaison de nombres",
+      "ordre": 2,
+      "periode": "T1",
+      "notions": [
+        "Effectuer des opérations sur des fractions simples en respectant les priorités",
+        "Calculer l'inverse, le double, le tiers d'un nombre ou d'une fraction",
+        "Passer d'une écriture à une autre : décimale, fractionnaire, pourcentage",
+        "Comparer deux nombres directement, par le signe de leur différence ou par leur quotient",
+        "Ranger des nombres écrits sous des formes différentes"
+      ],
+      "motsCles": [
+        "fraction",
+        "priorités opératoires",
+        "inverse",
+        "dénominateur commun",
+        "écriture décimale",
+        "pourcentage",
+        "comparer",
+        "différence",
+        "quotient",
+        "ranger"
+      ],
+      "reference": "Priorités : parenthèses, puis multiplications et divisions, puis additions et soustractions. Exemple : 1/2 + 3/2 × 4 = 1/2 + 6 = 13/2 (et non 8).\nSomme : même dénominateur. 1/3 + 1/4 = 4/12 + 3/12 = 7/12. Produit : (a/b) × (c/d) = ac/(bd). Quotient : diviser par c/d revient à multiplier par d/c.\nInverse de x (x ≠ 0) : 1/x. L'inverse du double de 5 est 1/10. Le tiers d'un quart : (1/3) × (1/4) = 1/12.\nÉcritures équivalentes : 1/4 = 0,25 = 25 % ; 1/5 = 0,2 = 20 % ; 3/4 = 0,75 = 75 % ; 1/8 = 0,125.\nComparer avec la différence : si A − B > 0, alors A > B. Comparer avec le quotient (A et B strictement positifs) : si A/B > 1, alors A > B.\nRanger : 1/5 = 0,2 ; 19/100 = 0,19 ; 0,21. Ordre croissant : 19/100 < 1/5 < 0,21.\nFractions et puissances : (1/2)⁵ = 1/32 ; (1/3)³ = 1/27 ; (1/5)² = 1/25 ; plus le dénominateur est grand, plus la fraction (positive, de numérateur 1) est petite.\nPiège fréquent : 1/x + 1/y n'est pas égal à 1/(x + y). 1/x + 1/y = (x + y)/(xy).\nProgramme : automatismes de seconde 2026 (calcul numérique)."
+    },
+    {
+      "id": "puissances-et-ordres-de-grandeur",
+      "titre": "Puissances, écriture scientifique et ordres de grandeur",
+      "ordre": 3,
+      "periode": "T1",
+      "notions": [
+        "Appliquer les règles de calcul sur les puissances",
+        "Simplifier un produit ou un quotient de puissances, y compris avec des exposants négatifs",
+        "Utiliser les puissances de 10 et l'écriture scientifique",
+        "Estimer un ordre de grandeur pour choisir ou contrôler un résultat",
+        "S'assurer de la vraisemblance d'un résultat"
+      ],
+      "motsCles": [
+        "puissance",
+        "exposant",
+        "produit de puissances",
+        "quotient de puissances",
+        "puissance de 10",
+        "écriture scientifique",
+        "ordre de grandeur",
+        "estimation",
+        "vraisemblance"
+      ],
+      "reference": "Règles (a ≠ 0, n et p entiers) : aⁿ × aᵖ = aⁿ⁺ᵖ ; aⁿ/aᵖ = aⁿ⁻ᵖ ; (aⁿ)ᵖ = aⁿᵖ ; a⁻ⁿ = 1/aⁿ ; a⁰ = 1 ; (ab)ⁿ = aⁿbⁿ.\nExemples : (5³)⁴ × 5¹⁰ = 5¹² × 5¹⁰ = 5²² ; a⁸/a⁻⁵ = a¹³ ; (a⁵)²/a⁻¹⁰ = a²⁰ ; 3 × 2⁵ × 2³ = 3 × 2⁸.\nRegrouper les bases : 2⁹ × 5⁷ = 2² × (2 × 5)⁷ = 4 × 10⁷.\nPièges : 2³ × 2⁴ = 2⁷ et non 4⁷ ; (10²)¹⁰⁰ = 10²⁰⁰ ; 3 × 3¹² = 3¹³ (le triple de 3¹² est 3¹³).\nÉcriture scientifique : a × 10ⁿ avec 1 ⩽ a < 10. 7,5 × 10⁶ / (3,6 × 10⁶) = 7,5/3,6 ≈ 2,08.\nOrdre de grandeur : 101 × 99 ≈ 100 × 100 = 10 000 ; 999 × 1 001 ≈ 10⁶ ; 150 000/3 200 ≈ 150 000/3 000 = 50.\nSomme de nombres d'ordres très différents : 10¹⁰ + 10⁻¹⁰ ≈ 10¹⁰.\nVraisemblance : un prix après une baisse est plus petit ; une probabilité est entre 0 et 1 ; une vitesse de marche de 80 km/h est invraisemblable.\nProgramme : automatismes de seconde 2026 (puissances, ordre de grandeur, vraisemblance)."
+    },
+    {
+      "id": "proportions-et-pourcentages",
+      "titre": "Proportions et pourcentages : la partie et le tout",
+      "ordre": 4,
+      "periode": "T1",
+      "notions": [
+        "Calculer une proportion et l'exprimer sous forme décimale, fractionnaire ou de pourcentage",
+        "Appliquer un pourcentage pour calculer une partie connaissant le tout",
+        "Retrouver le tout connaissant une partie et sa proportion",
+        "Calculer une proportion de proportion",
+        "Choisir l'opération qui traduit « t % de »"
+      ],
+      "motsCles": [
+        "proportion",
+        "pourcentage",
+        "partie",
+        "tout",
+        "effectif total",
+        "fréquence",
+        "proportion de proportion",
+        "produit en croix"
+      ],
+      "reference": "Proportion d'une partie dans un tout : p = partie/tout. Elle s'écrit 0,4 = 40/100 = 40 %.\nPartie connaissant le tout : partie = p × tout. 25 % de 480 = 0,25 × 480 = 480/4 = 120 ; 30 % de 150 = 45 ; 40 % de 60 = 24.\nTout connaissant une partie : tout = partie/p. 20 singes représentent 5 % des animaux : 20/0,05 = 400 animaux. 50 élèves représentent 4 % : 50/0,04 = 1 250.\nAvec le complément : 75 % des élèves font du grec, les 9 autres du latin ; 9 élèves = 25 %, donc 36 élèves. 40 % d'hommes et 30 femmes : 30 = 60 %, donc 50 adhérents.\nProportion de proportion : un quart des élèves sont internes, la moitié des internes sont des filles ; les filles internes représentent 1/4 × 1/2 = 1/8 = 12,5 % des élèves.\nPartie visible d'un iceberg = 10 % du total ; 150 km³ visibles donnent 1 500 km³ au total.\nCalculs mentaux utiles : 10 % = diviser par 10 ; 25 % = diviser par 4 ; 50 % = diviser par 2 ; 5 % = la moitié de 10 %.\nProgramme : automatismes de seconde 2026 (proportions et pourcentages)."
+    },
+    {
+      "id": "coefficient-multiplicateur",
+      "titre": "Évolutions : coefficient multiplicateur et taux",
+      "ordre": 5,
+      "periode": "T1",
+      "notions": [
+        "Passer d'une formulation additive (augmenter de t %) à une formulation multiplicative (multiplier par 1 + t)",
+        "Appliquer un taux d'évolution pour calculer une valeur finale ou initiale",
+        "Calculer un taux d'évolution et l'exprimer en pourcentage",
+        "Interpréter un coefficient multiplicateur donné (hausse ou baisse de combien ?)"
+      ],
+      "motsCles": [
+        "taux d'évolution",
+        "coefficient multiplicateur",
+        "augmentation",
+        "diminution",
+        "valeur initiale",
+        "valeur finale",
+        "pourcentage d'évolution",
+        "doubler"
+      ],
+      "reference": "Augmenter de t % revient à multiplier par 1 + t/100 ; diminuer de t % revient à multiplier par 1 − t/100.\nExemples : + 15 % → × 1,15 ; − 3 % → × 0,97 ; − 2,3 % → × 0,977 ; − 15 % → × 0,85 ; + 30 % → × 1,3.\nLire un coefficient : × 0,975 → baisse de 2,5 % ; × 0,845 → baisse de 15,5 % ; × 0,6 → baisse de 40 % ; × 2 → hausse de 100 % (doubler) ; × 3 → hausse de 200 %.\nValeur finale : 40 € augmentés de 30 % : 40 × 1,3 = 52 €. 200 € diminués de 30 % : 200 × 0,7 = 140 €.\nValeur initiale : on divise par le coefficient. Un article coûte 110 € après une hausse de 10 % : 110/1,1 = 100 € avant (la hausse était de 10 €, pas 11 €).\nTaux d'évolution entre V₀ et V₁ : t = (V₁ − V₀)/V₀. De 200 à 220 : t = 20/200 = 0,1 = 10 %.\nPièges : multiplier par 0,15 ne fait pas augmenter de 15 % ; « diminuer de 3 % » n'est pas « retirer 0,03 ».\nProgramme : automatismes de seconde 2026 (formulation multiplicative) et de première 2026 (évolutions et variations)."
+    },
+    {
+      "id": "evolutions-successives-et-reciproques",
+      "titre": "Évolutions successives et évolution réciproque",
+      "ordre": 6,
+      "periode": "T1",
+      "notions": [
+        "Calculer le taux d'évolution global correspondant à plusieurs évolutions successives",
+        "Savoir qu'une hausse de t % suivie d'une baisse de t % ne ramène pas à la valeur de départ",
+        "Calculer le taux d'évolution réciproque qui annule une évolution",
+        "Écrire la relation de récurrence d'une évolution à taux constant et le coefficient après n périodes"
+      ],
+      "motsCles": [
+        "évolutions successives",
+        "taux global",
+        "coefficient global",
+        "taux réciproque",
+        "hausse puis baisse",
+        "taux constant",
+        "relation de récurrence"
+      ],
+      "reference": "Évolutions successives : on multiplie les coefficients. + 10 % puis + 10 % : 1,1 × 1,1 = 1,21, soit + 21 % (et non + 20 %).\nHausse puis baisse du même pourcentage : + 10 % puis − 10 % : 1,1 × 0,9 = 0,99, soit − 1 %. + 20 % puis − 20 % : 1,2 × 0,8 = 0,96, soit − 4 %. Le prix final est toujours strictement inférieur au prix de départ, quel qu'il soit.\nExemples : − 50 % puis + 50 % : 0,5 × 1,5 = 0,75, soit − 25 %. − 50 % puis + 40 % : 0,5 × 1,4 = 0,7, soit − 30 %. + 20 % puis − 50 % : 1,2 × 0,5 = 0,6, soit − 40 %. − 10 % puis − 20 % : 0,9 × 0,8 = 0,72, soit − 28 %.\nAvec une valeur : 50 € qui baissent de 10 % puis augmentent de 10 % : 50 × 0,99 = 49,50 €.\nTaux réciproque : pour annuler une évolution de coefficient c, il faut multiplier par 1/c. Après une hausse de 25 % (× 1,25), il faut une baisse de 20 % (× 0,8 = 1/1,25). Après une baisse de 50 %, il faut une hausse de 100 %.\nÉvolution à taux constant : + 5 % par an pendant 3 ans multiplie par 1,05³ (et non par 1,15). En récurrence : V(n + 1) = 1,05 × V(n) ; une baisse de 3 % par an donne V(n + 1) = 0,97 × V(n).\nProgramme : automatismes de première 2026 (évolutions et variations : taux global, taux réciproque)."
+    },
+    {
+      "id": "unites-durees-vitesses",
+      "titre": "Conversions d'unités, durées, vitesses et proportionnalité",
+      "ordre": 7,
+      "periode": "T1",
+      "notions": [
+        "Convertir des longueurs, aires, volumes, contenances, masses et durées",
+        "Calculer et convertir une vitesse moyenne",
+        "Convertir des durées en heures décimales ou en minutes",
+        "Résoudre un problème de proportionnalité (prix unitaire, débit)",
+        "Utiliser une donnée de conversion fournie (joules et kilowattheures)"
+      ],
+      "motsCles": [
+        "conversion",
+        "unités",
+        "volume",
+        "contenance",
+        "durée",
+        "heure décimale",
+        "vitesse moyenne",
+        "km/h",
+        "proportionnalité",
+        "masse volumique"
+      ],
+      "reference": "Volumes : 1 cm³ = 1 000 mm³, donc 3 400 mm³ = 3,4 cm³. 1 dm³ = 1 L ; 1 cm³ = 1 mL. Aires : 1 m² = 10 000 cm².\nDurées : 1 h = 60 min ; 100 min = 1 h 40 min = 5/3 h ; 1,5 h = 1 h 30 min (et non 1 h 50 min) ; 1 min 40 s = 100 s.\nVitesse moyenne : v = d/t. 1 km en 5 min : 12 km en 60 min, soit 12 km/h. 30 km à 60 km/h : 0,5 h = 30 min.\nDébit d'images : 2 400 images en 100 s, soit 24 images par seconde.\nProportionnalité : 4 croissants coûtent 6 €, donc 1 croissant 1,50 € et 10 croissants 15 €. 10 stylos coûtent 13 €, donc 3 stylos coûtent 3,90 €.\nMasse : 1 L d'huile pèse 900 g, donc 750 mL pèsent 0,75 × 900 = 675 g = 0,675 kg.\nConversion avec une donnée : 1 kWh = 3,6 × 10⁶ J, donc 7,5 × 10⁶ J = 7,5/3,6 kWh ≈ 2,08 kWh.\nProgramme : automatismes de seconde 2026 (conversions d'unités : longueurs, aires, volumes, contenances, durées, vitesses, masses)."
+    },
+    {
+      "id": "developper-factoriser-reduire",
+      "titre": "Développer, factoriser, réduire",
+      "ordre": 8,
+      "periode": "T1",
+      "notions": [
+        "Développer et réduire une expression algébrique simple",
+        "Utiliser les identités remarquables (a + b)², (a − b)², (a + b)(a − b) dans les deux sens",
+        "Factoriser par un facteur commun, notamment ax² + bx",
+        "Gérer les signes : −(a + b) = −a − b et −(a − b) = b − a",
+        "Reconnaître une fonction affine après réduction"
+      ],
+      "motsCles": [
+        "développer",
+        "factoriser",
+        "réduire",
+        "identité remarquable",
+        "facteur commun",
+        "carré d'une somme",
+        "différence de deux carrés",
+        "double produit",
+        "signe moins"
+      ],
+      "reference": "Identités : (a + b)² = a² + 2ab + b² ; (a − b)² = a² − 2ab + b² ; (a + b)(a − b) = a² − b².\nDévelopper : (2x + 5)² = 4x² + 20x + 25 ; (3x − 2)² = 9x² − 12x + 4 ; (x − 4)² = x² − 8x + 16 ; (2x + 0,5)² = 4x² + 2x + 0,25 ; (x³ − 1)² = x⁶ − 2x³ + 1.\nDouble distributivité : (x − 3)(x + 2) = x² + 2x − 3x − 6 = x² − x − 6.\nPiège : (x + 2)² n'est pas x² + 4 ; il manque le double produit 4x.\nSigne moins devant une parenthèse : (x + 2)² − (1 − x)² = x² + 4x + 4 − (1 − 2x + x²) = 6x + 3.\nFactoriser : 9x² − 4 = (3x − 2)(3x + 2) ; 16x² − (x + 1)² = (4x − x − 1)(4x + x + 1) = (3x − 1)(5x + 1) ; 3x² + 6x = 3x(x + 2).\nReconnaître une fonction affine : x² − (1 − x)² = x² − 1 + 2x − x² = 2x − 1, c'est une fonction affine.\nContrôle rapide : remplacer x par 0 puis par 1 dans l'expression de départ et dans le résultat.\nProgramme : automatismes de seconde 2026 (calcul littéral, identités) et de première 2026 (développer, factoriser, réduire une expression algébrique simple)."
+    },
+    {
+      "id": "equations-et-inequations",
+      "titre": "Équations et inéquations express",
+      "ordre": 9,
+      "periode": "T2",
+      "notions": [
+        "Résoudre une équation du premier degré ax + b = cx + d",
+        "Résoudre une équation du type x² = a et a/x = b",
+        "Résoudre une équation produit nul",
+        "Résoudre une inéquation du premier degré",
+        "Résoudre x² ⩾ a ou x² ⩽ a à l'aide de la parabole",
+        "Reconnaître une équation sans solution ou avec une infinité de solutions"
+      ],
+      "motsCles": [
+        "équation",
+        "inéquation",
+        "premier degré",
+        "équation produit nul",
+        "x² = a",
+        "ensemble des solutions",
+        "intervalle",
+        "changement de sens",
+        "aucune solution"
+      ],
+      "reference": "Premier degré : 7x + 4 = 5x + 6 ⇔ 2x = 2 ⇔ x = 1. 3x − 5 = x + 3 ⇔ x = 4. 3x + 2 = −5x + 4 ⇔ 8x = 2 ⇔ x = 1/4.\nCas particuliers : 2(x − 4) − (2x + 1) = 0 ⇔ −9 = 0 : aucune solution. Si on obtient 0 = 0 : tous les réels sont solutions.\nx² = a : si a > 0, deux solutions −√a et √a (x² = 10 : S = {−√10 ; √10}) ; si a = 0, x = 0 ; si a < 0, aucune solution.\na/x = b (x ≠ 0, b ≠ 0) : x = a/b.\nProduit nul : un produit est nul si et seulement si l'un des facteurs est nul. (2x + 4)(−3x − 9) = 0 ⇔ x = −2 ou x = −3. (−0,5x + 3)(−5x − 4) = 0 ⇔ x = 6 ou x = −0,8.\nInéquation du premier degré : multiplier ou diviser par un nombre négatif change le sens. −2x + 2 ⩾ 0 ⇔ −2x ⩾ −2 ⇔ x ⩽ 1 : S = ]−∞ ; 1].\nAvec la parabole y = x² : x² ⩾ 10 ⇔ x ⩽ −√10 ou x ⩾ √10 ; x² ⩽ 10 ⇔ −√10 ⩽ x ⩽ √10.\nAvec l'hyperbole y = 1/x : 1/x ⩾ 2 ⇔ 0 < x ⩽ 1/2.\nContrôle : remplacer la solution trouvée dans l'équation de départ.\nProgramme : automatismes de seconde 2026 (x² = a, ax + b = cx + d, a/x = b, inéquation du premier degré) et de première 2026 (équation produit nul)."
+    },
+    {
+      "id": "formules-et-applications-numeriques",
+      "titre": "Formules : application numérique et variable à isoler",
+      "ordre": 10,
+      "periode": "T2",
+      "notions": [
+        "Effectuer une application numérique d'une formule, y compris avec des nombres négatifs ou des fractions",
+        "Isoler une variable dans une égalité qui en comporte plusieurs",
+        "Utiliser des formules issues des autres disciplines (physique, géométrie)",
+        "Vérifier un résultat par les unités ou par un cas simple"
+      ],
+      "motsCles": [
+        "formule",
+        "application numérique",
+        "isoler",
+        "variable",
+        "exprimer en fonction de",
+        "racine carrée",
+        "physique",
+        "énergie cinétique",
+        "volume"
+      ],
+      "reference": "Application numérique : remplacer chaque lettre par sa valeur entre parenthèses. Avec E = (x − y)/(zt) et x = 3, y = −2, z = −3, t = −4 : E = 5/12.\nIsoler une variable : faire les mêmes opérations des deux côtés. Volume d'un cylindre V = πr²h, donc h = V/(πr²). Cône V = (1/3)πr²h, donc h = 3V/(πr²).\nAvec un carré : Ec = (1/2)mv², donc v² = 2Ec/m et v = √(2Ec/m) (v positif). a = v²/R donne v = √(aR).\nAvec un quotient : x = 3 + 5/y donne x − 3 = 5/y, donc y = 5/(x − 3).\nPlusieurs facteurs : F = G × m₁m₂/R² donne m₁ = F × R²/(G × m₂).\nInverses : 1/x + 1/y = 1/u donne u = xy/(x + y).\nContrôle : vérifier avec des valeurs simples, ou que l'unité obtenue est la bonne.\nProgramme : automatismes de seconde 2026 (isoler une variable, application numérique d'une formule, notamment des autres disciplines)."
+    },
+    {
+      "id": "signe-et-tableaux-de-signes",
+      "titre": "Signe d'une expression et tableaux de signes",
+      "ordre": 11,
+      "periode": "T2",
+      "notions": [
+        "Déterminer le signe d'une expression du premier degré ax + b",
+        "Déterminer le signe d'une expression factorisée du second degré",
+        "Associer un tableau de signes à une expression et inversement",
+        "Lire le signe d'un produit ou d'un quotient à partir d'un graphique"
+      ],
+      "motsCles": [
+        "signe",
+        "tableau de signes",
+        "premier degré",
+        "expression factorisée",
+        "second degré",
+        "racine",
+        "produit",
+        "règle des signes"
+      ],
+      "reference": "ax + b (a ≠ 0) s'annule en −b/a ; il est du signe de a à droite de −b/a et du signe opposé à gauche. Exemple : −2x + 2 est positif sur ]−∞ ; 1[ et négatif sur ]1 ; +∞[.\nExpression factorisée a(x − x₁)(x − x₂) : du signe de a à l'extérieur des racines, du signe opposé entre elles.\nExemple : (3x − 15)(x + 2) s'annule en −2 et 5 ; coefficient de x² égal à 3 > 0 : « + 0 − 0 + ». Exemple : (x + 5)(x + 8) : « + 0 − 0 + » avec les racines −8 et −5.\nRetrouver une expression : signe « + 0 − 0 + » avec les racines −3 et 2 : (x − 2)(x + 3) convient ; (x + 3)(2 − x) donne le signe inverse.\nRègle des signes : un produit de deux facteurs de même signe est positif. Pour x × f(x) > 0, il faut x et f(x) de même signe.\nQuotient de deux valeurs lues sur un graphique : f(−4)/f(−1) est négatif si les deux valeurs sont de signes contraires.\nProgramme : automatismes de première 2026 (signe d'une expression du premier degré, d'une expression factorisée du second degré)."
+    },
+    {
+      "id": "lecture-graphique-de-fonctions",
+      "titre": "Lire un graphique de fonction",
+      "ordre": 12,
+      "periode": "T2",
+      "notions": [
+        "Lire graphiquement une image et des antécédents",
+        "Exploiter une équation de courbe : appartenance d'un point, calcul de coordonnées",
+        "Résoudre graphiquement f(x) = k, f(x) < k, f(x) ⩾ k et f(x) < g(x)",
+        "Déterminer graphiquement le signe d'une fonction ou son tableau de variations",
+        "Repérer l'origine, les unités et les échelles d'un graphique"
+      ],
+      "motsCles": [
+        "image",
+        "antécédent",
+        "courbe représentative",
+        "lecture graphique",
+        "équation",
+        "inéquation",
+        "ensemble des solutions",
+        "signe",
+        "tableau de variations",
+        "point d'une courbe"
+      ],
+      "reference": "Image de a : ordonnée du point de la courbe d'abscisse a. Antécédents de k : abscisses des points de la courbe d'ordonnée k (il peut y en avoir zéro, un ou plusieurs).\nf(x) = k : abscisses des points d'intersection avec la droite horizontale y = k. Bien distinguer un ensemble de valeurs {−2 ; 2 ; 3} et un intervalle [−2 ; 3].\nf(x) ⩾ k : abscisses des points situés sur ou au-dessus de la droite y = k ; la réponse est en général une réunion d'intervalles, bornes comprises si l'inégalité est large.\nf(x) < g(x) : abscisses où la courbe de f est strictement en dessous de celle de g ; les bornes sont les abscisses des points d'intersection, exclues.\nSigne : f est positive là où la courbe est au-dessus de l'axe des abscisses ; f(x) = 0 aux points d'intersection avec cet axe.\nVariations : croissante quand la courbe « monte » de gauche à droite ; un sommet donne un maximum.\nÉquation de courbe : un point appartient à la courbe d'équation y = f(x) si son ordonnée est égale à f(abscisse). Pour f(x) = 0,5(x − 3)² + 10 : f(3) = 10, donc C(3 ; 10) est sur la courbe. Sur y = x², le point d'abscisse −3 a pour ordonnée 9.\nImage par le calcul : f(x) = −2x² + 3x + 1 donne f(−1) = −2 − 3 + 1 = −4. Attention : (−1)² = 1.\nProgramme : automatismes de seconde 2026 (images, antécédents, équation de courbe) et de première 2026 (résolution graphique, signe, tableau de variations)."
+    },
+    {
+      "id": "droites-et-coefficient-directeur",
+      "titre": "Droites : coefficient directeur et équation réduite",
+      "ordre": 13,
+      "periode": "T2",
+      "notions": [
+        "Calculer le coefficient directeur d'une droite passant par deux points",
+        "Lire graphiquement l'équation réduite d'une droite",
+        "Tracer une droite donnée par son équation réduite ou par un point et son coefficient directeur",
+        "Calculer l'ordonnée d'un point d'une droite",
+        "Reconnaître une fonction affine ou linéaire et sa représentation"
+      ],
+      "motsCles": [
+        "droite",
+        "équation réduite",
+        "coefficient directeur",
+        "ordonnée à l'origine",
+        "fonction affine",
+        "fonction linéaire",
+        "pente",
+        "deux points"
+      ],
+      "reference": "Équation réduite d'une droite non parallèle à l'axe des ordonnées : y = mx + p ; m est le coefficient directeur, p l'ordonnée à l'origine (point (0 ; p)).\nCoefficient directeur par deux points : m = (y_B − y_A)/(x_B − x_A). A(0 ; −1) et B(2 ; 5) : m = 6/2 = 3. A(−1 ; 2) et B(−3 ; 4) : m = 2/(−2) = −1. A(1 ; 100) et B(4 ; 106) : m = 2.\nLecture graphique : p se lit sur l'axe des ordonnées ; m = déplacement vertical quand on avance de 1 vers la droite (ou Δy/Δx entre deux points bien placés). Droite qui descend : m < 0.\nPar deux points (0 ; −5) et (15 ; 0) : p = −5 et m = 5/15 = 1/3, donc y = x/3 − 5.\nPoint d'une droite : droite de coefficient directeur −0,1 passant par A(0 ; 4) : y = −0,1x + 4 ; pour x = 1, y = 3,9.\nTracer y = (1/2)x + 1 : partir de (0 ; 1), avancer de 2 et monter de 1.\nFonction linéaire f(x) = ax : droite passant par l'origine. Fonction affine f(x) = ax + b : droite.\nUne même droite peut aussi être donnée par une équation cartésienne : 2x − 3y − 6 = 0 équivaut à y = (2/3)x − 2.\nProgramme : automatismes de seconde 2026 (fonctions linéaires et affines) et de première 2026 (tracer, lire une équation réduite, coefficient directeur par deux points)."
+    },
+    {
+      "id": "reconnaitre-une-courbe",
+      "titre": "Reconnaître une fonction à partir de sa courbe",
+      "ordre": 14,
+      "periode": "T3",
+      "notions": [
+        "Associer une parabole à une expression du second degré (signe de a, sommet, racines)",
+        "Reconnaître les courbes des fonctions de référence : carré, inverse, racine carrée, cube",
+        "Associer une expression factorisée à une courbe qui coupe l'axe des abscisses en des points donnés",
+        "Éliminer des expressions incompatibles avec un graphique par un calcul simple"
+      ],
+      "motsCles": [
+        "parabole",
+        "sommet",
+        "ouverture",
+        "racines",
+        "fonction carré",
+        "fonction inverse",
+        "fonction cube",
+        "fonction racine carrée",
+        "courbe représentative",
+        "élimination"
+      ],
+      "reference": "Parabole de f(x) = ax² + bx + c : « vers le haut » si a > 0, « vers le bas » si a < 0. Elle coupe l'axe des ordonnées au point (0 ; c).\nExemple : une parabole tournée vers le bas qui coupe l'axe des ordonnées en (0 ; 10) correspond à x ↦ −x² + 10, pas à x ↦ x² − 10 (vers le haut) ni à x ↦ −x² + 10x (qui passe par l'origine).\nForme factorisée : f(x) = −5(x − 1)(x + 3) coupe l'axe des abscisses en 1 et −3, est tournée vers le bas et vaut f(0) = 15.\nForme canonique : f(x) = 0,5(x − 3)² + 10 a pour sommet (3 ; 10), tournée vers le haut.\nRéférences : x² (parabole, sommet O) ; 1/x (hyperbole, deux branches, non définie en 0) ; √x (demi-branche à partir de O, définie sur [0 ; +∞[) ; x³ (symétrique par rapport à O).\nMéthode d'élimination : calculer f(0) ou f(1) pour chaque proposition et comparer au graphique.\nProgramme : automatismes de seconde 2026 (fonctions de référence, équation de courbe) ; question fréquente dans les sujets zéro et de juin 2026 de spécialité."
+    },
+    {
+      "id": "statistiques",
+      "titre": "Statistiques : moyenne, médiane, écart type et graphiques",
+      "ordre": 15,
+      "periode": "T3",
+      "notions": [
+        "Calculer une moyenne simple ou pondérée et trouver une valeur manquante",
+        "Déterminer une médiane et des quartiles",
+        "Comparer la dispersion de deux séries (écart type, étendue, boîte à moustaches)",
+        "Lire un diagramme en barres, circulaire, un histogramme, un nuage de points",
+        "Passer du graphique aux données et inversement"
+      ],
+      "motsCles": [
+        "moyenne",
+        "moyenne pondérée",
+        "médiane",
+        "quartiles",
+        "écart type",
+        "dispersion",
+        "diagramme circulaire",
+        "diagramme en barres",
+        "boîte à moustaches",
+        "valeur extrême"
+      ],
+      "reference": "Moyenne pondérée : (somme des valeurs × coefficients)/(somme des coefficients). Notes 12, 10, 14 (coefficient 1) et x (coefficient 2) : (36 + 2x)/5 = 14 ⇔ x = 17.\nValeur manquante : notes 10 (coef. 1), 8 (coef. 2), 16 (coef. x) ; moyenne 15 ⇔ 26 + 16x = 15(3 + x) ⇔ x = 19.\nMédiane : valeur du milieu de la série rangée (ou moyenne des deux valeurs centrales si l'effectif est pair). 2 ; 2 ; 3 ; 3 ; 4 ; 5 : médiane 3.\nMoyenne et médiane réagissent différemment aux valeurs extrêmes : les séries 1 ; 2 ; 3 et 0,5 ; 2 ; 100 ont la même médiane (2) mais pas la même moyenne. Avec beaucoup de petites valeurs et quelques très grandes, la moyenne dépasse la médiane.\nAjouter des valeurs : 9 ; 11 ; 13 (moyenne 11, médiane 11) puis 9 ; 10 ; 11 ; 13 ; 17 (moyenne 12, médiane 11) : médianes égales, moyennes différentes.\nDispersion : l'écart type mesure l'écart moyen à la moyenne. 9 ; 10 ; 10 ; 11 et 7 ; 10 ; 10 ; 13 ont la même moyenne 10, mais la seconde a un écart type plus grand (valeurs plus éloignées de 10).\nDiagramme circulaire : angle = fréquence × 360°. 30 personnes sur 60 font la moitié du disque.\nLire un graphique : repérer l'origine, les unités et les échelles avant de lire une valeur.\nProgramme : automatismes de seconde 2026 (graphiques usuels, moyenne, médiane, quartiles, boîtes à moustaches) et de première 2026 (lire un graphique, indicateurs statistiques)."
+    },
+    {
+      "id": "probabilites",
+      "titre": "Probabilités : lois, tableaux croisés et arbres",
+      "ordre": 16,
+      "periode": "T3",
+      "notions": [
+        "Savoir qu'une probabilité est comprise entre 0 et 1 et que la somme des probabilités des issues vaut 1",
+        "Calculer la probabilité de l'évènement contraire",
+        "Utiliser P(A) = Card(A)/Card(Ω) en cas d'équiprobabilité",
+        "Calculer une probabilité conditionnelle à partir d'un tableau croisé d'effectifs ou d'un arbre pondéré",
+        "Distinguer P(A ∩ B), P_A(B) et P_B(A)"
+      ],
+      "motsCles": [
+        "probabilité",
+        "loi de probabilité",
+        "évènement contraire",
+        "équiprobabilité",
+        "probabilité conditionnelle",
+        "tableau croisé",
+        "arbre pondéré",
+        "intersection",
+        "sachant"
+      ],
+      "reference": "0 ⩽ P(A) ⩽ 1 ; P(Ā) = 1 − P(A) ; la somme des probabilités de toutes les issues vaut 1. Dé à 4 faces : 0,1 + 0,25 + 0,3 + x = 1 donne x = 0,35.\nÉquiprobabilité : P(A) = Card(A)/Card(Ω). Une lettre au hasard parmi les 26 : P(voyelle) = 6/26 avec les voyelles A, E, I, O, U, Y.\nConditionnelle dans un tableau : P_E(V) = effectif de « E et V » / effectif de E. 130 enfants dont 80 au volley : P_E(V) = 80/130 = 8/13.\nConditionnelle par dénombrement : parmi les lettres du mot SINGE (S, I, N, G, E), 2 sont des voyelles : P_M(V) = 2/5.\nArbre : P(A ∩ B) = P(A) × P_A(B). Avec P(A) = 0,6 et P_A(B) = 0,7 : P(A ∩ B) = 0,42.\nBranches complémentaires : si P(A) = 0,8 alors P(Ā) = 0,2 ; si P_A(B) = 0,3 alors P_A(B̄) = 0,7.\nP(B) sur un arbre : somme des chemins menant à B. P(A) = 0,4, P_A(B) = 0,3, P_Ā(B) = 0,1 : P(B) = 0,12 + 0,06 = 0,18.\nBien lire « parmi » ou « sachant que » pour repérer la condition : P_A(B) n'est pas P_B(A), et P(A ∩ B) n'est ni l'un ni l'autre.\nProgramme : automatismes de seconde 2026 (probabilité entre 0 et 1, contraire, équiprobabilité) et de première 2026 (probabilités conditionnelles, tableau croisé, arbre). Pour les élèves de première en 2026-2027, les probabilités conditionnelles n'ont pas été vues en seconde : elles sont enseignées en première (voir le chapitre de spécialité ou de mathématiques intégrées)."
+    },
+    {
+      "id": "geometrie-de-base",
+      "titre": "Géométrie de base : aires, volumes, Pythagore, Thalès, trigonométrie",
+      "ordre": 17,
+      "periode": "T3",
+      "notions": [
+        "Calculer des périmètres (polygone, cercle) et des aires (rectangle, triangle, disque)",
+        "Calculer des volumes (pavé, prisme, cylindre, pyramide, cône, boule)",
+        "Appliquer le théorème de Pythagore et le théorème de Thalès dans des cas simples",
+        "Utiliser cosinus, sinus et tangente dans un triangle rectangle",
+        "Lire et placer des points dans un repère"
+      ],
+      "motsCles": [
+        "périmètre",
+        "aire",
+        "volume",
+        "Pythagore",
+        "Thalès",
+        "cosinus",
+        "sinus",
+        "tangente",
+        "triangle rectangle",
+        "repère"
+      ],
+      "reference": "Périmètre du cercle : 2πr. Aire du disque : πr². Aire du triangle : base × hauteur/2.\nVolumes : pavé L × l × h ; prisme et cylindre : aire de base × hauteur (cylindre πr²h) ; pyramide et cône : (1/3) × aire de base × hauteur (cône (1/3)πr²h) ; boule (4/3)πr³.\nPythagore : dans un triangle rectangle, hypoténuse² = somme des carrés des deux autres côtés. Côtés 3 et 4 : hypoténuse 5.\nThalès : dans une configuration de Thalès, les longueurs sont proportionnelles (AM/AB = AN/AC = MN/BC).\nTriangle rectangle : cos = adjacent/hypoténuse ; sin = opposé/hypoténuse ; tan = opposé/adjacent.\nRepère : lire les coordonnées d'un point, placer un point de coordonnées données, repérer un point d'abscisse relative sur une droite graduée.\nProgramme : automatismes de seconde 2026 (géométrie). Dans les sujets zéro et les sujets de juin 2026 consultés, ce thème n'apparaît dans la partie automatismes qu'à travers des formules de volume à manipuler (cône, cylindre) : sa place réelle à l'épreuve n'est pas confirmée."
+    }
+  ]
+}

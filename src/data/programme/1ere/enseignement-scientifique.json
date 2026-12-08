@@ -1,0 +1,363 @@
+{
+  "classe": "1ère",
+  "matiere": "Enseignement scientifique",
+  "programme": "Programme d'enseignement scientifique de la classe de première générale (tronc commun, 2 h par semaine), annexe de l'arrêté du 30-5-2023 (JO du 17-6-2023), BO n° 25 du 22 juin 2023, NOR MENE2312806A, en application depuis la rentrée 2023-2024 ; il remplace l'annexe de l'arrêté du 17 janvier 2019 (BO spécial n° 1 du 22 janvier 2019). Toujours en vigueur en 2026-2027. La page Éduscol « Programmes et ressources en enseignement scientifique - voie G », consultée le 5 décembre 2026, le donne comme programme en vigueur. Annexe de 2023 lue en entier. Hors catalogue : le programme de mathématiques intégré à l'enseignement scientifique (BO n° 14 du 2 avril 2026, 1 h 30 pour les élèves sans spécialité maths), traité à part, et le projet expérimental et numérique (une douzaine d'heures, sans contenu exigible). Les liens avec les mathématiques signalés dans le programme (double flèche) sont repris dans les fiches quand ils servent le calcul. L'ordre suit celui du programme.",
+  "modele": "claude-opus-5-5 (abonnement)",
+  "genereLe": "2026-12-05",
+  "relu": false,
+  "chapitres": [
+    {
+      "id": "elements-chimiques-et-radioactivite",
+      "titre": "Les éléments chimiques : nucléosynthèse et radioactivité",
+      "ordre": 1,
+      "periode": "T1",
+      "notions": [
+        "Expliquer l'origine des éléments chimiques par les réactions nucléaires dans les étoiles",
+        "Comparer l'abondance des éléments dans l'Univers, la Terre et les êtres vivants",
+        "Reconnaître une fusion ou une fission à partir de l'équation d'une réaction nucléaire",
+        "Définir la demi-vie et calculer le nombre de noyaux restants après n demi-vies",
+        "Utiliser la décroissance radioactive pour une datation",
+        "Expliquer l'usage médical des noyaux radioactifs et les précautions à prendre"
+      ],
+      "motsCles": [
+        "élément chimique",
+        "noyau",
+        "nucléosynthèse",
+        "fusion",
+        "fission",
+        "abondance",
+        "radioactivité",
+        "désintégration",
+        "aléatoire",
+        "demi-vie",
+        "datation",
+        "carbone 14",
+        "médecine nucléaire"
+      ],
+      "reference": "Après le Big Bang, l'Univers contient surtout de l'hydrogène et de l'hélium. Les noyaux plus lourds se forment par fusion dans les étoiles (jusqu'au fer) puis lors d'événements violents (explosions d'étoiles, fusions d'étoiles à neutrons).\nAbondances : l'Univers est formé d'environ 3/4 d'hydrogène et 1/4 d'hélium (en masse) ; la Terre surtout d'oxygène, d'hydrogène, de fer, de silicium et de magnésium ; les êtres vivants surtout de carbone, d'hydrogène, d'oxygène et d'azote.\nFusion : deux noyaux légers s'unissent en un noyau plus lourd (ex. ²H + ³H → ⁴He + ¹n). Fission : un noyau lourd se casse en deux noyaux plus légers, souvent après capture d'un neutron (uranium 235 dans les centrales).\nCertains noyaux sont instables : ils se désintègrent spontanément en émettant un rayonnement (radioactivité, découverte par Henri Becquerel en 1896 ; Marie et Pierre Curie découvrent le polonium et le radium en 1898).\nL'instant de désintégration d'un noyau donné est aléatoire, mais pour un grand nombre de noyaux, l'évolution est prévisible.\nDemi-vie t½ : durée au bout de laquelle la moitié des noyaux initialement présents s'est désintégrée. Elle est caractéristique du noyau. Après n demi-vies, il reste N = N0 / 2^n noyaux (suite géométrique de raison 1/2).\nExemple : carbone 14, t½ ≈ 5 700 ans. Un fossile qui ne contient plus que 1/4 du carbone 14 initial a environ 2 × 5 700 = 11 400 ans. Utilisable jusqu'à environ 50 000 ans.\nLecture graphique : sur la courbe N = f(t), t½ est l'abscisse du point d'ordonnée N0/2.\nMédecine : traceurs pour l'imagerie (fluor 18 en TEP, demi-vie d'environ 110 min ; technétium 99m, environ 6 h) et radiothérapie (iode 131 pour la thyroïde, environ 8 jours). On choisit des demi-vies courtes.\nPrécautions : s'éloigner de la source, réduire la durée d'exposition, utiliser des écrans (plomb, béton), stocker les déchets.\nLe lien avec les mathématiques (suites géométriques, phénomènes aléatoires) est signalé dans le programme."
+    },
+    {
+      "id": "cristaux",
+      "titre": "Des édifices ordonnés : les cristaux",
+      "ordre": 2,
+      "periode": "T1",
+      "notions": [
+        "Décrire l'état cristallin à partir de l'exemple du chlorure de sodium",
+        "Relier l'organisation de la maille à la structure macroscopique du cristal et à sa masse volumique",
+        "Distinguer atome, molécule, maille, cristal, minéral et roche",
+        "Savoir qu'un même composé peut cristalliser sous plusieurs structures",
+        "Identifier des structures cristallines dans les roches et chez les êtres vivants",
+        "Relier la structure amorphe ou cristalline d'une roche à la vitesse de refroidissement",
+        "Utiliser une représentation 3D du cristal de chlorure de sodium"
+      ],
+      "motsCles": [
+        "état cristallin",
+        "maille",
+        "chlorure de sodium",
+        "réseau cubique",
+        "masse volumique",
+        "minéral",
+        "roche",
+        "polymorphisme",
+        "solide amorphe",
+        "verre",
+        "biominéral",
+        "refroidissement"
+      ],
+      "reference": "État cristallin : empilement régulier et périodique d'entités (atomes, ions ou molécules). Le chlorure de sodium solide (sel gemme, sel de mer) est un empilement régulier d'ions Na+ et Cl-.\nMaille : plus petit motif qui, répété dans les trois directions de l'espace, reconstitue le cristal. La maille du chlorure de sodium est cubique : les ions Cl- occupent les sommets et les centres des faces, les ions Na+ les milieux des arêtes et le centre (et inversement).\nComptage dans une maille cubique : un atome au sommet compte pour 1/8, au centre d'une face pour 1/2, au milieu d'une arête pour 1/4, au centre pour 1. Pour NaCl : 4 Na+ et 4 Cl- par maille.\nMasse volumique : ρ = masse des entités de la maille / volume de la maille. Pour NaCl, avec une arête a = 564 pm, on retrouve ρ ≈ 2,16 g·cm^-3.\nLa forme macroscopique du cristal reflète l'organisation microscopique (les cristaux de sel sont cubiques).\nUn composé de formule donnée peut cristalliser sous différentes structures : le carbone forme le graphite ou le diamant ; le carbonate de calcium CaCO3 forme la calcite ou l'aragonite.\nUn minéral se caractérise par sa composition chimique et son organisation cristalline (quartz, feldspath, mica, olivine). Une roche est un assemblage de cristaux d'un ou de plusieurs minéraux (le granite contient quartz, feldspaths et micas).\nÉchelles : atome (environ 0,1 nm), maille (moins de 1 nm), cristal (du micromètre au mètre), roche.\nCristaux dans le vivant : coquilles et squelettes calcaires (CaCO3), hydroxyapatite des os et des dents, calculs rénaux.\nSolide amorphe : empilement sans ordre géométrique, comme le verre. Une lave refroidie très vite contient du verre (obsidienne, basalte à microlites) ; un magma refroidi lentement en profondeur forme une roche entièrement cristallisée (gabbro, granite)."
+    },
+    {
+      "id": "cellule-vivante",
+      "titre": "Une structure complexe : la cellule vivante",
+      "ordre": 3,
+      "periode": "T1",
+      "notions": [
+        "Retracer la construction de la théorie cellulaire avec l'invention du microscope",
+        "Situer les ordres de grandeur : atome, molécule, organite, cellule, organisme",
+        "Décrire la cellule comme un milieu aqueux délimité par la membrane plasmique",
+        "Mettre en évidence des échanges à travers la membrane",
+        "Discuter du statut des virus",
+        "Relier la présence de molécules extérieures au fonctionnement ou au dysfonctionnement cellulaire"
+      ],
+      "motsCles": [
+        "cellule",
+        "théorie cellulaire",
+        "microscope optique",
+        "microscope électronique",
+        "organite",
+        "membrane plasmique",
+        "bicouche lipidique",
+        "échanges",
+        "osmose",
+        "virus",
+        "ordre de grandeur",
+        "molécule exogène"
+      ],
+      "reference": "La découverte des cellules est liée à l'invention du microscope : Robert Hooke observe les « cellules » du liège (1665), Antoni van Leeuwenhoek des êtres unicellulaires.\nThéorie cellulaire : Schleiden (1838) et Schwann (1839) affirment que tous les êtres vivants sont formés de cellules ; Virchow (1855) ajoute que toute cellule provient d'une autre cellule.\nLe microscope électronique (années 1930) permet d'observer l'intérieur de la cellule (organites) et de relier l'échelle moléculaire à l'échelle cellulaire.\nOrdres de grandeur : atome 0,1 nm ; petite molécule environ 1 nm ; protéine environ 10 nm ; organite (mitochondrie) environ 1 µm ; cellule 10 à 100 µm ; organisme du millimètre à plusieurs mètres.\nLa cellule est l'unité fondamentale du vivant : un milieu réactionnel aqueux séparé de l'extérieur par la membrane plasmique.\nMembrane plasmique : bicouche de phospholipides dans laquelle sont insérées des protéines (modèle de la mosaïque fluide, Singer et Nicolson, 1972).\nLe fonctionnement cellulaire nécessite un apport d'énergie : la cellule échange en permanence avec son environnement (eau, dioxygène, nutriments, déchets).\nÉchanges d'eau : dans un milieu très salé, une cellule végétale perd de l'eau (plasmolyse) ; dans l'eau pure, elle en gagne (turgescence).\nVirus : ils n'ont pas de métabolisme propre et ne se reproduisent qu'à l'intérieur d'une cellule hôte. Leur statut (vivant ou non) est débattu.\nMolécules exogènes : certaines sont nécessaires (nutriments), d'autres perturbent le fonctionnement cellulaire (alcool, solvants, métaux lourds, composés de la fumée de cigarette, protoxyde d'azote)."
+    },
+    {
+      "id": "rayonnement-solaire",
+      "titre": "Le rayonnement solaire",
+      "ordre": 4,
+      "periode": "T1",
+      "notions": [
+        "Expliquer l'origine de l'énergie solaire par la fusion de l'hydrogène",
+        "Relier la perte de masse du Soleil à l'équivalence masse-énergie",
+        "Exploiter le spectre d'un corps noir et appliquer la loi de Wien",
+        "Connaître la loi de Stefan",
+        "Expliquer pourquoi la puissance reçue par une surface dépend de l'inclinaison des rayons",
+        "Expliquer les variations journalières, saisonnières et selon la latitude de la puissance solaire reçue",
+        "Analyser et représenter des données de températures, calculer des moyennes temporelles de températures"
+      ],
+      "motsCles": [
+        "Soleil",
+        "fusion de l'hydrogène",
+        "équivalence masse-énergie",
+        "rayonnement électromagnétique",
+        "corps noir",
+        "spectre",
+        "loi de Wien",
+        "loi de Stefan",
+        "température de surface",
+        "puissance surfacique",
+        "latitude",
+        "saisons"
+      ],
+      "reference": "Au cœur du Soleil, la fusion de l'hydrogène en hélium libère de l'énergie qui maintient l'étoile à très haute température.\nÉquivalence masse-énergie (Einstein) : E = m c². Le Soleil rayonne environ 3,8 × 10^26 W ; il perd donc environ 4 millions de tonnes de masse par seconde.\nTout corps émet des ondes électromagnétiques et perd de l'énergie par rayonnement. Le spectre émis par la surface d'une étoile est modélisé par celui d'un corps noir, qui ne dépend que de sa température.\nLoi de Wien : λmax × T = 2,90 × 10^-3 m·K (T en kelvins, T = θ + 273). Le Soleil (surface vers 5 800 K) émet au maximum vers 500 nm ; le corps humain (310 K) vers 9 µm, dans l'infrarouge.\nPlus un corps est chaud, plus λmax est petite : une étoile bleue est plus chaude qu'une étoile rouge.\nLoi de Stefan : la puissance émise par unité de surface est proportionnelle à T⁴ (P/S = σ T⁴, σ = 5,67 × 10^-8 W·m^-2·K^-4). Doubler la température multiplie cette puissance par 16.\nLa puissance reçue par une surface plane est proportionnelle à son aire et dépend de l'angle entre la normale à la surface et la direction du Soleil : elle est maximale quand les rayons arrivent perpendiculairement.\nConséquences : la puissance reçue par unité de surface au sol varie selon l'heure (maximale vers midi solaire), le moment de l'année (saisons, liées à l'inclinaison de l'axe de rotation de la Terre) et la latitude (plus forte à l'équateur qu'aux pôles : zonation climatique).\nSanté : l'exposition au rayonnement solaire (UV) favorise coups de soleil et cancers de la peau ; elle permet aussi la synthèse de vitamine D."
+    },
+    {
+      "id": "bilan-radiatif-terrestre",
+      "titre": "Le bilan radiatif terrestre",
+      "ordre": 5,
+      "periode": "T2",
+      "notions": [
+        "Calculer la proportion de la puissance solaire qui atteint la Terre",
+        "Définir l'albédo et calculer la puissance absorbée par la Terre",
+        "Expliquer que la surface terrestre émet un rayonnement infrarouge",
+        "Commenter la courbe d'absorption de l'atmosphère et expliquer l'effet de serre",
+        "Schématiser les rayonnements reçus et émis par le sol",
+        "Expliquer l'équilibre dynamique qui fixe la température moyenne"
+      ],
+      "motsCles": [
+        "bilan radiatif",
+        "constante solaire",
+        "puissance reçue",
+        "albédo",
+        "rayonnement infrarouge",
+        "atmosphère",
+        "gaz à effet de serre",
+        "effet de serre",
+        "vapeur d'eau",
+        "dioxyde de carbone",
+        "équilibre dynamique",
+        "température moyenne"
+      ],
+      "reference": "La Terre ne reçoit qu'une infime fraction de la puissance émise par le Soleil, fixée par son rayon et sa distance au Soleil : fraction = π R² / (4 π d²).\nAu sommet de l'atmosphère, la puissance solaire reçue sur une surface perpendiculaire aux rayons est d'environ 1 360 W·m^-2 (constante solaire). Répartie sur toute la sphère (surface 4 fois plus grande que le disque qui intercepte les rayons), elle vaut en moyenne environ 340 W·m^-2.\nAlbédo : fraction de la puissance reçue qui est renvoyée (diffusée) vers l'espace. Albédo moyen de la Terre environ 0,30 ; neige fraîche jusqu'à 0,9 ; océan environ 0,06. La Terre absorbe donc en moyenne environ 0,70 × 340 ≈ 240 W·m^-2.\nLa surface terrestre, chauffée, émet un rayonnement infrarouge dont la puissance augmente avec sa température.\nEffet de serre : une partie de ce rayonnement infrarouge est absorbée par l'atmosphère (vapeur d'eau, dioxyde de carbone, méthane…), qui réémet de l'infrarouge vers l'espace et vers le sol. La courbe d'absorption de l'atmosphère montre qu'elle est assez transparente au visible mais absorbe une grande partie de l'infrarouge.\nLa puissance reçue par le sol est la somme de celle reçue du Soleil et de celle reçue de l'atmosphère ; les deux sont du même ordre de grandeur.\nÉquilibre dynamique : quand la surface reçoit en moyenne autant de puissance qu'elle en émet, sa température moyenne reste constante.\nSans effet de serre, la température moyenne de la surface serait d'environ −18 °C ; elle est d'environ +15 °C.\nLa perturbation de cet équilibre par les activités humaines (réchauffement climatique) est étudiée en terminale.\nCouche d'ozone : elle absorbe une partie des UV solaires ; sa reconstitution progresse depuis l'interdiction des CFC (protocole de Montréal, 1987)."
+    },
+    {
+      "id": "photosynthese-et-alimentation",
+      "titre": "De la photosynthèse à l'énergie des êtres vivants",
+      "ordre": 6,
+      "periode": "T2",
+      "notions": [
+        "Définir la photosynthèse comme la synthèse de matière organique grâce à l'énergie lumineuse",
+        "Expliquer l'importance planétaire de la photosynthèse",
+        "Expliquer que les molécules organiques sont transformées pour libérer de l'énergie",
+        "Utiliser des données sur l'apport énergétique des aliments dans un bilan d'énergie",
+        "Mettre en évidence les aspects qualitatifs de l'équilibre alimentaire",
+        "Relier les déséquilibres alimentaires à des problèmes de santé mondiaux"
+      ],
+      "motsCles": [
+        "photosynthèse",
+        "chlorophylle",
+        "matière organique",
+        "matière minérale",
+        "énergie lumineuse",
+        "énergie chimique",
+        "respiration",
+        "producteurs primaires",
+        "apport énergétique",
+        "bilan d'énergie",
+        "équilibre alimentaire",
+        "obésité"
+      ],
+      "reference": "Les organismes chlorophylliens (plantes, algues, phytoplancton) utilisent une infime partie de l'énergie solaire reçue par la Terre (moins de 1 %) pour produire de la matière organique à partir de matière minérale : c'est la photosynthèse.\nBilan simplifié : 6 CO2 + 6 H2O → C6H12O6 (glucose) + 6 O2, en présence de lumière et de chlorophylle. L'énergie lumineuse est convertie en énergie chimique.\nLa chlorophylle absorbe surtout le bleu et le rouge et diffuse le vert. Histoire : les pigments chlorophylliens sont isolés par Pelletier et Caventou (1817) ; Engelmann (1882) montre, avec des bactéries attirées par le dioxygène, que la photosynthèse est la plus active dans le bleu et le rouge.\nLa photosynthèse permet la nutrition de presque toutes les formes de vie : les producteurs sont à la base des réseaux alimentaires. Le phytoplancton réalise environ la moitié de la photosynthèse mondiale.\nLes molécules organiques peuvent être transformées (respiration cellulaire notamment) pour libérer l'énergie nécessaire au fonctionnement des êtres vivants.\nL'alimentation apporte ces molécules. Apports énergétiques : glucides et protéines environ 17 kJ par gramme (4 kcal), lipides environ 38 kJ par gramme (9 kcal).\nBilan d'énergie : un adolescent a besoin d'environ 8 à 12 MJ par jour selon son âge, son sexe et son activité physique. Si les apports dépassent durablement les dépenses, l'excédent est stocké (masse grasse).\nÉquilibre alimentaire : quantité adaptée, mais aussi qualité (diversité des aliments, fibres, vitamines, acides gras essentiels, limitation des sucres et du sel).\nDéséquilibres : dénutrition d'un côté, obésité, diabète de type 2 et maladies cardiovasculaires de l'autre. Selon l'OMS, plus d'un milliard de personnes vivaient avec l'obésité dans le monde en 2022 (étude publiée dans The Lancet en 2024).\nLes choix alimentaires ont aussi un effet sur la planète (élevage, transport, gaspillage)."
+    },
+    {
+      "id": "sources-energie-humanite",
+      "titre": "Une diversité de sources d'énergie utilisables par l'humanité",
+      "ordre": 7,
+      "periode": "T2",
+      "notions": [
+        "Distinguer stocks et flux d'énergie",
+        "Distinguer une source d'énergie renouvelable d'une source non renouvelable",
+        "Relier de nombreuses sources d'énergie au rayonnement solaire",
+        "Expliquer la formation des combustibles fossiles à partir de matière organique",
+        "Décrire l'utilisation de la biomasse par combustion ou fermentation",
+        "Comparer les pouvoirs calorifiques et discuter des atouts et limites de chaque source"
+      ],
+      "motsCles": [
+        "source d'énergie",
+        "stock",
+        "flux",
+        "renouvelable",
+        "non renouvelable",
+        "combustible fossile",
+        "pétrole",
+        "charbon",
+        "gaz naturel",
+        "biomasse",
+        "fermentation",
+        "méthanisation",
+        "pouvoir calorifique"
+      ],
+      "reference": "De nombreuses sources d'énergie proviennent directement ou indirectement du rayonnement solaire : solaire photovoltaïque et thermique, biomasse, éolien (vents dus aux différences de chauffage), hydraulique (cycle de l'eau), combustibles fossiles (photosynthèse ancienne).\nD'autres n'en viennent pas : nucléaire (uranium), géothermie (chaleur interne de la Terre), énergie des marées (attraction de la Lune et du Soleil).\nStocks (pétrole, charbon, uranium, bois) et flux (rayonnement solaire, vent, cours d'eau).\nUne source est renouvelable si elle se reconstitue au moins aussi vite qu'on la consomme. On compare sa durée de formation à sa durée prévisible d'épuisement.\nLes combustibles fossiles (charbon, pétrole, gaz naturel) se sont formés à partir de matière organique produite par photosynthèse il y a des dizaines à des centaines de millions d'années, enfouie et transformée. Ils ne sont pas renouvelables à l'échelle humaine.\nIndices de l'origine biologique : fossiles végétaux dans le charbon, molécules organiques héritées des êtres vivants dans le pétrole.\nBiomasse : matière organique récente (bois, déchets agricoles, effluents) utilisable comme source d'énergie, renouvelable si elle est gérée durablement. Énergie obtenue par combustion ou par fermentation (méthanisation produisant du biogaz, fermentation alcoolique produisant du bioéthanol).\nPouvoirs calorifiques massiques (ordres de grandeur) : bois sec environ 15 à 18 MJ·kg^-1, charbon environ 25 à 30, pétrole environ 42, gaz naturel environ 50.\nAtouts et limites : les fossiles sont denses en énergie et stockables mais émettent du CO2 ; les renouvelables (solaire, éolien) émettent peu mais sont intermittentes ; la biomasse occupe des surfaces agricoles.\nVocabulaire à manier avec esprit critique : énergie « propre », « verte », source et ressource."
+    },
+    {
+      "id": "forme-et-age-de-la-terre",
+      "titre": "La forme et l'âge de la Terre",
+      "ordre": 8,
+      "periode": "T3",
+      "notions": [
+        "Donner des preuves de la rotondité de la Terre, de l'Antiquité à nos jours",
+        "Calculer la longueur du méridien par la méthode d'Ératosthène",
+        "Expliquer la méthode de triangulation de Delambre et Méchain",
+        "Calculer le rayon de la Terre et la distance à l'horizon",
+        "Repérer un point par sa latitude et sa longitude, et identifier le plus court chemin à la surface",
+        "Retracer les arguments historiques sur l'âge de la Terre"
+      ],
+      "motsCles": [
+        "rotondité",
+        "méridien",
+        "Ératosthène",
+        "triangulation",
+        "Delambre et Méchain",
+        "mètre",
+        "rayon terrestre",
+        "horizon",
+        "latitude",
+        "longitude",
+        "grand cercle",
+        "âge de la Terre"
+      ],
+      "reference": "Preuves de la rotondité depuis l'Antiquité : ombre ronde de la Terre sur la Lune lors des éclipses, navires dont la coque disparaît avant le mât à l'horizon, étoiles visibles différentes selon la latitude ; aujourd'hui, photographies depuis l'espace.\nÉratosthène (IIIe siècle av. J.-C.) : à midi au solstice d'été, le Soleil est à la verticale à Syène et fait un angle de 7,2° (1/50 de tour) avec la verticale à Alexandrie, située environ 5 000 stades plus au nord. Méridien : 50 × 5 000 = 250 000 stades. Principe : angle et longueur d'arc sont proportionnels.\nDelambre et Méchain (1792-1798) mesurent l'arc de méridien entre Dunkerque et Barcelone par triangulation : on mesure une seule base avec précision, puis seulement des angles ; les longueurs se calculent de proche en proche dans les triangles. Le mètre est défini comme la dix-millionième partie du quart du méridien.\nMéridien terrestre ≈ 40 000 km, donc rayon R = L / (2π) ≈ 6 370 km.\nDistance à l'horizon pour un observateur à la hauteur h (Pythagore) : d = √((R + h)² − R²) ≈ √(2 R h). Pour h = 1,7 m, d ≈ 4,7 km.\nRepérage : latitude (angle par rapport à l'équateur), longitude (par rapport au méridien de Greenwich), altitude. Sur une sphère, le plus court chemin entre deux points est l'arc du grand cercle qui les relie (trajectoires des avions).\nÂge de la Terre, arguments historiques : Buffon (XVIIIe siècle) l'estime par le refroidissement de boulets à environ 75 000 ans ; les géologues, par l'épaisseur des empilements sédimentaires, et Darwin, par la lenteur de l'évolution, réclament des centaines de millions d'années ; Kelvin (1862), par le refroidissement d'une Terre initialement fondue, trouve quelques dizaines de millions d'années.\nLa découverte de la radioactivité règle la controverse : elle fournit de la chaleur interne (Kelvin sous-estimait l'âge) et permet de dater les roches (Rutherford, début du XXe siècle).\nÂge actuel : 4,57 milliards d'années, déterminé grâce aux noyaux radioactifs des minéraux et des météorites (Clair Patterson, 1956).\nLes liens avec les mathématiques (géométrie du cercle et de la sphère, théorème de Pythagore) sont signalés dans le programme."
+    },
+    {
+      "id": "terre-dans-univers",
+      "titre": "La Terre dans l'Univers",
+      "ordre": 9,
+      "periode": "T3",
+      "notions": [
+        "Décrire le mouvement de la Terre autour du Soleil",
+        "Retracer la controverse entre géocentrisme et héliocentrisme",
+        "Interpréter les phases de la Lune selon les positions du Soleil, de la Terre et de la Lune",
+        "Expliquer pourquoi la Lune présente toujours la même face à la Terre",
+        "Expliquer les conditions qui permettent l'eau liquide sur Terre (zone d'habitabilité)",
+        "Décrire la répartition de l'eau douce et estimer le volume d'une réserve"
+      ],
+      "motsCles": [
+        "héliocentrisme",
+        "géocentrisme",
+        "Copernic",
+        "Galilée",
+        "Kepler",
+        "référentiel",
+        "phases de la Lune",
+        "rotation synchrone",
+        "exoplanète",
+        "zone d'habitabilité",
+        "eau douce",
+        "ressources hydriques"
+      ],
+      "reference": "Dans un référentiel lié aux étoiles (héliocentrique), la Terre décrit autour du Soleil une trajectoire quasi circulaire en un an.\nGéocentrisme : la Terre immobile au centre (Aristote, Ptolémée au IIe siècle). Héliocentrisme : Copernic (1543) place le Soleil au centre. Tycho Brahe réalise des mesures précises ; Kepler (1609) montre que les orbites sont des ellipses ; Galilée, avec sa lunette (1610), observe les satellites de Jupiter et les phases de Vénus, puis est condamné en 1633 ; Newton (1687) explique les mouvements par la gravitation.\nLa mesure de la parallaxe d'une étoile par Bessel (1838) apporte une preuve directe du mouvement de la Terre.\nDans le référentiel géocentrique, la Lune tourne autour de la Terre sur une trajectoire quasi circulaire. La moitié éclairée par le Soleil est plus ou moins visible depuis la Terre : nouvelle lune, premier quartier, pleine lune, dernier quartier ; cycle d'environ 29,5 jours.\nLa Lune tourne sur elle-même dans le même temps qu'elle fait un tour autour de la Terre (environ 27,3 jours par rapport aux étoiles) : elle nous présente toujours la même face.\nEau liquide : la distance au Soleil et la puissance qu'il émet donnent une température compatible avec l'eau liquide ; la gravité de la Terre retient l'atmosphère. Zone d'habitabilité : zone autour d'une étoile où l'eau peut être liquide en surface. Depuis 1995 (Mayor et Queloz), des milliers d'exoplanètes ont été découvertes.\nRépartition de l'eau sur Terre : environ 97 % d'eau salée (océans) et moins de 3 % d'eau douce, dont la plus grande partie est sous forme de glace ou souterraine. Moins de 1 % de l'eau totale est facilement accessible.\nCalcul d'un volume : V = surface × profondeur moyenne (ex. un lac de 50 km² et 20 m de profondeur moyenne contient 1 × 10^9 m³).\nL'eau est inégalement répartie dans l'espace et dans le temps ; seule une faible partie est directement potable. Sa gestion et sa protection sont un enjeu (stress hydrique).\nDistinguer arguments scientifiques et croyances (influence supposée de la Lune)."
+    },
+    {
+      "id": "son-et-musique",
+      "titre": "Son et musique",
+      "ordre": 10,
+      "periode": "T3",
+      "notions": [
+        "Distinguer son pur et son composé",
+        "Analyser le spectre d'un son : fondamental et harmoniques",
+        "Relier intensité sonore et niveau d'intensité sonore en décibels",
+        "Relier qualitativement la fréquence fondamentale aux caractéristiques d'une corde vibrante",
+        "Définir un intervalle et identifier deux notes à l'octave",
+        "Définir une gamme"
+      ],
+      "motsCles": [
+        "son pur",
+        "son composé",
+        "signal périodique",
+        "fréquence fondamentale",
+        "harmoniques",
+        "spectre",
+        "intensité sonore",
+        "niveau d'intensité sonore",
+        "décibel",
+        "corde vibrante",
+        "octave",
+        "gamme"
+      ],
+      "reference": "Un son pur correspond à un signal sinusoïdal (diapason) ; son spectre ne contient qu'une fréquence.\nUn signal périodique de fréquence f se décompose en une somme de signaux sinusoïdaux de fréquences f, 2f, 3f… (Fourier). Le son est composé : f est la fréquence fondamentale, les autres sont les harmoniques.\nLa hauteur d'une note dépend de la fréquence fondamentale ; le timbre (différence entre un piano et une guitare jouant la même note) dépend de l'importance relative des harmoniques.\nIntensité sonore I : puissance par unité de surface transportée par l'onde (W·m^-2).\nNiveau d'intensité sonore : L = 10 log(I / I0) en décibels (dB), avec I0 = 10^-12 W·m^-2 (seuil d'audibilité). Multiplier l'intensité par 10 ajoute 10 dB ; la multiplier par 2 ajoute environ 3 dB. Deux sources identiques de 80 dB produisent environ 83 dB, pas 160.\nCorde tendue : sa fréquence fondamentale ne dépend que de sa longueur, de sa tension et de sa masse par unité de longueur. Une corde plus courte, plus tendue ou plus légère donne un son plus aigu.\nInstruments à vent : la colonne d'air d'un tuyau vibre ; un tuyau plus court donne un son plus aigu.\nIntervalle entre deux sons : rapport de leurs fréquences fondamentales. Rapport 2 : octave ; les deux sons portent le même nom de note à deux hauteurs différentes (la3 à 440 Hz, la4 à 880 Hz).\nUne gamme est une suite finie de notes réparties sur une octave. Exemples historiques, non exigibles (pistes du programme) : gamme de Pythagore, construite par quintes de rapport 3/2 ; gamme tempérée à 12 demi-tons égaux de rapport 2^(1/12)."
+    },
+    {
+      "id": "numerisation-du-son",
+      "titre": "Le son, une information à coder",
+      "ordre": 11,
+      "periode": "T3",
+      "notions": [
+        "Expliquer la numérisation d'un son : échantillonnage et quantification",
+        "Justifier le choix des paramètres de numérisation",
+        "Estimer la taille d'un fichier audio",
+        "Expliquer le principe de la compression avec perte",
+        "Calculer un taux de compression et comparer des fichiers compressés",
+        "Discuter du coût énergétique des échanges de fichiers numériques"
+      ],
+      "motsCles": [
+        "signal analogique",
+        "signal numérique",
+        "numérisation",
+        "échantillonnage",
+        "fréquence d'échantillonnage",
+        "quantification",
+        "bit",
+        "octet",
+        "taille de fichier",
+        "compression",
+        "taux de compression",
+        "MP3"
+      ],
+      "reference": "Un microphone transforme le son en signal électrique analogique (variation continue). Pour l'enregistrer sur un support informatique, on le numérise.\nÉchantillonnage : on mesure la valeur du signal à intervalles réguliers. Fréquence d'échantillonnage fe = nombre de mesures par seconde. Pour bien restituer un son, fe doit être supérieure à deux fois la plus haute fréquence du signal (critère de Shannon) ; l'oreille entendant jusqu'à 20 kHz, le CD utilise 44,1 kHz.\nQuantification : chaque mesure est codée sur n bits, soit 2^n valeurs possibles. CD : 16 bits, soit 65 536 niveaux.\nPlus fe est élevée et la quantification fine, plus la numérisation est fidèle, mais plus le fichier est gros.\nTaille d'un fichier non compressé (en bits) = fe × n × nombre de voies × durée. CD stéréo : 44 100 × 16 × 2 ≈ 1,41 × 10^6 bits par seconde ; une minute ≈ 8,5 × 10^7 bits ≈ 10,6 Mo (1 octet = 8 bits).\nCompression : réduire la taille d'un fichier pour faciliter son stockage et sa transmission. Taux de compression : rapport entre la taille initiale et la taille compressée (ou réduction exprimée en pourcentage).\nCompression avec perte (MP3, AAC) : elle élimine les informations sonores auxquelles l'oreille est peu sensible (sons masqués par d'autres plus forts, fréquences extrêmes). Un MP3 à 128 kbit/s est environ 11 fois plus léger que le CD.\nCompression sans perte (FLAC) : le fichier d'origine est exactement reconstitué, avec un gain plus faible.\nLes échanges de fichiers audio et surtout vidéo (streaming) représentent une quantité énorme de données, stockées et transmises par des centres de données et des réseaux qui consomment de l'énergie.\nObsolescence des supports : vinyle, cassette, CD, fichiers, streaming."
+    },
+    {
+      "id": "audition-et-protection",
+      "titre": "Entendre et protéger son audition",
+      "ordre": 12,
+      "periode": "T3",
+      "notions": [
+        "Connaître le domaine de fréquences audibles et ses variations",
+        "Relier l'organisation de l'oreille externe et de l'oreille moyenne à la transmission des vibrations",
+        "Expliquer le rôle des cellules ciliées de l'oreille interne",
+        "Décrire le trajet du message nerveux vers les aires cérébrales",
+        "Relier intensité et durée d'exposition au risque pour l'audition",
+        "Citer des dispositifs de protection et analyser des données épidémiologiques"
+      ],
+      "motsCles": [
+        "audition",
+        "fréquences audibles",
+        "oreille externe",
+        "tympan",
+        "osselets",
+        "oreille moyenne",
+        "cochlée",
+        "cellules ciliées",
+        "message nerveux",
+        "cortex auditif",
+        "surdité",
+        "acouphènes",
+        "protections auditives"
+      ],
+      "reference": "L'être humain perçoit les sons d'intensité supérieure à un seuil et de fréquences entre environ 20 Hz et 20 000 Hz. Cette perception varie selon l'âge (perte des aigus avec l'âge : presbyacousie) et l'état auditif. En dessous de 20 Hz : infrasons ; au-dessus de 20 kHz : ultrasons.\nOreille externe : le pavillon et le conduit auditif canalisent le son vers le tympan, membrane qui vibre.\nOreille moyenne : la chaîne des osselets (marteau, enclume, étrier) transmet et amplifie les vibrations jusqu'à l'oreille interne.\nOreille interne : dans la cochlée, des cellules ciliées traduisent les vibrations en message nerveux. Chaque région de la cochlée est sensible à une gamme de fréquences.\nLe message nerveux est conduit par le nerf auditif jusqu'aux aires auditives du cerveau (lobe temporal). Certaines aires permettent, après apprentissage, d'interpréter la parole, la voix et la musique. L'imagerie cérébrale fonctionnelle montre les aires activées.\nLes cellules ciliées sont en nombre limité (de l'ordre de 15 000 par oreille), fragiles et ne se renouvellent pas : les dégâts causés par des sons trop intenses sont irréversibles (acouphènes, perte auditive, surdité).\nAu-delà de 80 dB, un son peut devenir nocif selon son intensité et sa durée : 80 dB pendant 8 h équivalent en dose à 83 dB pendant 4 h ou 95 dB pendant environ 15 min (chaque hausse de 3 dB divise par deux la durée tolérable). Seuil de douleur vers 120 dB.\nLe niveau sonore diminue quand on s'éloigne de la source.\nProtection : bouchons d'oreille, casques antibruit, pauses auditives, limitation du volume des écouteurs, isolation phonique. En France, la réglementation limite le niveau sonore dans les lieux de musique amplifiée (décret de 2017).\nAppareillage : des cornets acoustiques aux appareils auditifs numériques et à l'implant cochléaire, qui stimule directement le nerf auditif."
+    }
+  ]
+}

@@ -6,7 +6,8 @@
 //   node scripts/programme/generer.mjs contenu   [--classe 3ème] [--matieres …] [--concurrence 3] [--limite N] [--force]
 //   node scripts/programme/generer.mjs exercices [--classe 3ème] [--chapitres a,b] (bloc `exercices`)
 //   node scripts/programme/generer.mjs index     [--classe 3ème]
-//   Options : --modele opus|sonnet, --budget N ($, plafond), --chapitres a,b, --ant (connexion `ant auth login`)
+//   Options : --modele opus|sonnet, --budget N ($, plafond), --chapitres a,b, --ant (connexion `ant auth login`),
+//   --batch (API Batch : moitié prix, réponses en quelques minutes à quelques heures)
 //   node scripts/programme/generer.mjs tout      (les trois, dans l'ordre)
 //
 // Phase « catalogue » : un appel par matière → src/data/programme/<classe>/<matiere>.json
@@ -52,9 +53,11 @@ const CLASSE = opt('classe', '3ème')
 // Sans --matieres : celles dont un catalogue existe déjà pour la classe (sinon la liste de 3e).
 const MATIERES_OPT = opt('matieres', '')
 let MATIERES = (MATIERES_OPT || MATIERES_3E.join(',')).split(',').map(s => s.trim()).filter(Boolean)
-const CONCURRENCE = Math.max(1, Number(opt('concurrence', 3)) || 3)
+const CONCURRENCE = flag('batch') ? 10000 : Math.max(1, Number(opt('concurrence', 3)) || 3)
 const LIMITE = Number(opt('limite', 0)) || 0
 const FORCE = flag('force')
+// --batch : les appels partent ensemble dans un lot de l'API Batch (moitié prix).
+const BATCH = flag('batch')
 const LEVEL = { cycle: ['2nde', '1ère', 'Terminale'].includes(CLASSE) ? 'lycee' : 'college', classe: CLASSE }
 
 const DATA_DIR = path.join(ROOT, 'src/data/programme', classeSlug(CLASSE))
@@ -88,17 +91,57 @@ const client = { beta: { messages: { stream: (...a) => (_client ??= nouveauClien
 
 const log = (...a) => console.log(new Date().toISOString().slice(11, 19), ...a)
 const usage = { input: 0, output: 0, calls: 0, reserve: 0 }
-const cout = () => (usage.input * MODELE.entree + usage.output * MODELE.sortie) / 1e6
+const REMISE = BATCH ? 0.5 : 1
+const cout = () => (usage.input * MODELE.entree + usage.output * MODELE.sortie) * REMISE / 1e6
 
 // ── Appel modèle : JSON attendu en sortie, streaming pour les longues réponses ──
 async function callJson({ system, user, maxTokens = 20000, label }) {
   // Réserve : l'entrée estimée (4 caractères par token) et la sortie pleine.
-  const pire = ((system.length + user.length) / 4 * MODELE.entree + maxTokens * MODELE.sortie) / 1e6
+  const pire = ((system.length + user.length) / 4 * MODELE.entree + maxTokens * MODELE.sortie) * REMISE / 1e6
   if (BUDGET && cout() + usage.reserve + pire > BUDGET) {
     throw new Error(`BUDGET : ${label} non lancé (dépensé ${cout().toFixed(2)} $, plafond ${BUDGET} $)`)
   }
   usage.reserve += pire
   try { return await appel({ system, user, maxTokens, label }) } finally { usage.reserve -= pire }
+}
+
+// ── Mode lot (--batch) : chaque appel attend dans une file ; la file part dès que plus rien
+// n'arrive pendant 3 s, puis on interroge le lot jusqu'à la fin et on rend chaque réponse.
+const fileLot = []
+let minuteur = null
+function enLot(params) {
+  return new Promise((resolve, reject) => {
+    fileLot.push({ params, resolve, reject })
+    clearTimeout(minuteur)
+    minuteur = setTimeout(envoyerLot, 3000)
+  })
+}
+async function envoyerLot() {
+  const partants = fileLot.splice(0)
+  if (!partants.length) return
+  const c = (_client ??= nouveauClient())
+  try {
+    const lot = await c.messages.batches.create({ requests: partants.map((p, i) => ({ custom_id: `r${i}`, params: p.params })) })
+    log(`  ⧗ lot ${lot.id} : ${partants.length} requête(s) envoyée(s)`)
+    await fs.appendFile(path.join(ROOT, 'scripts/programme/.lots-en-cours'), `${new Date().toISOString()} ${lot.id} ${CLASSE} ${phase}\n`).catch(() => {})
+    let etat = lot
+    while (etat.processing_status !== 'ended') {
+      await new Promise(r => setTimeout(r, 30000))
+      etat = await c.messages.batches.retrieve(lot.id)
+      const n = etat.request_counts
+      log(`  ⧗ lot ${lot.id} : ${n.succeeded} réussies, ${n.errored} en erreur, ${n.processing} en cours`)
+    }
+    const vus = new Set()
+    for await (const r of await c.messages.batches.results(lot.id)) {
+      const p = partants[Number(r.custom_id.slice(1))]
+      vus.add(p)
+      if (r.result.type === 'succeeded') p.resolve(r.result.message)
+      else p.reject(new Error(`lot : ${r.result.type} ${r.result.error?.error?.message ?? r.result.error?.message ?? ''}`))
+    }
+    for (const p of partants) if (!vus.has(p)) p.reject(new Error('lot : réponse absente'))
+  } catch (err) {
+    for (const p of partants) p.reject(err)
+  }
 }
 
 async function appel({ system, user, maxTokens, label }) {
@@ -110,7 +153,8 @@ async function appel({ system, user, maxTokens, label }) {
     messages: [{ role: 'user', content: user }],
   }
   let msg
-  try {
+  if (BATCH) msg = await enLot(params)
+  else try {
     // Repli serveur par défaut en cas de refus de sûreté (rare sur du contenu scolaire).
     const stream = client.beta.messages.stream({ ...params, betas: ['server-side-fallback-2026-07-01'], fallbacks: 'default' })
     msg = await stream.finalMessage()

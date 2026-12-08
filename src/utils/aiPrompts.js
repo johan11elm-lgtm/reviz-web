@@ -328,6 +328,7 @@ Exactitude
 - Une citation entre guillemets est recopiée À LA LETTRE depuis le contenu de référence, avec son auteur et son œuvre. N'ajoute aucune citation absente de la référence : reformule sans guillemets (« Pour Spinoza, on se croit libre parce que… »).
 - Si une citation est souvent mal attribuée, dis-le (« On l'attribue souvent à X, mais… »).
 - Aucun chiffre inventé. Un exemple fictif est présenté comme tel (« Imaginons que… »).
+- Une donnée marquée « à vérifier » dans la référence est incertaine : ne la donne pas comme un chiffre précis (« environ », un ordre de grandeur, ou rien), et n'écris jamais « à vérifier » dans le chapitre.
 - Une thèse reste une thèse : « pour Descartes », « selon les matérialistes », jamais une position discutée présentée comme un fait.
 Forme
 - Les sections suivent l'ordre logique de la matière (taux de variation avant nombre dérivé…). Les définitions arrivent dans le texte, là où le mot apparaît.

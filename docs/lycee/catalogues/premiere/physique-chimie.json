@@ -13,6 +13,7 @@
       "periode": "T1",
       "notions": [
         "Exploiter une série de mesures indépendantes : histogramme, moyenne et écart-type",
+        "Évaluer qualitativement la dispersion d'une série de mesures",
         "Discuter de l'influence de l'instrument de mesure et du protocole",
         "Évaluer une incertitude-type par une approche statistique (type A)",
         "Évaluer une incertitude-type pour une mesure unique à partir des caractéristiques de l'instrument (type B)",
@@ -148,7 +149,7 @@
         "liaison polarisée",
         "molécule polaire"
       ],
-      "reference": "Électrons de valence : ceux de la dernière couche. H : 1 ; C : 4 ; N : 5 ; O : 6 ; Cl : 7. Les atomes s'associent pour acquérir la configuration stable du gaz noble le plus proche : duet (H) ou octet (C, N, O, Cl).\nSchéma de Lewis : chaque doublet liant (liaison covalente, 2 électrons partagés) est un trait entre atomes ; chaque doublet non liant est un trait sur l'atome. Nombre de liaisons usuel : H 1, O 2, N 3, C 4.\nExemples : H2O (2 liaisons O–H, 2 doublets non liants sur O) ; NH3 (3 N–H, 1 doublet non liant) ; CO2 (O=C=O) ; N2 (triple liaison) ; HCl.\nIons : la charge figure sur le schéma. H3O+, NH4+, OH-, O2- (4 doublets non liants). Lacune électronique (case vide) : il manque deux électrons pour respecter la règle, par ex. l'ion H+.\nGéométrie : les doublets autour de l'atome central se repoussent au maximum. CH4 tétraédrique (angles 109,5°) ; NH3 pyramidale ; H2O coudée (environ 104,5°) ; CO2 linéaire.\nÉlectronégativité χ : aptitude d'un atome à attirer les électrons d'une liaison. Elle augmente de gauche à droite sur une ligne et de bas en haut dans une colonne. Échelle de Pauling : F 4,0 ; O 3,4 ; Cl 3,2 ; N 3,0 ; C 2,6 ; H 2,2.\nUne liaison entre deux atomes d'électronégativités différentes est polarisée : charge partielle δ- sur le plus électronégatif, δ+ sur l'autre. Les manuels retiennent souvent un écart supérieur ou égal à 0,4 (convention, non fixée par le programme) ; C–H est considérée comme non polarisée.\nMolécule polaire : le centre des charges partielles positives ne coïncide pas avec celui des charges négatives. H2O, NH3, HCl sont polaires ; CO2 et CH4 sont apolaires (géométrie symétrique, les effets se compensent)."
+      "reference": "Électrons de valence : ceux de la dernière couche. H : 1 ; C : 4 ; N : 5 ; O : 6 ; Cl : 7. Les atomes s'associent pour acquérir la configuration stable du gaz noble le plus proche : duet (H) ou octet (C, N, O, Cl).\nSchéma de Lewis : chaque doublet liant (liaison covalente, 2 électrons partagés) est un trait entre atomes ; chaque doublet non liant est un trait sur l'atome. Nombre de liaisons usuel : H 1, O 2, N 3, C 4.\nExemples : H2 (H–H) ; O2 (O=O, 2 doublets non liants sur chaque O) ; H2O (2 liaisons O–H, 2 doublets non liants sur O) ; NH3 (3 N–H, 1 doublet non liant) ; CO2 (O=C=O) ; N2 (triple liaison) ; HCl.\nIons : la charge figure sur le schéma. H3O+, NH4+, OH-, O2- (4 doublets non liants), Cl- (4 doublets non liants), Na+ (aucun doublet représenté). Lacune électronique (case vide) : il manque deux électrons pour respecter la règle, par ex. l'ion H+.\nGéométrie : les doublets autour de l'atome central se repoussent au maximum. CH4 tétraédrique (angles 109,5°) ; NH3 pyramidale ; H2O coudée (environ 104,5°) ; CO2 linéaire.\nÉlectronégativité χ : aptitude d'un atome à attirer les électrons d'une liaison. Elle augmente de gauche à droite sur une ligne et de bas en haut dans une colonne. Échelle de Pauling : F 4,0 ; O 3,4 ; Cl 3,2 ; N 3,0 ; C 2,6 ; H 2,2.\nUne liaison entre deux atomes d'électronégativités différentes est polarisée : charge partielle δ- sur le plus électronégatif, δ+ sur l'autre. Les manuels retiennent souvent un écart supérieur ou égal à 0,4 (convention, non fixée par le programme) ; C–H est considérée comme non polarisée.\nMolécule polaire : le centre des charges partielles positives ne coïncide pas avec celui des charges négatives. H2O, NH3, HCl sont polaires ; CO2 et CH4 sont apolaires (géométrie symétrique, les effets se compensent)."
     },
     {
       "id": "cohesion-dissolution-extraction",
@@ -393,7 +394,8 @@
         "Utiliser le retard pour localiser une source ou mesurer une distance",
         "Distinguer périodicité temporelle et périodicité spatiale",
         "Utiliser la relation λ = v × T",
-        "Déterminer période, longueur d'onde et célérité à partir de représentations"
+        "Déterminer période, longueur d'onde et célérité à partir de représentations",
+        "Lire et utiliser la représentation graphique d'une fonction sinusoïdale (période, amplitude)"
       ],
       "motsCles": [
         "onde mécanique progressive",
@@ -409,7 +411,7 @@
         "double périodicité",
         "ultrasons"
       ],
-      "reference": "Une onde mécanique progressive est la propagation d'une perturbation dans un milieu matériel, sans transport de matière mais avec transport d'énergie. Exemples : houle, ondes sismiques, son, onde le long d'une corde.\nModèle qualitatif : chaque point du milieu reproduit le mouvement de la source avec un retard ; les entités du milieu oscillent autour de leur position sans se déplacer avec l'onde.\nCélérité : v = d / Δt (m·s^-1). Elle dépend du milieu (nature, température, rigidité). Le son : environ 340 m·s^-1 dans l'air à 20 °C, environ 1 500 m·s^-1 dans l'eau, plusieurs milliers de m·s^-1 dans les solides. Le son ne se propage pas dans le vide.\nRetard d'un point M situé à la distance d de la source : τ = d / v.\nLocalisation : un orage à 1,7 km donne un tonnerre 5 s après l'éclair ; un sonar ou une échographie mesure la durée d'un aller-retour (d = v × Δt / 2).\nOnde périodique : la perturbation se répète. Double périodicité : dans le temps (période T, en s ; fréquence f = 1/T, en Hz) et dans l'espace (longueur d'onde λ, en m).\nLongueur d'onde : distance parcourue par l'onde pendant une période, ou plus petite distance entre deux points qui vibrent en phase. λ = v × T = v / f.\nEx. un son de 440 Hz dans l'air (v = 340 m·s^-1) a une longueur d'onde λ = 340/440 ≈ 0,77 m.\nOnde sinusoïdale : la perturbation en un point varie comme une fonction sinus du temps. Représentation temporelle (en un point) : on lit T. Représentation spatiale (à un instant) : on lit λ.\nUltrasons : fréquence supérieure à 20 kHz, inaudibles, utilisés en échographie et pour les télémètres."
+      "reference": "Une onde mécanique progressive est la propagation d'une perturbation dans un milieu matériel, sans transport de matière mais avec transport d'énergie. Exemples : houle, ondes sismiques, son, onde le long d'une corde.\nModèle qualitatif : chaque point du milieu reproduit le mouvement de la source avec un retard ; les entités du milieu oscillent autour de leur position sans se déplacer avec l'onde.\nCélérité : v = d / Δt (m·s^-1). Elle dépend du milieu (nature, température, rigidité). Le son : environ 340 m·s^-1 dans l'air à 20 °C, environ 1 500 m·s^-1 dans l'eau, plusieurs milliers de m·s^-1 dans les solides. Le son ne se propage pas dans le vide.\nRetard d'un point M situé à la distance d de la source : τ = d / v.\nLocalisation : un orage à 1,7 km donne un tonnerre 5 s après l'éclair ; un sonar ou une échographie mesure la durée d'un aller-retour (d = v × Δt / 2).\nOnde périodique : la perturbation se répète. Double périodicité : dans le temps (période T, en s ; fréquence f = 1/T, en Hz) et dans l'espace (longueur d'onde λ, en m).\nLongueur d'onde : distance parcourue par l'onde pendant une période, ou plus petite distance entre deux points qui vibrent en phase. λ = v × T = v / f.\nEx. un son de 440 Hz dans l'air (v = 340 m·s^-1) a une longueur d'onde λ = 340/440 ≈ 0,77 m.\nOnde sinusoïdale : la perturbation en un point varie comme une fonction sinus du temps. Représentation temporelle (en un point) : on lit T. Représentation spatiale (à un instant) : on lit λ.\nLes courbes de sinus et cosinus ne sont plus étudiées en maths de première depuis 2026 : on les découvre ici, comme courbes périodiques (période, amplitude).\nUltrasons : fréquence supérieure à 20 kHz, inaudibles, utilisés en échographie et pour les télémètres."
     },
     {
       "id": "lentilles-et-couleurs",
@@ -418,6 +420,7 @@
       "periode": "T3",
       "notions": [
         "Exploiter les relations de conjugaison et de grandissement d'une lentille mince convergente",
+        "Estimer la distance focale d'une lentille mince convergente",
         "Déterminer la position, la taille et le sens de l'image d'un objet réel",
         "Distinguer image réelle et image virtuelle",
         "Choisir entre synthèse additive et synthèse soustractive pour interpréter une situation",

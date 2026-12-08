@@ -1,0 +1,387 @@
+{
+  "classe": "1ère",
+  "matiere": "Anglais",
+  "programme": "Programme d'anglais du lycée général et technologique, classe de première, LVA (niveau visé en fin d'année : B1+, LVB : B1 ; le niveau B2 n'est visé qu'en fin de terminale en LVA) : arrêté du 5-5-2025, JO du 28-5-2025, BO n° 22 du 29 mai 2025 (NOR MENE2504621A, annexe 4), en application en première à la rentrée 2026 (article 4 de l'arrêté, vérifié sur le BO le 05/12/2026) ; il remplace le programme de 2019 (cycle terminal, « Gestes fondateurs et mondes en mouvement »). Six axes (1. Identités et échanges ; 2. Diversité et inclusion ; 3. Art et pouvoir ; 4. Innovations scientifiques et responsabilité ; 5. L'être humain et la nature ; 6. Les aires anglophones américaines), dont cinq à traiter en voie générale, l'axe 6 étant obligatoire ; grammaire B1 / B1+",
+  "modele": "claude-opus-5-5 (abonnement)",
+  "genereLe": "2026-12-05",
+  "relu": false,
+  "chapitres": [
+    {
+      "id": "identites-et-echanges",
+      "titre": "Axe 1 — Identités et échanges (migrations, Windrush, borders)",
+      "ordre": 1,
+      "periode": "T1",
+      "notions": [
+        "Présenter les politiques d'immigration et d'accueil du Canada (points system, multiculturalism)",
+        "Raconter l'histoire de la Windrush generation et sa contribution au Royaume-Uni",
+        "Analyser la frontière comme lieu d'échanges et de tensions (US-Mexico border)",
+        "Expliquer la construction des identités de part et d'autre de la frontière irlandaise",
+        "Employer le lexique des migrations (B1/B1+)",
+        "Débattre des bénéfices réciproques des flux migratoires"
+      ],
+      "motsCles": [
+        "immigration",
+        "points system",
+        "multiculturalism",
+        "citizenship",
+        "asylum-seeker",
+        "Windrush generation",
+        "border",
+        "checkpoint",
+        "push and pull factors",
+        "Good Friday Agreement",
+        "Troubles",
+        "identity"
+      ],
+      "reference": "Programme 2025 (première, LVA niveau visé B1+), axe 1 « Identités et échanges » : quels bénéfices réciproques les terres d'accueil anglophones et leurs nouveaux arrivants ont-ils tirés des flux migratoires successifs ? Comment les identités se construisent-elles en dépit des frontières ou grâce à elles ? Objets d'étude possibles : migrations et politiques d'accueil, le cas du Canada ; la Windrush generation et sa contribution à la société du Royaume-Uni ; les frontières, lieux d'échanges ? ; la construction de l'identité, le cas de la frontière entre l'Irlande et l'Irlande du Nord (conseillé en LVC).\nLexique du programme (B1) : to grant citizenship, naturalisation, resident, permanent, temporary, skilled, foreign-born, native-born, family sponsorship, to be eligible, landing cards, descendants, to process a claim, lasting contribution, detention centre ; (B1+) asylum-seekers, point-management system, post-arrival assistance, to fit criteria, language proficiency, low-wage labourers, to enhance cultural diversity, US-bound migrants, armed checkpoints, watchtowers, to smuggle, deportation schemes, push and pull factors.\nCanada : points-based immigration system introduced in 1967 (age, education, language, work experience) ; official multiculturalism policy (Pierre Elliott Trudeau, 1971) and Canadian Multiculturalism Act (1988) ; Express Entry (2015) ; about 23 % of the population was foreign-born in the 2021 census ; in 2024 the government announced lower immigration targets (figures to check).\nWindrush : the HMT Empire Windrush docked at Tilbury on 22 June 1948 with Caribbean passengers ; British Nationality Act 1948 (citizens of the UK and Colonies) ; contribution to the NHS (founded 5 July 1948), London Transport ; racism and the 1958 Notting Hill riots ; Notting Hill Carnival (roots in 1959, Claudia Jones) ; Windrush scandal revealed in 2018 (wrongful detentions and deportations).\nUS-Mexico border : about 3,145 km (1,954 miles) ; twin cities (El Paso / Ciudad Juárez, San Diego / Tijuana) ; maquiladoras ; border wall and debates.\nIreland : partition in 1921 ; the Troubles (1968-1998), about 3,500 deaths ; Good Friday (Belfast) Agreement, 10 April 1998 ; an open border ; Brexit and the Northern Ireland Protocol, replaced by the Windsor Framework (2023).\nProblématique possible : Do borders divide people or bring them together ?"
+    },
+    {
+      "id": "temps-du-passe-et-choix-des-temps",
+      "titre": "Choisir ses temps : présent, prétérit, present perfect, past perfect, habitude et futur dans le passé",
+      "ordre": 2,
+      "periode": "T1",
+      "notions": [
+        "Choisir entre présent simple et présent be + -ing",
+        "Choisir entre prétérit simple, prétérit be + -ing et present perfect",
+        "Employer le past perfect pour exprimer l'antériorité dans le passé",
+        "Exprimer l'habitude dans le passé (used to, would) (B1+)",
+        "Exprimer le futur dans le passé (was going to, would) (B1+)",
+        "Maîtriser les verbes irréguliers les plus courants"
+      ],
+      "motsCles": [
+        "simple present",
+        "present continuous",
+        "simple past",
+        "past continuous",
+        "present perfect",
+        "past perfect",
+        "used to",
+        "would",
+        "was going to",
+        "for",
+        "since",
+        "irregular verbs"
+      ],
+      "reference": "Programme 2025 (première, LVA niveau visé B1+), grammaire B1 / B1+, « le verbe » : maîtriser les conjugaisons et l'usage des temps du passé (prétérit des verbes réguliers et irréguliers, prétérit be + ing, past perfect) ; effectuer des choix entre les temps (présent simple et présent be + ing, prétérit simple et prétérit be + ing, present perfect, past perfect) ; (B1+) exprimer l'habitude dans le passé et le futur dans le passé.\nSimple present : habitudes, vérités générales, caractéristiques (Canada welcomes many immigrants every year). Present continuous (be + -ing) : action en cours, situation temporaire, projet arrangé (Scotland is building new wind farms).\nSimple past : action terminée, coupée du présent, souvent datée (The Windrush docked at Tilbury in 1948). Past continuous : action en cours à un moment du passé (They were marching when the police arrived).\nPresent perfect (have + participe passé) : lien passé-présent, bilan, expérience, durée qui continue : Puerto Rico has been a US territory since 1898 ; I have never been to Seattle. Since + point de départ, for + durée. Interdit avec un marqueur de passé révolu (yesterday, in 2010, ago). Present perfect be + -ing : durée d'une activité (She has been campaigning for years).\nPast perfect (had + participe passé) : antériorité dans le passé (When the Supreme Court ruled in 1954, segregation had lasted for decades). Had been + -ing.\nHabitude passée : used to + base verbale (état ou habitude révolus : There used to be a steelworks here) ; would + base verbale (habitude dans un récit, pas avec les verbes d'état).\nFutur dans le passé : was / were going to (intention passée), would (He promised he would come back).\nIrréguliers fréquents : arise-arose-arisen, fight-fought-fought, lead-led-led, seek-sought-sought, spread-spread-spread, strike-struck-struck, undertake-undertook-undertaken, withdraw-withdrew-withdrawn."
+    },
+    {
+      "id": "diversite-et-inclusion",
+      "titre": "Axe 2 — Diversité et inclusion (Supreme Court, housing, First Peoples)",
+      "ordre": 3,
+      "periode": "T1",
+      "notions": [
+        "Présenter le rôle de la Cour suprême des États-Unis et quelques arrêts historiques",
+        "Expliquer les politiques de logement et la ségrégation (redlining, Fair Housing Act)",
+        "Débattre de la discrimination positive (affirmative action) et de la mobilité sociale",
+        "Analyser la représentation politique des Peuples premiers (Native Americans, First Nations, Aboriginal Australians, Māori)",
+        "Employer le lexique de la discrimination et du droit (B1/B1+)",
+        "Argumenter sur l'inclusion des minorités"
+      ],
+      "motsCles": [
+        "Supreme Court",
+        "Justice",
+        "landmark ruling",
+        "to overturn",
+        "segregation",
+        "civil rights",
+        "redlining",
+        "affirmative action",
+        "upward mobility",
+        "First Nations",
+        "Indigenous peoples",
+        "reconciliation"
+      ],
+      "reference": "Programme 2025 (première, LVA niveau visé B1+), axe 2 « Diversité et inclusion » : quel rôle les institutions politiques et judiciaires jouent-elles dans la représentativité et l'affirmation des minorités ? Comment les pratiques sociales, économiques et culturelles influent-elles sur les discriminations ? Objets d'étude possibles : logement et mixité sociale ; la Cour suprême des États-Unis, matrice d'inclusion et d'exclusion ; mobilité sociale et discrimination positive dans les aires anglophones (conseillé en LVC) ; représentation politique des Peuples premiers, intégration ou appropriation ?\nLexique du programme : (B1) a Justice, a legal precedent, a litigant, the law of the land, to file a lawsuit, to be on the bench, to overturn a law, to perpetuate discrimination, to desegregate, over / under-represented, housing policies, upward mobility ; (B1+) a dissenting vote, a class-action lawsuit, an ideological leaning, to fill a vacancy, to be on an equal footing, to bar someone from V-ing, to wipe out a right, to ensure equal opportunities.\nSupreme Court : nine Justices appointed for life by the President and confirmed by the Senate. Landmark cases : Dred Scott v. Sandford (1857) ; Plessy v. Ferguson (1896, 'separate but equal') ; Brown v. Board of Education (1954, school segregation unconstitutional) ; Loving v. Virginia (1967, interracial marriage) ; Roe v. Wade (1973) overturned by Dobbs v. Jackson (2022) ; Obergefell v. Hodges (2015, same-sex marriage) ; Students for Fair Admissions v. Harvard (2023) ended race-conscious university admissions. Firsts : Thurgood Marshall (1967), Sandra Day O'Connor (1981), Sonia Sotomayor (2009), Ketanji Brown Jackson (2022).\nHousing : redlining maps of the 1930s (HOLC) ; white flight to the suburbs (Levittown) ; Fair Housing Act (1968) ; gentrification.\nFirst Peoples : Native Americans became US citizens in 1924 ; Deb Haaland, first Native American cabinet secretary (2021-2025). Canada : residential schools, Truth and Reconciliation Commission (2008-2015). Australia : 1967 referendum ; National Apology to the Stolen Generations (2008) ; the Indigenous Voice to Parliament was rejected by referendum on 14 October 2023 (about 60 % No). New Zealand : Treaty of Waitangi (1840) ; Māori seats in Parliament since 1867.\nProblématique possible : Can institutions guarantee equal opportunities for minorities ?"
+    },
+    {
+      "id": "modaux-et-apparentes",
+      "titre": "Les modaux et leurs équivalents : capacité, permission, obligation, devoir moral, probabilité",
+      "ordre": 4,
+      "periode": "T2",
+      "notions": [
+        "Exprimer la capacité avec can, could, be able to",
+        "Exprimer la permission et l'interdiction avec may, can, be allowed to, mustn't",
+        "Exprimer l'obligation et l'absence d'obligation avec must, have to, needn't, don't have to",
+        "Exprimer le conseil et le devoir moral avec should, ought to, shall (B1+)",
+        "Exprimer la probabilité et la déduction avec might, may, could, must, can't",
+        "Exprimer un reproche ou une hypothèse sur le passé avec modal + have + participe passé"
+      ],
+      "motsCles": [
+        "can",
+        "could",
+        "be able to",
+        "may",
+        "might",
+        "be allowed to",
+        "must",
+        "have to",
+        "should",
+        "ought to",
+        "shall",
+        "should have + V-en"
+      ],
+      "reference": "Programme 2025 (première, LVA niveau visé B1+), grammaire B1 / B1+ : les auxiliaires de modalité et les formes lexicalisées (might / mightn't, would / wouldn't, ought / ought not to, be able to, be allowed to) ; (B1+) utiliser les auxiliaires modaux et apparentés pour exprimer la capacité, l'obligation et le devoir moral (be able to, have to, shall, ought to).\nForme : modal + base verbale, pas de -s à la 3e personne, pas de do ; négation modal + not (can't, mustn't, shouldn't, oughtn't to).\nCapacité : can / can't (présent), could (capacité passée générale), be able to (tous les temps : Scientists will be able to edit genes more precisely ; capacité ponctuelle passée : They were able to land on the Moon).\nPermission : can, may (plus formel), be allowed to (You are not allowed to feed the bears in Yellowstone). Interdiction : mustn't, can't, be not allowed to.\nObligation : must (obligation imposée par l'énonciateur ou une règle forte), have to (obligation extérieure, tous les temps : Migrants had to fill in landing cards). Absence d'obligation : don't have to, needn't (attention : mustn't = interdiction).\nConseil, devoir moral : should, ought to (Governments ought to protect wildlife) ; shall dans les offres et suggestions (Shall we start ?) et dans les textes juridiques (Congress shall make no law…, premier amendement).\nProbabilité (du moins au plus probable) : might, may, could < should < must (déduction quasi certaine) ; can't (impossibilité logique). It might rain ; He must be exhausted ; That can't be true.\nSur le passé : modal + have + participe passé : She must have known (déduction) ; They should have listened to the scientists (reproche) ; He might have missed the train (hypothèse).\nWould / wouldn't : conditionnel, refus passé (The door wouldn't open)."
+    },
+    {
+      "id": "art-et-pouvoir",
+      "titre": "Axe 3 — Art et pouvoir (satire, photojournalism, cinema)",
+      "ordre": 5,
+      "periode": "T2",
+      "notions": [
+        "Analyser comment l'art représente, renforce ou conteste le pouvoir",
+        "Décrire et interpréter un portrait officiel, une caricature ou un dessin de presse",
+        "Présenter des artistes engagés (Hogarth, Peter Magubane, Dorothea Lange, Banksy)",
+        "Analyser le photojournalisme comme témoignage",
+        "Analyser la mise en scène du pouvoir au cinéma et dans les séries (Frank Capra, The Crown)",
+        "Employer le lexique de l'image et de l'engagement (B1/B1+)"
+      ],
+      "motsCles": [
+        "portrait",
+        "propaganda",
+        "satire",
+        "cartoon",
+        "caricature",
+        "photojournalism",
+        "to expose injustice",
+        "to subvert",
+        "patronage",
+        "resistance",
+        "street art",
+        "political drama"
+      ],
+      "reference": "Programme 2025 (première, LVA niveau visé B1+), axe 3 « Art et pouvoir » : comment l'expression artistique, quelles qu'en soient les formes, peut-elle représenter le pouvoir institutionnel, le renforcer ou le remettre en cause ? Objets d'étude possibles : l'art, les artistes et le pouvoir ; l'art comme vecteur de résistance ou de reconnaissance ; s'engager dans la presse et les médias : dessins, caricatures et photojournalisme ; mise en scène et représentation du pouvoir politique dans le cinéma et les séries de fiction (conseillé en LVC).\nLexique du programme : (B1) to subvert, to disrupt, to challenge conventional images, iconic paintings, symbolic of, to document, to convey a message, to expose injustice, public patronage, a political subtext, to witness, to testify, iconography, non-violent resistance ; (B1+) through a lens, to debunk, to chronicle, visual rendition, to heighten public awareness, to portray, portraiture, to espouse views, exhibition curator, to capture a mood, Depression-era paintings, a sense of resilience. Le programme cite comme exemples Peter Magubane, William Hogarth, Frank Capra, James Stewart.\nPower portraits : the Armada Portrait of Elizabeth I (c. 1588) ; Kehinde Wiley's portrait of Barack Obama (2018).\nSatire : William Hogarth (1697-1764), A Rake's Progress (1730s), Gin Lane (1751) ; James Gillray's caricatures of George III and Napoleon ; Punch magazine (1841-2002).\nPhotojournalism : Dorothea Lange, Migrant Mother (1936, Farm Security Administration) ; Peter Magubane (1932-2024), South African photographer who documented apartheid and the Soweto uprising (1976) and was jailed for his work ; Nick Ut's 'Napalm Girl' (1972).\nArt and the State : the Works Progress Administration's Federal Art Project (1935) under the New Deal ; Norman Rockwell, The Problem We All Live With (1964, Ruby Bridges).\nResistance : Banksy's street art ; Shepard Fairey's 'Hope' poster (2008).\nScreen : Frank Capra, Mr. Smith Goes to Washington (1939, starring James Stewart) ; All the President's Men (1976, Watergate) ; House of Cards (2013-2018) ; The Crown (2016-2023).\nProblématique possible : Can art be both a tool of power and a weapon against it ?"
+    },
+    {
+      "id": "hypothese-souhait-regret",
+      "titre": "Exprimer l'hypothèse, le souhait et le regret : if, wish, if only, inversion",
+      "ordre": 6,
+      "periode": "T2",
+      "notions": [
+        "Construire une hypothèse probable avec if + présent, will",
+        "Construire une hypothèse irréelle dans le présent avec if + prétérit, would",
+        "Construire une hypothèse irréelle dans le passé avec if + past perfect, would have",
+        "Exprimer le souhait et le regret au présent avec wish / if only + prétérit modal (B1+)",
+        "Exprimer le regret au passé avec wish + past perfect (B1+)",
+        "Exprimer l'hypothèse par inversion du sujet : Had she known… (B1+)"
+      ],
+      "motsCles": [
+        "conditional",
+        "if",
+        "unless",
+        "provided that",
+        "would",
+        "would have",
+        "wish",
+        "if only",
+        "I'd rather",
+        "it's high time",
+        "inversion",
+        "regret"
+      ],
+      "reference": "Programme 2025 (première, LVA niveau visé B1+), grammaire B1 / B1+ : le présent et le futur pour exprimer une hypothèse (If she goes to San Francisco, she will visit the Golden Gate Bridge ; If I went to London, I would visit the Victoria and Albert Museum) ; le prétérit pour exprimer un souhait ou un regret (I wish I knew, he wishes he were) ; (B1+) l'expression du souhait et du regret (prétérit modal après wish pour le regret relatif au présent, past perfect après wish pour le regret au passé) ; (B1+) exprimer l'hypothèse par l'inversion du sujet dans la phrase (Had she known…). Ces exemples sont ceux du programme.\nType 0 (vérité générale) : If you heat ice, it melts.\nType 1 (probable) : if + présent simple, will + base verbale : If we protect peatlands, we will store more carbon. Unless = if… not ; as long as, provided that.\nType 2 (irréel du présent) : if + prétérit modal, would + base verbale : If Puerto Rico became a state, it would have two senators. Avec be : If I were you (were à toutes les personnes).\nType 3 (irréel du passé) : if + past perfect, would have + participe passé : If the Supreme Court had ruled differently, segregation would have lasted longer. Mixte : If she had studied, she would be a lawyer now.\nSouhait / regret : I wish I knew / If only I knew (présent) ; I wish I had listened (passé) ; I wish you would stop (agacement, souhait de changement). I'd rather you stayed ; It's (high) time we acted.\nInversion (registre soutenu) : Had she known, she would have left (= If she had known) ; Were it true, … ; Should you need help, …\nExemple de production : If I were the Prime Minister of Scotland, I would invest in tidal energy."
+    },
+    {
+      "id": "innovations-scientifiques-responsabilite",
+      "titre": "Axe 4 — Innovations scientifiques et responsabilité (space, energy, the perfect human)",
+      "ordre": 7,
+      "periode": "T2",
+      "notions": [
+        "Débattre de l'appropriation de l'espace et du tourisme spatial (À qui appartient l'espace ?)",
+        "Présenter la transition énergétique de l'Écosse (pétrole de la mer du Nord, éolien en mer)",
+        "Analyser les enjeux éthiques de la génétique et de la quête de l'homme parfait",
+        "Retracer les révolutions industrielles et technologiques et leurs résistances (Luddites)",
+        "Employer le lexique des sciences et de l'énergie (B1/B1+)",
+        "Concilier progrès et éthique dans une argumentation nuancée"
+      ],
+      "motsCles": [
+        "space race",
+        "space debris",
+        "commercial space travel",
+        "Outer Space Treaty",
+        "offshore wind farm",
+        "fossil fuels",
+        "renewable energy",
+        "to decarbonise",
+        "gene editing",
+        "eugenics",
+        "Industrial Revolution",
+        "Luddites"
+      ],
+      "reference": "Programme 2025 (première, LVA niveau visé B1+), axe 4 « Innovations scientifiques et responsabilité » : comment concilier éthique et progrès scientifique ? Toutes les découvertes vont-elles dans le sens d'une amélioration du respect de l'être humain et de son environnement ? Objets d'étude possibles : à qui appartient l'espace ? (conseillé en LVC) ; énergies d'hier et de demain, l'exemple de l'Écosse ; la science et la quête de l'homme parfait ; révolutions industrielles, technologiques, numériques et contre-révolutions.\nLexique du programme : (B1) billionaire entrepreneurs, offshore windfarms, to decarbonise, knock-on effect, gene-therapy, human / humane, aerospace engineering, commercial space travel, reusable rockets, space-mining, space debris, sustainable power, fossil fuels, nuclear waste, to gain pace ; (B1+) to leverage the private sector, (non-)binding agreements, eugenics, a saviour-sibling, bioethicists, human enhancement, state-backed, to dock, (un-)manned missions, fracking, to skyrocket, to plummet, a trailblazer, a catalyst for, the dawn of.\nSpace : Sputnik (1957) ; Apollo 11 Moon landing (20 July 1969) ; Outer Space Treaty (1967) : no nation can claim sovereignty over outer space ; ISS (since 1998) ; SpaceX (founded 2002), first landing of an orbital booster in December 2015 ; Artemis Accords (2020) ; space junk.\nScotland : North Sea oil discovered around 1970 (Forties field, 1970), Aberdeen 'oil capital of Europe' ; Whitelee, the UK's largest onshore wind farm ; floating offshore wind (Hywind Scotland, 2017) ; target of net zero by 2045 (to check after later revisions) ; tidal energy (MeyGen, Pentland Firth).\nThe perfect human : Francis Galton coined 'eugenics' in 1883 ; Mary Shelley, Frankenstein (1818) ; Aldous Huxley, Brave New World (1932) ; Gattaca (1997) ; Dolly the sheep, cloned at the Roslin Institute near Edinburgh (born 1996) ; Human Genome Project completed in 2003 ; CRISPR (Doudna and Charpentier, Nobel Prize 2020) ; saviour siblings (Jodi Picoult, My Sister's Keeper, 2004).\nRevolutions : the Industrial Revolution in Britain (c. 1760-1840), James Watt's steam engine ; the Luddites smashed machines (1811-1816) ; the digital revolution and AI.\nProblématique possible : Should science have limits ?"
+    },
+    {
+      "id": "voix-passive-causatives-infinitives",
+      "titre": "La voix passive, les structures causatives et résultatives, les structures infinitives et les phrasal verbs",
+      "ordre": 8,
+      "periode": "T2",
+      "notions": [
+        "Former et employer la voix passive à tous les temps",
+        "Employer les tournures passives avec say, believe, think (He is said to…)",
+        "Construire des structures infinitives : want / expect / would like sb to + base verbale",
+        "Maîtriser des structures causatives : make sb do, have sth done, get sth done (B1+)",
+        "Comprendre des structures résultatives : He watered the roses flat (B1+)",
+        "Utiliser un large répertoire de phrasal verbs, y compris avec pronoms réfléchis (B1+)"
+      ],
+      "motsCles": [
+        "passive voice",
+        "by",
+        "be + V-en",
+        "it is said that",
+        "want sb to",
+        "expect sb to",
+        "make sb do",
+        "have sth done",
+        "let sb do",
+        "phrasal verbs",
+        "give up",
+        "figure out"
+      ],
+      "reference": "Programme 2025 (première, LVA niveau visé B1+), grammaire B1 / B1+ : la voix passive ; les structures infinitives (want sb to + BV, expect sb to + BV, would like sb to + BV) ; (B1+) maîtriser quelques structures causatives et résultatives (His death made me cry ; He watered the roses flat) ; utiliser un large répertoire de phrasal verbs (give up, look forward to, get by, cheer up, figure out) ; (B1+) pronoms réfléchis avec des phrasal verbs.\nPassif : be (au temps voulu) + participe passé ; complément d'agent introduit par by. The Supreme Court was established in 1789 ; New wind farms are being built ; The treaty has been signed ; The law will be overturned ; Native land had been taken. Passif avec modal : must be protected.\nPassif avec deux compléments : Migrants were given landing cards. Tournures impersonnelles : It is said that…, He is believed to be…, They are thought to have left.\nStructures infinitives : The government wants migrants to learn English ; We expect the Court to rule soon ; Pas de that après want.\nCausatives : make sb do (contrainte : The photo made people react) ; let sb do (permission) ; have sb do / have sth done (faire faire : She had her portrait painted) ; get sb to do, get sth done. Résultatives : verbe + complément + adjectif ou particule de résultat (He painted the door red ; She kicked the door open).\nPhrasal verbs : give up (abandonner), look forward to + V-ing, get by (se débrouiller), cheer up, figure out, carry out (mener), set up (créer), come up with (trouver une idée), phase out (supprimer progressivement), take over, stand up for. Avec réfléchi : pull yourself together, help yourself to.\nPronoms réfléchis : myself, yourself, himself, herself, itself, ourselves, yourselves, themselves ; each other (réciproque)."
+    },
+    {
+      "id": "etre-humain-et-nature",
+      "titre": "Axe 5 — L'être humain et la nature (National Parks, extreme weather, nature in art)",
+      "ordre": 9,
+      "periode": "T3",
+      "notions": [
+        "Présenter les parcs nationaux comme outils de préservation (Yellowstone, Yosemite)",
+        "Analyser la relation entre l'homme et les événements météorologiques extrêmes (Dust Bowl, Katrina)",
+        "Expliquer comment les sociétés anglophones vivent avec et de la nature",
+        "Analyser la sacralisation de la nature dans l'art et la fiction (Romantics, Thoreau, Ansel Adams)",
+        "Employer le lexique de la nature et du climat (B1/B1+)",
+        "Débattre de la protection de l'environnement"
+      ],
+      "motsCles": [
+        "national park",
+        "wilderness",
+        "conservation",
+        "preservation",
+        "wildlife",
+        "endangered species",
+        "habitat",
+        "Dust Bowl",
+        "hurricane",
+        "extreme weather",
+        "Romanticism",
+        "Transcendentalism"
+      ],
+      "reference": "Programme 2025 (première, LVA niveau visé B1+), axe 5 « L'être humain et la nature » : comment l'être humain peut-il vivre en harmonie avec la nature ? Que met-il en place pour préserver son environnement, l'exploiter, mais aussi s'y adapter ? Objets d'étude possibles : les parcs nationaux, outils de préservation de la nature ; vivre avec et vivre de la nature (conseillé en LVC) ; l'homme face à la nature et aux événements météorologiques ; la sacralisation de la nature dans l'art et dans la fiction.\nLexique du programme : (B1) the safeguard / decline of wildlife, healthy habitats, native (endangered) species, to foster, natural sanctuaries, preservationist obligations ; (B1+) preserved havens, peatlands / wetlands, to fall short of, land trusts, cruelty-free and eco-friendly products, worshipping, to alleviate. Exemples cités : Yosemite Park, Kruger National Park.\nNational Parks : Yellowstone, the world's first national park (1872) ; Yosemite Grant (1864), national park in 1890 ; John Muir founded the Sierra Club (1892) ; Theodore Roosevelt, the 'conservationist President' ; National Park Service (1916) ; UK national parks since 1951 (Peak District first) ; Kruger National Park, South Africa (1926).\nExtreme weather : the Dust Bowl in the Great Plains (1930s), described in John Steinbeck's The Grapes of Wrath (1939) ; Hurricane Katrina hit New Orleans in August 2005 (levees failed) ; Australian bushfires ('Black Summer', 2019-2020) ; wildfires in California and Canada.\nNature in art : the Romantic poets (William Wordsworth, 'I Wandered Lonely as a Cloud', 1807) ; the Hudson River School (Thomas Cole) ; Henry David Thoreau, Walden (1854) ; Ansel Adams's photographs of Yosemite ; Rachel Carson, Silent Spring (1962), which helped launch the environmental movement.\nLiving from nature : farming, fishing, Indigenous land management, eco-tourism.\nProblématique possible : Should nature be protected from humans or with them ?"
+    },
+    {
+      "id": "groupe-nominal-quantifieurs-comparaison",
+      "titre": "Le groupe nominal : déterminants, quantifieurs, comparaison, gérondif et noms composés",
+      "ordre": 10,
+      "periode": "T3",
+      "notions": [
+        "Employer les déterminants distributifs both, either, neither, each, every",
+        "Distinguer a few / few, a little / little (B1+)",
+        "Maîtriser comparatifs et superlatifs, y compris les irréguliers (better, worse, farther / further) (B1+)",
+        "Construire des comparaisons complexes : twice as much as, the more… the more (B1+)",
+        "Employer le gérondif en position sujet et objet (B1+)",
+        "Construire des groupes nominaux complexes : noms composés, génitif, adjectifs composés"
+      ],
+      "motsCles": [
+        "both",
+        "either",
+        "each",
+        "every",
+        "a few",
+        "few",
+        "little",
+        "comparative",
+        "superlative",
+        "gerund",
+        "compound noun",
+        "genitive"
+      ],
+      "reference": "Programme 2025 (première, LVA niveau visé B1+), grammaire B1 / B1+, « le nom » : synonymes et antonymes ; déterminants distributifs (both, either, every, each) ; comparatifs et superlatifs ; adjectifs composés (a black-haired man, a ten-minute break) ; (B1+) quantifieurs a few / few et a little / little ; gérondif en position sujet et objet ; structures comparatives complexes (twice as much) ; groupes nominaux complexes : NN (a teacup), N + N (Home Secretary), N of N (a cup of tea), N's N (a children's book, a day's work) ; comparatifs et superlatifs et leurs exceptions (better / the best, worse / the worst, farther, further / the farthest, the furthest). Pronoms : interrogatifs de fréquence, degré et mesure (How often ? How much ? How tall ?) ; nuances des démonstratifs this / that / these / those (B1+).\nDistributifs : both (les deux), either (l'un ou l'autre), neither (ni l'un ni l'autre), each (chacun pris individuellement), every (tous, sans exception, + singulier).\nQuantifieurs : few / a few + dénombrable pluriel ; little / a little + indénombrable ; few et little insistent sur le manque (Few people voted), a few / a little sur la présence (A few states have changed the law). Much / many, a lot of, plenty of, several, most.\nComparatifs : adjectifs courts -er / the -est (cheaper, the cheapest) ; longs more / the most (more sustainable) ; égalité as… as ; infériorité less… than, not as… as. Irréguliers : good-better-the best, bad-worse-the worst, far-farther / further-the farthest / furthest. Complexes : twice as expensive as, three times more, the more… the more (The more we consume, the more we pollute), more and more, by far the largest.\nGérondif (V-ing) : sujet (Recycling is essential), objet (They stopped burning coal), après préposition (instead of driving, look forward to meeting).\nNoms composés : le nom principal à droite (a wind farm, a space mission) ; génitif 's pour les êtres vivants et le temps (the Court's ruling, a week's holiday) ; adjectifs composés invariables (a ten-year-old girl, a far-reaching decision)."
+    },
+    {
+      "id": "aires-anglophones-americaines",
+      "titre": "Axe 6 — Les aires anglophones américaines (Caribbean, Puerto Rico, Vancouver and Seattle)",
+      "ordre": 11,
+      "periode": "T3",
+      "notions": [
+        "Situer les aires anglophones du continent américain et les influences réciproques",
+        "Présenter les Caraïbes anglophones dans les Amériques et le monde (héritage colonial, CARICOM, culture)",
+        "Expliquer le statut de Porto Rico et le débat sur le « 51e État »",
+        "Analyser l'attraction nord-américaine (États-Unis, Canada, accords de libre-échange)",
+        "Comparer Vancouver et Seattle (Cascadia, économie, culture)",
+        "Repérer les variétés d'anglais américain, canadien et caribéen"
+      ],
+      "motsCles": [
+        "the Americas",
+        "the Caribbean",
+        "CARICOM",
+        "reggae",
+        "Puerto Rico",
+        "territory",
+        "statehood",
+        "referendum",
+        "USMCA",
+        "Cascadia",
+        "Pacific Northwest",
+        "tech hub"
+      ],
+      "reference": "Programme 2025 (première, LVA niveau visé B1+), axe 6 « Les aires anglophones américaines », obligatoire en voie générale : quelles sont les influences réciproques qui engendrent une perméabilité culturelle, parfois inégale, autour du continent américain ? Objets d'étude possibles : les Caraïbes dans les Amériques et le monde ; Porto Rico, le 51e état ? ; le pôle d'attraction nord-américain (conseillé en LVC) ; Vancouver et Seattle, regards croisés. Cinq axes sur six sont traités dans l'année, dont obligatoirement l'axe 6.\nCaribbean : former British colonies (Jamaica independent in 1962, Trinidad and Tobago 1962, Barbados 1966) ; legacy of slavery and the plantation economy ; abolition of slavery in the British Empire (Act of 1833) ; CARICOM, the Caribbean Community (Treaty of Chaguaramas, 1973) ; Barbados became a republic in 2021 ; reggae and Bob Marley ; cricket ; diaspora in the UK (Windrush), the US and Canada ; vulnerability to hurricanes and sea-level rise.\nPuerto Rico : Spanish colony ceded to the US in 1898 (Treaty of Paris, after the Spanish-American War) ; Puerto Ricans became US citizens under the Jones Act (1917) ; Commonwealth status since 1952 ; residents cannot vote in presidential elections and are represented by a non-voting Resident Commissioner in Congress ; non-binding status referendums (2012, 2017, 2020, 2024) ; Hurricane Maria (September 2017) ; Spanish and English are official languages ; Bad Bunny and reggaeton.\nNorth American pull : NAFTA (1994) replaced by the USMCA / CUSMA (2020) ; US cultural influence (Hollywood, music, brands) ; migration from Latin America and the Caribbean ; trade tensions in 2025 (tariffs) — to check.\nVancouver and Seattle : twin cities of the Pacific Northwest ('Cascadia') ; Seattle : Boeing (founded 1916), Microsoft (Redmond), Amazon (founded 1994), Starbucks (1971), the Space Needle (1962 World's Fair), grunge music (Nirvana) ; Vancouver : Expo 86, 2010 Winter Olympics, film industry ('Hollywood North'), housing crisis, large Asian-Canadian communities ; both are host cities of the 2026 FIFA World Cup.\nVarieties : American vs Canadian spelling (color / colour) ; Jamaican Patois.\nProblématique possible : Is the American continent a melting pot of English-speaking cultures or a space dominated by the United States ?"
+    },
+    {
+      "id": "phrase-complexe-discours-rapporte",
+      "titre": "Construire des phrases complexes : relatives, discours rapporté, connecteurs, emphase et tags",
+      "ordre": 12,
+      "periode": "T3",
+      "notions": [
+        "Construire des relatives avec who, which, that, whose, whom (B1+)",
+        "Passer du discours direct au discours rapporté au présent et au passé (say, tell, ask)",
+        "Formuler des questions indirectes (I wonder if / why…)",
+        "Articuler ses idées avec une large gamme de connecteurs logiques et chronologiques",
+        "Exprimer l'intensité et l'emphase (adverbes de degré, do / did, exclamatives) (B1+)",
+        "Employer les réponses courtes et les question tags (B1+)"
+      ],
+      "motsCles": [
+        "relative clause",
+        "whose",
+        "whom",
+        "reported speech",
+        "backshift",
+        "indirect question",
+        "moreover",
+        "consequently",
+        "whereas",
+        "emphatic do",
+        "exclamative",
+        "question tag"
+      ],
+      "reference": "Programme 2025 (première, LVA niveau visé B1+), grammaire B1 / B1+, « la phrase et son organisation » : adverbes de degré (extremely, barely, absolutely, undoubtedly) et emphase avec auxiliaires (I do like ; I did visit) ; connecteurs chronologiques et logiques (moreover, afterwards, like, for instance, consequently, as a result) ; propositions subordonnées relatives et circonstancielles (when, while, as) ; passage du discours direct au discours rapporté avec say, tell, ask, answer, au présent et au passé ; questions indirectes (I wonder if / how / why) ; (B1+) pronoms relatifs complexes (whose, who / whom) ; phrase exclamative sous toutes ses formes (How courageous they were ! What an ordeal it must have been !) ; (B1+) réponses courtes par auxiliaire et tags (But should he ? I already have). Adverbes et prépositions : opposition, concession, contraste (yet, on the contrary, on the one hand / on the other hand).\nRelatives : who (personne sujet), whom (personne complément, registre soutenu), which (chose), that (personne ou chose, relatives déterminatives), whose (appartenance : the artist whose work was censored), where, when ; relative non déterminative entre virgules sans that (Seattle, which hosts Amazon, …) ; omission possible du relatif complément.\nDiscours rapporté : say (sans complément de personne) / tell sb ; ask sb to do ; concordance des temps quand le verbe introducteur est au passé (am → was, will → would, présent → prétérit, prétérit → past perfect) ; changements de repères (today → that day, here → there). Verbes introducteurs : claim, explain, admit, deny, warn, urge.\nQuestions indirectes : ordre sujet-verbe sans do : I wonder why they left ; She asked whether the treaty was binding.\nConnecteurs : addition (moreover, furthermore, besides), cause (because, since, as, due to), conséquence (so, therefore, consequently, as a result), opposition et concession (but, however, whereas, while, although, even though, despite + nom / V-ing, yet, nevertheless), but (to, in order to, so that), illustration (for instance, such as, like).\nEmphase : I do believe… ; It is… that… (It was the Court that ended segregation) ; What… is… Exclamatives : What a + nom ! How + adjectif !\nTags : auxiliaire de la phrase + pronom, polarité inversée (It's a fair law, isn't it ? You didn't vote, did you ?) ; réponses courtes (Yes, I have ; So do I ; Neither did she)."
+    },
+    {
+      "id": "methodes-activites-langagieres",
+      "titre": "Méthodes : comprendre, s'exprimer, interagir et faire une médiation (B1+) ; phonologie",
+      "ordre": 13,
+      "periode": "T3",
+      "notions": [
+        "Mettre en place un projet d'écoute ou de lecture et repérer l'implicite (ironie, emphase)",
+        "Distinguer information et prise de position de l'auteur ; identifier le schéma argumentatif",
+        "Prendre la parole en continu à partir de notes réduites, de façon structurée",
+        "Rédiger une critique ou un compte rendu structuré (film, livre, article)",
+        "Interagir et faire une médiation : reformuler, synthétiser, transmettre l'essentiel",
+        "Mobiliser la phonologie : schémas intonatifs, lettres muettes, suffixe -ate, accents régionaux"
+      ],
+      "motsCles": [
+        "listening strategies",
+        "reading strategies",
+        "implicit",
+        "irony",
+        "point of view",
+        "note-taking",
+        "mind map",
+        "oral presentation",
+        "review",
+        "mediation",
+        "intonation",
+        "word stress"
+      ],
+      "reference": "Programme 2025 (première, LVA niveau visé B1+), activités langagières LVA : en compréhension, au niveau B1+, l'élève peut suivre une présentation et distinguer les idées principales des détails, comprendre la plupart des documents enregistrés d'intérêt courant, lire des comptes rendus de films ou de livres et identifier le schéma argumentatif. Stratégies B1+ : projet d'écoute ou de lecture, reconnaître des modes ou temps complexes, repérer les phrases complexes, distinguer information et prise de position, repérer des marqueurs stylistiques (emphase, ironie). En expression, B1+ : développer une histoire, décrire assez précisément un événement, développer une argumentation, rédiger une critique ou un compte rendu structuré ; s'entraîner à parler en réduisant ses notes ; utiliser les codes du message oral (pauses, répétition, appui sur la voix). L'interaction et la médiation sont « à la fois support et objet d'apprentissage », renforcées au cycle terminal. Projets de lecture cités : confronter des interprétations, hiérarchiser, plaider, structurer une prise de notes par une carte mentale.\nPhonologie B1 / B1+ (programme) : schémas intonatifs ; lettres muettes (he calmly talked to his people), /h/, voyelles courtes et longues, diphtongues ; consonnes affriquées /ʧ/ (church) et /ʤ/ (judge) ; règles d'accentuation selon le nombre de syllabes et les préfixes / suffixes ; suffixe -ate prononcé /ɪt/ (adjectifs et noms : a graduate, appropriate) ou /eɪt/ (verbes : to graduate, to appropriate) ; reconnaître les accents (américain, indien, australien…) pour situer le locuteur.\nMéthode de compréhension : anticiper avec le titre, la source, la date ; repérer qui parle, à qui, où, quand, de quoi, pourquoi ; noter les mots-clés et chiffres ; reformuler en français ou en anglais selon la consigne.\nExpression orale : introduction (document, thème, problématique), 2 ou 3 parties reliées par des connecteurs, conclusion et ouverture ; parler à partir de mots-clés.\nÉcrit : critique (summary of the plot, strengths and weaknesses, recommendation), article d'opinion, lettre, essai argumenté (thesis, antithesis, opinion).\nMédiation : rendre compte à quelqu'un de l'essentiel d'un document en adaptant la langue (de l'anglais vers le français ou l'inverse).\nÉvaluation : en première, l'anglais LVA est évalué en contrôle continu (moyennes de première et de terminale ; coefficient 6 au baccalauréat pour la LVA, comme pour la LVB)."
+    }
+  ]
+}

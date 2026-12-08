@@ -55,14 +55,14 @@
         "preneur de prix",
         "offre",
         "demande",
-        "élasticité-prix",
+        "excès d'offre",
         "prix d'équilibre",
         "quantité d'équilibre",
         "déplacement de courbe",
         "taxe forfaitaire",
         "atomicité"
       ],
-      "reference": "Programme de SES de première (arrêté du 17-1-2019, NOR MENE1901639A), science économique, questionnement « Comment un marché concurrentiel fonctionne-t-il ? » (premiers objectifs).\nLe marché est une institution : il repose sur des règles (droit de propriété, contrats, monnaie, normes) garanties par l'État et des organisations (places de marché, enchères, plateformes).\nDegré de concurrence : concurrence parfaite (atomicité des offreurs et demandeurs, homogénéité du produit, libre entrée et sortie, transparence de l'information, mobilité des facteurs), concurrence monopolistique, oligopole, monopole. En concurrence parfaite, chaque agent est preneur de prix (price taker).\nDemande : décroissante du prix ; offre : croissante du prix. Pente : plus la courbe est plate, plus les quantités réagissent au prix. Élasticité-prix de la demande = variation en % de la quantité demandée / variation en % du prix (négative en général).\nÉquilibre : intersection des courbes ; quantité offerte = quantité demandée ; prix d'équilibre ; en dehors de l'équilibre, excès d'offre ou de demande qui fait baisser ou monter le prix.\nDéplacement sur la courbe : effet d'une variation du prix du bien lui-même. Déplacement de la courbe : effet d'un autre déterminant (revenu, goûts, prix des biens substituables ou complémentaires pour la demande ; coûts de production, technique, nombre de producteurs pour l'offre).\nTaxe forfaitaire (montant fixe par unité vendue, payée par le producteur) : la courbe d'offre se déplace vers le haut du montant de la taxe ; le prix payé par les acheteurs augmente de moins que la taxe, le prix reçu par les vendeurs baisse, la quantité échangée diminue ; la charge de la taxe est partagée selon les pentes des courbes. Exemple chiffré : offre Qo = 2P − 10, demande Qd = 50 − P ; équilibre P = 20, Q = 30 ; avec une taxe de 3 € par unité, Qo = 2(P − 3) − 10, nouvel équilibre P = 22, Q = 28 (prix reçu par le producteur : 19 €)."
+      "reference": "Programme de SES de première (arrêté du 17-1-2019, NOR MENE1901639A), science économique, questionnement « Comment un marché concurrentiel fonctionne-t-il ? » (premiers objectifs).\nLe marché est une institution : il repose sur des règles (droit de propriété, contrats, monnaie, normes) garanties par l'État et des organisations (places de marché, enchères, plateformes).\nDegré de concurrence : concurrence parfaite (atomicité des offreurs et demandeurs, homogénéité du produit, libre entrée et sortie, transparence de l'information, mobilité des facteurs), concurrence monopolistique, oligopole, monopole. En concurrence parfaite, chaque agent est preneur de prix (price taker).\nDemande : décroissante du prix ; offre : croissante du prix. Pente : plus la courbe est plate, plus les quantités réagissent au prix.\nÉquilibre : intersection des courbes ; quantité offerte = quantité demandée ; prix d'équilibre ; en dehors de l'équilibre, excès d'offre ou de demande qui fait baisser ou monter le prix.\nDéplacement sur la courbe : effet d'une variation du prix du bien lui-même. Déplacement de la courbe : effet d'un autre déterminant (revenu, goûts, prix des biens substituables ou complémentaires pour la demande ; coûts de production, technique, nombre de producteurs pour l'offre).\nTaxe forfaitaire (montant fixe par unité vendue, payée par le producteur) : la courbe d'offre se déplace vers le haut du montant de la taxe ; le prix payé par les acheteurs augmente de moins que la taxe, le prix reçu par les vendeurs baisse, la quantité échangée diminue ; la charge de la taxe est partagée selon les pentes des courbes. Exemple chiffré : offre Qo = 2P − 10, demande Qd = 50 − P ; équilibre P = 20, Q = 30 ; avec une taxe de 3 € par unité, Qo = 2(P − 3) − 10, nouvel équilibre P = 22, Q = 28 (prix reçu par le producteur : 19 €)."
     },
     {
       "id": "marche-concurrentiel-surplus",
@@ -229,7 +229,7 @@
         "instances de socialisation",
         "normes",
         "valeurs",
-        "habitus",
+        "socialisation de genre",
         "socialisation différenciée",
         "configurations familiales",
         "famille monoparentale",

@@ -1,0 +1,242 @@
+{
+  "classe": "1ère",
+  "matiere": "HLP",
+  "programme": "Programme de l'enseignement de spécialité d'humanités, littérature et philosophie de première générale, arrêté du 17-1-2019, BO spécial n° 1 du 22 janvier 2019 (4 h hebdomadaires, à parts égales entre lettres et philosophie), indiqué comme programme en vigueur sur la page Eduscol de HLP (mise à jour de septembre 2026, consultée le 05/12/2026). Semestre 1 : « Les pouvoirs de la parole » (de l'Antiquité à l'Âge classique) ; semestre 2 : « Les représentations du monde » (Renaissance, Âge classique, Lumières). Épreuve terminale redéfinie par la note de service du 11-9-2026 (BO spécial n° 4 du 17 septembre 2026), applicable à partir de la session 2027. Spécialité abandonnée en fin de première : évaluée en contrôle continu.",
+  "modele": "claude-opus-5-5 (abonnement)",
+  "genereLe": "2026-12-05",
+  "relu": false,
+  "chapitres": [
+    {
+      "id": "art-de-la-parole-rhetorique",
+      "titre": "Les pouvoirs de la parole (1) : l'art de la parole et la rhétorique",
+      "ordre": 1,
+      "periode": "T1",
+      "notions": [
+        "Définir la rhétorique comme art réglé de la parole et de l'éloquence",
+        "Distinguer les trois genres de discours : judiciaire, délibératif, épidictique",
+        "Connaître les parties de la rhétorique et les parties du discours",
+        "Distinguer les trois moyens de persuader : ethos, pathos, logos",
+        "Relier les situations de parole (assemblée, tribunal, cérémonie) aux formes littéraires",
+        "Réfléchir aux différences entre parole et écriture"
+      ],
+      "motsCles": [
+        "rhétorique",
+        "éloquence",
+        "orateur",
+        "genre judiciaire",
+        "genre délibératif",
+        "genre épidictique",
+        "ethos",
+        "pathos",
+        "logos",
+        "exorde",
+        "péroraison",
+        "Cicéron"
+      ],
+      "reference": "Programme de HLP de première (BO spécial n° 1 du 22 janvier 2019), semestre 1 « Les pouvoirs de la parole », période de référence de l'Antiquité à l'Âge classique, entrée « L'art de la parole » : la constitution de la rhétorique, ses divisions classiques, les genres et les parties du discours, les qualités et la culture de l'orateur, l'héritage antique à l'Âge classique, la diversité des situations de parole, les relations entre parole et écriture. Aucune entrée n'est spécifiquement littéraire ou philosophique : chacune est traitée à parts égales par les deux professeurs.\nOrigine : la rhétorique se développe dans la Grèce du Ve siècle av. J.-C. avec la démocratie athénienne, où les citoyens parlent à l'Assemblée et se défendent eux-mêmes devant les tribunaux. Les sophistes (Gorgias, Protagoras) l'enseignent contre rémunération.\nLes trois genres (Aristote, Rhétorique) : judiciaire (devant un tribunal, sur le passé, le juste et l'injuste : accuser ou défendre) ; délibératif (devant une assemblée, sur l'avenir, l'utile et le nuisible : conseiller ou déconseiller) ; épidictique (dans une cérémonie, sur le présent, le beau et le laid : louer ou blâmer, comme l'éloge funèbre).\nLes trois preuves (Aristote) : ethos, l'image de lui-même que donne l'orateur (crédible, honnête) ; pathos, les émotions suscitées chez l'auditoire ; logos, les arguments et le raisonnement.\nLes cinq parties de la rhétorique (tradition latine, Cicéron, Quintilien) : invention (trouver les arguments), disposition (les ordonner), élocution (le style, les figures), mémoire, action (voix, gestes).\nLes parties du discours : exorde (capter l'attention et la bienveillance), narration (exposer les faits), confirmation (les arguments), réfutation (répondre à l'adversaire), péroraison (conclure et émouvoir).\nLes devoirs de l'orateur selon Cicéron : instruire, plaire, émouvoir (docere, delectare, movere). Quintilien reprend la définition de l'orateur comme « homme de bien habile à parler » (vir bonus dicendi peritus).\nGrands orateurs : Démosthène contre Philippe de Macédoine (les Philippiques, IVe siècle av. J.-C.) ; Cicéron contre Catilina (les Catilinaires, 63 av. J.-C.). À l'Âge classique, Bossuet (sermons, oraisons funèbres) et la tragédie classique héritent de cet art.\nParole et écriture : dans le Phèdre, Platon fait raconter par Socrate le mythe de Theuth, inventeur de l'écriture : l'écriture affaiblirait la mémoire et un texte écrit ne peut répondre à qui l'interroge, à la différence du dialogue vivant.\nBibliographie indicative du programme (non prescriptive) : Gorgias, Platon (Phèdre), Aristote (Rhétorique), Cicéron, Quintilien, Thucydide, Villon."
+    },
+    {
+      "id": "autorite-de-la-parole",
+      "titre": "Les pouvoirs de la parole (2) : l'autorité de la parole",
+      "ordre": 2,
+      "periode": "T1",
+      "notions": [
+        "Identifier les formes de parole autorisée : poétique, politique, religieuse, savante, didactique",
+        "Analyser comment une parole établit et manifeste son autorité",
+        "Comprendre le statut du poète inspiré par la Muse dans la Grèce ancienne",
+        "Étudier la parole politique : discours d'assemblée et oraison funèbre",
+        "Réfléchir aux règles et aux codes qui encadrent la parole publique",
+        "Interroger les rapports entre la parole et l'action"
+      ],
+      "motsCles": [
+        "autorité",
+        "Muse",
+        "aède",
+        "inspiration",
+        "parole politique",
+        "oraison funèbre",
+        "Périclès",
+        "Socrate",
+        "Apologie",
+        "parole religieuse",
+        "maître de vérité",
+        "performatif"
+      ],
+      "reference": "Programme de HLP de première, semestre 1, entrée « L'autorité de la parole » : en Grèce ancienne, le poète invoquant la Muse apparaît comme premier maître de vérité et garant de la mémoire ; on étudie les autres formes de parole autorisée (politique, religieuse, savante, didactique), la façon dont chacune établit son autorité, les valeurs qu'elle invoque et ses stratégies ; prolongements possibles sur les règles de la parole publique, les codes sociaux de la communication et les rapports entre parole et action.\nLe poète inspiré : l'Iliade s'ouvre sur l'invocation à la Muse (« Chante, déesse, la colère d'Achille… ») ; dans la Théogonie, Hésiode raconte que les Muses lui ont donné la parole et rappelle qu'elles savent dire des mensonges semblables à des vérités, mais aussi la vérité quand elles le veulent. L'aède, qui récite de mémoire, conserve la mémoire du groupe.\nLa parole politique : dans l'oraison funèbre que Thucydide prête à Périclès (Guerre du Péloponnèse, livre II, hiver 431-430 av. J.-C.), l'éloge des soldats morts devient l'éloge d'Athènes et de sa démocratie. L'autorité vient ici de la fonction de l'orateur et des valeurs partagées de la cité.\nLa parole du philosophe : dans l'Apologie de Socrate, Platon montre Socrate jugé en 399 av. J.-C. ; il refuse les procédés habituels pour émouvoir les juges et revendique une parole qui ne cherche que le vrai. Il est condamné à mort.\nLa parole religieuse et savante : prophètes, prédicateurs et sermons ; au Moyen Âge, la dispute universitaire et l'autorité des textes (auctoritas) ; à l'Âge classique, la chaire (Bossuet).\nLes sources de l'autorité : l'inspiration divine, la fonction (magistrat, chef), le savoir, l'âge, l'expérience, la sincérité perçue (ethos), la tradition. Une autorité qui doit recourir à la force cesse d'être une autorité.\nParole et action : certains énoncés accomplissent ce qu'ils disent (« je le jure », « la séance est ouverte ») ; ils n'ont d'effet que si celui qui parle a qualité pour le faire. Un discours peut aussi lancer une guerre ou une révolte.\nCodes de la parole publique : qui a le droit de parler, où et quand (tour de parole à l'assemblée, serment au tribunal) ; ces règles disent qui compte dans la cité.\nBibliographie indicative du programme : Homère (Iliade, chant II), Hésiode (Théogonie), Solon, Thucydide (oraison funèbre de Périclès), Platon (Apologie de Socrate), Cicéron (Catilinaires), Tacite, saint Augustin, La Chanson de Roland."
+    },
+    {
+      "id": "seductions-de-la-parole",
+      "titre": "Les pouvoirs de la parole (3) : les séductions de la parole",
+      "ordre": 3,
+      "periode": "T2",
+      "notions": [
+        "Étudier le pouvoir de la parole de plaire, de séduire et d'émouvoir",
+        "Analyser la parole poétique et les procédés de fiction (fable, parabole, allégorie)",
+        "Distinguer la persuasion de la manipulation et de l'emprise",
+        "Connaître la querelle entre philosophes, orateurs et poètes depuis l'Antiquité",
+        "Interroger les valeurs du vrai, du sincère et de l'authentique",
+        "Analyser le discours amoureux et la flatterie"
+      ],
+      "motsCles": [
+        "séduction",
+        "sophiste",
+        "Gorgias",
+        "Éloge d'Hélène",
+        "Platon",
+        "flatterie",
+        "sirènes",
+        "fable",
+        "allégorie",
+        "manipulation",
+        "sincérité",
+        "déclaration d'amour"
+      ],
+      "reference": "Programme de HLP de première, semestre 1, entrée « Les séductions de la parole » : la parole poétique ; la mise en scène de la parole ; les procédés de fiction (fable, parabole, allégorie) ; les valeurs du véridique, du sincère et de l'authentique ; la parole séductrice et les procédés d'emprise ; l'amour et ses déclarations. Dès l'Antiquité, le philosophe a fait à l'orateur et au poète un procès en sophistique et en mensonge : c'est l'occasion d'aborder la philosophie dans ses relations avec les arts du langage.\nGorgias, Éloge d'Hélène (Ve siècle av. J.-C.) : pour disculper Hélène, Gorgias soutient que si elle a été persuadée par un discours, elle n'est pas coupable, car le discours est un maître puissant qui agit sur l'âme comme une drogue sur le corps.\nPlaton contre la rhétorique : dans le Gorgias, la rhétorique des sophistes est une flatterie qui vise le plaisir et non le bien, comme la cuisine imite la médecine. Dans la République, Platon exclut les poètes imitateurs de la cité idéale. Dans le Phèdre, il oppose à cette flatterie une rhétorique véritable, fondée sur la connaissance du vrai et des âmes.\nAristote réhabilite la rhétorique : c'est un art utile, qui peut servir le bien comme le mal ; on doit connaître les procédés pour pouvoir s'en défendre.\nLe chant des sirènes (Odyssée, chant XII) : Ulysse se fait attacher au mât pour entendre leur chant sans y céder ; image d'une parole irrésistible et mortelle.\nLa parole poétique et la fiction : la fable (La Fontaine) et la parabole enseignent par un récit ; l'allégorie donne corps à une idée (Raison et Amour dans le Roman de la Rose). Le plaisir du récit rend la leçon plus efficace (plaire pour instruire).\nFlatterie et emprise : « Apprenez que tout flatteur / Vit aux dépens de celui qui l'écoute » (La Fontaine, « Le Corbeau et le Renard »). Au théâtre, Tartuffe séduit Orgon par une fausse dévotion (Molière, 1669 pour la version autorisée).\nLe discours amoureux : déclarations, lettres, poésie lyrique ; Tristan et Iseut ; dans Les Liaisons dangereuses (Laclos, 1782), cité en prolongement, la séduction devient une stratégie consciente de domination.\nQuestions philosophiques : peut-on convaincre sans manipuler ? La sincérité suffit-elle à rendre une parole vraie ? Persuader (toucher les émotions) n'est pas convaincre (emporter l'adhésion de la raison).\nBibliographie indicative : Homère, Gorgias, Aristophane (Les Nuées), Platon (Ion, Gorgias, Phèdre, République), Aristote (Rhétorique, Poétique), Sénèque, Boèce, Abélard, Tristan et Iseut, Roman de Renart, Farce de Maître Pathelin ; prolongements : Shakespeare, Pascal, La Fontaine, Laclos."
+    },
+    {
+      "id": "methode-interpretation-de-texte",
+      "titre": "Méthode : l'interprétation littéraire et l'interprétation philosophique d'un texte",
+      "ordre": 4,
+      "periode": "T2",
+      "notions": [
+        "Lire un texte littéraire ou philosophique en dégageant son thème et sa thèse",
+        "Formuler un enjeu majeur du texte",
+        "Construire un développement organisé qui explique et analyse le texte",
+        "Citer le texte et commenter précisément les citations",
+        "Mobiliser les connaissances du cours et des œuvres étudiées",
+        "Distinguer l'approche littéraire et l'approche philosophique d'un même texte"
+      ],
+      "motsCles": [
+        "interprétation littéraire",
+        "interprétation philosophique",
+        "enjeu",
+        "thèse",
+        "problème",
+        "citation",
+        "analyse",
+        "concept",
+        "procédé",
+        "énonciation",
+        "argument",
+        "plan"
+      ],
+      "reference": "Épreuve terminale de HLP (note de service du 11-9-2026 (NOR MENE2622659N, BO spécial n° 4 du 17 septembre 2026, qui abroge la note du 11-2-2020), applicable à partir de la session 2027) : écrit de 4 heures composé de deux questions sur un texte relatif à l'un des thèmes du programme de terminale ; l'une, « interprétation littéraire » ou « interprétation philosophique », appelle un développement écrit exposant la compréhension et l'analyse d'un enjeu majeur du texte ; chaque question est notée sur 10, sur des copies distinctes corrigées par un professeur de lettres et un professeur de philosophie. Les notions de première non approfondies en terminale doivent être connues et mobilisables.\nNon confirmé par un texte officiel : la forme exacte des devoirs de première, évalués en contrôle continu, est choisie par les professeurs ; elle reprend souvent ce format d'épreuve.\nLire : repérer l'auteur, l'époque, le genre (dialogue, essai, poème, discours, récit), le thème et ce que le texte affirme (sa thèse). Se demander à quoi il s'oppose.\nFormuler l'enjeu : ce qui est en question dans le texte et pourquoi c'est important. Exemple pour l'Éloge d'Hélène : la parole peut-elle exercer sur l'âme un pouvoir tel qu'elle ôte toute responsabilité à celui qu'elle persuade ?\nInterprétation littéraire : on analyse comment le texte produit son sens et ses effets : énonciation (qui parle, à qui), registre, figures de style, composition, rythme, lexique ; chaque remarque de forme est reliée à une idée.\nInterprétation philosophique : on dégage les concepts, les distinctions, les étapes de l'argumentation et ses présupposés ; on explique les exemples ; on évalue la portée et les limites de la thèse.\nRédiger : une introduction qui situe le texte et annonce l'enjeu ; un développement en deux ou trois mouvements, chacun appuyé sur des citations courtes analysées ; une conclusion qui répond à l'enjeu. Une citation sans commentaire ne prouve rien.\nErreurs à éviter : la paraphrase (redire le texte avec d'autres mots), le catalogue de procédés sans interprétation, le hors-sujet sur le thème général, la récitation du cours sans lien avec le texte.\nLa maîtrise de la langue est évaluée : une copie défaillante sur tous ses aspects ne peut pas avoir la moyenne."
+    },
+    {
+      "id": "decouverte-du-monde-pluralite-des-cultures",
+      "titre": "Les représentations du monde (1) : découverte du monde et pluralité des cultures",
+      "ordre": 5,
+      "periode": "T2",
+      "notions": [
+        "Situer les grandes découvertes et la révolution astronomique de la Renaissance aux Lumières",
+        "Comprendre la crise de conscience provoquée par la rencontre d'autres peuples",
+        "Analyser le regard critique porté sur les sociétés européennes à travers le regard étranger",
+        "Expliquer le passage d'un monde clos à un univers ouvert, voire infini",
+        "Étudier récits de voyage, utopies, essais et fictions de regard étranger",
+        "Réfléchir au relativisme culturel et à ses limites"
+      ],
+      "motsCles": [
+        "grandes découvertes",
+        "Nouveau Monde",
+        "Montaigne",
+        "Des cannibales",
+        "Las Casas",
+        "relativisme",
+        "ethnocentrisme",
+        "regard étranger",
+        "Lettres persanes",
+        "Copernic",
+        "Galilée",
+        "univers infini"
+      ],
+      "reference": "Programme de HLP de première, semestre 2 « Les représentations du monde », période de référence Renaissance, Âge classique, Lumières (XVe-XVIIIe siècle), entrée « Découverte du monde et pluralité des cultures » : découverte de nouvelles terres ; changement des dimensions du monde lié à la révolution astronomique et aux instruments d'optique ; violence des conquêtes et des guerres de religion qui suscitent une crise de conscience et un regard critique sur l'Europe ; passage d'un monde clos et ordonné à un espace ouvert, voire infini.\nLes conquêtes : arrivée de Christophe Colomb aux Antilles en 1492 ; conquête du Mexique par Cortés (1519-1521). Bartolomé de Las Casas, dominicain, dénonce les massacres des Indiens (Très brève relation de la destruction des Indes, 1552) et les défend lors de la controverse de Valladolid (1550-1551) contre Sepúlveda.\nMontaigne, « Des cannibales » (Essais, I, 31) : après avoir décrit les mœurs des Tupinambas du Brésil, il conclut que chacun appelle barbarie ce qui n'est pas de son usage, et retourne l'accusation de cruauté contre les Européens. « Des coches » (III, 6) condamne la conquête. Jean de Léry témoigne de son séjour au Brésil (Histoire d'un voyage faict en la terre du Brésil, 1578).\nEthnocentrisme : juger les autres cultures selon les normes de la sienne. Relativisme culturel : il n'y a pas de culture supérieure en soi. Limite discutée : tout se vaut-il, y compris la cruauté ? Montaigne lui-même critique certaines pratiques des cannibales.\nLe regard étranger : Montesquieu, Lettres persanes (1721), fait observer Paris par deux Persans : « Comment peut-on être Persan ? » montre l'étonnement des Parisiens devant l'étranger et retourne la question contre eux. Voltaire (L'Ingénu, 1767 ; Candide, 1759) et Diderot (Supplément au voyage de Bougainville, rédigé en 1772) utilisent le même procédé contre les préjugés européens.\nLa révolution astronomique : Copernic place le Soleil au centre (De revolutionibus, 1543) ; Galilée observe à la lunette les satellites de Jupiter (1610) et est condamné en 1633 ; Giordano Bruno défend un univers infini peuplé de mondes (1584). L'homme perd sa place centrale dans un cosmos ordonné.\nMise en perspective : le programme invite à ménager la relation et la distance entre les questions de cette période et celles d'aujourd'hui (mondialisation, colonisation et décolonisation, diversité des cultures).\nBibliographie indicative : Las Casas, Léry, Bruno, Montaigne, Galilée, Descartes, Defoe (Robinson Crusoé), Montesquieu, Voltaire (Micromégas, Candide, L'Ingénu), Kant, Diderot."
+    },
+    {
+      "id": "decrire-figurer-imaginer",
+      "titre": "Les représentations du monde (2) : décrire, figurer, imaginer",
+      "ordre": 6,
+      "periode": "T3",
+      "notions": [
+        "Étudier les formes de représentation du monde dans les sciences, les arts et les lettres",
+        "Comprendre le rôle du livre imprimé et de l'idéal encyclopédique",
+        "Analyser l'invention de la perspective en peinture",
+        "Réfléchir à l'imitation (mimèsis) en poésie et en littérature",
+        "Analyser le rôle de l'imagination et de la fiction dans les savoirs",
+        "Étudier les utopies et les voyages imaginaires"
+      ],
+      "motsCles": [
+        "représentation",
+        "imprimerie",
+        "perspective",
+        "Alberti",
+        "mimèsis",
+        "imitation",
+        "inventaire du monde",
+        "Encyclopédie",
+        "utopie",
+        "Thomas More",
+        "voyage imaginaire",
+        "imagination"
+      ],
+      "reference": "Programme de HLP de première, semestre 2, entrée « Décrire, figurer, imaginer » : les formes prises par la représentation du monde dans les sciences, la philosophie, les lettres et les arts ; par exemple le livre imprimé (illustration, organisation, diffusion), le goût des inventaires du monde (histoire naturelle, atlas, cartographie, idéal encyclopédique, intérêt pour l'extraordinaire), l'invention de la perspective artificielle, les problématiques de l'imitation en poésie et en littérature, le rôle de l'imagination et de la fiction dans les savoirs sur la nature et l'homme.\nL'imprimerie : l'imprimerie à caractères mobiles se diffuse en Europe à partir du milieu du XVe siècle (Gutenberg, Mayence) ; le livre illustré fait circuler atlas, herbiers et récits de voyage.\nLa perspective : à la Renaissance, les peintres italiens (Brunelleschi, puis Alberti qui la théorise dans De la peinture) construisent l'espace selon des lignes de fuite convergeant vers un point ; le tableau devient une fenêtre ouverte sur le monde. La représentation se veut à la fois savante et illusionniste.\nInventorier le monde : cabinets de curiosités, histoires naturelles, cartes du monde ; l'Encyclopédie de Diderot et d'Alembert (1751-1772) veut rassembler et ordonner toutes les connaissances et les techniques, avec ses planches.\nImitation : depuis Aristote (Poétique), l'art est imitation (mimèsis) ; on imite la nature, mais aussi les Anciens (doctrine classique). Diderot, dans le Paradoxe sur le comédien, soutient que le grand acteur ne ressent pas ce qu'il joue : il imite avec lucidité.\nUtopies : Thomas More, Utopia (1516), invente une île (le mot signifie « nulle part ») dont l'organisation idéale critique l'Angleterre de son temps ; Campanella (La Cité du Soleil), Bacon (La Nouvelle Atlantide). Les voyages imaginaires de Cyrano de Bergerac (États et empires de la Lune) mêlent fiction et réflexion savante.\nImagination et savoir : la fiction sert d'expérience de pensée ; elle peut aussi tromper : pour Pascal, l'imagination est une « maîtresse d'erreur et de fausseté » (Pensées).\nQuestion à travailler : une représentation peut-elle être fidèle ? Toute représentation choisit, cadre et interprète ; une carte n'est pas le territoire.\nBibliographie indicative : Alberti, Dürer, More, Rabelais (Quart Livre), Thevet, Vasari, Montaigne, Campanella, Bacon, Cyrano de Bergerac, Le Brun, La Bruyère, Marivaux (L'Île des esclaves), Mercier (L'An 2440), Diderot (Salons, Paradoxe sur le comédien)."
+    },
+    {
+      "id": "l-homme-et-l-animal",
+      "titre": "Les représentations du monde (3) : l'homme et l'animal",
+      "ordre": 7,
+      "periode": "T3",
+      "notions": [
+        "Comprendre comment la relation à l'animal révèle la place que l'homme s'attribue",
+        "Expliquer la remise en question de la frontière entre l'homme et l'animal de Montaigne à Buffon",
+        "Connaître la thèse cartésienne de l'animal-machine et ses critiques",
+        "Étudier le débat sur l'intelligence et la communication animales",
+        "Analyser l'usage de l'animal dans la fable",
+        "Relier ces textes aux questions actuelles : exploitation et droits des animaux"
+      ],
+      "motsCles": [
+        "animal-machine",
+        "Descartes",
+        "Montaigne",
+        "Apologie de Raymond Sebond",
+        "La Fontaine",
+        "fable",
+        "Buffon",
+        "Rousseau",
+        "perfectibilité",
+        "langage",
+        "instinct",
+        "droits des animaux"
+      ],
+      "reference": "Programme de HLP de première, semestre 2, entrée « L'homme et l'animal » : la période de référence remet en question la frontière entre l'homme et l'animal admise au Moyen Âge ; de Montaigne à Buffon, cette séparation devient fragile ; importance de la querelle de « l'animal-machine », débats sur l'intelligence et la communication animales, analogies explorées par le fabuliste comme par le naturaliste ; prolongements vers l'exploitation animale, les droits des animaux, les « cultures animales ».\nMontaigne, « Apologie de Raymond Sebond » (Essais, II, 12) : contre l'orgueil humain, il prête aux animaux raison, langage et industrie, et se demande, en jouant avec sa chatte, si ce n'est pas elle qui se joue de lui. Rabaisser l'homme sert à combattre sa présomption.\nDescartes, Discours de la méthode (1637, 5e partie) : les animaux sont des machines complexes, sans pensée. Deux critères distinguent l'homme : l'usage d'un langage capable de répondre à tout ce qui se dit, et la raison, instrument universel. La pie qui parle ne fait que répéter.\nCritiques : La Fontaine, dans le « Discours à Madame de La Sablière » (Fables, livre IX), refuse de voir dans les bêtes de simples ressorts. La Mettrie retourne la thèse : L'Homme-machine (1748) applique le mécanisme à l'homme lui-même.\nLa fable : chez La Fontaine, les animaux figurent les hommes et leurs vices (le lion, le roi ; le renard, le flatteur) ; l'animal sert de miroir moral et satirique.\nBuffon, Histoire naturelle (1749-1804) : le naturaliste décrit et classe les espèces, et range l'homme parmi les animaux tout en lui reconnaissant une place à part. Condillac, Traité des animaux (1755), discute Buffon et accorde aux bêtes une forme de jugement.\nRousseau, Discours sur l'origine de l'inégalité (1755) : ce qui distingue l'homme de l'animal n'est pas tant l'entendement que la qualité d'agent libre et la perfectibilité, faculté de se perfectionner, source de ses progrès comme de ses malheurs.\nDistinctions à maîtriser : instinct et intelligence ; communication (signaux) et langage (combinaison libre de signes) ; sensibilité (capacité de souffrir) et raison. La question morale se déplace : si l'animal souffre, a-t-on des devoirs envers lui ?\nBibliographie indicative : Montaigne, Paré, Descartes, La Fontaine, La Rochefoucauld, Malebranche, Perrault, Mme d'Aulnoy, Mandeville, Swift, Buffon, La Mettrie, Voltaire (Zadig ; Dictionnaire philosophique, « Bêtes »), Condillac, Rousseau, Diderot ; prolongements : Plutarque, Darwin, Kafka, Orwell, Vercors, Lévi-Strauss."
+    },
+    {
+      "id": "methode-essai-litteraire-et-philosophique",
+      "titre": "Méthode : l'essai littéraire et l'essai philosophique",
+      "ordre": 8,
+      "periode": "T3",
+      "notions": [
+        "Comprendre une question soulevée par un texte et en dégager le problème",
+        "Construire une réponse argumentée, organisée et nuancée",
+        "Appuyer chaque argument sur des exemples précis tirés des œuvres étudiées",
+        "Mobiliser des références littéraires et philosophiques de première",
+        "Distinguer essai littéraire et essai philosophique",
+        "Gérer le temps et rédiger dans une langue correcte"
+      ],
+      "motsCles": [
+        "essai littéraire",
+        "essai philosophique",
+        "problématique",
+        "argument",
+        "exemple",
+        "référence",
+        "objection",
+        "nuance",
+        "plan dialectique",
+        "transition",
+        "conclusion",
+        "culture personnelle"
+      ],
+      "reference": "Épreuve terminale de HLP (note de service du 11-9-2026 (NOR MENE2622659N, BO spécial n° 4 du 17 septembre 2026, qui abroge la note du 11-2-2020), session 2027 et suivantes) : la deuxième question, « essai littéraire » ou « essai philosophique », conduit le candidat à rédiger une réponse étayée à une question soulevée par le texte ; les deux questions ont une ampleur comparable et sont notées chacune sur 10 ; l'ensemble des connaissances acquises est mobilisable dans les deux parties.\nNon confirmé : en première, les devoirs (contrôle continu) peuvent reprendre ce format ; le choix revient aux professeurs.\nAnalyser la question : définir les termes, repérer ce qui fait difficulté, transformer la question en problème. Exemple : « La parole a-t-elle plus de pouvoir que la force ? » oppose persuasion et contrainte et demande si l'on peut gouverner par la seule parole.\nEssai philosophique : on construit une réflexion qui examine plusieurs réponses possibles, les met à l'épreuve d'objections, et aboutit à une position justifiée ; on s'appuie sur des concepts et des auteurs (Platon, Aristote, Descartes, Rousseau…) sans réciter.\nEssai littéraire : on répond à la question en s'appuyant sur des œuvres littéraires précises (titre, auteur, passage, procédé), en montrant comment la littérature pose et traite la question.\nPlan : deux ou trois parties qui progressent (par exemple : la thèse la plus évidente ; ses limites ; un dépassement). Chaque paragraphe : une idée, un argument qui la justifie, un exemple analysé, une phrase de bilan.\nExemples : un exemple précis et commenté vaut mieux que trois allusions. Les œuvres de première (rhétorique antique, Montaigne, Descartes, La Fontaine, Montesquieu, Rousseau, Diderot) fournissent un stock de références.\nIntroduction : amorce, question, problème, annonce du plan. Conclusion : réponse nette à la question. Le texte support peut être cité, mais l'essai ne refait pas l'interprétation.\nLangue : la clarté et la correction de l'expression comptent dans la note de chaque question ; on garde du temps pour relire."
+    }
+  ]
+}

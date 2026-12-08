@@ -133,7 +133,7 @@
         "Construire un tableau par compréhension",
         "Itérer sur les éléments d'un tableau",
         "Représenter une matrice par un tableau de tableaux et accéder à a[i][j]",
-        "Distinguer types mutables et non mutables"
+        "Distinguer types mutables et non mutables (non exigible)"
       ],
       "motsCles": [
         "p-uplet",
@@ -142,14 +142,13 @@
         "liste",
         "index",
         "len",
-        "append",
         "compréhension",
         "matrice",
         "tableau de tableaux",
         "mutable",
         "IndexError"
       ],
-      "reference": "Programme de NSI de première, « Représentation des données : types construits » : p-uplets ; tableau indexé, tableau donné en compréhension ; tableaux de tableaux pour les matrices (notation a[i][j]) ; itérer sur les éléments d'un tableau. Seuls les tableaux dont les éléments sont de même type sont présentés ; aucune connaissance des tranches (slices) n'est exigible ; Python identifie listes et tableaux ; NumPy n'est pas utilisé.\np-uplet (tuple) : suite ordonnée de valeurs, éventuellement de types différents, non modifiable : point = (3, 4) ; point[0] vaut 3. Une fonction peut renvoyer plusieurs valeurs : def mini_maxi(t): return (min(t), max(t)) ; puis a, b = mini_maxi([4, 1, 9]) donne a = 1 et b = 9.\nTableau (liste Python) : t = [12, 7, 15]. Les index vont de 0 à len(t) - 1 : t[0] vaut 12, t[2] vaut 15, t[3] provoque IndexError. t[1] = 8 modifie l'élément ; t.append(20) ajoute à la fin.\nParcours : for x in t: … parcourt les valeurs ; for i in range(len(t)): … parcourt les index (utile pour modifier t[i] ou comparer t[i] et t[i+1]).\nCompréhension : [x * x for x in range(5)] donne [0, 1, 4, 9, 16] ; [x for x in t if x % 2 == 0] garde les éléments pairs.\nMatrice : m = [[1, 2, 3], [4, 5, 6]] ; m[1][2] vaut 6 (ligne 1, colonne 2) ; len(m) donne le nombre de lignes, len(m[0]) le nombre de colonnes. Création d'une grille 3 × 4 de zéros : [[0] * 4 for i in range(3)].\nMutabilité : une liste est modifiable (mutable), un tuple ne l'est pas. Après b = a, a et b désignent la même liste : modifier b[0] modifie a[0]. Piège : [[0] * 4] * 3 crée trois fois la même ligne ; modifier une case modifie la colonne entière.\nUne image en niveaux de gris peut être représentée par une matrice d'entiers de 0 (noir) à 255 (blanc)."
+      "reference": "Programme de NSI de première, « Représentation des données : types construits » : p-uplets ; tableau indexé, tableau donné en compréhension ; tableaux de tableaux pour les matrices (notation a[i][j]) ; itérer sur les éléments d'un tableau. Seuls les tableaux dont les éléments sont de même type sont présentés ; aucune connaissance des tranches (slices) n'est exigible ; Python identifie listes et tableaux ; NumPy n'est pas utilisé.\np-uplet (tuple) : suite ordonnée de valeurs, éventuellement de types différents, non modifiable : point = (3, 4) ; point[0] vaut 3. Une fonction peut renvoyer plusieurs valeurs : def mini_maxi(t): return (min(t), max(t)) ; puis a, b = mini_maxi([4, 1, 9]) donne a = 1 et b = 9.\nTableau (liste Python) : t = [12, 7, 15]. Les index vont de 0 à len(t) - 1 : t[0] vaut 12, t[2] vaut 15, t[3] provoque IndexError. t[1] = 8 modifie l'élément. (L'ajout d'éléments, aspect dynamique des listes Python, n'est pas au programme de première.)\nParcours : for x in t: … parcourt les valeurs ; for i in range(len(t)): … parcourt les index (utile pour modifier t[i] ou comparer t[i] et t[i+1]).\nCompréhension : [x * x for x in range(5)] donne [0, 1, 4, 9, 16] ; [x for x in t if x % 2 == 0] garde les éléments pairs.\nMatrice : m = [[1, 2, 3], [4, 5, 6]] ; m[1][2] vaut 6 (ligne 1, colonne 2) ; len(m) donne le nombre de lignes, len(m[0]) le nombre de colonnes. Création d'une grille 3 × 4 de zéros : [[0] * 4 for i in range(3)].\nMutabilité : une liste est modifiable (mutable), un tuple ne l'est pas. Après b = a, a et b désignent la même liste : modifier b[0] modifie a[0]. Piège : [[0] * 4] * 3 crée trois fois la même ligne ; modifier une case modifie la colonne entière.\nUne image en niveaux de gris peut être représentée par une matrice d'entiers de 0 (noir) à 255 (blanc)."
     },
     {
       "id": "dictionnaires",
@@ -306,8 +305,8 @@
         "Calculer la distance entre deux données décrites par des caractéristiques numériques",
         "Écrire un algorithme qui prédit la classe d'un élément selon la classe majoritaire de ses k plus proches voisins",
         "Étudier l'influence du choix de k",
-        "Repérer le problème des échelles différentes entre caractéristiques",
-        "Évaluer une prédiction sur des données de test"
+        "Repérer le problème des échelles différentes entre caractéristiques (non exigible)",
+        "Évaluer une prédiction sur des données de test (non exigible)"
       ],
       "motsCles": [
         "k plus proches voisins",

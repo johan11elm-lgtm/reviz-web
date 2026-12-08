@@ -1,0 +1,224 @@
+{
+  "classe": "1ère",
+  "matiere": "Maths intégrées",
+  "programme": "Programme de mathématiques intégré à l'enseignement scientifique en classe de première générale (1 h 30 par semaine, élèves qui n'ont pas la spécialité mathématiques), arrêté du 26-2-2026 (JO du 27-3-2026), BO n° 14 du 2 avril 2026, NOR MENE2602916A ; en application à la rentrée scolaire 2026-2027 (remplace l'annexe de l'arrêté du 6 juillet 2022, BO n° 27 du 7 juillet 2022). Seuls les contenus de la colonne « Contenus mathématiques » sont exigibles ; la partie transversale « automatismes » a son propre parcours (maths-automatismes.json). Évalué à l'épreuve anticipée de mathématiques (sujet « enseignement spécifique »).",
+  "modele": "claude-opus-5-5 (abonnement)",
+  "genereLe": "2026-12-05",
+  "relu": false,
+  "chapitres": [
+    {
+      "id": "deux-caracteres-qualitatifs",
+      "titre": "Analyse de l'information chiffrée : tableaux croisés",
+      "ordre": 1,
+      "periode": "T1",
+      "notions": [
+        "Analyser deux caractères qualitatifs à l'aide d'un tableau croisé d'effectifs",
+        "Calculer et interpréter des fréquences marginales et des fréquences conditionnelles",
+        "Représenter le croisement de deux caractères par des diagrammes en barres ou circulaires",
+        "Regrouper par classes un caractère quantitatif pour le croiser avec un autre",
+        "Utiliser un tableur pour représenter des données sous forme de tableau ou de diagramme",
+        "Exercer son esprit critique sur des données d'actualité (santé, climat, économie, démographie)"
+      ],
+      "motsCles": [
+        "caractère qualitatif",
+        "tableau croisé",
+        "effectif",
+        "fréquence marginale",
+        "fréquence conditionnelle",
+        "diagramme en barres",
+        "diagramme circulaire",
+        "classes",
+        "tableur",
+        "Insee"
+      ],
+      "reference": "L'analyse bivariée étudie les relations éventuelles entre deux caractères d'une même population. Données réelles possibles : Insee, Ined, data.gouv, rapports du Giec.\nTableau croisé : les lignes donnent les modalités d'un caractère, les colonnes celles de l'autre, chaque case l'effectif des individus qui ont les deux modalités. La dernière ligne et la dernière colonne donnent les totaux (marges).\nExemple, 2 000 élèves : Fille-Anglais 712, Fille-Autre 288, Garçon-Anglais 728, Garçon-Autre 272. Totaux : 1 000 filles, 1 000 garçons, 1 440 anglais, 560 autre.\nFréquence marginale : effectif d'une modalité / effectif total. Anglais : 1 440/2 000 = 0,72.\nFréquence conditionnelle : fréquence calculée dans une sous-population. Parmi les filles, part d'anglais : 712/1 000 = 0,712. Parmi les élèves d'anglais, part de filles : 712/1 440 ≈ 0,49. Ce ne sont pas les mêmes nombres : bien repérer « parmi ».\nSi les fréquences conditionnelles sont proches d'une sous-population à l'autre (0,712 chez les filles, 0,728 chez les garçons), les deux caractères semblent peu liés.\nDiagrammes : barres groupées ou empilées (une barre par modalité), diagrammes circulaires (un par sous-population ; angle = fréquence × 360°).\nCaractère quantitatif (âge, revenu) : on le regroupe en classes pour pouvoir le croiser dans un tableau.\nTableur : formule de somme pour les marges, quotient d'une case par le total de sa ligne ou de sa colonne pour les fréquences conditionnelles, insertion d'un graphique.\nEsprit critique : vérifier l'effectif de référence d'un pourcentage avant de comparer."
+    },
+    {
+      "id": "nuage-de-points-et-ajustement-affine",
+      "titre": "Nuage de points et ajustement affine",
+      "ordre": 2,
+      "periode": "T1",
+      "notions": [
+        "Représenter deux caractères quantitatifs par un nuage de points",
+        "Calculer les coordonnées du point moyen",
+        "Déterminer un ajustement affine (au jugé, droite de Mayer, outil numérique)",
+        "Utiliser un ajustement affine pour interpoler ou extrapoler une valeur inconnue",
+        "Juger de la pertinence d'un ajustement et des risques d'une extrapolation",
+        "Utiliser un tableur pour tracer un nuage et une droite d'ajustement"
+      ],
+      "motsCles": [
+        "caractère quantitatif",
+        "nuage de points",
+        "point moyen",
+        "ajustement affine",
+        "droite d'ajustement",
+        "droite de Mayer",
+        "moindres carrés",
+        "interpolation",
+        "extrapolation",
+        "série chronologique"
+      ],
+      "reference": "Deux caractères quantitatifs x et y mesurés sur les mêmes individus (ou à différentes dates pour une série chronologique) se représentent par les points (xᵢ ; yᵢ) : c'est le nuage de points.\nPoint moyen G(x̄ ; ȳ) : x̄ est la moyenne des xᵢ, ȳ celle des yᵢ. Exemple : (1 ; 3), (2 ; 5), (3 ; 4), (4 ; 8) donnent G(2,5 ; 5).\nAjustement affine : si le nuage a une forme allongée, on le résume par une droite y = ax + b qui passe « au plus près » des points.\nAu jugé : tracer une droite qui suit l'allure du nuage, en général passant par G.\nDroite de Mayer : on partage le nuage en deux groupes selon les abscisses, on calcule les points moyens G₁ et G₂ des deux groupes, la droite (G₁G₂) passe par G.\nMoindres carrés : droite donnée par la calculatrice ou le tableur (courbe de tendance linéaire). Aucune connaissance théorique n'est attendue sur ces méthodes.\nExemple : avec la droite y = 1,5x + 1,25 (elle passe par G car 1,5 × 2,5 + 1,25 = 5), on estime y pour x = 6 : 1,5 × 6 + 1,25 = 10,25.\nInterpolation : estimer une valeur à l'intérieur de l'intervalle des données. Extrapolation : en dehors (prévision). L'extrapolation suppose que la tendance continue : elle est d'autant plus risquée qu'on s'éloigne des données.\nPour trouver x tel que y atteigne un seuil, on résout ax + b = seuil (équation du premier degré).\nUn ajustement affine n'est pas toujours pertinent : un nuage courbé appelle un autre modèle (quadratique, exponentiel)."
+    },
+    {
+      "id": "croissance-lineaire",
+      "titre": "Variation linéaire : suites arithmétiques et fonctions affines",
+      "ordre": 3,
+      "periode": "T1",
+      "notions": [
+        "Reconnaître un phénomène discret ou continu de croissance linéaire et le modéliser",
+        "Définir une suite arithmétique par une relation de récurrence et expliciter son terme de rang n",
+        "Calculer un terme de rang donné d'une suite arithmétique",
+        "Étudier le sens de variation d'une suite arithmétique et d'une fonction affine",
+        "Réaliser et exploiter la représentation graphique d'une suite arithmétique ou d'une fonction affine",
+        "Résoudre un problème de seuil dans le cas d'une croissance linéaire"
+      ],
+      "motsCles": [
+        "croissance linéaire",
+        "suite arithmétique",
+        "raison",
+        "relation de récurrence",
+        "terme de rang n",
+        "fonction affine",
+        "coefficient directeur",
+        "taux d'accroissement",
+        "seuil",
+        "intérêts simples"
+      ],
+      "reference": "Croissance linéaire : la grandeur augmente (ou diminue) de la même quantité à chaque étape. Discret : suite arithmétique. Continu : fonction affine.\nNotation : on commence par la notation fonctionnelle u(n), puis la notation indicielle uₙ.\nSuite arithmétique de raison r : u(n + 1) = u(n) + r. Terme de rang n : u(n) = u(0) + n × r.\nExemple : un arbre de 1 m grandit de 0,4 m par an : u(0) = 1, u(n) = 1 + 0,4n ; u(5) = 3 m.\nSens de variation : r > 0 croissante ; r < 0 décroissante ; r = 0 constante. Les points (n ; u(n)) sont alignés.\nFonction affine f(x) = ax + b : sa représentation est une droite ; a est le coefficient directeur et le taux d'accroissement : quand x augmente de 1, f(x) augmente de a. a > 0 croissante, a < 0 décroissante.\na = (f(x₂) − f(x₁))/(x₂ − x₁). Exemple : 0 °C = 32 °F et 100 °C = 212 °F donnent F = 1,8C + 32.\nSeuil : à partir de quel rang u(n) dépasse une valeur ? Exemple : 200 marmottes, + 20 par an : 200 + 20n > 400 ⇔ n > 10, donc à partir de n = 11.\nSituations du programme (non exigibles) : placement à intérêts simples, poste budgétaire, motifs géométriques, offre et demande et point d'équilibre, barème de l'impôt sur le revenu modélisé par une fonction affine par morceaux (taux marginal, taux moyen), niveau des océans.\nDistinguer : + 3 % par an n'est pas une croissance linéaire mais exponentielle (voir suites géométriques)."
+    },
+    {
+      "id": "probabilites-conditionnelles",
+      "titre": "Phénomènes aléatoires : probabilités conditionnelles",
+      "ordre": 4,
+      "periode": "T2",
+      "notions": [
+        "Calculer une probabilité conditionnelle à partir d'un tableau croisé d'effectifs",
+        "Construire et exploiter un arbre pondéré",
+        "Distinguer P(A ∩ B), P_A(B) et P_B(A), en particulier pour les faux positifs et les faux négatifs",
+        "Distinguer le modèle probabiliste et la situation réelle",
+        "Simuler des tirages pour illustrer la loi des grands nombres"
+      ],
+      "motsCles": [
+        "probabilité conditionnelle",
+        "tableau croisé",
+        "arbre pondéré",
+        "intersection",
+        "faux positif",
+        "faux négatif",
+        "équiprobabilité",
+        "loi des grands nombres",
+        "modèle",
+        "simulation"
+      ],
+      "reference": "Tirage au hasard d'un individu dans une population (équiprobabilité) : la probabilité d'un évènement est la proportion des individus concernés. Tableau croisé : P(A ∩ B) = effectif de la case / effectif total.\nProbabilité de B sachant A (P(A) ≠ 0) : P_A(B) = P(A ∩ B)/P(A). Avec un tableau : P_A(B) = effectif de A ∩ B / effectif de A.\nExemple, 200 adhérents : enfants 130 dont 80 au volley. P_E(V) = 80/130 = 8/13. Ne pas confondre avec P_V(E) = 80/110 = 8/11 (110 joueurs de volley).\nArbre pondéré : premier niveau P(A) et P(Ā) ; second niveau les probabilités conditionnelles P_A(B), P_A(B̄), P_Ā(B), P_Ā(B̄). La somme des branches issues d'un même nœud vaut 1.\nProbabilité d'un chemin : produit des branches. Exemple : P(A) = 0,6 et P_A(B) = 0,25 donnent P(A ∩ B) = 0,15.\nPour obtenir P(B) sur un arbre, on additionne les probabilités des chemins qui aboutissent à B. Exemple : P(A ∩ B) = 0,12 et P(Ā ∩ B) = 0,06 donnent P(B) = 0,18.\nTest de dépistage : faux positif = test positif chez une personne non malade ; faux négatif = test négatif chez une personne malade. P_M(T) (le test détecte les malades) n'est pas P_T(M) (un positif est vraiment malade).\nExemple sur 10 000 personnes, 1 % de malades, test positif chez 99 % des malades et chez 5 % des non-malades : 99 vrais positifs et 495 faux positifs. P_T(M) = 99/594 ≈ 0,17 seulement.\nUne loi de probabilité est une hypothèse du modèle choisi ; elle ne se démontre pas. Loi des grands nombres (version vulgarisée) : sur un grand nombre de répétitions, la fréquence observée d'un évènement est en général proche de sa probabilité.\nSituations du programme (non exigibles) : jeu de Monty Hall, jeu du « passe-dix », problème des partis (Fermat et Pascal)."
+    },
+    {
+      "id": "independance-et-epreuves-de-bernoulli",
+      "titre": "Indépendance et répétition d'épreuves de Bernoulli",
+      "ordre": 5,
+      "periode": "T2",
+      "notions": [
+        "Savoir utiliser ou justifier l'indépendance de deux évènements",
+        "Ne pas confondre évènements indépendants et évènements incompatibles",
+        "Reconnaître une épreuve de Bernoulli (succès, échec)",
+        "Représenter par un arbre la répétition de n ⩽ 4 épreuves de Bernoulli identiques et indépendantes",
+        "Calculer la probabilité d'obtenir un nombre donné de succès, aucun succès ou au moins un succès"
+      ],
+      "motsCles": [
+        "indépendance",
+        "évènements indépendants",
+        "incompatibles",
+        "épreuve de Bernoulli",
+        "succès",
+        "échec",
+        "répétition",
+        "arbre",
+        "au moins un",
+        "tirage avec remise"
+      ],
+      "reference": "A et B sont indépendants si P_B(A) = P(A) (avec P(B) ≠ 0) : savoir que B est réalisé ne change pas la probabilité de A. Cela équivaut à P(A ∩ B) = P(A) × P(B).\nJustifier une indépendance : comparer P(A ∩ B) et P(A) × P(B), ou P_B(A) et P(A). Exemple : P(A) = 0,72, P(F) = 0,5, P(A ∩ F) = 0,356 ; P(A) × P(F) = 0,36 ≠ 0,356, A et F ne sont pas indépendants.\nIncompatibles signifie A ∩ B = Ø (ils ne peuvent pas se produire ensemble) : ce n'est pas la même notion qu'indépendants.\nDans un modèle, l'indépendance est souvent une hypothèse : lancers successifs d'une pièce, tirages avec remise.\nÉpreuve de Bernoulli : expérience à deux issues, succès (probabilité p) et échec (probabilité 1 − p). Exemple : obtenir 6 avec un dé, p = 1/6.\nRépétition de n épreuves identiques et indépendantes (n ⩽ 4) : arbre à n niveaux, chaque chemin a pour probabilité pᵏ(1 − p)ⁿ⁻ᵏ s'il contient k succès.\nP(exactement k succès) = (nombre de chemins avec k succès) × pᵏ(1 − p)ⁿ⁻ᵏ. On compte les chemins sur l'arbre.\nExemple : pièce truquée, P(pile) = 1/4, trois lancers. P(exactement un pile) = 3 × 1/4 × (3/4)² = 27/64. P(aucun pile) = (3/4)³ = 27/64.\nAu moins un succès : passer par l'évènement contraire. P(au moins un pile) = 1 − (3/4)³ = 37/64.\nSimulation : avec un tableur ou Python, on répète des tirages indépendants (par exemple avec remise dans une urne) et l'on compare les fréquences obtenues aux probabilités calculées."
+    },
+    {
+      "id": "modelisation-quadratique",
+      "titre": "Modélisation quadratique : fonctions polynômes de degré 2",
+      "ordre": 6,
+      "periode": "T2",
+      "notions": [
+        "Associer une parabole aux fonctions x ↦ ax², x ↦ ax² + c et x ↦ a(x − x₁)(x − x₂)",
+        "Décrire l'allure de la parabole selon le signe de a",
+        "Déterminer l'axe de symétrie et le sommet d'une parabole sans formule, par exemple en résolvant f(x) = c",
+        "Dresser le tableau de variation d'une fonction polynôme de degré 2",
+        "Utiliser la forme factorisée pour trouver les racines et étudier le signe",
+        "Modéliser une situation non linéaire présentant un maximum ou un minimum"
+      ],
+      "motsCles": [
+        "fonction polynôme de degré 2",
+        "parabole",
+        "axe de symétrie",
+        "sommet",
+        "maximum",
+        "minimum",
+        "racines",
+        "forme factorisée",
+        "tableau de signes",
+        "tableau de variation"
+      ],
+      "reference": "Fonction polynôme de degré 2 : f(x) = ax² + bx + c avec a ≠ 0. Sa courbe est une parabole.\nAllure : si a > 0, la parabole est « ouverte vers le haut » (décroissante puis croissante, minimum) ; si a < 0, « vers le bas » (croissante puis décroissante, maximum).\nx ↦ ax² : sommet O(0 ; 0), axe l'axe des ordonnées. x ↦ ax² + c : même forme décalée verticalement, sommet (0 ; c).\nForme factorisée a(x − x₁)(x − x₂) : la parabole coupe l'axe des abscisses en x₁ et x₂ ; l'axe de symétrie passe par le milieu (x₁ + x₂)/2.\nSans formule, pour f(x) = ax² + bx + c : on résout f(x) = c. Exemple : f(x) = x² − 4x + 3 ; f(x) = 3 ⇔ x² − 4x = 0 ⇔ x(x − 4) = 0 ⇔ x = 0 ou x = 4. Par symétrie, l'axe est x = 2 et le sommet est (2 ; f(2)) = (2 ; −1).\nTableau de variation de l'exemple : décroissante sur ]−∞ ; 2], croissante sur [2 ; +∞[, minimum −1.\nRacines et signe avec la forme factorisée : x² − 4x + 3 = (x − 1)(x − 3), racines 1 et 3 ; tableau de signes avec un facteur par ligne : positif sur ]−∞ ; 1[ et ]3 ; +∞[, négatif sur ]1 ; 3[.\nLe calcul des racines à l'aide du discriminant ne figure pas au programme. Aucune formule (sommet, axe) n'est attendue.\nExemple de modèle : un prix p donne un chiffre d'affaires R(p) = p(100 − 2p) ; R s'annule en 0 et 50, maximum au milieu p = 25, R(25) = 1 250.\nSituations du programme (non exigibles) : mouvement parabolique, arche d'un pont, chiffre d'affaires selon le prix unitaire, population qui croît puis décroît.\nNouveauté du programme de 2026 : cette partie n'existait pas dans le programme de 2022."
+    },
+    {
+      "id": "suites-geometriques-croissance-exponentielle",
+      "titre": "Variation exponentielle : suites géométriques",
+      "ordre": 7,
+      "periode": "T3",
+      "notions": [
+        "Reconnaître un phénomène discret de croissance ou de décroissance exponentielle et le modéliser",
+        "Définir une suite géométrique à termes strictement positifs par une relation de récurrence et expliciter son terme de rang n",
+        "Calculer un terme de rang donné d'une suite géométrique",
+        "Étudier le sens de variation et représenter graphiquement une suite géométrique",
+        "Estimer les ordres de grandeur d'une quantité en croissance ou décroissance exponentielle",
+        "Résoudre un problème de seuil par le calcul, graphiquement ou avec un outil numérique"
+      ],
+      "motsCles": [
+        "croissance exponentielle",
+        "décroissance exponentielle",
+        "suite géométrique",
+        "raison",
+        "coefficient multiplicateur",
+        "taux d'évolution",
+        "terme de rang n",
+        "doublement",
+        "intérêts composés",
+        "seuil"
+      ],
+      "reference": "Croissance exponentielle : la grandeur est multipliée par le même nombre à chaque étape (même taux d'évolution). Discret : suite géométrique.\nSuite géométrique de raison q > 0 et de premier terme u(0) > 0 : u(n + 1) = q × u(n). Terme de rang n : u(n) = u(0) × qⁿ.\nTaux constant t ↔ raison q = 1 + t. + 2 % par an : q = 1,02 ; − 3 % par an : q = 0,97 ; doublement à chaque période : q = 2.\nExemple : 100 champignons doublant toutes les 40 minutes : v(n) = 100 × 2ⁿ ; après 4 h (6 périodes), v(6) = 6 400.\nSens de variation : q > 1 croissante ; 0 < q < 1 décroissante ; q = 1 constante.\nReprésentation : points (n ; u(n)) non alignés ; la croissance « s'accélère » si q > 1. Comparer avec la croissance linéaire, dont les points sont alignés.\nOrdres de grandeur : 2¹⁰ = 1 024 ≈ 1 000 ; dix doublements multiplient par environ mille. À l'inverse, dix demi-vies divisent par environ mille.\nSeuil : 20 000 € placés à 2 % par an : b(n) = 20 000 × 1,02ⁿ ; avec un tableau de valeurs (b(4) ≈ 21 649, b(5) ≈ 22 082), on atteint 22 000 € au bout de 5 ans.\nAvec un outil numérique : boucle « tant que u < seuil, multiplier u par q et ajouter 1 à n », ou recopie vers le bas d'une formule au tableur (=B2*1,02).\nSituations du programme (non exigibles) : élimination d'une substance dans le sang, triangle de Sierpinski, emprunt et intérêts composés, propagation d'une rumeur, taux de reproduction R₀ d'un virus."
+    },
+    {
+      "id": "fonctions-exponentielles",
+      "titre": "Fonctions exponentielles x ↦ aˣ et taux d'évolution moyen",
+      "ordre": 8,
+      "periode": "T3",
+      "notions": [
+        "Introduire la fonction x ↦ aˣ (a > 0, x ⩾ 0) comme prolongement d'une suite géométrique",
+        "Utiliser les propriétés algébriques des puissances étendues aux exposants réels",
+        "Connaître le sens de variation et l'allure de la courbe de x ↦ aˣ",
+        "Utiliser le cas particulier de l'exposant 1/n (racine n-ième)",
+        "Calculer un taux d'évolution moyen correspondant à n évolutions successives",
+        "Reconnaître et modéliser un phénomène continu de croissance ou de décroissance exponentielle"
+      ],
+      "motsCles": [
+        "fonction exponentielle",
+        "aˣ",
+        "exposant réel",
+        "racine n-ième",
+        "exposant 1/n",
+        "taux d'évolution moyen",
+        "coefficient multiplicateur",
+        "demi-vie",
+        "intérêts composés",
+        "croissance exponentielle"
+      ],
+      "reference": "La fonction x ↦ aˣ (a > 0, x ⩾ 0) prolonge la suite géométrique n ↦ aⁿ à des valeurs non entières de l'exposant : on « complète » le nuage de points par une courbe continue. La calculatrice donne aˣ pour tout x ⩾ 0.\nPropriétés (admises, par extension des puissances entières) : a⁰ = 1 ; aˣ × aʸ = aˣ⁺ʸ ; aˣ/aʸ = aˣ⁻ʸ ; (aˣ)ʸ = aˣʸ ; (ab)ˣ = aˣbˣ.\nVariations : si a > 1, x ↦ aˣ est croissante ; si 0 < a < 1, elle est décroissante ; si a = 1, elle est constante égale à 1. La courbe passe par (0 ; 1).\nExposant 1/n : a^(1/n) est le nombre positif dont la puissance n-ième vaut a (racine n-ième). a^(1/2) = √a. Exemple : 8^(1/3) = 2 car 2³ = 8.\nTaux d'évolution moyen : si une grandeur est multipliée par C en n périodes, le coefficient multiplicateur moyen par période est C^(1/n) et le taux moyen est C^(1/n) − 1.\nExemple : un prix multiplié par 1,21 en 2 ans : 1,21^(1/2) = 1,1, soit une hausse moyenne de 10 % par an (et non 10,5 %).\nFraction de période : 1 000 € placés à 4 % par an valent après six mois 1 000 × 1,04^0,5 ≈ 1 019,80 €.\nRadioactivité : après t demi-vies, il reste une proportion 0,5ᵗ des noyaux. Après une demi-demi-vie (t = 0,5), il en reste 0,5^0,5 ≈ 0,71, soit environ 71 %.\nSituations du programme (non exigibles) : capital au bout d'une fraction d'année, modèle de Malthus (population exponentielle, ressources linéaires), datation au carbone 14.\nLe nombre e et la fonction exponentielle de la spécialité ne sont pas au programme des mathématiques intégrées."
+    }
+  ]
+}

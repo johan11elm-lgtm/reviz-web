@@ -1,0 +1,329 @@
+{
+  "classe": "1ère",
+  "matiere": "HGGSP",
+  "programme": "Histoire-géographie, géopolitique et sciences politiques, enseignement de spécialité de première générale (arrêté du 17-1-2019, NOR MENE1901576A, BO spécial n° 1 du 22 janvier 2019), en vigueur depuis la rentrée 2019 ; aucun nouveau programme trouvé pour la rentrée 2026 (vérifié sur le BO le 05/12/2026). « Acquérir des clefs de compréhension du monde contemporain » (128 heures) : introduction et 5 thèmes, chacun avec une introduction, deux axes et un objet de travail conclusif ; les professeurs choisissent l'ordre des thèmes",
+  "modele": "claude-opus-5-5 (abonnement)",
+  "genereLe": "2026-12-05",
+  "relu": false,
+  "chapitres": [
+    {
+      "id": "introduction-disciplines",
+      "titre": "Introduction : les outils de l'histoire, de la géographie, de la science politique et de la géopolitique",
+      "ordre": 1,
+      "periode": "T1",
+      "notions": [
+        "Définir la trace, l'archive, le témoignage et le récit en histoire",
+        "Distinguer espace et territoire et pratiquer l'analyse multiscalaire",
+        "Comprendre les choix d'une représentation cartographique",
+        "Définir le politique et l'objet de la science politique",
+        "Définir la géopolitique : enjeux de pouvoir, coopérations et rivalités entre territoires",
+        "Connaître les méthodes de la spécialité : fiche de lecture, exposé oral, documentation"
+      ],
+      "motsCles": [
+        "trace",
+        "archive",
+        "témoignage",
+        "récit",
+        "espace",
+        "territoire",
+        "échelle",
+        "multiscalaire",
+        "projection cartographique",
+        "le politique",
+        "géopolitique",
+        "représentation"
+      ],
+      "reference": "Programme de spécialité HGGSP de première (arrêté du 17-1-2019, NOR MENE1901576A), Introduction (4-5 heures) : l'histoire (la trace, l'archive, le témoignage, le récit) ; la géographie (espace et territoire, analyse multiscalaire, représentation cartographique) ; la science politique (qu'est-ce que le politique ?) ; la géopolitique (enjeux de pouvoir, coopérations et rivalités sur et entre les territoires, poids de l'histoire). Classe de première : « Acquérir des clefs de compréhension du monde contemporain » (128 heures).\nHistoire : la trace est tout ce que le passé a laissé (objets, textes, paysages) ; l'archive est un document conservé et classé (Archives nationales, créées en 1790) ; le témoignage est le récit d'un acteur ou d'un témoin, à confronter à d'autres sources ; le récit historique est une construction de l'historien, qui croise et critique ses sources.\nGéographie : l'espace est une étendue terrestre aménagée et organisée par les sociétés ; le territoire est un espace approprié, délimité, contrôlé et investi de représentations par un groupe (État, collectivité, peuple). Analyse multiscalaire : un phénomène s'étudie à plusieurs échelles (locale, régionale, nationale, mondiale). Carte : toute carte est un choix (projection, échelle, centrage, figurés) ; projection de Mercator (1569) qui agrandit les hautes latitudes, projection de Peters ; cartes comme outils de pouvoir.\nScience politique : étudie le pouvoir, l'État, les régimes, les acteurs (partis, électeurs, organisations internationales) et les relations internationales, souvent de manière comparative. Le politique (ce qui touche à l'organisation et au gouvernement de la cité) se distingue de la politique (lutte pour l'exercice du pouvoir). Max Weber : l'État détient le monopole de la violence physique légitime sur un territoire.\nGéopolitique : étude des rivalités de pouvoir sur des territoires et des représentations qui les accompagnent (Yves Lacoste, revue Hérodote, 1976 ; « La géographie, ça sert, d'abord, à faire la guerre », 1976).\nMéthodes de la spécialité : analyser et interroger, se documenter (fiche de lecture), travailler en autonomie, s'exprimer à l'oral (préparation au grand oral de terminale). Évaluation en première : contrôle continu si la spécialité est abandonnée en fin de première (coefficient 8)."
+    },
+    {
+      "id": "democratie-penser",
+      "titre": "Comprendre un régime politique : la démocratie. Caractéristiques, démocratie directe et représentative",
+      "ordre": 2,
+      "periode": "T1",
+      "notions": [
+        "Identifier les caractéristiques communes aux démocraties (libertés, institutions représentatives, alternances)",
+        "Comparer démocraties et régimes autoritaires",
+        "Expliquer la démocratie directe mais limitée d'Athènes au Ve siècle avant J.-C.",
+        "Expliquer la distinction de Benjamin Constant entre liberté des Anciens et liberté des Modernes",
+        "Distinguer démocratie directe, représentative et semi-directe",
+        "Analyser les inquiétudes de Tocqueville sur la démocratie"
+      ],
+      "motsCles": [
+        "démocratie",
+        "régime autoritaire",
+        "État de droit",
+        "alternance",
+        "démocratie directe",
+        "démocratie représentative",
+        "référendum",
+        "citoyenneté",
+        "Périclès",
+        "Benjamin Constant",
+        "Tocqueville",
+        "tyrannie de la majorité"
+      ],
+      "reference": "Programme de spécialité HGGSP de première (arrêté du 17-1-2019, NOR MENE1901576A), thème 1 « Comprendre un régime politique : la démocratie » (24-25 heures). Introduction : la démocratie, les démocraties : quelles caractéristiques aujourd'hui ? Axe 1 « Penser la démocratie : démocratie directe et démocratie représentative », jalons : une démocratie directe mais limitée, être citoyen à Athènes au Ve siècle ; participer ou être représenté, Benjamin Constant, « liberté des Anciens, liberté des Modernes ». Axe 2, jalon : l'inquiétude de Tocqueville, de la démocratie à la tyrannie ?\nCaractéristiques : élections libres et pluralistes, libertés publiques (expression, presse, réunion), séparation des pouvoirs, État de droit, alternance pacifique. Régime autoritaire : pluralisme limité, libertés restreintes, élections non concurrentielles. Indices : Democracy Index de The Economist Intelligence Unit (démocraties pleines, imparfaites, régimes hybrides, autoritaires).\nAthènes (Ve siècle av. J.-C.) : réformes de Clisthène (508-507) ; ecclésia (assemblée des citoyens), Boulè (500 membres tirés au sort), Héliée (tribunal populaire) ; tirage au sort de la plupart des magistrats, stratèges élus ; misthos sous Périclès. Limites : citoyenneté réservée aux hommes libres nés de parents athéniens (loi de 451 av. J.-C.), environ 30 000 à 40 000 citoyens ; femmes, métèques et esclaves exclus.\nBenjamin Constant, discours « De la liberté des Anciens comparée à celle des Modernes » (Athénée royal, Paris, 1819) : la liberté des Anciens est la participation directe et collective au pouvoir ; celle des Modernes est la jouissance paisible de l'indépendance privée, garantie par un gouvernement représentatif ; les citoyens doivent toutefois rester vigilants.\nDémocratie représentative (Sieyès : le peuple ne peut parler que par ses représentants) ; démocratie semi-directe (référendum, initiative populaire en Suisse ; référendum d'initiative partagée en France depuis 2008).\nAlexis de Tocqueville, De la démocratie en Amérique (1835-1840) : la passion de l'égalité, la « tyrannie de la majorité », le risque d'un « despotisme doux » d'un pouvoir tutélaire sur des individus repliés sur leur vie privée ; remèdes : associations, libertés locales, presse libre."
+    },
+    {
+      "id": "democratie-avancees-reculs-ue",
+      "titre": "Avancées et reculs des démocraties ; l'Union européenne et la démocratie",
+      "ordre": 3,
+      "periode": "T1",
+      "notions": [
+        "Analyser la crise et la fin de la démocratie au Chili (1970-1973)",
+        "Expliquer les transitions démocratiques du Portugal et de l'Espagne (1974-1982)",
+        "Présenter le fonctionnement de l'Union européenne : démocratie représentative et démocratie déléguée",
+        "Identifier les institutions européennes et leur mode de désignation",
+        "Analyser les remises en question de l'Union européenne depuis 1992",
+        "Débattre du « déficit démocratique » de l'Union européenne"
+      ],
+      "motsCles": [
+        "coup d'État",
+        "Allende",
+        "Pinochet",
+        "révolution des Œillets",
+        "transition démocratique",
+        "Franco",
+        "Juan Carlos",
+        "Parlement européen",
+        "Commission européenne",
+        "Conseil européen",
+        "euroscepticisme",
+        "Brexit"
+      ],
+      "reference": "Programme de spécialité HGGSP de première (arrêté du 17-1-2019, NOR MENE1901576A), thème 1, axe 2 « Avancées et reculs des démocraties », jalons : crises et fin de la démocratie, le Chili de 1970 à 1973 ; d'un régime autoritaire à la démocratie, le Portugal et l'Espagne de 1974 à 1982. Objet de travail conclusif « L'Union européenne et la démocratie » : le fonctionnement de l'Union européenne, démocratie représentative et démocratie déléguée ; l'Union européenne face aux citoyens et aux États, les remises en question depuis 1992.\nChili : Salvador Allende, socialiste, élu président en 1970 (Unité populaire) ; nationalisations (cuivre, 1971), réforme agraire, crise économique, polarisation, hostilité des États-Unis. Coup d'État militaire du 11 septembre 1973 (bombardement de la Moneda, mort d'Allende) ; dictature d'Augusto Pinochet jusqu'en 1990 (référendum perdu en 1988) : plus de 3 000 morts et disparus, des dizaines de milliers de torturés (rapports officiels Rettig et Valech).\nPortugal : révolution des Œillets (25 avril 1974), menée par le Mouvement des forces armées, met fin à l'Estado Novo (Salazar puis Caetano) et aux guerres coloniales ; Constitution de 1976 ; révision de 1982 qui supprime le Conseil de la révolution.\nEspagne : mort de Franco (20 novembre 1975) ; le roi Juan Carlos Ier et Adolfo Suárez conduisent la transition ; loi pour la réforme politique (1976), élections libres (juin 1977), Constitution de 1978 ; échec de la tentative de coup d'État du 23 février 1981 ; victoire socialiste de Felipe González (1982), première alternance. Les deux pays entrent dans la CEE en 1986.\nUnion européenne : Parlement européen élu au suffrage universel direct depuis 1979 (720 députés élus en 2024) : démocratie représentative ; Conseil de l'UE (ministres des États) et Conseil européen (chefs d'État ou de gouvernement) ; Commission européenne (présidée par Ursula von der Leyen depuis 2019, reconduite en 2024), désignée et contrôlée : démocratie déléguée ; Cour de justice ; BCE. Citoyenneté européenne (Maastricht, 1992), initiative citoyenne européenne (Lisbonne, 2007).\nRemises en question : référendum français sur Maastricht (51 % de oui, 1992) ; non danois (1992) ; rejet du traité constitutionnel par la France (54,7 % de non) et les Pays-Bas (2005) ; traité de Lisbonne (2007) ; crise de l'euro (2010-2012) ; Brexit (référendum du 23 juin 2016, 51,9 % pour la sortie ; sortie le 31 janvier 2020) ; tensions avec la Hongrie et la Pologne sur l'État de droit ; abstention aux européennes (environ 51 % de participation dans l'UE en 2024)."
+    },
+    {
+      "id": "puissance-essor-declin",
+      "titre": "Analyser les dynamiques des puissances internationales : fondements de la puissance, essor et déclin",
+      "ordre": 4,
+      "periode": "T2",
+      "notions": [
+        "Définir la puissance et ses fondements (diplomatique, militaire, culturel, économique et financier)",
+        "Distinguer hard power et soft power",
+        "Expliquer l'essor et le déclin de l'Empire ottoman",
+        "Analyser la reconstruction de la puissance russe depuis 1991",
+        "Identifier les facteurs d'affirmation, de domination et de déclin d'une puissance",
+        "Mobiliser des exemples contemporains de puissances (États-Unis, Chine, Russie, puissances moyennes)"
+      ],
+      "motsCles": [
+        "puissance",
+        "hard power",
+        "soft power",
+        "smart power",
+        "puissance moyenne",
+        "Empire ottoman",
+        "Soliman le Magnifique",
+        "« homme malade de l'Europe »",
+        "URSS",
+        "Vladimir Poutine",
+        "étranger proche",
+        "multipolarité"
+      ],
+      "reference": "Programme de spécialité HGGSP de première (arrêté du 17-1-2019, NOR MENE1901576A), thème 2 « Analyser les dynamiques des puissances internationales » (24-25 heures). Introduction : les caractéristiques de la puissance à l'échelle internationale aujourd'hui ; fondements et manifestations dans les champs diplomatique (y compris au sein des institutions internationales), militaire (défense du territoire, capacité de projection), culturel, économique et financier. Axe 1 « Essor et déclin des puissances : un regard historique », jalons : l'empire ottoman, de l'essor au déclin ; une puissance qui se reconstruit après l'éclatement d'un empire, la Russie depuis 1991.\nPuissance : capacité d'un acteur à imposer sa volonté aux autres ou à influencer leur comportement (Raymond Aron : « capacité de faire, de produire ou de détruire »). Hard power (puissance coercitive : armée, sanctions économiques) ; soft power (Joseph Nye, 1990 : puissance d'attraction par la culture, les valeurs, la diplomatie) ; smart power (combinaison). Indicateurs : siège permanent au Conseil de sécurité de l'ONU (États-Unis, Russie, Chine, France, Royaume-Uni), arme nucléaire, PIB, budgets militaires.\nEmpire ottoman : fondé vers 1299 ; prise de Constantinople (29 mai 1453) par Mehmed II ; apogée sous Soliman le Magnifique (1520-1566), siège de Vienne (1529) ; échec du second siège de Vienne (1683) ; traité de Karlowitz (1699), premiers reculs ; XIXe siècle : « homme malade de l'Europe », indépendance grecque (1830), réformes des Tanzimat (1839-1876), dette ; guerres balkaniques (1912-1913) ; défaite de 1918, traité de Sèvres (1920) ; proclamation de la République de Turquie (1923) ; abolition du sultanat (1922).\nRussie depuis 1991 : dissolution de l'URSS (25-26 décembre 1991) ; Russie héritière (siège à l'ONU, arsenal nucléaire) ; crise des années 1990 sous Boris Eltsine (krach de 1998) ; Vladimir Poutine au pouvoir depuis 2000 (président ou Premier ministre) : verticale du pouvoir, rente pétrolière et gazière, réarmement ; guerres de Tchétchénie, Géorgie (2008), annexion de la Crimée (2014), intervention en Syrie (2015), invasion de l'Ukraine (24 février 2022) ; sanctions occidentales, rapprochement avec la Chine ; « étranger proche » ; puissance contestée (démographie, économie dépendante des hydrocarbures)."
+    },
+    {
+      "id": "puissance-formes-indirectes-etats-unis",
+      "titre": "Formes indirectes de la puissance et puissance des États-Unis aujourd'hui",
+      "ordre": 5,
+      "periode": "T2",
+      "notions": [
+        "Analyser l'enjeu de la langue dans les relations internationales (anglais, français, francophonie, instituts Confucius)",
+        "Évaluer la puissance des géants du numérique face aux États",
+        "Expliquer l'enjeu de la maîtrise des voies de communication : les nouvelles routes de la soie",
+        "Identifier les lieux et les formes de la puissance des États-Unis",
+        "Distinguer unilatéralisme et multilatéralisme",
+        "Décrire les points d'appui et zones d'influence des États-Unis dans un monde multipolaire"
+      ],
+      "motsCles": [
+        "francophonie",
+        "OIF",
+        "instituts Confucius",
+        "GAFAM",
+        "BATX",
+        "souveraineté numérique",
+        "nouvelles routes de la soie",
+        "unilatéralisme",
+        "multilatéralisme",
+        "ONU",
+        "Hollywood",
+        "OTAN"
+      ],
+      "reference": "Programme de spécialité HGGSP de première (arrêté du 17-1-2019, NOR MENE1901576A), thème 2, axe 2 « Formes indirectes de la puissance : une approche géopolitique », jalons : l'enjeu de la langue (anglais et français dans les relations internationales, francophonie, instituts Confucius) ; les nouvelles technologies (puissance des géants du numérique, GAFAM, BATX ; impuissance des États et des organisations internationales ?) ; la maîtrise des voies de communication (les « nouvelles routes de la Soie »). Objet de travail conclusif « La puissance des États-Unis aujourd'hui » : lieux et formes de la puissance (siège de l'ONU, Hollywood, Massachusetts Institute of Technology) ; unilatéralisme et multilatéralisme ; points d'appui et zones d'influence dans un monde multipolaire.\nLangue : l'anglais, langue dominante des échanges, de la science et d'internet ; le français, langue officielle de l'ONU, du CIO, langue de travail de l'UE, recul dans les institutions ; Organisation internationale de la Francophonie (OIF, issue de l'ACCT créée en 1970), 88 États et gouvernements membres ou observateurs (2024, à vérifier) ; environ 320 millions de francophones (OIF, 2022). Instituts Confucius (premier en 2004 à Séoul), outil du soft power chinois, fermés dans plusieurs pays pour soupçons d'ingérence ; Alliance française (1883), British Council (1934), Goethe-Institut (1951).\nNumérique : GAFAM (Google/Alphabet, Apple, Facebook/Meta, Amazon, Microsoft) et BATX (Baidu, Alibaba, Tencent, Xiaomi) ; capitalisations supérieures au PIB de nombreux États ; maîtrise des données, du cloud, de l'IA ; amendes et régulation européenne (RGPD, 2018 ; DSA et DMA, 2022) ; souveraineté numérique.\nNouvelles routes de la soie (Belt and Road Initiative), annoncées par Xi Jinping en 2013 : routes terrestres et maritimes, ports (Le Pirée, Gwadar, Hambantota cédé à bail pour 99 ans en 2017), chemins de fer, « piège de la dette ».\nÉtats-Unis : siège de l'ONU à New York ; Hollywood ; universités (MIT, Harvard, Stanford) ; dollar, Wall Street ; premier budget militaire mondial ; 11 groupes aéronavals ; environ 750 bases à l'étranger (estimation courante, à vérifier). Multilatéralisme (fondateurs de l'ONU, 1945 ; OTAN, 1949 ; FMI et Banque mondiale, Bretton Woods 1944) et unilatéralisme (guerre d'Irak, 2003 ; retraits de l'accord de Paris en 2017 et 2025, de l'UNESCO et de l'OMS sous Donald Trump). Points d'appui : alliés (OTAN, Japon, Corée du Sud, Australie, AUKUS 2021) ; rivalité avec la Chine ; monde multipolaire (BRICS)."
+    },
+    {
+      "id": "frontieres-tracer-debattre",
+      "titre": "Étudier les divisions politiques du monde : tracer les frontières et les frontières en débat",
+      "ordre": 6,
+      "periode": "T2",
+      "notions": [
+        "Définir la frontière et décrire ses formes (ouvertes, fermées, matérialisées ou non)",
+        "Expliquer pourquoi les acteurs tracent des frontières : se protéger (limes rhénan)",
+        "Expliquer le partage de l'Afrique et la conférence de Berlin",
+        "Analyser la frontière entre les deux Corées, séparation de deux systèmes politiques",
+        "Expliquer la reconnaissance de la frontière germano-polonaise de 1939 à 1990",
+        "Présenter le droit de la mer et les zones maritimes (Montego Bay)"
+      ],
+      "motsCles": [
+        "frontière",
+        "limite",
+        "front",
+        "dyade",
+        "espace transfrontalier",
+        "limes",
+        "conférence de Berlin",
+        "zone démilitarisée",
+        "ligne Oder-Neisse",
+        "droit de la mer",
+        "ZEE",
+        "mer territoriale"
+      ],
+      "reference": "Programme de spécialité HGGSP de première (arrêté du 17-1-2019, NOR MENE1901576A), thème 3 « Étudier les divisions politiques du monde : les frontières » (24-25 heures). Introduction : les frontières dans le monde d'aujourd'hui (de plus en plus nombreuses, plus ou moins marquées, affirmation d'espaces transfrontaliers). Axe 1 « Tracer des frontières, approche géopolitique », jalons : pour se protéger, le limes rhénan ; pour se partager des territoires, la conférence de Berlin et le partage de l'Afrique ; pour séparer deux systèmes politiques, la frontière entre les deux Corée. Axe 2 « Les frontières en débat », jalons : reconnaître la frontière, la frontière germano-polonaise de 1939 à 1990 ; dépasser les frontières, le droit de la mer.\nFrontière : limite qui sépare deux territoires et marque l'étendue d'une souveraineté ; à la fois zone de séparation et de contact. Environ 250 000 km de frontières terrestres dans le monde, plus de 25 000 km tracés depuis 1991 (Michel Foucher, ordres de grandeur). Murs : États-Unis-Mexique, Israël-Cisjordanie.\nLimes rhénan : frontière fortifiée de l'Empire romain entre Rhin et Danube (Ier-IIIe siècles) : forts, palissades, tours ; à la fois défense et lieu d'échanges ; inscrit au patrimoine mondial de l'Unesco (limes de Germanie supérieure-Rhétie, 2005).\nConférence de Berlin (15 novembre 1884-26 février 1885), convoquée par Bismarck : règles d'occupation effective des côtes africaines, libre navigation sur le Congo et le Niger, État indépendant du Congo de Léopold II ; elle n'a pas tracé toutes les frontières, mais lance le partage, dont les tracés souvent rectilignes ont été maintenus après les indépendances (principe de l'intangibilité des frontières, OUA, 1964).\nCorées : partage le long du 38e parallèle en 1945 (zones soviétique et américaine) ; deux États en 1948 ; guerre de Corée (1950-1953) ; armistice de Panmunjom (27 juillet 1953), zone démilitarisée (DMZ) d'environ 4 km de large sur 248 km ; sommets intercoréens (2000, 2007, 2018).\nFrontière germano-polonaise : invasion de la Pologne (1er septembre 1939) ; conférence de Potsdam (1945) : ligne Oder-Neisse, expulsion des Allemands ; reconnue par la RDA (traité de Görlitz, 1950), par la RFA dans le traité de Varsovie (1970, Ostpolitik de Willy Brandt, agenouillement devant le monument du ghetto) ; reconnaissance définitive par l'Allemagne réunifiée (traité du 14 novembre 1990).\nDroit de la mer : convention des Nations unies de Montego Bay (1982, en vigueur en 1994) : mer territoriale (12 milles marins), zone contiguë (24 milles), zone économique exclusive (200 milles), plateau continental, haute mer (liberté) ; Autorité internationale des fonds marins ; accord BBNJ sur la haute mer (2023)."
+    },
+    {
+      "id": "frontieres-union-europeenne",
+      "titre": "Les frontières internes et externes de l'Union européenne",
+      "ordre": 7,
+      "periode": "T3",
+      "notions": [
+        "Expliquer les enjeux de l'espace Schengen et du contrôle des frontières",
+        "Analyser les conditions pour venir en Europe et passer la frontière extérieure",
+        "Présenter le rôle de Frontex et les politiques migratoires européennes",
+        "Étudier les frontières d'un État adhérent",
+        "Décrire les espaces transfrontaliers intra-européens et les travailleurs frontaliers",
+        "Montrer que les frontières de l'UE sont à la fois ouvertes et fermées"
+      ],
+      "motsCles": [
+        "espace Schengen",
+        "frontière extérieure",
+        "frontière intérieure",
+        "Frontex",
+        "visa",
+        "pacte sur la migration et l'asile",
+        "règlement de Dublin",
+        "élargissement",
+        "eurorégion",
+        "Interreg",
+        "travailleur frontalier",
+        "GECT"
+      ],
+      "reference": "Programme de spécialité HGGSP de première (arrêté du 17-1-2019, NOR MENE1901576A), thème 3, objet de travail conclusif « Les frontières internes et externes de l'Union européenne », jalons : les enjeux de Schengen et du contrôle aux frontières (venir en Europe, passer la frontière) ; les frontières d'un État adhérent ; les espaces transfrontaliers intra-européens (passer et dépasser la frontière au quotidien).\nSchengen : accords de 1985 (signés à Schengen, Luxembourg) et convention de 1990, en application en 1995 ; suppression des contrôles aux frontières intérieures et renforcement aux frontières extérieures ; 29 pays depuis l'entrée complète de la Bulgarie et de la Roumanie le 1er janvier 2025 (dont des non-membres de l'UE : Suisse, Norvège, Islande, Liechtenstein ; l'Irlande et Chypre n'en font pas partie). Rétablissements temporaires des contrôles (terrorisme, migrations, Covid-19).\nFrontières extérieures : Frontex (agence européenne de garde-frontières et de garde-côtes, créée en 2004, siège à Varsovie) ; visas Schengen ; système d'entrée/sortie (EES, mis en service à partir d'octobre 2025, à vérifier) ; routes migratoires (Méditerranée centrale, Lampedusa ; Égée ; Balkans ; Canaries) ; crise de 2015 (plus d'1 million de demandes d'asile dans l'UE) ; règlement de Dublin (pays de première entrée responsable de la demande d'asile) ; pacte sur la migration et l'asile adopté en 2024, applicable en 2026.\nÉtat adhérent (exemples possibles) : Pologne (frontière extérieure avec la Biélorussie, mur construit en 2022 ; avec l'Ukraine), Croatie (entrée dans Schengen et la zone euro en 2023), Chypre divisée depuis 1974 (ligne verte).\nEspaces transfrontaliers : environ 1,7 million de travailleurs frontaliers dans l'UE (ordre de grandeur Commission européenne, à vérifier) ; Luxembourg (près de la moitié de ses salariés sont frontaliers) ; Genève et la Suisse ; Eurométropole Lille-Kortrijk-Tournai (premier groupement européen de coopération territoriale, GECT, 2008) ; programmes Interreg (depuis 1990) ; Eurodistrict Strasbourg-Ortenau.\nÉlargissement et frontières mouvantes : 28 puis 27 membres après le Brexit (2020) ; candidats (Ukraine et Moldavie depuis 2022, Balkans occidentaux)."
+    },
+    {
+      "id": "information-revolutions-techniques-liberte",
+      "titre": "S'informer : révolutions techniques de l'information et liberté ou contrôle de l'information",
+      "ordre": 8,
+      "periode": "T3",
+      "notions": [
+        "Décrire les pratiques d'information d'aujourd'hui selon les individus et les groupes sociaux",
+        "Retracer les révolutions techniques de l'information : imprimé, presse à grand tirage, radio, télévision, internet",
+        "Analyser le rôle de la presse dans l'affaire Dreyfus",
+        "Expliquer l'histoire de l'agence Havas et de l'AFP, entre marché et État",
+        "Analyser le rôle des médias dans la guerre du Vietnam (information et propagande)",
+        "Expliquer les enjeux de la liberté de la presse (loi de 1881)"
+      ],
+      "motsCles": [
+        "information",
+        "média",
+        "imprimerie",
+        "presse à grand tirage",
+        "radio",
+        "télévision",
+        "internet",
+        "liberté de la presse",
+        "loi de 1881",
+        "agence de presse",
+        "AFP",
+        "propagande"
+      ],
+      "reference": "Programme de spécialité HGGSP de première (arrêté du 17-1-2019, NOR MENE1901576A), thème 4 « S'informer : un regard critique sur les sources et modes de communication » (24-25 heures). Introduction : comment s'informe-t-on aujourd'hui ? Axe 1 « Les grandes révolutions techniques de l'information », jalons : l'information imprimée, de la diffusion de l'imprimerie à la presse à grand tirage ; l'information par le son et l'image, radio et télévision au XXe siècle ; l'information mondialisée et individualisée, naissance et extension d'internet. Axe 2 « Liberté ou contrôle de l'information : un débat politique fondamental », jalons : l'affaire Dreyfus et la presse ; l'agence Havas et l'AFP ; les médias et la guerre du Vietnam.\nAujourd'hui : les réseaux sociaux et les plateformes vidéo sont la première source d'information des jeunes (Reuters Institute Digital News Report, Arcom, chiffres à vérifier) ; défiance envers les médias.\nImprimé : Gutenberg, caractères mobiles (vers 1450-1455, Bible de Mayence) ; Gazette de Théophraste Renaudot (1631) ; presse à un sou (La Presse d'Émile de Girardin, 1836) ; rotative ; Le Petit Journal (1863), plus d'1 million d'exemplaires dans les années 1890 ; loi du 29 juillet 1881 sur la liberté de la presse.\nRadio et télévision : premières émissions régulières de radio dans les années 1920 ; appel du 18 juin 1940 sur la BBC ; télévision en France à partir de 1935, monopole d'État (RTF 1949, ORTF 1964-1974) ; libéralisation : radios libres (1981), chaînes privées (Canal+ 1984), privatisation de TF1 (1987) ; CSA (1989), devenu Arcom (2022).\nInternet : ARPANET (1969) ; World Wide Web inventé au CERN par Tim Berners-Lee (1989-1991) ; réseaux sociaux (Facebook 2004, YouTube 2005, Twitter 2006, TikTok 2016-2018) ; smartphone (iPhone 2007).\nAffaire Dreyfus (1894-1906) : presse antidreyfusarde et antisémite (La Libre Parole de Drumont), presse dreyfusarde (« J'accuse… ! », L'Aurore, 13 janvier 1898, tirage d'environ 300 000 exemplaires) ; l'information façonne l'opinion.\nHavas : fondée en 1835 par Charles-Louis Havas, première agence de presse ; cartel avec Reuters et Wolff ; branche information collaboratrice sous Vichy (Office français d'information) ; Agence France-Presse créée à la Libération (1944), statut de 1957 garantissant son indépendance, financement public partiel.\nVietnam : première guerre télévisée (« living-room war ») ; offensive du Têt (1968) ; Walter Cronkite ; photo de Nick Ut (« la petite fille au napalm », 8 juin 1972) ; Pentagon Papers (1971) ; débat sur le rôle des médias dans le retrait américain."
+    },
+    {
+      "id": "information-internet",
+      "titre": "L'information à l'heure d'Internet : fragmentation, lanceurs d'alerte et théories du complot",
+      "ordre": 9,
+      "periode": "T3",
+      "notions": [
+        "Expliquer la fragmentation et l'horizontalité de l'information sur internet",
+        "Analyser le rôle des algorithmes, des bulles de filtre et de l'économie de l'attention",
+        "Définir le lanceur d'alerte et présenter des exemples (WikiLeaks, Snowden)",
+        "Expliquer pourquoi les théories du complot trouvent une nouvelle jeunesse sur internet",
+        "Vérifier une information : sources, recoupement, fact-checking",
+        "Présenter, en complément, la régulation des plateformes (DSA, loi de 2018 sur la manipulation de l'information)"
+      ],
+      "motsCles": [
+        "information horizontale",
+        "fragmentation",
+        "algorithme",
+        "bulle de filtre",
+        "infox",
+        "désinformation",
+        "fact-checking",
+        "lanceur d'alerte",
+        "WikiLeaks",
+        "Snowden",
+        "théorie du complot",
+        "DSA"
+      ],
+      "reference": "Programme de spécialité HGGSP de première (arrêté du 17-1-2019, NOR MENE1901576A), thème 4, objet de travail conclusif « L'information à l'heure d'Internet », jalons : vers une information fragmentée et horizontale ; témoignages et lanceurs d'alerte ; les théories du complot, comment trouvent-elles une nouvelle jeunesse sur Internet ?\nFragmentation et horizontalité : chacun peut produire et diffuser de l'information (blogs, réseaux sociaux, journalisme citoyen) ; fin du monopole des journalistes ; algorithmes de recommandation, bulles de filtre (Eli Pariser, 2011), chambres d'écho ; économie de l'attention ; infox (fake news) et deepfakes générés par l'IA.\nTémoignages : vidéos amateurs (printemps arabes 2010-2011, mort de George Floyd en mai 2020).\nLanceurs d'alerte : personnes qui révèlent, dans l'intérêt général, des informations sur des faits graves. WikiLeaks (Julian Assange, 2006), révélations de Chelsea Manning (2010) ; Edward Snowden révèle en 2013 la surveillance de masse de la NSA ; Irène Frachon et le Mediator ; Antoine Deltour (LuxLeaks, 2014) ; Panama Papers (2016, consortium ICIJ). En France, loi Sapin 2 (2016) et loi Waserman (21 mars 2022) protègent les lanceurs d'alerte ; directive européenne de 2019.\nThéories du complot : explications qui attribuent un événement à l'action cachée d'un groupe malveillant ; anciennes (Protocoles des sages de Sion, faux de 1903) ; relancées par internet : 11 septembre 2001, Covid-19, QAnon (2017) ; ressorts : défiance, biais de confirmation, viralité. Enquêtes Ifop pour la Fondation Jean-Jaurès et Conspiracy Watch (adhésion importante chez les jeunes, chiffres à vérifier).\nRéponses : éducation aux médias et à l'information (EMI), CLEMI (1983) ; fact-checking (AFP Factuel, Les Décodeurs du Monde) ; loi du 22 décembre 2018 relative à la lutte contre la manipulation de l'information (période électorale) ; Viginum (2021) contre les ingérences numériques étrangères ; règlement européen sur les services numériques (DSA, 2022, pleinement applicable en février 2024)."
+    },
+    {
+      "id": "etats-religions-liens-secularisation",
+      "titre": "Analyser les relations entre États et religions : liens historiques et inégale sécularisation",
+      "ordre": 10,
+      "periode": "T3",
+      "notions": [
+        "Distinguer les relations entre États et religions (séparation, religion officielle, concordat)",
+        "Comparer les degrés de liberté de conscience et religieuse dans le monde",
+        "Analyser le couronnement de Charlemagne : le pape et l'empereur",
+        "Comparer le calife et l'empereur byzantin aux IXe-Xe siècles",
+        "Expliquer la laïcisation de la Turquie et l'abolition du califat par Mustafa Kemal (1924)",
+        "Analyser la place de la religion dans la politique intérieure des États-Unis depuis 1945"
+      ],
+      "motsCles": [
+        "sécularisation",
+        "laïcité",
+        "religion d'État",
+        "concordat",
+        "liberté de conscience",
+        "Charlemagne",
+        "pape",
+        "calife",
+        "basileus",
+        "Mustafa Kemal",
+        "califat",
+        "droite chrétienne"
+      ],
+      "reference": "Programme de spécialité HGGSP de première (arrêté du 17-1-2019, NOR MENE1901576A), thème 5 « Analyser les relations entre États et religions » (24-25 heures). Introduction : États et religions aujourd'hui (relations de natures différentes sur le plan du droit public : séparation, religion officielle… ; degrés variables de libertés de conscience et religieuse). Axe 1 « Pouvoir et religion : des liens historiques traditionnels », jalons : le pape et l'empereur, le couronnement de Charlemagne ; pouvoir politique et magistère religieux, le calife et l'empereur byzantin au IXe-Xe siècle, approche comparée. Axe 2 « États et religions : une inégale sécularisation », jalons : la laïcité en Turquie, l'abolition du califat en 1924 par Mustafa Kemal ; États et religions dans la politique intérieure des États-Unis depuis la Seconde Guerre mondiale.\nAujourd'hui : séparation (France, loi de 1905 ; États-Unis, premier amendement de 1791) ; religion d'État (Église d'Angleterre dont le monarque est gouverneur suprême ; Danemark ; islam religion d'État dans de nombreux pays) ; théocratie (Iran depuis 1979) ; régimes de cultes reconnus (Alsace-Moselle, Allemagne). Libertés religieuses restreintes (apostasie punie dans certains pays ; Ouïghours en Chine).\nCharlemagne : roi des Francs (768), couronné empereur à Rome par le pape Léon III le 25 décembre 800 ; alliance du trône et de l'autel ; débat sur la subordination de l'un à l'autre ; querelle des Investitures plus tard (XIe-XIIe siècles).\nCalife et basileus : le calife abbasside (Bagdad, fondée en 762) est successeur du Prophète, chef politique et religieux, mais l'autorité religieuse appartient aussi aux oulémas ; le basileus byzantin, « lieutenant de Dieu », protège l'Église, convoque les conciles, nomme le patriarche (césaropapisme discuté) ; fin de l'iconoclasme (843).\nTurquie : Mustafa Kemal proclame la République (29 octobre 1923), abolit le califat (3 mars 1924), puis tribunaux religieux ; Code civil inspiré du code suisse (1926) ; alphabet latin (1928) ; droit de vote des femmes (1934) ; laïcité inscrite dans la Constitution en 1937. Retour du religieux en politique avec l'AKP de Recep Tayyip Erdoğan (au pouvoir depuis 2003 ; Sainte-Sophie redevenue mosquée en 2020).\nÉtats-Unis : séparation de l'Église et de l'État mais forte religiosité ; « In God We Trust » devise officielle (1956), « under God » ajouté au serment d'allégeance (1954) dans le contexte de guerre froide ; Kennedy, premier président catholique (1960) ; arrêts de la Cour suprême sur la prière à l'école (Engel v. Vitale, 1962) ; rôle de la droite chrétienne (Moral Majority, 1979) dans l'élection de Reagan ; débats sur l'avortement (Roe v. Wade 1973, annulé par Dobbs en 2022)."
+    },
+    {
+      "id": "etat-religions-inde",
+      "titre": "État et religions en Inde",
+      "ordre": 11,
+      "periode": "T3",
+      "notions": [
+        "Expliquer le sécularisme indien et ses différences avec la laïcité française",
+        "Analyser la dimension politique de la religion en Inde (nationalisme hindou, BJP)",
+        "Présenter les minorités religieuses (musulmans, sikhs, chrétiens) et leur situation",
+        "Expliquer la partition de 1947 et ses conséquences",
+        "Analyser les enjeux géopolitiques entre l'Inde et le Pakistan (Cachemire, nucléaire)",
+        "Mobiliser des données sur la composition religieuse de l'Inde"
+      ],
+      "motsCles": [
+        "sécularisme",
+        "hindouisme",
+        "hindutva",
+        "BJP",
+        "Narendra Modi",
+        "minorités religieuses",
+        "musulmans",
+        "sikhs",
+        "partition",
+        "Cachemire",
+        "Ayodhya",
+        "Pakistan"
+      ],
+      "reference": "Programme de spécialité HGGSP de première (arrêté du 17-1-2019, NOR MENE1901576A), thème 5, objet de travail conclusif « État et religions en Inde », jalons : État et religions (« sécularisme » et dimension politique de la religion) ; les minorités religieuses ; des enjeux géopolitiques : l'Inde et le Pakistan.\nComposition (recensement de 2011, le dernier publié) : environ 79,8 % d'hindous, 14,2 % de musulmans (plus de 170 millions, l'une des plus grandes populations musulmanes au monde), 2,3 % de chrétiens, 1,7 % de sikhs, bouddhistes, jaïns.\nSécularisme : Constitution de 1950 (Ambedkar) ; le mot « secular » est ajouté au préambule en 1976 ; l'État n'a pas de religion officielle mais reconnaît et soutient toutes les religions (équidistance), avec des codes civils personnels selon les religions ; à la différence de la séparation stricte de la laïcité française.\nDimension politique : nationalisme hindou (hindutva, V. D. Savarkar, 1923 ; RSS fondé en 1925) ; BJP au pouvoir depuis 2014 avec Narendra Modi (réélu en 2019 et 2024) ; destruction de la mosquée de Babri à Ayodhya (6 décembre 1992), émeutes ; temple de Ram inauguré à Ayodhya en janvier 2024 ; émeutes du Gujarat (2002) ; loi sur la citoyenneté (CAA, 2019) excluant les migrants musulmans.\nMinorités : musulmans sous-représentés et discriminés ; sikhs : opération Blue Star au Temple d'or d'Amritsar (1984), assassinat d'Indira Gandhi par ses gardes sikhs (31 octobre 1984) suivi de massacres de sikhs ; chrétiens (violences en Odisha, 2008 ; Manipur, 2023).\nInde-Pakistan : partition de l'Inde britannique (15 août 1947) en Inde et Pakistan (musulman), 10 à 15 millions de déplacés et plusieurs centaines de milliers de morts (estimations) ; Gandhi assassiné par un nationaliste hindou (30 janvier 1948). Cachemire disputé : guerres de 1947-1948, 1965, 1971 (indépendance du Bangladesh), conflit de Kargil (1999) ; essais nucléaires de 1998 (puissances nucléaires) ; attentats de Bombay (2008) ; révocation de l'autonomie du Jammu-et-Cachemire (article 370, août 2019) ; attentat de Pahalgam et affrontements de mai 2025."
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 {
   "classe": "Première",
   "matiere": "Histoire",
-  "programme": "Histoire-géographie, enseignement commun de première générale : histoire « Nations, empires, nationalités (de 1789 aux lendemains de la Première Guerre mondiale) » (arrêté du 17-1-2019, NOR MENE1901577A, annexe 2, BO spécial n° 1 du 22 janvier 2019, en vigueur depuis la rentrée 2019 ; aucun nouveau programme trouvé pour la rentrée 2026, vérifié sur le BO le 05/12/2026) ; 4 thèmes, 11 chapitres. EMC : programme de 2024 (arrêté du 29-5-2024, NOR MENE2413934A, BO n° 24 du 13 juin 2024, abrogeant le programme de 2019), thème de première « Cohésion et diversité dans une société démocratique », en application en première depuis la rentrée 2025",
+  "programme": "Histoire-géographie, enseignement commun de première générale : histoire « Nations, empires, nationalités (de 1789 aux lendemains de la Première Guerre mondiale) » (arrêté du 17-1-2019, NOR MENE1901577A, annexe 2, BO spécial n° 1 du 22 janvier 2019, en vigueur depuis la rentrée 2019 ; aucun nouveau programme trouvé pour la rentrée 2026, vérifié sur le BO le 05/12/2026) ; 4 thèmes, 11 chapitres (48 heures, 11-13 heures par thème). EMC : programme de 2024 (arrêté du 29-5-2024, NOR MENE2413934A, BO n° 24 du 13 juin 2024, abrogeant le programme de 2019), thème de première « Cohésion et diversité dans une société démocratique », en application en première depuis la rentrée 2025",
   "modele": "claude-opus-5-5 (abonnement)",
   "genereLe": "2026-12-05",
   "relu": false,
@@ -393,8 +393,8 @@
         "Présenter les collectivités territoriales et le statut des territoires ultramarins",
         "Distinguer droit du sang et droit du sol et connaître les modes d'acquisition de la nationalité française",
         "Présenter les droits liés à la citoyenneté européenne",
-        "Analyser les enjeux mémoriels et la notion de « devoir de mémoire »",
-        "Expliquer la notion de sécurité nationale et les dispositifs d'engagement des jeunes"
+        "Analyser les enjeux mémoriels, la notion de « devoir de mémoire » et l'idée de patriotisme constitutionnel",
+        "Expliquer la notion de sécurité nationale, les guerres hybrides et les dispositifs d'engagement des jeunes"
       ],
       "motsCles": [
         "indivisibilité",

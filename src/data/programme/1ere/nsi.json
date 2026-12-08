@@ -1,0 +1,415 @@
+{
+  "classe": "1ère",
+  "matiere": "NSI",
+  "programme": "Programme de l'enseignement de spécialité de numérique et sciences informatiques de première générale, arrêté du 17-1-2019, BO spécial n° 1 du 22 janvier 2019 (4 h hebdomadaires), toujours indiqué comme « programme en vigueur » sur la page Eduscol de NSI (mise à jour de février 2026, consultée le 05/12/2026). Huit rubriques dont une transversale (histoire de l'informatique) ; au moins un quart de l'horaire réservé aux projets ; langage Python 3. Aucune révision du programme de NSI trouvée (la saisine du CSP du 20 juillet 2026 porte sur SNT). Spécialité abandonnée en fin de première : évaluée en contrôle continu.",
+  "modele": "claude-opus-5-5 (abonnement)",
+  "genereLe": "2026-12-05",
+  "relu": false,
+  "chapitres": [
+    {
+      "id": "python-constructions-elementaires",
+      "titre": "Programmer en Python : constructions élémentaires et diversité des langages",
+      "ordre": 1,
+      "periode": "T1",
+      "notions": [
+        "Écrire une séquence d'instructions et des affectations",
+        "Écrire des instructions conditionnelles et des boucles bornées et non bornées",
+        "Définir une fonction, l'appeler et utiliser sa valeur de retour",
+        "Repérer les constructions élémentaires communes à tous les langages",
+        "Comparer l'écriture d'un même programme dans différents langages",
+        "Situer quelques repères de l'histoire de l'informatique"
+      ],
+      "motsCles": [
+        "Python",
+        "affectation",
+        "séquence",
+        "if / elif / else",
+        "boucle for",
+        "boucle while",
+        "fonction",
+        "return",
+        "paradigme",
+        "langage impératif",
+        "machine universelle",
+        "Turing"
+      ],
+      "reference": "Programme de NSI de première (BO spécial n° 1 du 22 janvier 2019), rubrique « Langages et programmation » : mettre en évidence un corpus de constructions élémentaires (séquences, affectation, conditionnelles, boucles bornées, boucles non bornées, appels de fonction) et repérer, dans un nouveau langage, les traits communs et les traits particuliers. Le langage choisi est Python 3 ; l'expertise dans un langage n'est pas un objectif.\nAffectation : x = 5 range 5 dans x ; x = x + 1 la fait passer à 6. Types de base : int, float, str, bool.\nConditionnelle : if note >= 16: mention = \"TB\" elif note >= 14: mention = \"B\" else: mention = \"aucune\". Les deux-points et l'indentation délimitent les blocs.\nBoucle bornée : for i in range(1, 4): print(i) affiche 1, 2, 3 (range(a, b) va de a à b - 1). On l'utilise quand le nombre de tours est connu.\nBoucle non bornée : while solde < 1000: solde = solde * 2 répète tant que la condition est vraie. Une condition qui reste toujours vraie donne une boucle infinie.\nFonction : def carre(x): return x * x ; carre(7) renvoie 49. return renvoie une valeur et arrête la fonction ; print se contente d'afficher. Une variable créée dans une fonction est locale.\nDiversité des langages : styles impératif (suite d'ordres qui modifient des variables), fonctionnel, objet, logique, événementiel. Le programme cite aussi des langages de description ou de requête qui ne sont pas des langages de programmation (HTML décrit une page ; SQL interroge une base).\nUn même calcul de somme s'écrit for i in range(n) en Python et for (int i = 0; i < n; i++) en C ou en JavaScript : la boucle bornée existe partout, seule la syntaxe change. Python est interprété, typé dynamiquement, et délimite les blocs par l'indentation ; C et Java utilisent des accolades.\nHistoire (rubrique transversale du programme) : algorithmes dès l'Antiquité (Euclide), machines à calculer au XVIIe siècle (Pascal), concept de machine universelle en 1936 (Alan Turing), premiers ordinateurs construits en 1948, réseau internet développé depuis 1969."
+    },
+    {
+      "id": "entiers-naturels-et-bases",
+      "titre": "Écrire un entier naturel en base 2, 10 et 16",
+      "ordre": 2,
+      "periode": "T1",
+      "notions": [
+        "Comprendre l'écriture positionnelle d'un entier dans une base b ≥ 2",
+        "Convertir un entier de la base 10 vers la base 2 par divisions successives",
+        "Convertir de la base 2 vers la base 10 avec les puissances de 2",
+        "Passer de la base 2 à la base 16 par paquets de 4 bits",
+        "Évaluer le nombre de bits nécessaires pour écrire un entier",
+        "Évaluer le nombre de bits d'une somme ou d'un produit de deux entiers"
+      ],
+      "motsCles": [
+        "bit",
+        "octet",
+        "base 2",
+        "binaire",
+        "base 10",
+        "base 16",
+        "hexadécimal",
+        "poids fort",
+        "poids faible",
+        "divisions successives",
+        "puissance de 2",
+        "bin()"
+      ],
+      "reference": "Programme de NSI de première, « Représentation des données : types et valeurs de base » : passer de la représentation d'une base dans une autre (bases 2, 10 et 16 privilégiées) ; évaluer le nombre de bits nécessaires à l'écriture en base 2 d'un entier, de la somme ou du produit de deux entiers.\nBit : chiffre binaire, 0 ou 1. Octet : 8 bits. L'unité minimale de toute représentation en machine est le bit.\nÉcriture positionnelle : en base b, chaque chiffre est multiplié par une puissance de b. 101101 en base 2 vaut 1×32 + 0×16 + 1×8 + 1×4 + 0×2 + 1×1 = 45.\nBase 10 vers base 2 : on divise par 2 et on garde les restes, lus du dernier au premier. 45 = 2×22 + 1 ; 22 = 2×11 + 0 ; 11 = 2×5 + 1 ; 5 = 2×2 + 1 ; 2 = 2×1 + 0 ; 1 = 2×0 + 1. Lecture de bas en haut : 101101.\nBase 16 : chiffres 0 à 9 puis A (10), B (11), C (12), D (13), E (14), F (15). Un chiffre hexadécimal correspond exactement à 4 bits. 45 = 0010 1101 en binaire = 2D en hexadécimal (2×16 + 13). 255 = 1111 1111 = FF : un octet s'écrit avec deux chiffres hexadécimaux (couleurs #FF8800 en HTML).\nNombre de bits : avec n bits on écrit les entiers de 0 à 2^n - 1 (8 bits : 0 à 255 ; 16 bits : 0 à 65 535). Un entier N ≥ 1 demande n bits avec 2^(n-1) ≤ N < 2^n : 45 demande 6 bits car 32 ≤ 45 < 64.\nSomme et produit : la somme de deux entiers de n bits tient sur n + 1 bits au plus ; le produit d'un entier de n bits par un entier de m bits tient sur n + m bits au plus (255 × 255 = 65 025 < 65 536 = 2^16).\nPython : bin(45) donne '0b101101', hex(45) donne '0x2d', int('101101', 2) donne 45, int('2D', 16) donne 45, 0b101101 et 0x2D sont des écritures directes.\nPiège : 10 en binaire vaut deux, pas dix ; toujours préciser la base (101₂, 2D₁₆)."
+    },
+    {
+      "id": "entiers-relatifs-et-flottants",
+      "titre": "Entiers relatifs (complément à 2) et nombres flottants",
+      "ordre": 3,
+      "periode": "T1",
+      "notions": [
+        "Représenter un entier relatif en binaire avec le complément à 2",
+        "Connaître l'intervalle des entiers représentables sur 8, 16, 32 ou 64 bits",
+        "Comprendre le dépassement de capacité sur une taille fixe",
+        "Calculer sur quelques exemples l'écriture binaire de réels comme 0,25, 0,1 ou 1/3",
+        "Comprendre pourquoi un flottant est une valeur approchée",
+        "Éviter de tester l'égalité de deux flottants"
+      ],
+      "motsCles": [
+        "entier relatif",
+        "complément à 2",
+        "bit de signe",
+        "dépassement",
+        "8 bits",
+        "64 bits",
+        "flottant",
+        "float",
+        "virgule flottante",
+        "mantisse",
+        "exposant",
+        "arrondi"
+      ],
+      "reference": "Programme de NSI de première : représentation binaire d'un entier relatif, utiliser le complément à 2 ; représentation approximative des nombres réels, notion de nombre flottant ; calculer sur quelques exemples la représentation de 0.1, 0.25 ou 1/3. Il faut éviter de tester l'égalité de deux flottants ; aucune connaissance précise de la norme IEEE-754 n'est exigible. Il est possible d'évoquer les entiers de taille arbitraire de Python.\nComplément à 2 sur n bits : un entier positif s'écrit normalement (bit de poids fort à 0) ; pour -x, on écrit x en binaire, on inverse tous les bits, puis on ajoute 1. Sur 8 bits : 5 = 0000 0101 ; inversion : 1111 1010 ; +1 : 1111 1011 = -5. Vérification : 1111 1011 lu comme naturel vaut 251 = 256 - 5.\nLe bit de poids fort vaut 1 pour les négatifs. Sur 8 bits on représente -128 à 127 ; sur n bits, de -2^(n-1) à 2^(n-1) - 1. Tailles courantes : 8, 16, 32, 64 bits.\nIntérêt : l'addition binaire ordinaire donne le bon résultat : 0000 0101 + 1111 1011 = (1) 0000 0000, la retenue qui sort des 8 bits est perdue, et 5 + (-5) = 0.\nDépassement : sur 8 bits, 127 + 1 donne 1000 0000, c'est-à-dire -128. Les entiers Python n'ont pas cette limite (taille arbitraire), mais ceux de C ou des bases de données en ont une.\nRéels en binaire : 0,25 = 1/4 = 0,01₂ est exact. 0,1 s'écrit 0,000110011001100…₂ (le motif 0011 se répète sans fin) : on le multiplie par 2 en gardant la partie entière (0,2 → 0 ; 0,4 → 0 ; 0,8 → 0 ; 1,6 → 1 ; 1,2 → 1 ; 0,4 → 0…). 1/3 n'a d'écriture finie ni en base 10 ni en base 2.\nFlottant : un nombre stocké sur un nombre fixe de bits (64 en Python) sous la forme signe, exposant, mantisse, comme une écriture scientifique en base 2. Les réels non représentables exactement sont arrondis.\nConséquence : 0.1 + 0.2 == 0.3 renvoie False en Python (0.1 + 0.2 vaut 0.30000000000000004). On compare avec une tolérance : abs(a - b) < 1e-9.\nNe jamais utiliser un flottant comme compteur de boucle ni pour des montants exacts : on compte en centimes avec des entiers."
+    },
+    {
+      "id": "booleens-et-encodage-du-texte",
+      "titre": "Booléens, expressions logiques et représentation du texte",
+      "ordre": 4,
+      "periode": "T1",
+      "notions": [
+        "Utiliser les opérateurs booléens and, or, not et le ou exclusif",
+        "Dresser la table de vérité d'une expression booléenne",
+        "Comprendre l'évaluation séquentielle de and et or en Python",
+        "Relier l'addition binaire aux opérations booléennes",
+        "Connaître les encodages ASCII, ISO-8859-1 et Unicode (UTF-8)",
+        "Convertir un fichier texte d'un encodage à un autre et reconnaître une erreur d'encodage"
+      ],
+      "motsCles": [
+        "booléen",
+        "True",
+        "False",
+        "and",
+        "or",
+        "not",
+        "xor",
+        "table de vérité",
+        "ASCII",
+        "ISO-8859-1",
+        "Unicode",
+        "UTF-8"
+      ],
+      "reference": "Programme de NSI de première : valeurs booléennes 0 et 1, opérateurs and, or, not, expressions booléennes ; dresser la table d'une expression booléenne. Le ou exclusif (xor) est évoqué, l'addition binaire est présentée, et l'attention est attirée sur le caractère séquentiel de certains opérateurs. Représentation d'un texte : ASCII, ISO-8859-1, Unicode ; identifier l'intérêt des encodages et convertir un fichier ; aucune connaissance précise des normes n'est exigible.\nTables : a and b vaut 1 seulement si a et b valent 1 ; a or b vaut 0 seulement si a et b valent 0 ; not a inverse ; a xor b vaut 1 si a et b sont différents. Une expression à n variables a 2^n lignes dans sa table.\nLois utiles : not (a and b) = (not a) or (not b) ; not (a or b) = (not a) and (not b) (lois de De Morgan).\nÉvaluation séquentielle : Python évalue a and b de gauche à droite et s'arrête si a est faux ; a or b s'arrête si a est vrai. Ainsi x != 0 and 10 / x > 1 ne provoque jamais de division par zéro.\nAddition de deux bits : somme = a xor b, retenue = a and b (demi-additionneur). 1 + 1 donne somme 0, retenue 1, soit 10₂.\nASCII : 128 caractères codés sur 7 bits (lettres non accentuées, chiffres, ponctuation, caractères de contrôle). 'A' = 65, 'a' = 97, '0' = 48. Python : ord('A') renvoie 65, chr(97) renvoie 'a'.\nISO-8859-1 (latin-1) : 256 caractères sur 8 bits ; ajoute les lettres accentuées d'Europe de l'Ouest (é, è, ç), mais ne couvre ni le grec, ni l'arabe, ni le chinois.\nUnicode attribue un numéro (point de code) à chaque caractère de toutes les écritures : é est U+00E9. UTF-8 l'encode sur 1 à 4 octets et reste compatible avec l'ASCII ; c'est l'encodage dominant du Web. 'é'.encode('utf-8') donne b'\\xc3\\xa9' (2 octets).\nErreur d'encodage : un texte UTF-8 lu comme du latin-1 affiche « Ã© » à la place de « é ». On précise l'encodage à l'ouverture : open('f.txt', encoding='utf-8')."
+    },
+    {
+      "id": "p-uplets-et-tableaux",
+      "titre": "Types construits : p-uplets et tableaux",
+      "ordre": 5,
+      "periode": "T1",
+      "notions": [
+        "Écrire une fonction qui renvoie un p-uplet de valeurs",
+        "Lire et modifier les éléments d'un tableau grâce à leurs index",
+        "Construire un tableau par compréhension",
+        "Itérer sur les éléments d'un tableau",
+        "Représenter une matrice par un tableau de tableaux et accéder à a[i][j]",
+        "Distinguer types mutables et non mutables (non exigible)"
+      ],
+      "motsCles": [
+        "p-uplet",
+        "tuple",
+        "tableau",
+        "liste",
+        "index",
+        "len",
+        "compréhension",
+        "matrice",
+        "tableau de tableaux",
+        "mutable",
+        "IndexError"
+      ],
+      "reference": "Programme de NSI de première, « Représentation des données : types construits » : p-uplets ; tableau indexé, tableau donné en compréhension ; tableaux de tableaux pour les matrices (notation a[i][j]) ; itérer sur les éléments d'un tableau. Seuls les tableaux dont les éléments sont de même type sont présentés ; aucune connaissance des tranches (slices) n'est exigible ; Python identifie listes et tableaux ; NumPy n'est pas utilisé.\np-uplet (tuple) : suite ordonnée de valeurs, éventuellement de types différents, non modifiable : point = (3, 4) ; point[0] vaut 3. Une fonction peut renvoyer plusieurs valeurs : def mini_maxi(t): return (min(t), max(t)) ; puis a, b = mini_maxi([4, 1, 9]) donne a = 1 et b = 9.\nTableau (liste Python) : t = [12, 7, 15]. Les index vont de 0 à len(t) - 1 : t[0] vaut 12, t[2] vaut 15, t[3] provoque IndexError. t[1] = 8 modifie l'élément. (L'ajout d'éléments, aspect dynamique des listes Python, n'est pas au programme de première.)\nParcours : for x in t: … parcourt les valeurs ; for i in range(len(t)): … parcourt les index (utile pour modifier t[i] ou comparer t[i] et t[i+1]).\nCompréhension : [x * x for x in range(5)] donne [0, 1, 4, 9, 16] ; [x for x in t if x % 2 == 0] garde les éléments pairs.\nMatrice : m = [[1, 2, 3], [4, 5, 6]] ; m[1][2] vaut 6 (ligne 1, colonne 2) ; len(m) donne le nombre de lignes, len(m[0]) le nombre de colonnes. Création d'une grille 3 × 4 de zéros : [[0] * 4 for i in range(3)].\nMutabilité : une liste est modifiable (mutable), un tuple ne l'est pas. Après b = a, a et b désignent la même liste : modifier b[0] modifie a[0]. Piège : [[0] * 4] * 3 crée trois fois la même ligne ; modifier une case modifie la colonne entière.\nUne image en niveaux de gris peut être représentée par une matrice d'entiers de 0 (noir) à 255 (blanc)."
+    },
+    {
+      "id": "dictionnaires",
+      "titre": "Dictionnaires et p-uplets nommés",
+      "ordre": 6,
+      "periode": "T2",
+      "notions": [
+        "Construire un dictionnaire et une entrée de dictionnaire",
+        "Accéder à une valeur par sa clé et modifier ou ajouter une entrée",
+        "Itérer sur les clés, les valeurs ou les couples avec keys(), values() et items()",
+        "Tester la présence d'une clé",
+        "Représenter un enregistrement (p-uplet nommé) par un dictionnaire",
+        "Utiliser un dictionnaire pour compter des occurrences"
+      ],
+      "motsCles": [
+        "dictionnaire",
+        "clé",
+        "valeur",
+        "entrée",
+        "keys()",
+        "values()",
+        "items()",
+        "in",
+        "KeyError",
+        "p-uplet nommé",
+        "enregistrement",
+        "EXIF"
+      ],
+      "reference": "Programme de NSI de première : p-uplets nommés ; dictionnaires par clés et valeurs ; construire une entrée de dictionnaire ; itérer sur les éléments d'un dictionnaire ; utiliser les méthodes keys(), values() et items(). En Python, les p-uplets nommés sont implémentés par des dictionnaires ; il est possible de présenter les données EXIF d'une image sous forme d'enregistrement.\nDictionnaire : ensemble de couples clé : valeur. eleve = {'nom': 'Lina', 'classe': '1G2', 'moyenne': 14.5}. Accès : eleve['nom'] vaut 'Lina'. Une clé absente provoque KeyError.\nAjout ou modification : eleve['option'] = 'NSI' ajoute une entrée ; eleve['moyenne'] = 15 remplace la valeur. Les clés sont uniques et doivent être non mutables (chaînes, entiers, tuples).\nTest : 'nom' in eleve vaut True ; le test porte sur les clés, pas sur les valeurs.\nParcours : for cle in eleve.keys() ; for v in eleve.values() ; for cle, valeur in eleve.items(): print(cle, valeur). Depuis Python 3.7, l'ordre d'insertion est conservé.\nDifférence avec un tableau : on accède à un tableau par un index entier (position), à un dictionnaire par une clé qui a un sens (nom d'un champ). Accéder à une clé est rapide, même pour un gros dictionnaire.\np-uplet nommé ou enregistrement : un objet décrit par des champs nommés, par exemple une photo : {'appareil': 'Pixel 8', 'date': '2026-06-14', 'iso': 100}. Les métadonnées EXIF d'une image se lisent ainsi.\nCompter : compte = {} ; for lettre in 'banane': compte[lettre] = compte.get(lettre, 0) + 1 donne {'b': 1, 'a': 2, 'n': 2, 'e': 1}. get(cle, defaut) renvoie la valeur par défaut si la clé est absente.\nUn tableau de dictionnaires qui partagent les mêmes clés forme une table de données (chapitre suivant)."
+    },
+    {
+      "id": "traitement-de-donnees-en-tables",
+      "titre": "Traitement de données en tables (CSV)",
+      "ordre": 7,
+      "periode": "T2",
+      "notions": [
+        "Importer une table depuis un fichier CSV ou un fichier texte tabulé",
+        "Représenter une table par un tableau de p-uplets nommés (dictionnaires)",
+        "Rechercher les lignes qui vérifient des critères logiques",
+        "Trier une table selon une colonne",
+        "Fusionner deux tables qui partagent un descripteur",
+        "Repérer les doublons et tester la cohérence d'une table"
+      ],
+      "motsCles": [
+        "table",
+        "CSV",
+        "descripteur",
+        "enregistrement",
+        "csv.DictReader",
+        "sélection",
+        "tri",
+        "sorted",
+        "clé de tri",
+        "fusion",
+        "doublon",
+        "domaine de valeurs"
+      ],
+      "reference": "Programme de NSI de première, « Traitement de données en tables » : une table est une liste de p-uplets nommés qui partagent les mêmes descripteurs ; indexation de tables (importer depuis un fichier texte tabulé ou CSV) ; recherche dans une table selon des critères exprimés en logique propositionnelle ; tri d'une table suivant une colonne (une fonction de tri intégrée peut être utilisée) ; fusion de tables (notion de domaine de valeurs). On travaille dans un langage ordinaire, pas dans un système de gestion de bases de données, qui est vu en terminale.\nFichier CSV (comma-separated values) : texte où chaque ligne est un enregistrement et où les champs sont séparés par une virgule ou un point-virgule ; la première ligne donne les descripteurs (nom;ville;age).\nImport : import csv ; with open('eleves.csv', encoding='utf-8') as f: table = list(csv.DictReader(f, delimiter=';')). Chaque ligne devient un dictionnaire {'nom': …, 'ville': …, 'age': …}. Attention : toutes les valeurs lues sont des chaînes ; on convertit avec int() ou float().\nRecherche (sélection) : [l for l in table if l['ville'] == 'Lyon' and int(l['age']) >= 16] ; on peut combiner and, or, not.\nProjection : [l['nom'] for l in table] ne garde qu'une colonne.\nTri : sorted(table, key=lambda l: int(l['age'])) renvoie une nouvelle table triée par âge croissant ; reverse=True pour l'ordre décroissant. Trier '9' et '10' comme des chaînes donne '10' avant '9' : il faut convertir.\nFusion : deux tables qui partagent un descripteur (par exemple un identifiant d'élève) se combinent en associant les lignes de même identifiant. Les valeurs du descripteur commun doivent avoir le même domaine (même format, mêmes unités).\nQualité des données : rechercher les doublons (deux lignes identiques ou même identifiant), vérifier la cohérence (âge négatif, code postal à 4 chiffres, champ vide).\nLes données ouvertes (open data) publiées par les administrations sont souvent au format CSV."
+    },
+    {
+      "id": "specification-tests-et-mise-au-point",
+      "titre": "Spécifier, tester et mettre au point un programme",
+      "ordre": 8,
+      "periode": "T2",
+      "notions": [
+        "Prototyper une fonction (nom, paramètres, type du résultat)",
+        "Décrire les préconditions sur les arguments et les postconditions sur le résultat",
+        "Utiliser des assertions",
+        "Écrire et utiliser des jeux de tests, y compris des cas limites",
+        "Reconnaître et corriger les erreurs courantes",
+        "Utiliser la documentation d'une bibliothèque"
+      ],
+      "motsCles": [
+        "spécification",
+        "prototype",
+        "docstring",
+        "précondition",
+        "postcondition",
+        "assert",
+        "jeu de tests",
+        "cas limite",
+        "bug",
+        "exception",
+        "bibliothèque",
+        "import"
+      ],
+      "reference": "Programme de NSI de première, « Langages et programmation » : spécification (prototyper une fonction, décrire les préconditions et les postconditions ; des assertions peuvent être utilisées) ; mise au point de programmes (utiliser des jeux de tests ; le succès d'un jeu de tests ne garantit pas la correction d'un programme) ; utilisation de bibliothèques (utiliser la documentation ; aucune connaissance exhaustive d'une bibliothèque n'est exigible).\nSpécification : ce que fait la fonction, sans dire comment. Exemple : def moyenne(notes: list) -> float, avec une docstring : \"\"\"Renvoie la moyenne des nombres de la liste notes, supposée non vide.\"\"\"\nPrécondition : condition que doivent remplir les arguments (la liste est non vide). Postcondition : propriété garantie du résultat (le résultat est compris entre le minimum et le maximum de la liste).\nAssertion : assert len(notes) > 0, \"liste vide\" arrête le programme avec AssertionError si la condition est fausse.\nJeu de tests : assert moyenne([10, 20]) == 15 ; assert moyenne([12]) == 12. On teste un cas courant, les cas limites (liste à un élément, valeurs égales, zéro, liste vide si elle est permise) et les cas d'erreur. Un test qui passe ne prouve pas l'absence de bug : on ne peut pas tester toutes les entrées.\nErreurs fréquentes : SyntaxError (deux-points ou parenthèse oubliés), IndentationError, NameError (variable non définie ou mal orthographiée), TypeError ('3' + 2), IndexError (index hors du tableau), KeyError (clé absente), ZeroDivisionError. Le message indique la ligne : on la lit avant de modifier.\nMéthodes de mise au point : afficher des valeurs intermédiaires avec print, dérouler le programme à la main dans un tableau de suivi des variables, isoler le plus petit exemple qui échoue.\nBibliothèques : import math puis math.sqrt(2) ; from random import randint puis randint(1, 6). help(math.sqrt) et la documentation officielle décrivent les fonctions disponibles. La modularité permet de réutiliser du code testé."
+    },
+    {
+      "id": "parcours-sequentiel-et-tris",
+      "titre": "Parcours séquentiel d'un tableau, tri par sélection et tri par insertion",
+      "ordre": 9,
+      "periode": "T2",
+      "notions": [
+        "Écrire la recherche d'une occurrence, d'un extremum et le calcul d'une moyenne",
+        "Savoir que le coût d'un parcours séquentiel est linéaire",
+        "Écrire un tri par sélection et un tri par insertion",
+        "Décrire un invariant de boucle qui prouve la correction de ces tris",
+        "Justifier la terminaison de ces algorithmes",
+        "Savoir que leur coût est quadratique dans le pire cas"
+      ],
+      "motsCles": [
+        "parcours séquentiel",
+        "occurrence",
+        "maximum",
+        "moyenne",
+        "coût linéaire",
+        "tri par sélection",
+        "tri par insertion",
+        "invariant de boucle",
+        "terminaison",
+        "coût quadratique",
+        "pire cas",
+        "comparaison"
+      ],
+      "reference": "Programme de NSI de première, « Algorithmique » : parcours séquentiel d'un tableau (recherche d'une occurrence, d'un extremum, calcul d'une moyenne ; on montre que le coût est linéaire) ; tris par insertion et par sélection (écrire un algorithme de tri ; décrire un invariant de boucle qui prouve leur correction ; la terminaison est à justifier ; leur coût est quadratique dans le pire cas).\nRecherche d'occurrence : def contient(t, v): for x in t: if x == v: return True ; return False (le return False est placé après la boucle). Maximum : m = t[0] puis for x in t: if x > m: m = x. Moyenne : somme des éléments divisée par len(t).\nCoût linéaire : le nombre d'opérations est proportionnel à la taille n ; doubler n double le temps.\nTri par sélection : pour i de 0 à n - 2, chercher l'indice du plus petit élément de t[i..n-1], puis l'échanger avec t[i]. Exemple [5, 2, 4, 1] : on échange 1 et 5, ce qui donne [1, 2, 4, 5] ; aux tours suivants, 2 puis 4 sont déjà à leur place. Invariant : après le tour i, t[0..i] contient les i + 1 plus petits éléments, dans l'ordre définitif.\nTri par insertion : pour i de 1 à n - 1, on prend t[i] et on le décale vers la gauche jusqu'à sa place dans la partie déjà triée t[0..i-1], comme on range une carte dans sa main. Invariant : au début du tour i, t[0..i-1] est trié (mais pas forcément définitif).\nTerminaison : les deux tris n'utilisent que des boucles for bornées, et la boucle while interne de l'insertion fait décroître strictement l'indice, qui reste positif.\nCoût : le tri par sélection fait toujours n(n-1)/2 comparaisons ; le tri par insertion en fait autant dans le pire cas (tableau trié à l'envers) et seulement n - 1 dans le meilleur (tableau déjà trié). Coût quadratique : doubler n multiplie le temps par environ 4 ; pour 10 000 éléments, environ 50 millions de comparaisons.\nEn Python, sorted(t) renvoie une copie triée et t.sort() trie sur place ; ils utilisent un algorithme bien plus rapide sur de grands tableaux."
+    },
+    {
+      "id": "dichotomie-et-algorithmes-gloutons",
+      "titre": "Recherche dichotomique et algorithmes gloutons",
+      "ordre": 10,
+      "periode": "T3",
+      "notions": [
+        "Écrire une recherche dichotomique dans un tableau trié",
+        "Montrer la terminaison de la recherche dichotomique à l'aide d'un variant de boucle",
+        "Comparer le coût de la recherche dichotomique et de la recherche séquentielle",
+        "Résoudre un problème grâce à un algorithme glouton",
+        "Appliquer un algorithme glouton au rendu de monnaie et au problème du sac à dos",
+        "Savoir qu'un algorithme glouton ne donne pas toujours la solution optimale"
+      ],
+      "motsCles": [
+        "dichotomie",
+        "tableau trié",
+        "milieu",
+        "variant de boucle",
+        "terminaison",
+        "coût logarithmique",
+        "algorithme glouton",
+        "choix localement optimal",
+        "rendu de monnaie",
+        "sac à dos",
+        "solution optimale",
+        "heuristique"
+      ],
+      "reference": "Programme de NSI de première : recherche dichotomique dans un tableau trié (montrer la terminaison à l'aide d'un variant de boucle ; des assertions peuvent être utilisées ; la preuve de correction peut être présentée par le professeur) ; algorithmes gloutons (résoudre un problème grâce à un algorithme glouton ; exemples : sac à dos, rendu de monnaie ; méthode parmi d'autres vues en terminale).\nDichotomie (tableau t trié) : g = 0, d = len(t) - 1 ; tant que g <= d : m = (g + d) // 2 ; si t[m] == v on a trouvé ; si t[m] < v on cherche à droite (g = m + 1) ; sinon à gauche (d = m - 1). Si g dépasse d, v est absent.\nVariant : d - g est un entier positif qui diminue strictement à chaque tour ; il ne peut pas diminuer indéfiniment, donc la boucle s'arrête.\nCoût : la zone de recherche est divisée par 2 à chaque tour. Pour 1 000 000 d'éléments, environ 20 comparaisons suffisent (2^20 = 1 048 576), contre 1 000 000 dans le pire cas pour un parcours séquentiel. Condition indispensable : le tableau doit être trié.\nAlgorithme glouton : on construit la solution pas à pas en faisant à chaque étape le choix qui paraît le meilleur sur le moment, sans revenir en arrière.\nRendu de monnaie : avec les valeurs en euros (500, 200, 100, 50, 20, 10, 5, 2, 1), on rend toujours la plus grande valeur possible. 49 € = 20 + 20 + 5 + 2 + 2 (5 pièces ou billets). Avec ce système, le glouton est optimal. Avec le système (1, 3, 4) et une somme de 6, il donne 4 + 1 + 1 (3 pièces) alors que 3 + 3 (2 pièces) est meilleur.\nSac à dos : remplir un sac de capacité limitée avec des objets (masse, valeur) pour maximiser la valeur. Stratégie gloutonne : prendre les objets par rapport valeur/masse décroissant tant qu'ils rentrent. Capacité 10 kg ; A (6 kg, 30 €), B (5 kg, 20 €), C (5 kg, 20 €) : le glouton prend A (5 €/kg) puis plus rien ne rentre, soit 30 € ; or B + C donne 40 €.\nIntérêt : un glouton est simple et rapide ; il donne souvent une bonne solution, pas toujours la meilleure. La programmation dynamique, vue en terminale, garantit l'optimum."
+    },
+    {
+      "id": "k-plus-proches-voisins",
+      "titre": "Algorithme des k plus proches voisins",
+      "ordre": 11,
+      "periode": "T3",
+      "notions": [
+        "Comprendre le principe d'un algorithme d'apprentissage supervisé",
+        "Calculer la distance entre deux données décrites par des caractéristiques numériques",
+        "Écrire un algorithme qui prédit la classe d'un élément selon la classe majoritaire de ses k plus proches voisins",
+        "Étudier l'influence du choix de k",
+        "Repérer le problème des échelles différentes entre caractéristiques (non exigible)",
+        "Évaluer une prédiction sur des données de test (non exigible)"
+      ],
+      "motsCles": [
+        "k plus proches voisins",
+        "kNN",
+        "apprentissage supervisé",
+        "classe",
+        "étiquette",
+        "caractéristique",
+        "distance euclidienne",
+        "vote majoritaire",
+        "choix de k",
+        "normalisation",
+        "jeu d'entraînement",
+        "intelligence artificielle"
+      ],
+      "reference": "Programme de NSI de première : algorithme des k plus proches voisins ; écrire un algorithme qui prédit la classe d'un élément en fonction de la classe majoritaire de ses k plus proches voisins. Il s'agit d'un exemple d'algorithme d'apprentissage.\nDonnées d'entraînement : des éléments dont on connaît déjà la classe (étiquette), décrits par des caractéristiques numériques. Exemple classique : des fleurs d'iris décrites par la longueur et la largeur de leurs pétales, avec leur espèce.\nPrincipe pour un nouvel élément : 1) calculer sa distance à chaque élément connu ; 2) garder les k plus proches ; 3) prédire la classe la plus fréquente parmi ces k voisins.\nDistance euclidienne entre (x1, y1) et (x2, y2) : racine de (x1 - x2)² + (y1 - y2)². Entre (1, 2) et (4, 6) : racine de 9 + 16 = 5.\nPython : on construit la liste des couples (distance, classe), on la trie avec sorted, on garde les k premiers, puis on compte les classes avec un dictionnaire.\nChoix de k : k = 1 suit le voisin le plus proche et réagit au moindre point aberrant ; un k trop grand finit par prédire toujours la classe la plus nombreuse. Avec deux classes, un k impair évite les égalités.\nÉchelles : si une caractéristique se mesure en milliers (revenu) et une autre en unités (âge), la première écrase la seconde dans la distance ; on ramène les caractéristiques à des échelles comparables (normalisation).\nÉvaluation : on garde une partie des données connues pour tester ; on compare les classes prédites et réelles pour mesurer le taux de réussite.\nCoût : chaque prédiction calcule n distances, donc un coût linéaire en la taille du jeu d'entraînement. L'algorithme n'apprend rien à l'avance : il garde toutes les données.\nEnjeux : la qualité de la prédiction dépend de la qualité et de la représentativité des données ; des données biaisées produisent des prédictions biaisées."
+    },
+    {
+      "id": "interactions-homme-machine-sur-le-web",
+      "titre": "Interactions entre l'homme et la machine sur le Web",
+      "ordre": 12,
+      "periode": "T3",
+      "notions": [
+        "Identifier les composants graphiques d'une page Web et les événements qu'ils traitent",
+        "Analyser et modifier le code exécuté lors d'un clic sur un bouton",
+        "Distinguer ce qui est exécuté sur le client et sur le serveur, et dans quel ordre",
+        "Distinguer ce qui est mémorisé dans le client et retransmis au serveur",
+        "Analyser un formulaire et distinguer les requêtes GET et POST",
+        "Reconnaître quand et pourquoi la transmission est chiffrée (HTTPS)"
+      ],
+      "motsCles": [
+        "IHM",
+        "événement",
+        "onclick",
+        "JavaScript",
+        "client",
+        "serveur",
+        "requête HTTP",
+        "réponse",
+        "GET",
+        "POST",
+        "formulaire",
+        "HTTPS"
+      ],
+      "reference": "Programme de NSI de première, « Interactions entre l'homme et la machine sur le Web » : modalités de l'interaction, événements, interaction avec l'utilisateur dans une page Web, interaction client-serveur, requêtes HTTP et réponses du serveur, formulaire d'une page Web. Il ne s'agit pas de développer une expertise en PHP ou JavaScript ; on prolonge le dialogue client-serveur vu en SNT en seconde.\nComposants graphiques HTML : <button>, <input type=\"text\">, cases à cocher, listes déroulantes, liens. HTML décrit les composants ; leur comportement est programmé, par exemple en JavaScript.\nÉvénements : clic (click), survol (mouseover), frappe au clavier (keydown), envoi d'un formulaire (submit). Exemple : <button onclick=\"changer()\">OK</button> exécute la fonction JavaScript changer() lors du clic ; équivalent : bouton.addEventListener('click', changer).\nClient et serveur : le navigateur (client) envoie une requête HTTP ; le serveur calcule et renvoie une réponse (page HTML, données). Le code du serveur (PHP, Python…) s'exécute avant l'envoi de la page ; le JavaScript de la page s'exécute ensuite dans le navigateur, sans le serveur.\nRéponse HTTP : code d'état 200 (succès), 404 (ressource introuvable), 500 (erreur du serveur).\nFormulaire : <form action=\"/inscription\" method=\"get\"> … </form>. Avec GET, les paramètres sont ajoutés à l'URL : /inscription?nom=Ada&classe=1G2 ; ils restent visibles, dans l'historique et les marque-pages. Avec POST, ils voyagent dans le corps de la requête ; on l'utilise pour les données longues ou confidentielles (mot de passe).\nMémorisation côté client : les cookies sont stockés par le navigateur et renvoyés au serveur à chaque requête vers ce site (session, panier) ; HTTP lui-même ne garde aucune mémoire entre deux requêtes.\nHTTPS : HTTP chiffré par TLS. POST ne chiffre rien : sans HTTPS, un mot de passe envoyé en POST circule en clair. Le cadenas du navigateur signale une connexion chiffrée avec un serveur authentifié par un certificat, pas que le site est honnête."
+    },
+    {
+      "id": "architecture-von-neumann-et-peripheriques",
+      "titre": "Architecture de von Neumann, langage machine et périphériques",
+      "ordre": 13,
+      "periode": "T3",
+      "notions": [
+        "Distinguer les rôles des constituants d'un ordinateur (processeur, mémoire, entrées-sorties, bus)",
+        "Décrire le modèle d'architecture séquentielle de von Neumann",
+        "Dérouler l'exécution d'une séquence d'instructions simples de type langage machine",
+        "Distinguer architectures monoprocesseur et multiprocesseur",
+        "Savoir que les circuits combinatoires réalisent des fonctions booléennes",
+        "Identifier le rôle des capteurs et des actionneurs et programmer une IHM simple"
+      ],
+      "motsCles": [
+        "von Neumann",
+        "processeur",
+        "UAL",
+        "unité de commande",
+        "registre",
+        "mémoire",
+        "bus",
+        "langage machine",
+        "assembleur",
+        "multicœur",
+        "capteur",
+        "actionneur"
+      ],
+      "reference": "Programme de NSI de première, « Architectures matérielles et systèmes d'exploitation » : modèle d'architecture séquentielle (von Neumann) ; distinguer les rôles des constituants ; dérouler l'exécution d'une séquence d'instructions simples du type langage machine ; distinction monoprocesseur / multiprocesseur ; les circuits combinatoires réalisent des fonctions booléennes ; périphériques d'entrée et de sortie, IHM : identifier le rôle des capteurs et actionneurs, réaliser par programmation une IHM répondant à un cahier des charges. La présentation se limite aux concepts généraux ; des activités débranchées sont proposées.\nModèle de von Neumann (décrit en 1945) : le programme et les données sont rangés dans la même mémoire. Constituants : mémoire ; unité arithmétique et logique (UAL), qui calcule ; unité de commande, qui lit et décode les instructions ; registres (petites mémoires très rapides du processeur, dont le compteur de programme) ; entrées-sorties ; bus qui relient le tout.\nCycle d'exécution : lire l'instruction à l'adresse du compteur de programme, la décoder, l'exécuter, passer à l'instruction suivante (sauf saut).\nLangage machine : instructions élémentaires codées en binaire ; l'assembleur les écrit avec des mnémoniques. Exemple de séquence : LOAD R0, 10 (charger la mémoire 10 dans R0) ; ADD R0, R0, R1 ; STORE R0, 11 ; une instruction de saut conditionnel permet les tests et les boucles. Une seule ligne de Python correspond à de nombreuses instructions machine.\nMultiprocesseur : plusieurs cœurs exécutent des instructions en parallèle ; un programme n'en profite que s'il est découpé en tâches indépendantes.\nCircuits : les portes logiques (ET, OU, NON, OU exclusif) réalisent des fonctions booléennes ; combinées, elles forment l'additionneur de l'UAL.\nPériphériques : un capteur mesure une grandeur physique et la transforme en signal (température, lumière, distance) ; un actionneur agit sur le monde (moteur, LED, haut-parleur). Clavier, écran tactile et souris sont des périphériques d'IHM.\nExemple d'IHM sur carte à microcontrôleur : si le bouton A est pressé, afficher la température ; si elle dépasse 30 °C, allumer une LED rouge. Les activités peuvent porter sur des objets connectés, des systèmes embarqués ou des robots.\nOrdres de grandeur : un processeur actuel cadencé à quelques GHz exécute plusieurs milliards de cycles par seconde."
+    },
+    {
+      "id": "systemes-exploitation-et-reseaux",
+      "titre": "Systèmes d'exploitation, ligne de commande et transmission en réseau",
+      "ordre": 14,
+      "periode": "T3",
+      "notions": [
+        "Identifier les fonctions d'un système d'exploitation",
+        "Utiliser les commandes de base en ligne de commande",
+        "Gérer les droits et permissions d'accès aux fichiers",
+        "Mettre en évidence l'intérêt du découpage des données en paquets et de leur encapsulation",
+        "Dérouler le protocole du bit alterné",
+        "Simuler un réseau et identifier le rôle de ses constituants"
+      ],
+      "motsCles": [
+        "système d'exploitation",
+        "Linux",
+        "logiciel libre",
+        "terminal",
+        "ls",
+        "cd",
+        "chmod",
+        "droits rwx",
+        "paquet",
+        "encapsulation",
+        "TCP/IP",
+        "bit alterné"
+      ],
+      "reference": "Programme de NSI de première : systèmes d'exploitation (identifier les fonctions d'un OS, utiliser les commandes de base en ligne de commande, gérer les droits et permissions ; différences entre systèmes libres et propriétaires évoquées ; les élèves utilisent un système libre ; pas d'étude théorique) ; transmission de données dans un réseau, protocoles de communication, architecture d'un réseau (paquets et encapsulation, protocole simple de récupération de perte de paquets dit du bit alterné, simuler ou mettre en œuvre un réseau ; lien avec TCP/IP vu en seconde).\nSystème d'exploitation : logiciel qui gère le matériel et le partage entre les programmes : processus, mémoire, fichiers, périphériques, utilisateurs et droits. Libres : Linux (Ubuntu, Debian), Android en partie. Propriétaires : Windows, macOS, iOS.\nCommandes Linux : pwd (dossier courant), ls et ls -l (contenu), cd dossier et cd .. (se déplacer), mkdir (créer un dossier), touch (créer un fichier vide), cp (copier), mv (déplacer ou renommer), rm (supprimer, sans corbeille), cat (afficher un fichier). Chemin absolu : /home/lina/nsi ; relatif : ../photos.\nDroits : r (lecture), w (écriture), x (exécution, ou entrée pour un dossier), pour le propriétaire (u), le groupe (g) et les autres (o). ls -l affiche par exemple -rw-r--r--. En octal, r = 4, w = 2, x = 1 : chmod 754 fichier donne rwxr-xr-- ; chmod o-r fichier retire la lecture aux autres.\nPaquets : un message est découpé en paquets qui peuvent suivre des chemins différents ; une perte ne fait renvoyer qu'un paquet, et le réseau est partagé équitablement.\nEncapsulation : chaque couche ajoute son en-tête : données de l'application, puis segment TCP (ports, numéro d'ordre), puis paquet IP (adresses IP source et destination), puis trame Ethernet ou Wi-Fi (adresses MAC). À l'arrivée, chaque couche retire son en-tête.\nBit alterné : l'émetteur envoie une trame marquée 0 et attend l'accusé de réception 0 ; puis une trame marquée 1, et ainsi de suite. Sans accusé au bout d'un délai, il renvoie la même trame. Le récepteur qui reçoit deux fois de suite le même bit sait qu'il s'agit d'un doublon et l'ignore (tout en renvoyant l'accusé).\nConstituants d'un réseau local : cartes réseau, commutateur (switch) qui relie les machines du réseau local, routeur (souvent la box) qui relie ce réseau aux autres. Simulation possible avec un logiciel comme Filius."
+    }
+  ]
+}
