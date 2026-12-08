@@ -1,0 +1,416 @@
+{
+  "classe": "Première",
+  "matiere": "SES",
+  "programme": "Sciences économiques et sociales, enseignement de spécialité de première générale (arrêté du 17-1-2019, JO du 20-1-2019, NOR MENE1901639A, BO spécial n° 1 du 22 janvier 2019), en vigueur depuis la rentrée 2019 ; aucun nouveau programme trouvé pour la rentrée 2026 (vérifié sur le BO le 05/12/2026). 12 questionnements (science économique, sociologie et science politique, regards croisés) et objectifs sur les données quantitatives ; 4 heures par semaine",
+  "modele": "claude-opus-5-5 (abonnement)",
+  "genereLe": "2026-12-05",
+  "relu": false,
+  "chapitres": [
+    {
+      "id": "outils-quantitatifs-ses",
+      "titre": "Méthodes : calculer, lire et représenter des données en SES",
+      "ordre": 1,
+      "periode": "T1",
+      "notions": [
+        "Calculer et interpréter une proportion, un pourcentage de répartition et une moyenne pondérée",
+        "Calculer un taux de variation, un taux de variation cumulé et un coefficient multiplicateur",
+        "Calculer et lire un indice simple ; lire un indice synthétique",
+        "Lire une médiane et un tableau à double entrée",
+        "Distinguer valeur nominale et valeur réelle (taux d'intérêt nominal et réel)",
+        "Lire des représentations graphiques (répartition, séries chronologiques, fonctions d'offre, de demande et de coût)"
+      ],
+      "motsCles": [
+        "proportion",
+        "pourcentage de répartition",
+        "taux de variation",
+        "coefficient multiplicateur",
+        "taux de variation cumulé",
+        "indice simple",
+        "indice synthétique",
+        "moyenne pondérée",
+        "médiane",
+        "valeur nominale",
+        "valeur réelle",
+        "tableau à double entrée"
+      ],
+      "reference": "Programme de SES de première (arrêté du 17-1-2019, NOR MENE1901639A), « Objectifs d'apprentissage concernant l'utilisation des données quantitatives et des représentations graphiques » : calcul, lecture et interprétation de la proportion et du pourcentage de répartition, du taux de variation, du taux de variation cumulé, du coefficient multiplicateur, de l'indice simple, de la moyenne arithmétique simple et pondérée ; lecture et interprétation de l'indice synthétique, de la médiane, de la valeur nominale et réelle, du tableau à double entrée, des diagrammes de répartition, des séries chronologiques, des fonctions simples (offre, demande, coût). Compétences transversales de fin de première : mobilisation des connaissances, résolution chiffrée et graphique d'exercices simples, analyse de données et de documents, argumentation.\nProportion = partie / tout × 100. Pourcentage de répartition : la somme des parts fait 100 %.\nTaux de variation = (valeur d'arrivée − valeur de départ) / valeur de départ × 100. Coefficient multiplicateur = valeur d'arrivée / valeur de départ = 1 + taux/100. Taux cumulé : on multiplie les coefficients (hausse de 10 % puis de 20 % : 1,1 × 1,2 = 1,32, soit +32 % et non +30 %). Une hausse de 50 % suivie d'une baisse de 50 % donne −25 %.\nIndice simple = valeur de l'année / valeur de l'année de base × 100 ; indice 125 = hausse de 25 % depuis la base ; un écart d'indices s'exprime en points, pas en %. Indice synthétique : agrège plusieurs grandeurs (indice des prix à la consommation, indice de développement humain).\nMoyenne pondérée : chaque valeur multipliée par son coefficient, somme divisée par la somme des coefficients. Médiane : valeur qui partage la population en deux moitiés (revenu médian), moins sensible aux valeurs extrêmes que la moyenne.\nValeur nominale (en euros courants) et réelle (en euros constants, corrigée de l'inflation) ; taux d'intérêt réel ≈ taux nominal − taux d'inflation (5 % nominal avec 2 % d'inflation : environ 3 % réel).\nTableau à double entrée : identifier ce que représente le total (100 % en ligne, en colonne, ou total général) avant de faire une phrase de lecture (« En 2022, selon l'Insee, x % des… »)."
+    },
+    {
+      "id": "marche-concurrentiel-equilibre",
+      "titre": "Comment un marché concurrentiel fonctionne-t-il ? (1) Offre, demande et équilibre",
+      "ordre": 2,
+      "periode": "T1",
+      "notions": [
+        "Savoir que le marché est une institution",
+        "Distinguer les marchés selon leur degré de concurrence, de la concurrence parfaite au monopole",
+        "Interpréter des courbes d'offre et de demande et leurs pentes",
+        "Expliquer la formation de l'équilibre sur un marché où les agents sont preneurs de prix",
+        "Distinguer déplacement sur la courbe et déplacement de la courbe",
+        "Analyser l'effet d'une taxe forfaitaire à partir d'un exemple chiffré"
+      ],
+      "motsCles": [
+        "marché",
+        "institution",
+        "concurrence parfaite",
+        "preneur de prix",
+        "offre",
+        "demande",
+        "élasticité-prix",
+        "prix d'équilibre",
+        "quantité d'équilibre",
+        "déplacement de courbe",
+        "taxe forfaitaire",
+        "atomicité"
+      ],
+      "reference": "Programme de SES de première (arrêté du 17-1-2019, NOR MENE1901639A), science économique, questionnement « Comment un marché concurrentiel fonctionne-t-il ? » (premiers objectifs).\nLe marché est une institution : il repose sur des règles (droit de propriété, contrats, monnaie, normes) garanties par l'État et des organisations (places de marché, enchères, plateformes).\nDegré de concurrence : concurrence parfaite (atomicité des offreurs et demandeurs, homogénéité du produit, libre entrée et sortie, transparence de l'information, mobilité des facteurs), concurrence monopolistique, oligopole, monopole. En concurrence parfaite, chaque agent est preneur de prix (price taker).\nDemande : décroissante du prix ; offre : croissante du prix. Pente : plus la courbe est plate, plus les quantités réagissent au prix. Élasticité-prix de la demande = variation en % de la quantité demandée / variation en % du prix (négative en général).\nÉquilibre : intersection des courbes ; quantité offerte = quantité demandée ; prix d'équilibre ; en dehors de l'équilibre, excès d'offre ou de demande qui fait baisser ou monter le prix.\nDéplacement sur la courbe : effet d'une variation du prix du bien lui-même. Déplacement de la courbe : effet d'un autre déterminant (revenu, goûts, prix des biens substituables ou complémentaires pour la demande ; coûts de production, technique, nombre de producteurs pour l'offre).\nTaxe forfaitaire (montant fixe par unité vendue, payée par le producteur) : la courbe d'offre se déplace vers le haut du montant de la taxe ; le prix payé par les acheteurs augmente de moins que la taxe, le prix reçu par les vendeurs baisse, la quantité échangée diminue ; la charge de la taxe est partagée selon les pentes des courbes. Exemple chiffré : offre Qo = 2P − 10, demande Qd = 50 − P ; équilibre P = 20, Q = 30 ; avec une taxe de 3 € par unité, Qo = 2(P − 3) − 10, nouvel équilibre P = 22, Q = 28 (prix reçu par le producteur : 19 €)."
+    },
+    {
+      "id": "marche-concurrentiel-surplus",
+      "titre": "Comment un marché concurrentiel fonctionne-t-il ? (2) Maximisation du profit, surplus et gains à l'échange",
+      "ordre": 3,
+      "periode": "T1",
+      "notions": [
+        "Définir coût total, coût moyen et coût marginal",
+        "Déduire la courbe d'offre de la maximisation du profit par le producteur",
+        "Expliquer qu'en coût marginal croissant, le producteur égalise coût marginal et prix",
+        "Définir le surplus du consommateur et le surplus du producteur",
+        "Comprendre la notion de gains à l'échange",
+        "Montrer que la somme des surplus est maximisée à l'équilibre concurrentiel"
+      ],
+      "motsCles": [
+        "coût fixe",
+        "coût variable",
+        "coût total",
+        "coût moyen",
+        "coût marginal",
+        "recette totale",
+        "recette marginale",
+        "profit",
+        "maximisation",
+        "surplus du consommateur",
+        "surplus du producteur",
+        "gains à l'échange"
+      ],
+      "reference": "Programme de SES de première (arrêté du 17-1-2019, NOR MENE1901639A), science économique, questionnement « Comment un marché concurrentiel fonctionne-t-il ? » (objectifs sur la maximisation du profit et les surplus).\nCoûts : coût total = coûts fixes + coûts variables ; coût moyen = coût total / quantité ; coût marginal = coût de production d'une unité supplémentaire (variation du coût total quand la production augmente d'une unité). Rendements décroissants : coût marginal croissant.\nProfit = recette totale − coût total. En concurrence parfaite, le prix est donné : la recette marginale est égale au prix. Le producteur augmente sa production tant que le prix dépasse le coût marginal ; il maximise son profit lorsque coût marginal = prix. La courbe d'offre correspond donc à la courbe de coût marginal (au-dessus du minimum du coût variable moyen).\nExemple : si le prix est de 10 € et que le coût marginal de la 5e unité est 8 €, de la 6e 10 €, de la 7e 13 €, l'entreprise produit 6 unités.\nSurplus du consommateur : différence entre le prix maximum qu'il était prêt à payer (disposition à payer) et le prix effectivement payé ; graphiquement, aire entre la courbe de demande et le prix d'équilibre.\nSurplus du producteur : différence entre le prix reçu et le prix minimum auquel il était prêt à vendre (coût marginal) ; aire entre le prix et la courbe d'offre.\nGains à l'échange : l'échange volontaire profite aux deux parties ; surplus total = surplus du consommateur + surplus du producteur. À l'équilibre concurrentiel, le surplus total est maximal (efficacité) ; une taxe ou un prix plafond/plancher le réduit (perte sèche)."
+    },
+    {
+      "id": "marches-imparfaitement-concurrentiels",
+      "titre": "Comment les marchés imparfaitement concurrentiels fonctionnent-ils ?",
+      "ordre": 4,
+      "periode": "T1",
+      "notions": [
+        "Identifier les sources du pouvoir de marché (nombre limité d'offreurs, ententes, barrières à l'entrée)",
+        "Expliquer que le monopole est faiseur de prix et distinguer monopoles naturel, institutionnel et d'innovation",
+        "Montrer à l'aide d'un graphique ou d'un exemple chiffré que l'équilibre de monopole n'est pas efficace",
+        "Définir l'oligopole et expliquer l'intérêt des ententes avec le dilemme du prisonnier",
+        "Présenter la politique de la concurrence (fusions-acquisitions, ententes illicites, abus de position dominante)",
+        "Montrer que la politique de la concurrence augmente le surplus du consommateur"
+      ],
+      "motsCles": [
+        "pouvoir de marché",
+        "faiseur de prix",
+        "monopole",
+        "monopole naturel",
+        "brevet",
+        "oligopole",
+        "entente",
+        "cartel",
+        "dilemme du prisonnier",
+        "barrière à l'entrée",
+        "abus de position dominante",
+        "Autorité de la concurrence"
+      ],
+      "reference": "Programme de SES de première (arrêté du 17-1-2019, NOR MENE1901639A), science économique, questionnement « Comment les marchés imparfaitement concurrentiels fonctionnent-ils ? ».\nPouvoir de marché : capacité d'une entreprise à influencer le prix. Sources : petit nombre d'offreurs, ententes, barrières à l'entrée (coûts fixes élevés, brevets, réglementation, réseaux, économies d'échelle, effets de réseau des plateformes numériques).\nMonopole : un seul offreur face à de nombreux demandeurs ; il est faiseur de prix (price maker) et choisit le couple prix-quantité qui maximise son profit (recette marginale = coût marginal) : prix plus élevé et quantité plus faible qu'en concurrence, d'où une perte de surplus total (perte sèche) : l'équilibre de monopole n'est pas efficace.\nTypes : monopole naturel (coûts fixes si élevés qu'un seul producteur est plus efficace : réseau ferré, distribution d'eau, réseau électrique) ; monopole institutionnel (créé par la loi : La Française des jeux jusqu'à 2010 pour les paris en ligne, ex-monopoles publics) ; monopole d'innovation (temporaire, protégé par un brevet de 20 ans : médicament nouveau).\nOligopole : petit nombre d'offreurs interdépendants (téléphonie mobile, aéronautique avec Airbus et Boeing). Dilemme du prisonnier (théorie des jeux) : chaque firme a intérêt à baisser son prix quelle que soit la stratégie de l'autre, ce qui aboutit à un résultat moins favorable pour les deux que l'entente ; d'où l'incitation à former des ententes (cartel : OPEP pour le pétrole), instables car chacun est tenté de tricher.\nPolitique de la concurrence : contrôle des fusions-acquisitions, sanction des ententes illicites et des abus de position dominante. En France, l'Autorité de la concurrence (2009, succède au Conseil de la concurrence) ; dans l'UE, la Commission européenne (amendes contre Google : 2,42 milliards d'euros en 2017 pour Google Shopping, confirmée par la CJUE en 2024). Exemples d'ententes sanctionnées : téléphonie mobile (Orange, SFR, Bouygues, 534 millions d'euros en 2005) ; règlement européen sur les marchés numériques (DMA, 2022). Effet : prix plus bas, plus de choix et d'innovation, donc surplus du consommateur accru."
+    },
+    {
+      "id": "defaillances-du-marche",
+      "titre": "Quelles sont les principales défaillances du marché ?",
+      "ordre": 5,
+      "periode": "T2",
+      "notions": [
+        "Expliquer que le marché est défaillant en présence d'externalités (pollution)",
+        "Distinguer externalités positives et négatives",
+        "Distinguer biens communs et biens collectifs selon la rivalité et l'exclusion",
+        "Présenter les deux formes d'information asymétrique : sélection adverse et aléa moral",
+        "Expliquer que la sélection adverse peut mener à l'absence d'équilibre (voitures d'occasion)",
+        "Illustrer l'intervention des pouvoirs publics face aux défaillances"
+      ],
+      "motsCles": [
+        "défaillance du marché",
+        "externalité",
+        "pollution",
+        "bien collectif",
+        "passager clandestin",
+        "bien commun",
+        "tragédie des communs",
+        "rivalité",
+        "exclusion",
+        "asymétrie d'information",
+        "sélection adverse",
+        "aléa moral"
+      ],
+      "reference": "Programme de SES de première (arrêté du 17-1-2019, NOR MENE1901639A), science économique, questionnement « Quelles sont les principales défaillances du marché ? ».\nDéfaillance du marché : situation où le marché ne conduit pas à une allocation efficace des ressources.\nExternalité : effet d'une activité d'un agent sur le bien-être d'un autre sans compensation monétaire. Négative : pollution d'une usine qui nuit aux riverains, émissions de CO2 ; positive : recherche, éducation, vaccination, apiculteur et arboriculteur. Le marché produit trop de biens à externalités négatives et pas assez de biens à externalités positives.\nClassement des biens selon deux critères : rivalité (la consommation par l'un diminue celle des autres) et exclusion (possibilité d'empêcher quelqu'un d'y accéder, par exemple par un prix). Bien privé : rival et excluable. Bien collectif (ou public pur) : non rival et non excluable (éclairage public, défense nationale, phare) : problème du passager clandestin (free rider), donc sous-production par le marché. Bien commun : rival mais non excluable (stocks de poissons, nappes phréatiques) : surexploitation, « tragédie des communs » (Garrett Hardin, 1968) ; Elinor Ostrom (Nobel 2009) montre que des communautés peuvent gérer des communs par des règles collectives. Bien de club : non rival et excluable (chaîne cryptée).\nInformation asymétrique : une partie dispose de plus d'informations que l'autre. Sélection adverse (avant le contrat) : marché des voitures d'occasion (George Akerlof, « The Market for Lemons », 1970) : l'acheteur ne connaît pas la qualité, propose un prix moyen, les vendeurs de bonnes voitures se retirent, la qualité moyenne baisse et le marché peut disparaître (absence d'équilibre). Aléa moral (après le contrat) : l'assuré prend moins de précautions (assurance vol, assurance maladie).\nInterventions publiques : réglementation (normes d'émission), taxation (principe pollueur-payeur, taxe pigouvienne, taxe carbone), marché de quotas d'émission (SEQE-UE depuis 2005), subventions (bonus écologique), production publique de biens collectifs financée par l'impôt, obligation d'assurance (automobile), labels et garanties (contrôle technique), franchise et bonus-malus en assurance."
+    },
+    {
+      "id": "financement-agents-economiques",
+      "titre": "Comment les agents économiques se financent-ils ?",
+      "ordre": 6,
+      "periode": "T2",
+      "notions": [
+        "Expliquer que le financement consiste à couvrir des besoins de financement par des capacités de financement",
+        "Comprendre que le taux d'intérêt est le prix sur le marché des fonds prêtables",
+        "Expliquer comment le revenu disponible des ménages se répartit entre consommation et épargne",
+        "Définir l'excédent brut d'exploitation et distinguer autofinancement et financement externe",
+        "Distinguer actions et obligations, financement intermédié et financement de marché",
+        "Expliquer le solde budgétaire, le financement du déficit par l'emprunt et ses effets (relance, éviction)"
+      ],
+      "motsCles": [
+        "besoin de financement",
+        "capacité de financement",
+        "taux d'intérêt",
+        "revenu disponible",
+        "épargne",
+        "EBE",
+        "autofinancement",
+        "crédit bancaire",
+        "action",
+        "obligation",
+        "solde budgétaire",
+        "effet d'éviction"
+      ],
+      "reference": "Programme de SES de première (arrêté du 17-1-2019, NOR MENE1901639A), science économique, questionnement « Comment les agents économiques se financent-ils ? ».\nCapacité de financement : épargne supérieure à l'investissement (ménages en général) ; besoin de financement : investissement supérieur à l'épargne (entreprises, administrations publiques en déficit). Le système financier met en relation ces agents.\nTaux d'intérêt : rémunération du prêteur et coût du crédit pour l'emprunteur ; prix qui équilibre l'offre et la demande de fonds prêtables. Taux réel ≈ taux nominal − taux d'inflation.\nMénages : revenu disponible = revenus primaires + revenus de transfert − prélèvements obligatoires ; revenu disponible = consommation + épargne ; taux d'épargne = épargne / revenu disponible (en France, autour de 17-18 % au milieu des années 2020, Insee, à vérifier). L'épargne finance notamment l'achat de logement (investissement des ménages).\nEntreprises : excédent brut d'exploitation (EBE) = valeur ajoutée − rémunération des salariés − impôts sur la production + subventions d'exploitation ; il sert à rémunérer les apporteurs de capitaux et à autofinancer l'investissement. Taux d'autofinancement = épargne brute / investissement. Financement externe : intermédié (crédit bancaire) ou direct sur le marché financier : actions (titres de propriété, dividendes, droit de vote ; augmentation de capital) et obligations (titres de dette, intérêts, remboursement à échéance).\nÉtat : solde budgétaire = recettes (fiscales : TVA, impôt sur le revenu, impôt sur les sociétés ; non fiscales) − dépenses. Déficit financé par l'emprunt (obligations assimilables du Trésor émises par l'Agence France Trésor). Effets contradictoires des dépenses publiques : relance de la demande (effet multiplicateur keynésien) ou effet d'éviction (l'emprunt public fait monter les taux d'intérêt et réduit l'investissement privé). Déficit public de la France autour de 5 à 6 % du PIB en 2023-2024 et dette publique supérieure à 110 % du PIB (Insee, à vérifier)."
+    },
+    {
+      "id": "monnaie-creation-monetaire",
+      "titre": "Qu'est-ce que la monnaie et comment est-elle créée ?",
+      "ordre": 7,
+      "periode": "T2",
+      "notions": [
+        "Connaître les fonctions de la monnaie (unité de compte, intermédiaire des échanges, réserve de valeur)",
+        "Distinguer les formes de la monnaie (fiduciaire, scripturale) et les moyens de paiement",
+        "Expliquer la création monétaire par le crédit bancaire à partir de bilans simplifiés",
+        "Expliquer la destruction monétaire lors du remboursement",
+        "Présenter le rôle de la banque centrale et le pilotage du taux d'intérêt à court terme",
+        "Analyser les effets de la politique monétaire sur les prix et l'activité"
+      ],
+      "motsCles": [
+        "monnaie",
+        "unité de compte",
+        "réserve de valeur",
+        "monnaie fiduciaire",
+        "monnaie scripturale",
+        "bilan",
+        "crédit",
+        "création monétaire",
+        "banque centrale",
+        "BCE",
+        "taux directeur",
+        "marché monétaire"
+      ],
+      "reference": "Programme de SES de première (arrêté du 17-1-2019, NOR MENE1901639A), science économique, questionnement « Qu'est-ce que la monnaie et comment est-elle créée ? ».\nFonctions de la monnaie (Aristote) : unité de compte (mesure la valeur), intermédiaire des échanges (évite le troc et la double coïncidence des besoins), réserve de valeur (permet de reporter une dépense).\nFormes : monnaie fiduciaire (billets et pièces, environ 10 % de la masse monétaire en zone euro selon les ordres de grandeur courants), monnaie scripturale (dépôts à vue sur les comptes, l'essentiel). La carte bancaire, le chèque, le virement sont des moyens de paiement qui font circuler la monnaie scripturale. Euro fiduciaire depuis le 1er janvier 2002. Projet d'euro numérique de la BCE (en préparation).\nCréation monétaire : « les crédits font les dépôts ». Quand une banque accorde un crédit de 10 000 € à une entreprise, elle inscrit à l'actif de son bilan une créance de 10 000 € et au passif un dépôt de 10 000 € sur le compte de l'entreprise : de la monnaie est créée ex nihilo. À l'actif de l'entreprise apparaît le dépôt (trésorerie), au passif la dette. Le remboursement du crédit détruit la monnaie.\nLimites : besoin de monnaie centrale (billets, réserves obligatoires, paiements interbancaires), demande de crédit, solvabilité des emprunteurs, réglementation prudentielle (Bâle III).\nBanque centrale : la Banque centrale européenne (Francfort, créée en 1998) pour la zone euro (21 pays avec la Bulgarie à partir du 1er janvier 2026, à vérifier) ; objectif de stabilité des prix (inflation de 2 % à moyen terme). Elle fournit la monnaie centrale aux banques et pilote les taux d'intérêt à court terme sur le marché monétaire par ses taux directeurs.\nEffets : baisse des taux → crédit moins cher → plus de consommation et d'investissement → activité et prix en hausse ; hausse des taux pour lutter contre l'inflation (2022-2023 : de −0,5 % à 4 % pour le taux de dépôt, puis baisses à partir de juin 2024). Politiques non conventionnelles : rachats de titres (quantitative easing)."
+    },
+    {
+      "id": "socialisation-differences-comportement",
+      "titre": "Comment la socialisation contribue-t-elle à expliquer les différences de comportement des individus ?",
+      "ordre": 8,
+      "periode": "T2",
+      "notions": [
+        "Expliquer comment les individus intériorisent des façons d'agir, de penser et d'anticiper l'avenir socialement situées",
+        "Montrer que ces apprentissages expliquent des différences de comportements, de préférences et d'aspirations",
+        "Analyser l'effet de la diversité des configurations familiales sur la socialisation",
+        "Distinguer socialisation primaire et socialisations secondaires (professionnelle, conjugale, politique)",
+        "Expliquer comment la pluralité des influences peut produire des trajectoires improbables",
+        "Mobiliser des données sur les pratiques culturelles selon le milieu social et le sexe"
+      ],
+      "motsCles": [
+        "socialisation",
+        "socialisation primaire",
+        "socialisation secondaire",
+        "instances de socialisation",
+        "normes",
+        "valeurs",
+        "habitus",
+        "socialisation différenciée",
+        "configurations familiales",
+        "famille monoparentale",
+        "transfuge de classe",
+        "trajectoire improbable"
+      ],
+      "reference": "Programme de SES de première (arrêté du 17-1-2019, NOR MENE1901639A), sociologie et science politique, questionnement « Comment la socialisation contribue-t-elle à expliquer les différences de comportement des individus ? ».\nSocialisation : processus par lequel les individus apprennent et intériorisent les normes et les valeurs de la société et des groupes auxquels ils appartiennent. Normes : règles de conduite ; valeurs : idéaux collectifs.\nManières socialement situées : les façons d'agir, de penser et d'anticiper l'avenir varient selon le milieu social, le genre, le lieu de vie ; Pierre Bourdieu : habitus, ensemble de dispositions durables intériorisées. Exemples : pratiques culturelles et sportives, rapport à l'école, ambitions scolaires plus élevées chez les enfants de cadres, choix d'orientation genrés (les filles sont très minoritaires dans la spécialité NSI et majoritaires en HLP selon les notes de la DEPP, proportions à vérifier).\nSocialisation différenciée selon le sexe : jouets, attentes parentales, encouragements.\nConfigurations familiales : couples avec enfants, familles monoparentales (environ un quart des familles avec enfants mineurs en France, Insee 2020), familles recomposées, couples de même sexe ; elles modifient les conditions matérielles et éducatives.\nSocialisation primaire (enfance : famille, école, pairs, médias) et secondaires (âge adulte) : professionnelle (apprentissage d'un métier, culture d'entreprise), conjugale (Peter Berger et Hansfried Kellner : le couple construit un monde commun), politique (famille, événements, engagement).\nPluralité des influences : Bernard Lahire, L'Homme pluriel (1998) : les individus ont des dispositions variées et parfois contradictoires ; trajectoires improbables (réussite scolaire en milieu populaire, Lahire, Tableaux de familles, 1995) ; transfuges de classe (Annie Ernaux, Didier Eribon)."
+    },
+    {
+      "id": "liens-sociaux",
+      "titre": "Comment se construisent et évoluent les liens sociaux ?",
+      "ordre": 9,
+      "periode": "T3",
+      "notions": [
+        "Illustrer la diversité des liens qui relient les individus au sein de différents groupes sociaux",
+        "Connaître les critères de construction des professions et catégories socioprofessionnelles (PCS)",
+        "Expliquer le processus d'individualisation et l'évolution des formes de solidarité",
+        "Distinguer solidarité mécanique et solidarité organique (Durkheim)",
+        "Comprendre comment les sociabilités numériques contribuent au lien social",
+        "Expliquer comment précarités, isolements, ségrégations et ruptures familiales fragilisent les liens sociaux"
+      ],
+      "motsCles": [
+        "lien social",
+        "groupe social",
+        "groupe primaire",
+        "groupe secondaire",
+        "réseau social",
+        "PCS",
+        "individualisation",
+        "solidarité mécanique",
+        "solidarité organique",
+        "Durkheim",
+        "sociabilité numérique",
+        "isolement"
+      ],
+      "reference": "Programme de SES de première (arrêté du 17-1-2019, NOR MENE1901639A), sociologie et science politique, questionnement « Comment se construisent et évoluent les liens sociaux ? ».\nLien social : ensemble des relations qui unissent les individus et assurent la cohésion de la société. Groupes sociaux : familles, groupes de pairs, univers professionnel, associations, réseaux ; groupes primaires (relations directes et affectives) et secondaires (relations plus formelles, fonctionnelles). Serge Paugam distingue quatre liens : filiation, participation élective, participation organique, citoyenneté.\nPCS (Insee, nomenclature de 1982 rénovée en 2003 et 2020) : critères de profession, statut (salarié ou indépendant), qualification, position hiérarchique, secteur d'activité, taille de l'entreprise. Six groupes d'actifs : agriculteurs exploitants ; artisans, commerçants et chefs d'entreprise ; cadres et professions intellectuelles supérieures ; professions intermédiaires ; employés ; ouvriers.\nÉmile Durkheim, De la division du travail social (1893) : solidarité mécanique dans les sociétés traditionnelles (similitudes, conscience collective forte, droit répressif) ; solidarité organique dans les sociétés modernes (différenciation et complémentarité des individus par la division du travail, droit restitutif).\nIndividualisation : autonomie croissante des individus qui choisissent davantage leurs liens (couple, amitiés, appartenances).\nSociabilités numériques : réseaux sociaux, messageries, jeux en ligne ; ils entretiennent des liens existants et en créent de nouveaux (Antonio Casilli), mais peuvent aussi produire du harcèlement ou de l'enfermement.\nFragilisation : précarités (chômage, emplois précaires), isolement (la Fondation de France estime que plusieurs millions de Français sont en situation d'isolement relationnel, chiffres à vérifier), ségrégations résidentielles, ruptures familiales ; Robert Castel : désaffiliation ; Serge Paugam : disqualification sociale."
+    },
+    {
+      "id": "deviance",
+      "titre": "Quels sont les processus sociaux qui contribuent à la déviance ?",
+      "ordre": 10,
+      "periode": "T3",
+      "notions": [
+        "Distinguer normes sociales et normes juridiques",
+        "Connaître la diversité des formes de contrôle social (formel, informel)",
+        "Définir la déviance comme transgression des normes variant selon les sociétés et les groupes",
+        "Analyser la déviance comme produit de processus sociaux : étiquetage, stigmatisation, carrière déviante",
+        "Distinguer déviance et délinquance",
+        "Expliquer les difficultés de mesure de la délinquance"
+      ],
+      "motsCles": [
+        "norme sociale",
+        "norme juridique",
+        "contrôle social",
+        "sanction",
+        "déviance",
+        "délinquance",
+        "étiquetage",
+        "stigmatisation",
+        "carrière déviante",
+        "entrepreneur de morale",
+        "chiffre noir",
+        "enquête de victimation"
+      ],
+      "reference": "Programme de SES de première (arrêté du 17-1-2019, NOR MENE1901639A), sociologie et science politique, questionnement « Quels sont les processus sociaux qui contribuent à la déviance ? ».\nNormes sociales : règles de conduite implicites ou explicites (politesse, tenue) ; normes juridiques : règles de droit édictées et garanties par l'État (lois, règlements).\nContrôle social : ensemble des moyens par lesquels une société obtient la conformité aux normes. Formel (institutions spécialisées : police, justice, école ; sanctions codifiées) et informel (famille, pairs, voisins ; moqueries, rejet). Sanctions positives ou négatives. Évolution : contrôle par les technologies (vidéosurveillance, réseaux sociaux).\nDéviance : transgression d'une norme qui suscite une réaction sociale ; relative selon les époques, les sociétés et les groupes (exemple : tabac dans les lieux publics, interdit en 2007 ; homosexualité dépénalisée en France en 1982).\nApproche interactionniste : Howard Becker, Outsiders (1963) : la déviance n'est pas une qualité de l'acte mais le produit d'un étiquetage par les autres ; entrepreneurs de morale qui créent et font appliquer les normes ; carrière déviante (étapes : transgression, désignation publique, intégration à un groupe déviant ; exemple des fumeurs de marijuana). Erving Goffman, Stigmate (1963) : attribut qui jette le discrédit. Prophétie autoréalisatrice.\nAutres approches : anomie (Durkheim, Robert Merton : écart entre buts valorisés et moyens légitimes).\nDélinquance : forme de déviance qui transgresse une norme pénale (contraventions, délits, crimes) ; toute déviance n'est pas délinquance (excentricité) et certaines délinquances sont peu considérées comme déviantes (excès de vitesse).\nMesure : statistiques administratives de police et gendarmerie (SSMSI) et de justice, qui dépendent des plaintes et de l'activité des services ; chiffre noir (infractions non connues) ; enquêtes de victimation (enquête « Cadre de vie et sécurité » de l'Insee de 2007 à 2021, remplacée par « Vécu et ressenti en matière de sécurité ») et enquêtes de délinquance autodéclarée."
+    },
+    {
+      "id": "opinion-publique",
+      "titre": "Comment se forme et s'exprime l'opinion publique ?",
+      "ordre": 11,
+      "periode": "T3",
+      "notions": [
+        "Comprendre que l'émergence de l'opinion publique est liée à l'avènement de la démocratie",
+        "Expliquer le passage d'une opinion des catégories « éclairées » à celle du plus grand nombre",
+        "Comprendre les principes et les techniques des sondages (échantillon, quotas, marge d'erreur)",
+        "Présenter les débats sur l'interprétation de l'opinion par les sondages",
+        "Expliquer comment les sondages contribuent à forger l'opinion (démocratie d'opinion)",
+        "Analyser les effets des sondages sur la vie politique (contrôle des gouvernants, participation, communication)"
+      ],
+      "motsCles": [
+        "opinion publique",
+        "espace public",
+        "sondage",
+        "échantillon représentatif",
+        "méthode des quotas",
+        "aléatoire",
+        "marge d'erreur",
+        "démocratie d'opinion",
+        "Commission des sondages",
+        "effet bandwagon",
+        "communication politique",
+        "Bourdieu"
+      ],
+      "reference": "Programme de SES de première (arrêté du 17-1-2019, NOR MENE1901639A), sociologie et science politique, questionnement « Comment se forme et s'exprime l'opinion publique ? ».\nÉmergence : au XVIIIe siècle, l'opinion publique est celle des élites éclairées qui débattent dans les salons, les cafés, la presse (Jürgen Habermas, L'Espace public, 1962). Avec le suffrage universel et la presse de masse, elle devient celle du plus grand nombre.\nSondages : premier institut, Gallup (États-Unis, 1935) ; IFOP en France (1938). Échantillon représentatif d'environ 1 000 personnes : méthode aléatoire (tirage au hasard) ou méthode des quotas (reproduction de la structure de la population : sexe, âge, PCS, région), la plus utilisée en France ; redressements. Marge d'erreur : pour 1 000 personnes et un résultat de 50 %, environ ± 3 points (intervalle de confiance à 95 %). Modes de recueil : téléphone, internet. Encadrement : loi du 19 juillet 1977, Commission des sondages ; interdiction de publier des sondages la veille et le jour du scrutin.\nCritiques : Pierre Bourdieu, « L'opinion publique n'existe pas » (1973) : tout le monde n'a pas d'opinion, toutes les opinions ne se valent pas, poser la même question à tous suppose un consensus sur les questions à poser ; effets de formulation ; non-réponses.\nDémocratie d'opinion : les gouvernants suivent la popularité mesurée en continu (baromètres de popularité) ; contrôle permanent des gouvernants ; effets sur la participation (effet bandwagon : rallier le favori ; effet underdog : soutenir le perdant annoncé ; démobilisation) ; communication politique et stratégies de campagne (choix des candidats, primaires).\nErreurs célèbres : 21 avril 2002 (Le Pen au second tour) ; Brexit et élection de Donald Trump en 2016."
+    },
+    {
+      "id": "vote-individuel-collectif",
+      "titre": "Voter : une affaire individuelle ou collective ?",
+      "ordre": 12,
+      "periode": "T3",
+      "notions": [
+        "Interpréter des taux d'inscription, de participation et d'abstention",
+        "Expliquer les facteurs de la participation électorale (intégration sociale, intérêt, compétence politique)",
+        "Montrer le rôle des variables contextuelles (enjeux, type d'élection)",
+        "Comprendre que le vote est à la fois un acte individuel et un acte collectif",
+        "Définir la volatilité électorale et ses formes (intermittence, changement de préférence)",
+        "Expliquer le déclin de l'identification partisane et du clivage gauche/droite"
+      ],
+      "motsCles": [
+        "inscription",
+        "participation",
+        "abstention",
+        "vote blanc",
+        "intermittence",
+        "intégration sociale",
+        "sentiment de compétence politique",
+        "variables lourdes",
+        "vote sur enjeux",
+        "volatilité électorale",
+        "identification partisane",
+        "clivage gauche-droite"
+      ],
+      "reference": "Programme de SES de première (arrêté du 17-1-2019, NOR MENE1901639A), sociologie et science politique, questionnement « Voter : une affaire individuelle ou collective ? ».\nTaux d'inscription = inscrits / population en âge de voter ; inscription automatique à 18 ans depuis 1997 ; mal-inscrits. Taux de participation = votants / inscrits ; taux d'abstention = abstentionnistes / inscrits. Exemples : participation de 73,7 % au premier tour de la présidentielle de 2022 ; environ 33 % aux régionales de 2021 (record d'abstention) ; législatives anticipées de 2024 : environ 66,7 % au premier tour.\nFacteurs : intégration sociale (âge, diplôme, emploi, vie en couple, ancienneté de résidence) ; intérêt pour la politique ; sentiment de compétence politique (Daniel Gaxie, Le Cens caché, 1978). Les jeunes, les moins diplômés, les catégories populaires votent moins régulièrement.\nVariables contextuelles : perception des enjeux, intensité de la campagne, type d'élection (présidentielle plus mobilisatrice que les européennes ou les régionales).\nVote individuel : expression de préférences selon le contexte et l'offre électorale ; modèle de l'électeur rationnel et vote sur enjeux. Vote collectif : expression d'appartenances sociales ; paradigme de Columbia (Lazarsfeld, The People's Choice, 1944) et de Michigan (identification partisane, 1960) ; « variables lourdes » : religion (catholiques pratiquants votant davantage à droite), classe sociale, patrimoine (Guy Michelat et Michel Simon).\nVolatilité : intermittence du vote (voter à certaines élections seulement : Céline Braconnier et Jean-Yves Dormagen, La Démocratie de l'abstention, 2007) ; changement de préférence d'une élection à l'autre. Elle reflète l'affaiblissement de certaines variables sociales (vote de classe), le déclin de l'identification partisane et du clivage gauche/droite (recomposition de 2017 autour d'Emmanuel Macron, tripartition) et le poids accru du contexte."
+    },
+    {
+      "id": "assurance-protection-sociale",
+      "titre": "Comment l'assurance et la protection sociale contribuent-elles à la gestion des risques dans les sociétés développées ?",
+      "ordre": 13,
+      "periode": "T3",
+      "notions": [
+        "Connaître les principaux risques économiques et sociaux (maladie, accident, perte d'emploi, vieillesse)",
+        "Montrer que l'exposition et l'attitude face au risque diffèrent selon les individus, groupes et sociétés",
+        "Expliquer les effets positifs et négatifs du partage des risques (bien-être, innovation, aléa moral)",
+        "Connaître les principes de gestion collective des risques : prévention, mutualisation, diversification",
+        "Présenter les institutions qui gèrent les risques : famille, assurances et mutuelles, pouvoirs publics",
+        "Distinguer logique d'assurance et logique d'assistance de la protection sociale"
+      ],
+      "motsCles": [
+        "risque",
+        "aversion au risque",
+        "conduite à risque",
+        "prévention",
+        "mutualisation",
+        "diversification",
+        "assurance",
+        "mutuelle",
+        "aléa moral",
+        "protection sociale",
+        "logique d'assurance",
+        "logique d'assistance"
+      ],
+      "reference": "Programme de SES de première (arrêté du 17-1-2019, NOR MENE1901639A), regards croisés, questionnement « Comment l'assurance et la protection sociale contribuent-elles à la gestion des risques dans les sociétés développées ? ».\nRisques sociaux : événements qui réduisent les ressources ou augmentent les dépenses : maladie, accident, perte d'emploi, vieillesse, maternité et charges familiales, logement, dépendance (5e branche de la Sécurité sociale créée en 2020-2021).\nExposition et attitude : les ouvriers sont plus exposés aux accidents du travail ; perception du risque, aversion au risque (préférer un gain certain à un gain incertain d'espérance égale), conduites à risque plus fréquentes chez les jeunes hommes ; différences entre sociétés.\nPartage des risques : effets positifs (sécurité, bien-être, incitation à entreprendre et innover) ; effets négatifs (aléa moral : l'assuré est moins prudent ; réponse par franchises, bonus-malus).\nPrincipes : prévention (réduire la probabilité ou la gravité : vaccination, sécurité routière) ; mutualisation (répartir le coût des sinistres sur un grand nombre d'assurés par des cotisations, loi des grands nombres) ; diversification (répartir ses placements ou ses activités pour ne pas tout perdre).\nInstitutions : famille (solidarités intergénérationnelles), sociétés d'assurance (but lucratif), mutuelles (sans but lucratif, complémentaires santé), pouvoirs publics (Sécurité sociale créée par les ordonnances d'octobre 1945, obligation d'assurance automobile, régimes de catastrophes naturelles).\nProtection sociale : logique d'assurance (bismarckienne, Allemagne années 1880 : prestations contre cotisations liées au travail : retraites, chômage) ; logique d'assistance (prestations sous condition de ressources sans cotisation préalable : RSA, minimum vieillesse, allocation aux adultes handicapés) ; logique de protection universelle (beveridgienne, rapport Beveridge 1942 : prestations pour tous financées par l'impôt : PUMa depuis 2016, allocations familiales). Les dépenses de protection sociale représentent environ un tiers du PIB en France (Drees, environ 31-32 %, à vérifier). Solidarité collective : principe des systèmes publics."
+    },
+    {
+      "id": "entreprises-organisation-gouvernance",
+      "titre": "Comment les entreprises sont-elles organisées et gouvernées ?",
+      "ordre": 14,
+      "periode": "T3",
+      "notions": [
+        "Décrire le cycle de vie d'une entreprise (création, croissance, changement de statut, disparition)",
+        "Illustrer la diversité des figures de l'entrepreneur selon le statut juridique",
+        "Distinguer entrepreneur-innovateur, manager et actionnaire",
+        "Comprendre les notions de gouvernance et d'autorité",
+        "Distinguer centralisation et décentralisation des décisions",
+        "Montrer que l'entreprise est un lieu de relations sociales entre parties prenantes (coopération, hiérarchie, conflit)"
+      ],
+      "motsCles": [
+        "entreprise",
+        "cycle de vie",
+        "entrepreneur individuel",
+        "micro-entrepreneur",
+        "société",
+        "SARL",
+        "SA",
+        "entrepreneur-innovateur",
+        "manager",
+        "actionnaire",
+        "gouvernance",
+        "parties prenantes"
+      ],
+      "reference": "Programme de SES de première (arrêté du 17-1-2019, NOR MENE1901639A), regards croisés, questionnement « Comment les entreprises sont-elles organisées et gouvernées ? ».\nCycle de vie : création (plus d'un million de créations d'entreprises par an en France depuis 2021, dont environ deux tiers de micro-entreprises, Insee) ; croissance interne ou externe (fusions-acquisitions) ; changement de statut juridique (entreprise individuelle → société, entrée en Bourse) ; disparition (cessation, défaillance, rachat). Exemple : Apple, du garage de 1976 à la plus grande capitalisation mondiale.\nStatuts : entrepreneur individuel (patrimoine professionnel séparé du patrimoine personnel depuis la loi de 2022) ; micro-entrepreneur (régime simplifié créé en 2009 sous le nom d'auto-entrepreneur) ; chef d'entreprise dirigeant une société (SARL, SAS, SA). Formes de l'économie sociale et solidaire : coopératives (SCOP : une personne, une voix), mutuelles, associations.\nFonctions : entrepreneur-innovateur (Joseph Schumpeter : il introduit des innovations, « destruction créatrice ») ; manager (dirigeant salarié ; séparation de la propriété et du pouvoir, Berle et Means, 1932 ; John Kenneth Galbraith, technostructure, 1967) ; actionnaire (propriétaire du capital, dividendes, vote en assemblée générale ; investisseurs institutionnels).\nGouvernance : manière dont l'entreprise est dirigée et contrôlée (conseil d'administration, assemblée générale, administrateurs salariés depuis la loi de 2013, loi Pacte de 2019 et société à mission). Autorité : pouvoir légitime de donner des ordres (Max Weber : autorité légale-rationnelle).\nCentralisation (décisions prises au sommet, organisation taylorienne) et décentralisation (autonomie des unités, entreprise en réseau, management participatif, filiales).\nRelations sociales : coopération (travail en équipe), hiérarchie, conflits (grèves, négociations collectives entre syndicats et direction ; comité social et économique, CSE, depuis 2017-2019) ; parties prenantes : salariés, managers, actionnaires, clients, fournisseurs, pouvoirs publics, partenaires d'une coopérative."
+    }
+  ]
+}

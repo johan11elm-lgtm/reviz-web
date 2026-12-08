@@ -1,0 +1,329 @@
+{
+  "classe": "Première",
+  "matiere": "Sciences de l'ingénieur",
+  "programme": "Programme de l'enseignement de spécialité de sciences de l'ingénieur de première et terminale générales, arrêté du 17-1-2019, BO spécial n° 1 du 22 janvier 2019 (4 h hebdomadaires en première), indiqué comme programme en vigueur sur la page Eduscol de SI (mise à jour de mars 2026, consultée le 05/12/2026). Programme commun aux deux années : ce catalogue retient les contenus marqués « 1e » (acquis et évalués en fin de première) et signale les contenus « Tale ». Projet de 12 h en équipe en première ; en terminale, projet de 48 h et 2 h de sciences physiques (programme publié au BO spécial n° 8 de 2019). Spécialité abandonnée en fin de première : évaluée en contrôle continu.",
+  "modele": "claude-opus-5-5 (abonnement)",
+  "genereLe": "2026-12-05",
+  "relu": false,
+  "chapitres": [
+    {
+      "id": "innover-et-mener-un-projet",
+      "titre": "Innover, concevoir et communiquer en équipe : la démarche de projet",
+      "ordre": 1,
+      "periode": "T1",
+      "notions": [
+        "Situer quelques innovations dans l'histoire des produits",
+        "Distinguer innovation de rupture et innovation incrémentale",
+        "Utiliser des méthodes de créativité : brainstorming, analogies, détournement d'usage",
+        "Prendre en compte les scénarios d'usage, l'expérience utilisateur et l'ergonomie",
+        "Connaître quelques éléments des méthodes agiles",
+        "Rendre compte de résultats et collaborer avec des outils partagés"
+      ],
+      "motsCles": [
+        "innovation",
+        "innovation de rupture",
+        "innovation incrémentale",
+        "méthodes agiles",
+        "brainstorming",
+        "analogie",
+        "biomimétisme",
+        "détournement d'usage",
+        "expérience utilisateur",
+        "ergonomie",
+        "carte mentale",
+        "travail collaboratif"
+      ],
+      "reference": "Programme de sciences de l'ingénieur de première et terminale générales (BO spécial n° 1 du 22 janvier 2019), compétence « Innover », contenus notés « 1e » (acquis et évalués en fin de première) : rompre avec l'existant, améliorer l'existant (éléments d'histoire des innovations et des produits, méthodes agiles) ; imaginer une solution originale, appropriée et esthétique (brainstorming, analogies, détournement d'usage, scénarios d'usage et expériences utilisateurs, design d'interface et d'interaction, éléments d'ergonomie). Compétence « Communiquer », contenus « 1e » : rendre compte de résultats (tableau, graphique, diaporama, carte mentale), rechercher et organiser l'information, travailler en collaboration sur des espaces partagés, adapter sa communication au public. En première, un projet de 12 heures en équipe permet d'imaginer et de matérialiser tout ou partie d'une solution originale.\nProduit : en SI, le mot désigne à la fois l'objet matériel et son jumeau numérique (modèle informatique), avec le programme et l'interface qui le font fonctionner.\nInnovation incrémentale : améliorer un produit existant pas à pas (batterie plus durable, freinage amélioré). Innovation de rupture : changer de principe ou d'usage (le smartphone tactile remplace le téléphone à touches ; la photographie numérique remplace l'argentique).\nCréativité : brainstorming (produire beaucoup d'idées sans les juger, puis trier) ; analogie (s'inspirer d'un autre domaine ; biomimétisme : le velcro imite les crochets de la fleur de bardane) ; détournement d'usage (utiliser un objet pour une fonction nouvelle) ; carte heuristique pour organiser les idées.\nUsage : un scénario d'usage décrit qui utilise le produit, où, quand et comment. L'ergonomie adapte le produit à l'utilisateur (taille, effort, lisibilité, sécurité) ; le design d'interface rend l'interaction simple et compréhensible.\nMéthodes agiles : développer par cycles courts (itérations), livrer régulièrement une version qui fonctionne, impliquer l'utilisateur et adapter le projet à ses retours, plutôt que tout planifier au départ. Le programme limite ces méthodes à quelques éléments.\nCommunication : choisir le support adapté au public (schéma ou croquis pour expliquer un principe, graphique pour des mesures, diaporama court pour convaincre) ; travailler sur un espace partagé ; citer ses sources.\nThématiques du programme : territoires et produits intelligents, mobilité des personnes et des biens ; l'homme assisté, réparé, augmenté ; design responsable et prototypage de produits innovants.\nLes compétences « Représenter » (modeleur volumique), « Matérialiser » (prototypage rapide) et « Évaluer une solution » sont notées « Tale » : elles se développent sur tout le cycle et sont acquises en fin de terminale (projet de 48 heures)."
+    },
+    {
+      "id": "analyse-fonctionnelle-ingenierie-systeme",
+      "titre": "Analyser le besoin et l'organisation d'un produit : l'ingénierie système (SysML)",
+      "ordre": 2,
+      "periode": "T1",
+      "notions": [
+        "Analyser le besoin auquel répond un produit",
+        "Lire et compléter un diagramme des exigences et ses critères",
+        "Lire un diagramme des cas d'utilisation",
+        "Décrire l'organisation matérielle d'un produit avec des diagrammes de blocs",
+        "Distinguer chaîne de puissance et chaîne d'information",
+        "Identifier les flux d'énergie, de matière et d'information"
+      ],
+      "motsCles": [
+        "besoin",
+        "cahier des charges",
+        "exigence",
+        "critère",
+        "niveau",
+        "SysML",
+        "diagramme des exigences",
+        "cas d'utilisation",
+        "diagramme de blocs",
+        "chaîne de puissance",
+        "chaîne d'information",
+        "flux"
+      ],
+      "reference": "Programme de sciences de l'ingénieur de première et terminale générales (BO spécial n° 1 du 22 janvier 2019), compétence « Analyser », contenu « 1e » : analyser le besoin, l'organisation matérielle et fonctionnelle d'un produit par une démarche d'ingénierie système (outils d'ingénierie système : diagrammes fonctionnels, définition des exigences et des critères associés, cas d'utilisation, analyse structurelle). L'outil proposé est SysML ; son enseignement n'est pas une finalité et se limite aux bases strictement nécessaires.\nBesoin : ce que l'utilisateur attend du produit, sans préjuger de la solution. Le cahier des charges traduit ce besoin en exigences mesurables.\nExigence : énoncé de ce que doit faire ou respecter le produit, avec un identifiant, un critère et un niveau. Exemple pour une trottinette électrique : « Transporter une personne » ; critère : autonomie ; niveau : au moins 25 km. Les exigences peuvent être fonctionnelles (ce que fait le produit) ou non fonctionnelles (masse, coût, normes, environnement).\nDiagramme des exigences (req) : arborescence d'exigences reliées entre elles (une exigence en contient d'autres, une exigence est satisfaite par un bloc).\nDiagramme des cas d'utilisation (uc) : les services rendus (ovales) aux acteurs (utilisateur, autre système) qui sont à l'extérieur de la frontière du système.\nDiagramme de définition de blocs (bdd) : la composition du produit en sous-ensembles (blocs). Diagramme de blocs internes (ibd) : les liens entre ces blocs et les flux qui circulent (énergie, matière, information).\nOrganisation fonctionnelle habituelle : la chaîne d'information acquiert (capteurs), traite (microcontrôleur) et communique les informations ; la chaîne de puissance alimente (batterie, secteur), distribue ou module (variateur), convertit (moteur) et transmet (réducteur, poulies) l'énergie jusqu'à l'effecteur. La chaîne d'information commande la chaîne de puissance.\nMéthode : partir du besoin, identifier la frontière du système et son environnement, puis descendre vers les composants ; toujours relier un composant à l'exigence qu'il permet de satisfaire.\nVocabulaire SysML exigible : les bases seulement ; on doit savoir lire un diagramme fourni et le compléter, pas maîtriser toute la norme."
+    },
+    {
+      "id": "puissance-energie-rendement",
+      "titre": "Puissance, énergie et rendement dans un produit",
+      "ordre": 3,
+      "periode": "T1",
+      "notions": [
+        "Caractériser la puissance et l'énergie nécessaires au fonctionnement d'un produit",
+        "Exprimer une puissance comme produit d'une grandeur d'effort et d'une grandeur de flux",
+        "Repérer les échanges d'énergie et le sens des transmissions de puissance",
+        "Calculer un rendement et le rendement global d'une chaîne",
+        "Identifier les pertes d'énergie",
+        "Passer d'une unité d'énergie à une autre (J, Wh, kWh)"
+      ],
+      "motsCles": [
+        "puissance",
+        "énergie",
+        "watt",
+        "joule",
+        "wattheure",
+        "grandeur d'effort",
+        "grandeur de flux",
+        "couple",
+        "vitesse angulaire",
+        "rendement",
+        "pertes",
+        "chaîne de puissance"
+      ],
+      "reference": "Programme de sciences de l'ingénieur de première et terminale générales (BO spécial n° 1 du 22 janvier 2019), compétences « Analyser » et « Modéliser », contenus « 1e » : caractériser la puissance et l'énergie nécessaires au fonctionnement d'un produit (grandeurs physiques mécaniques, électriques, thermiques ; grandeurs d'effort et de flux ; rendements et pertes ; sens des transmissions de puissance) ; caractériser les grandeurs d'entrée et de sortie d'un modèle (grandeur effort, grandeur flux, énergie, puissance instantanée et moyenne, réversibilité de la chaîne de puissance). La puissance instantanée est le produit d'une grandeur d'effort par une grandeur de flux.\nEffort × flux : translation : P = F × v (force en N, vitesse en m/s) ; rotation : P = C × ω (couple en N·m, vitesse angulaire en rad/s) ; électricité : P = U × I (tension en V, intensité en A) ; hydraulique : P = p × Qv (pression en Pa, débit en m³/s). La puissance s'exprime en watts (W).\nVitesse angulaire : ω = 2π × N / 60 avec N en tours par minute. Un moteur qui fournit 2 N·m à 1 500 tr/min tourne à ω ≈ 157 rad/s et fournit P ≈ 314 W.\nÉnergie : E = P × t pour une puissance constante (J = W × s). 1 Wh = 3 600 J ; 1 kWh = 3,6 MJ. Une batterie de 36 V et 10 Ah stocke environ 360 Wh. Énergie cinétique ½ m v², énergie potentielle de pesanteur m g h.\nRendement : η = puissance utile en sortie / puissance absorbée en entrée, toujours inférieur à 1 (ou 100 %). Pertes = puissance absorbée - puissance utile, le plus souvent dissipées en chaleur (effet Joule dans les conducteurs, frottements dans les mécanismes).\nRendement global d'une chaîne de composants en série : produit des rendements. Moteur à 90 % et réducteur à 80 % : 0,9 × 0,8 = 0,72, soit 72 %.\nPuissance moyenne : énergie totale divisée par la durée ; utile quand la puissance varie (démarrages, côtes).\nSens de transmission : en fonctionnement normal, la puissance va de la source vers l'effecteur ; un composant réversible peut la renvoyer dans l'autre sens (moteur qui devient générateur au freinage). L'analyse détaillée de la réversibilité et du stockage de l'énergie est notée « Tale ».\nOrdres de grandeur : chargeur de téléphone quelques watts à quelques dizaines de watts ; vélo à assistance électrique 250 W ; bouilloire environ 2 kW."
+    },
+    {
+      "id": "circuits-electriques",
+      "titre": "Circuits électriques : lois de Kirchhoff et lois de comportement",
+      "ordre": 4,
+      "periode": "T1",
+      "notions": [
+        "Modéliser un circuit électrique par un schéma",
+        "Appliquer la loi des nœuds et la loi des mailles",
+        "Utiliser la loi d'Ohm et les lois de comportement des dipôles",
+        "Calculer une résistance équivalente et utiliser un diviseur de tension",
+        "Connaître période, fréquence, amplitude, valeurs moyenne et efficace d'un signal",
+        "Calculer une puissance électrique et les pertes par effet Joule"
+      ],
+      "motsCles": [
+        "circuit électrique",
+        "tension",
+        "intensité",
+        "loi des nœuds",
+        "loi des mailles",
+        "loi d'Ohm",
+        "résistance",
+        "condensateur",
+        "bobine",
+        "diviseur de tension",
+        "valeur efficace",
+        "effet Joule"
+      ],
+      "reference": "Programme de sciences de l'ingénieur de première et terminale générales (BO spécial n° 1 du 22 janvier 2019), compétence « Modéliser et résoudre », contenus « 1e » : modéliser sous forme graphique un circuit électrique ; déterminer les grandeurs flux (courant) et effort (tension) dans un circuit électrique (lois de Kirchhoff, lois de comportement). Contexte d'électrocinétique précisé à titre indicatif : résistance, inductance, condensateur, interrupteurs parfaits (diode, transistor), sources parfaites continues et alternatives, monophasé et triphasé, période, fréquence, amplitude, valeurs moyenne et efficace, lois de Kirchhoff, principe de superposition.\nGrandeurs : l'intensité I (en ampères, A) est la grandeur de flux, mesurée en série ; la tension U (en volts, V) est la grandeur d'effort, mesurée en dérivation.\nLoi des nœuds : la somme des intensités qui arrivent à un nœud est égale à la somme de celles qui en repartent. Loi des mailles : la somme algébrique des tensions le long d'une maille fermée est nulle.\nLois de comportement : résistance u = R × i (loi d'Ohm, R en ohms) ; condensateur i = C × du/dt ; bobine u = L × di/dt. En régime continu établi, un condensateur se comporte comme un circuit ouvert, une bobine comme un fil.\nAssociations : en série, R = R1 + R2 ; en parallèle, 1/R = 1/R1 + 1/R2. Diviseur de tension : U2 = U × R2 / (R1 + R2). Avec 12 V, R1 = 1 kΩ et R2 = 2 kΩ : I = 12 / 3 000 = 4 mA et U2 = 8 V.\nSignaux périodiques : période T (s), fréquence f = 1/T (Hz), amplitude (valeur maximale). Valeur moyenne : moyenne sur une période (nulle pour une sinusoïde centrée). Valeur efficace : valeur de la tension continue qui produirait le même échauffement ; pour une sinusoïde, Ueff = Umax / √2 : le secteur à 230 V efficaces a une amplitude d'environ 325 V, à 50 Hz.\nPuissance : P = U × I ; dans une résistance, P = R × I² = U² / R : ce sont les pertes par effet Joule.\nMéthode : orienter les courants et les tensions (convention récepteur), écrire les lois des nœuds et des mailles, puis les lois de comportement, et résoudre ; vérifier l'ordre de grandeur du résultat.\nLa résolution peut être menée à l'aide d'outils numériques (simulation de circuits) ; la résolution analytique est réservée aux cas simples."
+    },
+    {
+      "id": "modeliser-la-chaine-de-puissance",
+      "titre": "Modéliser les composants d'une chaîne de puissance",
+      "ordre": 5,
+      "periode": "T2",
+      "notions": [
+        "Proposer et justifier des hypothèses simplificatrices en vue d'une modélisation",
+        "Utiliser les modèles de sources parfaites de flux et d'effort",
+        "Utiliser le modèle de l'interrupteur parfait",
+        "Associer un modèle aux composants de transformation, de modulation, de conversion et de stockage de l'énergie",
+        "Calculer les grandeurs de sortie d'un réducteur",
+        "Comprendre le principe de la modulation d'énergie par hacheur"
+      ],
+      "motsCles": [
+        "modèle",
+        "hypothèse simplificatrice",
+        "source parfaite",
+        "source de tension",
+        "interrupteur parfait",
+        "diode",
+        "transistor",
+        "hacheur",
+        "rapport cyclique",
+        "moteur électrique",
+        "réducteur",
+        "batterie"
+      ],
+      "reference": "Programme de sciences de l'ingénieur de première et terminale générales (BO spécial n° 1 du 22 janvier 2019), compétence « Modéliser et résoudre », contenus « 1e » : proposer et justifier des hypothèses ou simplifications en vue d'une modélisation (hypothèses simplificatrices, modélisation plane) ; associer un modèle aux composants d'une chaîne de puissance (sources parfaites de flux et d'effort, interrupteur parfait, modèle associé aux composants élémentaires de transformation, de modulation, de conversion ou de stockage de l'énergie). Les modèles multi-physiques sont construits et simulés avec des outils numériques.\nModèle : représentation simplifiée d'un composant qui permet de prévoir son comportement. Une hypothèse simplificatrice (liaisons parfaites sans frottement, pertes négligées, problème plan) doit être justifiée et ses limites connues.\nSources parfaites : une source de tension parfaite impose sa tension quel que soit le courant demandé (effort imposé) ; une source de courant parfaite impose le courant (flux imposé). En mécanique, un couple imposé est une source d'effort, une vitesse imposée une source de flux. Une batterie réelle s'en approche, avec une petite résistance interne.\nInterrupteur parfait : fermé, tension nulle à ses bornes ; ouvert, courant nul ; dans les deux cas, aucune puissance perdue. Diodes et transistors sont modélisés ainsi.\nModulation (hacheur, variateur) : on ouvre et ferme très vite un transistor ; la tension moyenne en sortie vaut α × U, avec α le rapport cyclique (fraction de la période où l'interrupteur est fermé). Avec U = 24 V et α = 0,25 : 6 V en moyenne. C'est la commande MLI (PWM) des moteurs et des LED.\nConversion (moteur à courant continu) : il convertit la puissance électrique U × I en puissance mécanique C × ω. Modèle simple : couple proportionnel à l'intensité, force électromotrice proportionnelle à la vitesse. Il est réversible : entraîné, il fonctionne en génératrice.\nTransmission (réducteur) : rapport de réduction r = ω sortie / ω entrée (inférieur à 1). Sans pertes, C sortie = C entrée / r ; avec un rendement η, C sortie = η × C entrée / r. Un réducteur diminue la vitesse et augmente le couple.\nStockage : batterie caractérisée par sa tension et sa capacité (Ah) ; énergie ≈ tension × capacité (36 V × 10 Ah = 360 Wh) ; supercondensateur ; réservoir d'air comprimé. L'analyse de la réversibilité d'un élément et du stockage est approfondie en terminale.\nDémarche : remplacer chaque composant réel par son modèle, relier les modèles en respectant les grandeurs d'effort et de flux échangées, simuler, puis comparer au comportement réel."
+    },
+    {
+      "id": "liaisons-et-schema-cinematique",
+      "titre": "Modéliser un mécanisme : liaisons, graphe des liaisons et schéma cinématique",
+      "ordre": 6,
+      "periode": "T2",
+      "notions": [
+        "Identifier les classes d'équivalence cinématique d'un mécanisme",
+        "Connaître les liaisons normalisées et leurs degrés de liberté",
+        "Construire un graphe des liaisons",
+        "Lire et réaliser un schéma cinématique",
+        "Justifier une modélisation plane",
+        "Relier les mouvements autorisés par une liaison aux actions mécaniques qu'elle transmet"
+      ],
+      "motsCles": [
+        "classe d'équivalence",
+        "liaison",
+        "degré de liberté",
+        "encastrement",
+        "pivot",
+        "glissière",
+        "pivot glissant",
+        "hélicoïdale",
+        "sphérique",
+        "appui plan",
+        "graphe des liaisons",
+        "schéma cinématique"
+      ],
+      "reference": "Programme de sciences de l'ingénieur de première et terminale générales (BO spécial n° 1 du 22 janvier 2019), compétence « Modéliser et résoudre », contenus « 1e » : modéliser sous forme graphique une structure, un mécanisme ou un circuit (schéma cinématique, graphe de liaisons et des actions mécaniques) ; modéliser les mouvements et les actions mécaniques (trajectoires et mouvement, liaisons, torseurs cinématiques et d'actions mécaniques transmissibles, réciprocité mouvement relatif / actions mécaniques associées). Les méthodes graphiques peuvent être utilisées, leur maîtrise n'est pas exigée.\nClasse d'équivalence : ensemble de pièces sans mouvement les unes par rapport aux autres (vis, écrous et carter forment un seul solide). On les repère par couleur sur le dessin d'ensemble.\nDegrés de liberté : un solide libre dans l'espace en a 6 (3 translations, 3 rotations). Une liaison en supprime certains.\nLiaisons usuelles (nombre de degrés de liberté) : encastrement 0 ; pivot 1 (une rotation, charnière de porte) ; glissière 1 (une translation, tiroir) ; hélicoïdale 1 (rotation et translation liées par le pas, vis-écrou) ; pivot glissant 2 (rotation et translation selon le même axe) ; sphérique ou rotule 3 (trois rotations) ; appui plan 3 (deux translations, une rotation) ; sphère-cylindre (linéaire annulaire) 4 ; cylindre-plan (linéaire rectiligne) 4 ; sphère-plan (ponctuelle) 5.\nGraphe des liaisons : chaque classe d'équivalence est un cercle, chaque liaison un trait qui relie deux cercles, avec son nom, son centre et son axe. Une chaîne ouverte (bras de robot) n'a pas de boucle ; une chaîne fermée en a au moins une (système bielle-manivelle).\nSchéma cinématique : représentation normalisée des liaisons, placée sur un repère, qui montre le fonctionnement sans les formes réelles des pièces. Il sert de base aux calculs de mouvement et d'effort.\nModélisation plane : si tous les mouvements se font dans un même plan, on ne garde que 3 degrés de liberté (2 translations, 1 rotation) ; hypothèse à justifier par la géométrie du mécanisme.\nRéciprocité : une liaison transmet une action mécanique dans chaque direction où elle empêche un mouvement. Une pivot parfaite d'axe x laisse libre la rotation autour de x : elle ne transmet aucun moment selon x, mais transmet une force dans toutes les directions.\nMéthode : dessin d'ensemble, classes d'équivalence, nature de chaque contact, graphe, puis schéma."
+    },
+    {
+      "id": "cinematique-des-mecanismes",
+      "titre": "Cinématique : trajectoires, vitesses et loi entrée-sortie d'un mécanisme",
+      "ordre": 7,
+      "periode": "T2",
+      "notions": [
+        "Définir un mouvement par rapport à un référentiel et un repère",
+        "Distinguer translation et rotation autour d'un axe fixe",
+        "Déterminer positions, vitesses et accélérations linéaires et angulaires",
+        "Utiliser le champ des vitesses d'un solide (torseur cinématique)",
+        "Composer les vitesses dans une chaîne ouverte",
+        "Établir une loi d'entrée-sortie par fermeture géométrique dans une chaîne fermée"
+      ],
+      "motsCles": [
+        "référentiel",
+        "repère",
+        "trajectoire",
+        "vitesse",
+        "accélération",
+        "vitesse angulaire",
+        "translation",
+        "rotation",
+        "champ des vitesses",
+        "torseur cinématique",
+        "composition des vitesses",
+        "fermeture géométrique"
+      ],
+      "reference": "Programme de sciences de l'ingénieur de première et terminale générales (BO spécial n° 1 du 22 janvier 2019), compétence « Modéliser et résoudre », contenus « 1e » : déterminer les grandeurs géométriques et cinématiques d'un mécanisme (positions, vitesses et accélérations linéaire et angulaire sous forme vectorielle, champ des vitesses, composition des vitesses dans le cas d'une chaîne ouverte, loi d'entrée/sortie dans le cas d'une chaîne fermée par fermeture géométrique). Contexte indicatif de mécanique du point et du solide : bases, repères, référentiels, dérivée d'un vecteur position, torseur cinématique, composition des mouvements.\nRéférentiel : solide de référence par rapport auquel on décrit le mouvement ; on note V(M, 2/1) la vitesse du point M du solide 2 par rapport au solide 1. Un mouvement n'a de sens que par rapport à un référentiel.\nVitesse et accélération : la vitesse est la dérivée du vecteur position par rapport au temps, l'accélération la dérivée de la vitesse. En mouvement uniforme, v = d / t.\nTranslation : tous les points du solide ont à chaque instant la même vitesse. Rotation autour d'un axe fixe : chaque point décrit un cercle et sa vitesse vaut v = R × ω, perpendiculaire au rayon. Une roue de rayon 0,3 m qui tourne à 20 rad/s fait avancer le véhicule à 6 m/s (21,6 km/h) si elle roule sans glisser.\nChamp des vitesses d'un solide : connaissant la vitesse d'un point A et le vecteur rotation Ω du solide, V(B) = V(A) + BA ∧ Ω. Le couple (Ω, V(A)) forme le torseur cinématique au point A.\nComposition des vitesses (chaîne ouverte, par exemple un bras de robot) : V(M, 2/0) = V(M, 2/1) + V(M, 1/0). On additionne les mouvements de chaque articulation.\nFermeture géométrique (chaîne fermée) : on écrit que la somme des vecteurs le long d'une boucle est nulle (OA + AB + BO = 0) ; en projetant, on obtient une relation entre la grandeur d'entrée (angle de la manivelle) et la grandeur de sortie (position du piston). En dérivant, on obtient la relation entre les vitesses.\nOutils : ces lois se déterminent aussi par simulation (modeleur volumique, logiciel multi-physique) ; la comparaison calcul / simulation / mesure fait partie de la démarche.\nLien avec la dynamique : déterminer un effort à partir d'un mouvement imposé (principe fondamental de la dynamique, inertie) est un contenu « Tale »."
+    },
+    {
+      "id": "actions-mecaniques",
+      "titre": "Modéliser les actions mécaniques : forces, moments et torseurs",
+      "ordre": 8,
+      "periode": "T3",
+      "notions": [
+        "Modéliser une action mécanique de contact ou à distance par une force",
+        "Calculer le moment d'une force par rapport à un point",
+        "Distinguer force et couple",
+        "Modéliser une action par un torseur d'action mécanique",
+        "Identifier les actions transmissibles par une liaison parfaite",
+        "Construire le graphe des actions mécaniques d'un mécanisme"
+      ],
+      "motsCles": [
+        "action mécanique",
+        "force",
+        "newton",
+        "moment",
+        "bras de levier",
+        "couple",
+        "pesanteur",
+        "torseur d'action mécanique",
+        "liaison parfaite",
+        "action réciproque",
+        "isolement",
+        "graphe des actions"
+      ],
+      "reference": "Programme de sciences de l'ingénieur de première et terminale générales (BO spécial n° 1 du 22 janvier 2019), compétence « Modéliser et résoudre », contenus « 1e » : modéliser les actions mécaniques (torseurs d'actions mécaniques transmissibles, de contact ou à distance ; réciprocité mouvement relatif / actions mécaniques associées) ; graphe de liaisons et des actions mécaniques. Contexte : force appliquée en un point, couple, action de la pesanteur, torseurs d'action mécanique transmissible dans les liaisons, frottements sec et visqueux. La modélisation des actions mécaniques s'applique aux mécanismes, structures et ouvrages.\nAction mécanique : cause capable de déformer un solide ou de modifier son mouvement. À distance : pesanteur (P = m × g, g ≈ 9,81 N/kg), action magnétique. De contact : appui, frottement, pression d'un fluide.\nForce : modélisée par un vecteur (point d'application, direction, sens, intensité en newtons).\nMoment d'une force F appliquée en B par rapport à un point A : M_A(F) = AB ∧ F. Dans un problème plan, son intensité vaut F × d, d étant le bras de levier (distance de A à la droite d'action de F), avec un signe selon le sens de rotation. Une force de 40 N au bout d'une clé de 0,25 m, perpendiculaire à la clé, donne un moment de 10 N·m.\nCouple : action qui tend à faire tourner sans faire translater (deux forces opposées décalées), caractérisée par un moment seul, en N·m.\nTorseur d'action mécanique en A : la résultante R (somme des forces) et le moment en A ; il permet de déplacer l'action d'un point à un autre : M_B = M_A + BA ∧ R.\nActions transmissibles par une liaison parfaite (sans frottement) : elle transmet des efforts uniquement dans les directions où elle bloque un mouvement. Pivot d'axe x : force quelconque, moment nul selon x. Glissière d'axe x : pas de force selon x, moments quelconques. Appui plan de normale z : seulement une force selon z et des moments autour de x et y.\nAction réciproque : l'action du solide 1 sur le solide 2 est opposée à celle de 2 sur 1 (même droite d'action, sens contraires).\nGraphe des actions : on ajoute au graphe des liaisons les actions extérieures (poids, effort moteur, charge) ; on isole un solide ou un ensemble et on fait le bilan des actions extérieures qui s'exercent sur lui.\nEn terminale (« Tale ») : principe fondamental de la statique pour trouver les actions inconnues, frottement et loi de Coulomb, principe fondamental de la dynamique."
+    },
+    {
+      "id": "comportement-sequentiel-et-algorithmes",
+      "titre": "Traduire le comportement d'un objet : algorithmes et diagrammes d'états",
+      "ordre": 9,
+      "periode": "T3",
+      "notions": [
+        "Décrire le comportement séquentiel attendu ou observé d'un objet",
+        "Utiliser variables, fonctions et structures algorithmiques (séquentielles, conditionnelles, itératives)",
+        "Lire et construire un diagramme d'états-transitions",
+        "Identifier événements, conditions de garde et actions d'une transition",
+        "Relier un algorithme à la commande d'un objet réel (capteurs, actionneurs)",
+        "Lire un programme simple en Python"
+      ],
+      "motsCles": [
+        "comportement séquentiel",
+        "algorithme",
+        "variable",
+        "fonction",
+        "structure conditionnelle",
+        "boucle",
+        "diagramme d'états-transitions",
+        "état",
+        "transition",
+        "événement",
+        "condition de garde",
+        "Python"
+      ],
+      "reference": "Programme de sciences de l'ingénieur de première et terminale générales (BO spécial n° 1 du 22 janvier 2019), compétence « Modéliser et résoudre », contenu « 1e » : traduire le comportement attendu ou observé d'un objet (comportement séquentiel ; structures algorithmiques : variables, fonctions, structures séquentielles, itératives, répétitives, conditionnelles ; diagramme d'états-transitions). Traduire un algorithme en programme exécutable, analyser le traitement de l'information et le comportement à événements discrets sont des contenus « Tale ». Le langage proposé est Python ; d'autres langages peuvent être présentés.\nComportement séquentiel : l'objet passe par une suite d'états selon les événements (appui sur un bouton, seuil atteint, fin d'une temporisation). Exemple : un portail automatique est fermé, s'ouvre, est ouvert, se ferme ; une détection d'obstacle pendant la fermeture le fait se rouvrir.\nDiagramme d'états-transitions (SysML, stm) : états (rectangles arrondis) ; état initial (disque noir) ; transitions (flèches) déclenchées par un événement, éventuellement soumises à une condition de garde entre crochets [luminosité < 300], et pouvant déclencher une action. Dans un état, des actions peuvent être faites à l'entrée (entry), pendant (do) ou à la sortie (exit).\nStructures algorithmiques : séquence (instructions dans l'ordre) ; conditionnelle (si… alors… sinon) ; boucle bornée (pour i de 1 à 10) ; boucle non bornée (tant que la porte n'est pas fermée) ; fonction (bloc réutilisable avec paramètres).\nExemple d'éclairage automatique en Python sur microcontrôleur : while True: lum = lire_luminosite() ; if presence() and lum < 300: allumer() else: eteindre(). La boucle infinie est normale dans un programme embarqué : l'objet fonctionne en permanence.\nLien chaîne d'information : les capteurs fournissent les événements et les valeurs testées ; le programme décide ; les préactionneurs et actionneurs exécutent.\nMéthode : lister les états, puis les événements qui font passer de l'un à l'autre ; vérifier que chaque état a une sortie et qu'aucune situation dangereuse n'est oubliée (arrêt d'urgence prioritaire).\nLe traitement algorithmique reste simple en SI ; l'algorithmique approfondie relève de la spécialité NSI."
+    },
+    {
+      "id": "echanges-information-et-reseaux",
+      "titre": "Information, signaux et protocoles de communication",
+      "ordre": 10,
+      "periode": "T3",
+      "notions": [
+        "Caractériser la nature d'un signal : analogique, numérique, logique",
+        "Connaître le rôle et les caractéristiques d'un capteur",
+        "Analyser les principaux protocoles d'un réseau de communication et ses supports filaires et sans fil",
+        "Décrire une trame et le principe d'encapsulation",
+        "Distinguer débit maximal et débit utile et calculer une durée de transmission",
+        "Relever les grandeurs caractéristiques d'un protocole de communication"
+      ],
+      "motsCles": [
+        "signal analogique",
+        "signal numérique",
+        "signal logique",
+        "capteur",
+        "conversion analogique-numérique",
+        "résolution",
+        "protocole",
+        "trame",
+        "encapsulation",
+        "débit",
+        "filaire",
+        "sans fil"
+      ],
+      "reference": "Programme de sciences de l'ingénieur de première et terminale générales (BO spécial n° 1 du 22 janvier 2019), contenus « 1e » : analyser les principaux protocoles pour un réseau de communication et les supports matériels (protocoles, trames, encapsulation ; supports filaire et sans fil) ; caractériser les échanges d'informations (natures et caractéristiques des signaux, des données, des supports de communication ; protocole, trame ; débit maximal, débit utile ; capteurs) ; relever les grandeurs caractéristiques d'un protocole de communication. Contexte : protocoles des objets dits intelligents (LoRa), bus de communication et réseaux, clients et serveurs. Les architectures client/serveur et cloud, la modulation et la mise en œuvre d'une communication entre objets sont notées « Tale ».\nSignaux : analogique (varie de façon continue, comme la tension d'un microphone) ; logique ou tout-ou-rien (deux états, 0 ou 1) ; numérique (suite de nombres codés en binaire).\nCapteur : il transforme une grandeur physique (température, distance, luminosité) en signal électrique. Caractéristiques : étendue de mesure, sensibilité, précision, temps de réponse.\nConversion analogique-numérique : on échantillonne le signal (fréquence d'échantillonnage) et on code chaque valeur sur n bits ; un convertisseur 10 bits distingue 2^10 = 1 024 niveaux ; sur une plage de 0 à 5 V, la résolution est d'environ 4,9 mV.\nProtocole : ensemble de règles qui permettent à deux objets de se comprendre (format, vitesse, ordre des échanges, gestion des erreurs). Exemples : liaison série UART, bus I2C, Ethernet, Wi-Fi, Bluetooth, LoRa (longue portée, faible débit, faible consommation).\nTrame : en-tête (adresses, type), données utiles, champ de contrôle d'erreur. Encapsulation : chaque couche du réseau ajoute son en-tête autour des données de la couche supérieure.\nDébit : quantité d'information transmise par seconde (bit/s). Le débit utile est inférieur au débit maximal car une partie des bits sert à l'en-tête, à la synchronisation et au contrôle. En liaison série à 9 600 bit/s avec 1 bit de départ, 8 bits de données et 1 bit d'arrêt, le débit utile est de 9 600 × 8 / 10 = 7 680 bit/s.\nDurée de transmission : t = quantité de données / débit. 1 Mo (8 × 10^6 bits) à 10 Mbit/s demande 0,8 s, sans compter les en-têtes.\nSupports : filaires (paire de cuivre, câble Ethernet, fibre optique, plus rapide et insensible aux perturbations) ; sans fil (ondes radio : portée, débit et consommation varient selon la technologie)."
+    },
+    {
+      "id": "mesures-et-ecarts-de-performances",
+      "titre": "Mesurer, expérimenter et quantifier les écarts de performances",
+      "ordre": 11,
+      "periode": "T3",
+      "notions": [
+        "Prévoir l'ordre de grandeur d'une mesure et choisir l'appareil adapté",
+        "Raccorder correctement appareils de mesure et capteurs",
+        "Conduire des essais en sécurité à partir d'un protocole fourni",
+        "Identifier les erreurs de mesure",
+        "Traiter des données de mesure : moyenne, écart type, incertitude",
+        "Quantifier les écarts entre performances attendues, mesurées et simulées"
+      ],
+      "motsCles": [
+        "mesure",
+        "multimètre",
+        "voltmètre",
+        "ampèremètre",
+        "calibre",
+        "protocole expérimental",
+        "sécurité",
+        "erreur de mesure",
+        "écart type",
+        "incertitude",
+        "écart relatif",
+        "cahier des charges"
+      ],
+      "reference": "Programme de sciences de l'ingénieur de première et terminale générales (BO spécial n° 1 du 22 janvier 2019), contenus « 1e » : prévoir l'ordre de grandeur de la mesure, identifier les erreurs de mesure (gamme d'appareils de mesure et capteurs) ; conduire des essais en toute sécurité à partir d'un protocole expérimental fourni (règles de raccordement des appareils de mesure et des capteurs) ; quantifier les écarts de performances entre valeurs attendues, mesurées et obtenues par simulation (erreurs et précision des mesures, traitement des données : tableaux, graphiques, valeurs moyennes, écarts types, incertitude de mesure, choix d'un ou plusieurs critères de comparaison). Proposer soi-même un protocole, instrumenter un produit, valider un modèle et rechercher les causes des écarts sont des contenus « Tale ».\nLes trois performances : attendue (fixée par le cahier des charges), mesurée (sur le produit réel), simulée (sur le jumeau numérique). La démarche de l'ingénieur compare les trois.\nOrdre de grandeur : estimer le résultat avant de mesurer permet de choisir le calibre et de repérer une mesure aberrante.\nRaccordements : le voltmètre se branche en dérivation, l'ampèremètre en série ; on commence par le calibre le plus élevé. On respecte les consignes de sécurité : mise hors tension avant câblage, carters et protections en place, éloignement des pièces en mouvement.\nErreurs de mesure : erreur systématique (toujours dans le même sens : appareil mal étalonné, capteur mal placé) ; erreur aléatoire (varie d'une mesure à l'autre). On répète la mesure pour réduire l'effet des erreurs aléatoires.\nTraitement : moyenne des mesures ; écart type s, qui mesure la dispersion ; incertitude-type sur la moyenne de n mesures : s / √n. Résultat exprimé avec une valeur et son incertitude, et un nombre de chiffres significatifs cohérent.\nÉcarts : écart absolu = |valeur mesurée - valeur attendue| ; écart relatif = écart absolu / |valeur attendue|, souvent en pourcentage. Vitesse attendue 25 km/h, mesurée 23 km/h : écart absolu 2 km/h, écart relatif 8 %.\nInterpréter : un écart entre mesure et simulation peut venir du modèle (hypothèses trop simples, frottements négligés), de la mesure (protocole, appareil) ou du produit lui-même ; un écart entre mesure et cahier des charges indique si l'exigence est satisfaite.\nPrésenter : tableau de mesures avec unités, graphique avec axes titrés et unités, conclusion qui répond à la question posée."
+    }
+  ]
+}

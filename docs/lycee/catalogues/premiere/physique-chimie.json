@@ -1,0 +1,473 @@
+{
+  "classe": "Première",
+  "matiere": "Physique-Chimie",
+  "programme": "Programme de l'enseignement de spécialité de physique-chimie de la classe de première de la voie générale (4 h par semaine), arrêté du 17-1-2019 (JO du 20-1-2019), BO spécial n° 1 du 22 janvier 2019, en vigueur depuis la rentrée 2019. Toujours le programme en vigueur à la rentrée 2026 : la page Éduscol « Programmes et ressources en physique-chimie - voie GT », consultée le 5 décembre 2026, donne l'annexe du BO spécial n° 1 du 22 janvier 2019 (spe635) pour la spécialité de première ; aucune révision publiée trouvée. Annexe lue en entier. Partie transversale « Mesure et incertitudes » et capacités expérimentales travaillées toute l'année ; l'ordre des chapitres est une proposition (le programme laisse l'ordre libre).",
+  "modele": "claude-opus-5-5 (abonnement)",
+  "genereLe": "2026-12-05",
+  "relu": false,
+  "chapitres": [
+    {
+      "id": "mesure-et-incertitudes",
+      "titre": "Mesure et incertitudes : évaluations de type A et de type B",
+      "ordre": 1,
+      "periode": "T1",
+      "notions": [
+        "Exploiter une série de mesures indépendantes : histogramme, moyenne et écart-type",
+        "Discuter de l'influence de l'instrument de mesure et du protocole",
+        "Évaluer une incertitude-type par une approche statistique (type A)",
+        "Évaluer une incertitude-type pour une mesure unique à partir des caractéristiques de l'instrument (type B)",
+        "Écrire un résultat avec un nombre adapté de chiffres significatifs",
+        "Comparer qualitativement un résultat à une valeur de référence"
+      ],
+      "motsCles": [
+        "variabilité",
+        "série de mesures",
+        "moyenne",
+        "écart-type",
+        "incertitude-type",
+        "type A",
+        "type B",
+        "mesure unique",
+        "chiffres significatifs",
+        "valeur de référence",
+        "tolérance"
+      ],
+      "reference": "La mesure d'une grandeur varie d'un essai à l'autre (instrument, opérateur, protocole, conditions). Une série de n mesures indépendantes se représente par un histogramme.\nMeilleure estimation : la moyenne x̄ = (x1 + … + xn)/n. Dispersion : l'écart-type s (calculatrice ou tableur).\nIncertitude-type u(x) : estimation de l'étendue des valeurs que l'on peut raisonnablement attribuer à la grandeur mesurée.\nÉvaluation de type A (statistique, vue en seconde) : sur n mesures, u(x̄) = s/√n.\nÉvaluation de type B (nouveau en première) : pour une mesure unique, on s'appuie sur les caractéristiques de l'instrument (graduation, précision du constructeur, tolérance d'une verrerie jaugée). L'expression de u est fournie dans les exercices.\nFormules usuelles des manuels (non imposées par le programme) : lecture sur une graduation de pas d, u = d/√12 (environ 0,29 d) ; tolérance ±a indiquée par le fabricant, u = a/√3.\nExemple : fiole jaugée de 100,0 mL marquée ±0,10 mL ; u(V) = 0,10/√3 ≈ 0,06 mL.\nÉcriture : x = valeur, u(x) = …, unité. On garde un ou deux chiffres significatifs pour u et on arrondit la valeur au même rang (ex. V = 100,00 mL, u(V) = 0,06 mL).\nComparaison à une valeur de référence xref : en première, elle reste qualitative (l'écart |x − xref| est-il petit ou grand devant u ?). Le critère quantitatif (z-score) et les incertitudes composées sont vus en terminale.\nUn résultat calculé ne doit pas avoir plus de chiffres significatifs que la donnée la moins précise."
+    },
+    {
+      "id": "composition-systeme-quantite-matiere-absorbance",
+      "titre": "Composition d'un système : quantité de matière, concentration et absorbance",
+      "ordre": 2,
+      "periode": "T1",
+      "notions": [
+        "Calculer une masse molaire moléculaire à partir des masses molaires atomiques",
+        "Déterminer une quantité de matière à partir d'une masse, d'un volume de gaz ou d'une concentration",
+        "Relier la masse d'une entité, la masse molaire et la constante d'Avogadro",
+        "Expliquer ou prévoir la couleur d'une espèce en solution à partir de son spectre d'absorption",
+        "Utiliser la loi de Beer-Lambert et une gamme étalon pour déterminer une concentration",
+        "Connaître les limites d'utilisation de la loi de Beer-Lambert"
+      ],
+      "motsCles": [
+        "masse molaire",
+        "constante d'Avogadro",
+        "quantité de matière",
+        "volume molaire",
+        "concentration en quantité de matière",
+        "concentration en masse",
+        "absorbance",
+        "spectre d'absorption",
+        "couleur complémentaire",
+        "loi de Beer-Lambert",
+        "gamme étalon",
+        "spectrophotomètre"
+      ],
+      "reference": "Constante d'Avogadro : NA = 6,022 140 76 × 10^23 mol^-1 (valeur exacte depuis 2019). Une mole contient NA entités.\nMasse molaire M (g·mol^-1) : masse d'une mole d'entités. M(molécule) = somme des masses molaires atomiques. Ex. M(H2O) = 2 × 1,0 + 16,0 = 18,0 g·mol^-1 ; M(CO2) = 44,0 g·mol^-1.\nMasse d'une entité : m(entité) = M/NA.\nCorps pur : n = m/M. Liquide : m = ρ × V puis n = m/M.\nGaz : n = V/Vm. Le volume molaire Vm ne dépend pas du gaz mais de la température et de la pression : environ 24,0 L·mol^-1 à 20 °C sous 1,013 bar, 22,4 L·mol^-1 à 0 °C.\nSoluté : concentration en quantité de matière C = n/V (mol·L^-1) ; concentration en masse Cm = m/V (g·L^-1) ; Cm = C × M.\nUne espèce colorée absorbe une partie du visible (400 à 800 nm). Sa couleur perçue est la couleur complémentaire de celle qu'elle absorbe le plus (cercle chromatique) : une solution qui absorbe vers 600 nm (orangé) paraît bleue.\nSpectre d'absorption : absorbance A en fonction de la longueur d'onde ; on règle le spectrophotomètre sur λmax pour les dosages.\nLoi de Beer-Lambert : A = k × C (k dépend de l'espèce, de λ, de la température et de l'épaisseur de solution traversée). L'absorbance est sans unité.\nDosage par étalonnage : on mesure A pour des solutions de concentrations connues (gamme étalon), on trace A = f(C) (droite passant par l'origine) et on lit la concentration de la solution inconnue.\nLimites : la loi n'est valable que pour des solutions diluées (absorbance pas trop grande, souvent A < 1,5 environ selon l'appareil) et pour une seule espèce absorbante à la longueur d'onde choisie."
+    },
+    {
+      "id": "oxydoreduction-et-avancement",
+      "titre": "Oxydoréduction et tableau d'avancement",
+      "ordre": 3,
+      "periode": "T1",
+      "notions": [
+        "Définir oxydant, réducteur et couple oxydant-réducteur",
+        "Écrire une demi-équation électronique, y compris en milieu acide",
+        "Établir l'équation d'une réaction d'oxydoréduction à partir de deux couples",
+        "Établir un tableau d'avancement à partir de l'équation et des quantités initiales",
+        "Déterminer l'avancement maximal, le réactif limitant et la composition de l'état final",
+        "Distinguer transformation totale et non totale en comparant avancement final et avancement maximal"
+      ],
+      "motsCles": [
+        "oxydant",
+        "réducteur",
+        "couple Ox/Red",
+        "demi-équation électronique",
+        "transfert d'électrons",
+        "oxydation",
+        "réduction",
+        "avancement",
+        "tableau d'avancement",
+        "avancement maximal",
+        "réactif limitant",
+        "mélange stœchiométrique"
+      ],
+      "reference": "Un oxydant est une espèce capable de capter un ou plusieurs électrons ; un réducteur est une espèce capable d'en céder.\nCouple Ox/Red et demi-équation : Ox + n e- = Red. Exemples : Cu2+/Cu : Cu2+ + 2 e- = Cu ; Fe3+/Fe2+ : Fe3+ + e- = Fe2+ ; I2/I- : I2 + 2 e- = 2 I- ; S4O6^2-/S2O3^2- : S4O6^2- + 2 e- = 2 S2O3^2-.\nEn milieu acide, on équilibre O avec H2O et H avec H+ : MnO4- + 8 H+ + 5 e- = Mn2+ + 4 H2O.\nLe réducteur d'un couple subit une oxydation (perte d'électrons) ; l'oxydant de l'autre couple subit une réduction (gain d'électrons).\nÉquation de réaction : on combine les deux demi-équations en multipliant pour que les électrons disparaissent. Ex. Cu2+ + Zn → Cu + Zn2+ ; MnO4- + 5 Fe2+ + 8 H+ → Mn2+ + 5 Fe3+ + 4 H2O.\nAvancement x (mol) : quantité qui permet de suivre l'évolution. Pour a A + b B → c C + d D : n(A) = n0(A) − a x ; n(C) = n0(C) + c x.\nTableau d'avancement : une ligne pour l'état initial (x = 0), une pour l'état intermédiaire (x), une pour l'état final (xf).\nAvancement maximal xmax : plus petite des valeurs n0(A)/a et n0(B)/b ; le réactif correspondant est le réactif limitant.\nTransformation totale : xf = xmax (le réactif limitant a disparu). Transformation non totale : xf < xmax (on détermine xf à partir de l'état final mesuré).\nMélange stœchiométrique : n0(A)/a = n0(B)/b ; les deux réactifs sont limitants.\nExemple : 0,20 mol de Zn et 0,10 mol de Cu2+ : xmax = 0,10 mol, Cu2+ limitant ; état final : 0,10 mol de Zn, 0,10 mol de Cu, 0,10 mol de Zn2+."
+    },
+    {
+      "id": "titrage-colorimetrique",
+      "titre": "Titrage avec suivi colorimétrique",
+      "ordre": 4,
+      "periode": "T1",
+      "notions": [
+        "Distinguer solution titrée et solution titrante, et décrire le montage d'un titrage",
+        "Définir l'équivalence comme le changement de réactif limitant",
+        "Établir la relation entre les quantités de matière à l'équivalence",
+        "Expliquer le changement de couleur observé à l'équivalence",
+        "Calculer une concentration ou une quantité de matière inconnue à partir du volume équivalent",
+        "Relier l'évolution des quantités de matière au volume de solution titrante versé"
+      ],
+      "motsCles": [
+        "titrage",
+        "dosage",
+        "solution titrante",
+        "solution titrée",
+        "burette graduée",
+        "équivalence",
+        "volume équivalent",
+        "proportions stœchiométriques",
+        "réactif limitant",
+        "repérage colorimétrique",
+        "permanganate",
+        "diiode"
+      ],
+      "reference": "Un titrage est un dosage qui consomme l'espèce à doser grâce à une réaction chimique. La réaction support doit être totale, rapide et unique.\nMontage : solution titrante (concentration connue) dans la burette graduée ; volume connu de solution titrée (espèce à doser) dans le bécher ou l'erlenmeyer, sous agitation.\nAvant l'équivalence, le réactif titrant versé est limitant (entièrement consommé). Après l'équivalence, c'est le réactif titré qui a disparu : le réactif titrant s'accumule.\nÀ l'équivalence, les réactifs ont été introduits dans les proportions stœchiométriques : il y a changement de réactif limitant.\nPour a A (titré) + b B (titrant) → produits : n0(A)/a = nE(B)/b, soit CA × VA / a = CB × VE / b.\nRepérage colorimétrique : on utilise une espèce colorée qui disparaît ou apparaît à l'équivalence. Ex. l'ion permanganate MnO4- (violet) est décoloré tant qu'il est limitant ; la première goutte de teinte violette persistante marque l'équivalence. Le diiode (brun-jaune) titré par le thiosulfate se décolore à l'équivalence (empois d'amidon pour mieux voir).\nExemple : 10,0 mL de solution de Fe2+ titrés par MnO4- à 2,00 × 10^-2 mol·L^-1, VE = 12,0 mL. Équation : MnO4- + 5 Fe2+ + 8 H+ → Mn2+ + 5 Fe3+ + 4 H2O. n(Fe2+) = 5 × 2,00 × 10^-2 × 12,0 × 10^-3 = 1,20 × 10^-3 mol, donc C(Fe2+) = 0,120 mol·L^-1.\nOn réalise d'abord un titrage rapide (repérage grossier), puis un titrage précis goutte à goutte près de l'équivalence.\nApplications : contrôle qualité (vitamine C, eau oxygénée, fer d'un complément alimentaire), analyses environnementales."
+    },
+    {
+      "id": "lewis-geometrie-polarite",
+      "titre": "Schémas de Lewis, géométrie et polarité des entités",
+      "ordre": 5,
+      "periode": "T1",
+      "notions": [
+        "Établir le schéma de Lewis de molécules et d'ions à partir du tableau périodique",
+        "Repérer doublets liants, doublets non liants et lacune électronique",
+        "Interpréter la géométrie d'une entité à partir de son schéma de Lewis",
+        "Connaître l'évolution de l'électronégativité dans le tableau périodique",
+        "Déterminer si une liaison covalente est polarisée",
+        "Déterminer si une molécule est polaire ou apolaire à partir de sa géométrie"
+      ],
+      "motsCles": [
+        "schéma de Lewis",
+        "électrons de valence",
+        "doublet liant",
+        "doublet non liant",
+        "règle de l'octet",
+        "règle du duet",
+        "lacune électronique",
+        "géométrie",
+        "électronégativité",
+        "charges partielles",
+        "liaison polarisée",
+        "molécule polaire"
+      ],
+      "reference": "Électrons de valence : ceux de la dernière couche. H : 1 ; C : 4 ; N : 5 ; O : 6 ; Cl : 7. Les atomes s'associent pour acquérir la configuration stable du gaz noble le plus proche : duet (H) ou octet (C, N, O, Cl).\nSchéma de Lewis : chaque doublet liant (liaison covalente, 2 électrons partagés) est un trait entre atomes ; chaque doublet non liant est un trait sur l'atome. Nombre de liaisons usuel : H 1, O 2, N 3, C 4.\nExemples : H2O (2 liaisons O–H, 2 doublets non liants sur O) ; NH3 (3 N–H, 1 doublet non liant) ; CO2 (O=C=O) ; N2 (triple liaison) ; HCl.\nIons : la charge figure sur le schéma. H3O+, NH4+, OH-, O2- (4 doublets non liants). Lacune électronique (case vide) : il manque deux électrons pour respecter la règle, par ex. l'ion H+.\nGéométrie : les doublets autour de l'atome central se repoussent au maximum. CH4 tétraédrique (angles 109,5°) ; NH3 pyramidale ; H2O coudée (environ 104,5°) ; CO2 linéaire.\nÉlectronégativité χ : aptitude d'un atome à attirer les électrons d'une liaison. Elle augmente de gauche à droite sur une ligne et de bas en haut dans une colonne. Échelle de Pauling : F 4,0 ; O 3,4 ; Cl 3,2 ; N 3,0 ; C 2,6 ; H 2,2.\nUne liaison entre deux atomes d'électronégativités différentes est polarisée : charge partielle δ- sur le plus électronégatif, δ+ sur l'autre. Les manuels retiennent souvent un écart supérieur ou égal à 0,4 (convention, non fixée par le programme) ; C–H est considérée comme non polarisée.\nMolécule polaire : le centre des charges partielles positives ne coïncide pas avec celui des charges négatives. H2O, NH3, HCl sont polaires ; CO2 et CH4 sont apolaires (géométrie symétrique, les effets se compensent)."
+    },
+    {
+      "id": "cohesion-dissolution-extraction",
+      "titre": "Cohésion de la matière, dissolution et extraction",
+      "ordre": 6,
+      "periode": "T2",
+      "notions": [
+        "Expliquer la cohésion d'un solide ionique ou moléculaire par les interactions entre entités",
+        "Reconnaître une liaison hydrogène (pont hydrogène)",
+        "Expliquer la dissolution d'un solide ionique dans l'eau : dissociation, solvatation, dispersion",
+        "Écrire une équation de dissolution et calculer la concentration des ions",
+        "Prévoir la solubilité d'une espèce et choisir un solvant d'extraction",
+        "Expliquer le caractère amphiphile et les propriétés lavantes d'un savon"
+      ],
+      "motsCles": [
+        "cohésion",
+        "interaction électrostatique",
+        "interactions de Van der Waals",
+        "pont hydrogène",
+        "solide ionique",
+        "dissolution",
+        "solvatation",
+        "solubilité",
+        "miscibilité",
+        "extraction liquide-liquide",
+        "ampoule à décanter",
+        "amphiphile"
+      ],
+      "reference": "Solide ionique (ex. NaCl) : cohésion assurée par l'interaction électrostatique entre cations et anions, empilés régulièrement. Il est électriquement neutre.\nSolide moléculaire : cohésion due à des interactions plus faibles entre molécules : interactions de Van der Waals (entre entités polaires ou apolaires) et ponts hydrogène.\nPont hydrogène : interaction entre un atome H lié à un atome très électronégatif (O, N ou F) et un doublet non liant d'un atome O, N ou F d'une autre molécule. Il explique la température d'ébullition élevée de l'eau (100 °C) par rapport à H2S.\nDissolution d'un solide ionique dans l'eau, en trois étapes : dissociation des ions (l'eau, solvant polaire, affaiblit l'interaction entre ions) ; solvatation (hydratation : les ions s'entourent de molécules d'eau orientées) ; dispersion dans la solution.\nÉquation de dissolution avec les états : NaCl(s) → Na+(aq) + Cl-(aq). CuCl2(s) → Cu2+(aq) + 2 Cl-(aq) : pour une concentration apportée C, [Cu2+] = C et [Cl-] = 2C.\nSolubilité : masse (ou quantité) maximale de soluté dissoute par litre de solvant. Règle pratique : « qui se ressemble s'assemble » ; une espèce polaire ou capable de ponts hydrogène se dissout bien dans l'eau, une espèce apolaire dans un solvant apolaire (cyclohexane).\nDeux liquides sont miscibles s'ils forment une seule phase (eau et éthanol) ; non miscibles s'ils forment deux phases (eau et huile).\nExtraction liquide-liquide : on choisit un solvant non miscible avec la solution initiale et dans lequel l'espèce est plus soluble ; on agite dans une ampoule à décanter, on laisse décanter, la phase la plus dense est en bas.\nSavon : ions carboxylates à longue chaîne carbonée (R–COO-). Tête ionique hydrophile, chaîne hydrophobe (lipophile) : l'espèce est amphiphile. Les ions entourent les salissures grasses pour former des micelles dispersées dans l'eau. Autres tensioactifs : liquide vaisselle, shampoing, émulsifiants alimentaires."
+    },
+    {
+      "id": "chimie-organique-structure-synthese",
+      "titre": "Chimie organique : familles, spectroscopie infrarouge et synthèse",
+      "ordre": 7,
+      "periode": "T2",
+      "notions": [
+        "Identifier les groupes caractéristiques des alcools, aldéhydes, cétones et acides carboxyliques",
+        "Relier le nom et la formule semi-développée d'une molécule simple à un seul groupe caractéristique",
+        "Exploiter un spectre infrarouge à partir de valeurs de référence",
+        "Identifier les étapes d'un protocole de synthèse : transformation, isolement, purification, analyse",
+        "Justifier le choix d'une technique d'isolement ou de purification",
+        "Calculer le rendement d'une synthèse"
+      ],
+      "motsCles": [
+        "formule brute",
+        "formule semi-développée",
+        "squelette carboné",
+        "groupe caractéristique",
+        "alcool",
+        "aldéhyde",
+        "cétone",
+        "acide carboxylique",
+        "nomenclature",
+        "spectroscopie infrarouge",
+        "chauffage à reflux",
+        "rendement"
+      ],
+      "reference": "Chimie organique : chimie des composés du carbone. Squelette carboné saturé (liaisons simples C–C), linéaire ou ramifié. Alcanes : méthane, éthane, propane, butane, pentane, hexane… (CnH2n+2).\nGroupes caractéristiques et familles : hydroxyle –OH (alcool) ; carbonyle C=O en bout de chaîne –CHO (aldéhyde) ; carbonyle dans la chaîne (cétone) ; carboxyle –COOH (acide carboxylique).\nNomenclature : chaîne principale la plus longue contenant le groupe, numérotée pour donner le plus petit indice au groupe ; suffixe -ol (éthanol, propan-2-ol), -al (éthanal), -one (propanone), acide …-oïque (acide éthanoïque, l'acide du vinaigre). Ramifications : préfixes méthyl-, éthyl-.\nSpectroscopie infrarouge : on repère les liaisons par leurs bandes d'absorption, en nombre d'onde (cm^-1). Valeurs de référence courantes : O–H d'alcool, bande large vers 3200-3400 ; O–H d'acide, bande très large 2500-3200 ; C–H, 2800-3000 ; C=O, bande fine et intense vers 1650-1750.\nÉtapes d'une synthèse : transformation (souvent chauffage à reflux : accélère la réaction sans perte de matière) ; isolement (filtration, essorage sous vide, extraction liquide-liquide) ; purification (recristallisation, lavage, distillation) ; analyse (chromatographie sur couche mince, température de fusion au banc Kofler, spectre IR).\nLe choix des techniques repose sur les propriétés physico-chimiques : solubilité dans les solvants, températures de fusion et d'ébullition, densité.\nRendement : η = n(produit obtenu) / n(produit attendu si la transformation était totale) = nexp/nmax (souvent en %). Il est inférieur à 100 % (pertes, transformation non totale, réactions parasites).\nExemple : 0,10 mol d'acide limitant, 0,065 mol d'ester obtenu : η = 0,065/0,10 = 65 %.\nSynthèses courantes en TP : un ester (arôme de banane, acétate d'isoamyle) et un savon (saponification d'un corps gras)."
+    },
+    {
+      "id": "combustions-et-energie",
+      "titre": "Combustions et énergie de la matière organique",
+      "ordre": 8,
+      "periode": "T2",
+      "notions": [
+        "Citer des combustibles organiques usuels",
+        "Écrire l'équation de la combustion complète d'un alcane ou d'un alcool",
+        "Interpréter une combustion comme une réaction d'oxydoréduction",
+        "Estimer l'énergie molaire de réaction à partir des énergies de liaison",
+        "Définir et estimer le pouvoir calorifique massique d'un combustible",
+        "Citer les risques des combustions et les axes de recherche durables"
+      ],
+      "motsCles": [
+        "combustion",
+        "combustible",
+        "comburant",
+        "combustion complète",
+        "alcane",
+        "alcool",
+        "énergie de liaison",
+        "énergie molaire de réaction",
+        "exothermique",
+        "pouvoir calorifique",
+        "monoxyde de carbone",
+        "biocarburant"
+      ],
+      "reference": "Combustion : transformation chimique entre un combustible et un comburant (le dioxygène), qui libère de l'énergie thermique (exothermique). C'est une oxydoréduction : le dioxygène est l'oxydant, le combustible est le réducteur.\nCombustibles organiques usuels : méthane (gaz naturel), propane et butane, essence et gazole (alcanes), éthanol, bois, biogaz.\nCombustion complète d'un alcane : CnH2n+2 + (3n+1)/2 O2 → n CO2 + (n+1) H2O. Ex. CH4 + 2 O2 → CO2 + 2 H2O ; C3H8 + 5 O2 → 3 CO2 + 4 H2O.\nCombustion complète d'un alcool : C2H6O + 3 O2 → 2 CO2 + 3 H2O.\nÉnergie de liaison : énergie à fournir pour rompre une mole de liaisons à l'état gazeux (kJ·mol^-1). Rompre une liaison consomme de l'énergie ; en former une en libère.\nEstimation (phase gazeuse) : énergie molaire de réaction Er ≈ Σ E(liaisons rompues) − Σ E(liaisons formées). Si Er < 0, la réaction est exothermique.\nExemple du méthane, avec E(C–H) = 415, E(O=O) = 498, E(C=O) = 804, E(O–H) = 463 kJ·mol^-1 : rompues 4 × 415 + 2 × 498 = 2 656 ; formées 2 × 804 + 4 × 463 = 3 460 ; Er ≈ −804 kJ·mol^-1.\nPouvoir calorifique massique : énergie libérée par la combustion complète d'un kilogramme de combustible (MJ·kg^-1). Ordres de grandeur : méthane environ 50, essence environ 45, bois sec environ 15 à 18.\nRisques : combustion incomplète produisant du monoxyde de carbone CO (gaz inodore et mortel) et des suies ; incendies ; émission de CO2, gaz à effet de serre.\nAxes durables : biocarburants et méthanisation (carbone récemment capté par les végétaux), amélioration des rendements, captage du CO2."
+    },
+    {
+      "id": "interactions-et-champs",
+      "titre": "Interactions fondamentales et notion de champ",
+      "ordre": 9,
+      "periode": "T2",
+      "notions": [
+        "Interpréter des expériences d'électrisation et d'influence électrostatique",
+        "Utiliser la loi de Coulomb et la loi de la gravitation universelle",
+        "Citer les analogies et différences entre interaction électrostatique et gravitationnelle",
+        "Utiliser les expressions vectorielles des forces et des champs",
+        "Définir le champ de gravitation et le champ électrostatique",
+        "Caractériser une ligne de champ et cartographier un champ"
+      ],
+      "motsCles": [
+        "charge électrique",
+        "coulomb",
+        "électrisation",
+        "influence électrostatique",
+        "loi de Coulomb",
+        "gravitation universelle",
+        "constante G",
+        "force",
+        "champ électrostatique",
+        "champ de gravitation",
+        "ligne de champ",
+        "vecteur unitaire"
+      ],
+      "reference": "Charge électrique q en coulombs (C) ; charge élémentaire e = 1,602 × 10^-19 C. Deux charges de même signe se repoussent ; de signes contraires, elles s'attirent.\nÉlectrisation par frottement ou contact ; influence : un corps chargé approché d'un objet conducteur neutre y provoque une séparation des charges, d'où une attraction.\nLoi de Coulomb : F = k |qA × qB| / d², avec k ≈ 9,0 × 10^9 N·m²·C^-2 et d en mètres. Forme vectorielle : F(A/B) = k qA qB / d² × u(AB), où u(AB) est le vecteur unitaire orienté de A vers B.\nGravitation universelle : F = G mA mB / d², avec G = 6,67 × 10^-11 N·m²·kg^-2 ; force toujours attractive : F(A/B) = −G mA mB / d² × u(AB).\nAnalogies : mêmes formes en 1/d², forces portées par la droite (AB), principe des actions réciproques. Différences : la gravitation est toujours attractive ; la force électrostatique peut être attractive ou répulsive et elle est bien plus intense à l'échelle des particules.\nChamp électrostatique : E = F/q (N·C^-1, ou V·m^-1) ; une charge q placée en un point où règne E subit F = q E.\nChamp de gravitation : g = F/m (N·kg^-1). Créé par un astre de masse M à la distance d de son centre : g = G M / d², dirigé vers le centre. À la surface de la Terre, g ≈ 9,8 N·kg^-1.\nLigne de champ : courbe tangente en chacun de ses points au vecteur champ, orientée dans le sens du champ. Les lignes du champ électrostatique partent des charges positives et vont vers les charges négatives ; on les visualise avec des grains de semoule dans l'huile.\nLe champ est dit uniforme s'il a la même direction, le même sens et la même valeur en tout point (lignes parallèles)."
+    },
+    {
+      "id": "fluide-au-repos",
+      "titre": "Description d'un fluide au repos : pression et statique des fluides",
+      "ordre": 10,
+      "periode": "T2",
+      "notions": [
+        "Relier les grandeurs macroscopiques d'un fluide (masse volumique, pression, température) au comportement des entités",
+        "Exploiter la relation F = P × S pour une force pressante",
+        "Utiliser la loi de Mariotte",
+        "Utiliser la loi fondamentale de la statique des fluides pour un fluide incompressible",
+        "Convertir des pressions (pascal, bar, hectopascal)",
+        "Expliquer des situations courantes : plongée, altitude, seringue"
+      ],
+      "motsCles": [
+        "fluide",
+        "masse volumique",
+        "pression",
+        "pascal",
+        "force pressante",
+        "température",
+        "agitation thermique",
+        "loi de Mariotte",
+        "statique des fluides",
+        "fluide incompressible",
+        "pression atmosphérique",
+        "manomètre"
+      ],
+      "reference": "Un fluide (liquide ou gaz) se décrit à l'échelle macroscopique par sa masse volumique ρ = m/V (kg·m^-3), sa pression P et sa température T.\nInterprétation microscopique : la pression résulte des chocs des entités sur les parois ; la température mesure l'agitation désordonnée des entités (plus elles s'agitent, plus T est élevée).\nForce pressante exercée par un fluide sur une surface plane S : perpendiculaire à la surface, dirigée vers elle, de valeur F = P × S (F en N, P en Pa, S en m²).\nUnités : 1 Pa = 1 N·m^-2 ; 1 bar = 10^5 Pa ; 1 hPa = 100 Pa. Pression atmosphérique normale : 1,013 × 10^5 Pa = 1 013 hPa.\nLoi de Mariotte : à température constante et pour une quantité de gaz fixée, P × V = constante, donc P1 × V1 = P2 × V2. Ex. si on divise le volume par deux dans une seringue bouchée, la pression double.\nLoi fondamentale de la statique des fluides (fluide incompressible au repos) : P2 − P1 = ρ g (z1 − z2), avec l'axe z vertical orienté vers le haut. La pression augmente avec la profondeur.\nOrdre de grandeur : dans l'eau (ρ = 1,0 × 10^3 kg·m^-3), la pression augmente d'environ 1 bar tous les 10 m. À 20 m de profondeur, P ≈ 3 bar.\nLa pression ne dépend que de la profondeur, pas de la forme du récipient : deux points à la même altitude dans un même liquide au repos sont à la même pression (principe des vases communicants).\nApplications : plongée sous-marine (paliers, volume d'air des poumons qui varie selon Mariotte), barrages plus épais à la base, pression atmosphérique plus faible en altitude."
+    },
+    {
+      "id": "mouvement-et-forces",
+      "titre": "Mouvement d'un système : variation de vitesse et forces",
+      "ordre": 11,
+      "periode": "T2",
+      "notions": [
+        "Construire le vecteur variation de vitesse à partir d'une chronophotographie ou d'une vidéo",
+        "Utiliser la relation approchée entre variation de vitesse et somme des forces",
+        "Estimer une variation de vitesse à partir des forces connues",
+        "Estimer la somme des forces à partir du mouvement observé",
+        "Expliquer le rôle de la masse",
+        "Sommer et soustraire des vecteurs"
+      ],
+      "motsCles": [
+        "système",
+        "point matériel",
+        "référentiel",
+        "vecteur vitesse",
+        "vecteur variation de vitesse",
+        "somme des forces",
+        "deuxième loi de Newton",
+        "masse",
+        "inertie",
+        "chronophotographie",
+        "chute libre",
+        "principe d'inertie"
+      ],
+      "reference": "Le système est modélisé par un point matériel. Le mouvement est étudié dans un référentiel (souvent terrestre).\nVecteur vitesse au point Mi (méthode approchée) : vi ≈ Mi Mi+1 / Δt, tangent à la trajectoire, dans le sens du mouvement.\nVecteur variation de vitesse entre deux instants voisins : Δv = v(t + Δt) − v(t). On le construit en reportant les deux vecteurs vitesse à partir d'un même point.\nRelation approchée (forme approchée de la deuxième loi de Newton) : m × Δv / Δt ≈ ΣF, soit Δv ≈ (ΣF / m) × Δt.\nConséquences : Δv a la même direction et le même sens que la somme des forces. Si ΣF = 0, alors Δv = 0 : le mouvement est rectiligne uniforme ou le système est immobile (principe d'inertie, vu en seconde).\nRôle de la masse : pour une même somme de forces pendant la même durée, la variation de vitesse est d'autant plus petite que la masse est grande (inertie).\nChute libre (seul le poids agit) : Δv est vertical, vers le bas, de valeur g × Δt. Ex. avec g = 9,8 N·kg^-1 et Δt = 0,10 s, la vitesse augmente de 0,98 m·s^-1 à chaque intervalle.\nInverse : si on mesure Δv sur une vidéo, on estime ΣF ≈ m × Δv / Δt ; par exemple pour mettre en évidence des frottements.\nMouvement circulaire uniforme : la vitesse garde la même valeur mais change de direction, donc Δv ≠ 0 et une force dirigée vers le centre est nécessaire.\nCapacité numérique : un programme Python peut calculer les vecteurs vitesse et variation de vitesse à partir de positions relevées."
+    },
+    {
+      "id": "energie-electrique",
+      "titre": "Aspects énergétiques des phénomènes électriques",
+      "ordre": 12,
+      "periode": "T3",
+      "notions": [
+        "Relier l'intensité d'un courant continu au débit de charges",
+        "Modéliser une source réelle de tension par une source idéale et une résistance interne",
+        "Déterminer la caractéristique d'une source réelle et en déduire ses paramètres",
+        "Calculer puissance et énergie électriques, et faire un bilan de puissance",
+        "Calculer la puissance dissipée par effet Joule",
+        "Définir et calculer le rendement d'un convertisseur"
+      ],
+      "motsCles": [
+        "intensité",
+        "débit de charges",
+        "porteur de charge",
+        "source réelle de tension",
+        "force électromotrice",
+        "résistance interne",
+        "caractéristique",
+        "puissance électrique",
+        "énergie électrique",
+        "effet Joule",
+        "bilan de puissance",
+        "rendement"
+      ],
+      "reference": "Porteurs de charge : électrons dans les métaux, ions dans les solutions. Intensité d'un courant continu : I = Q / Δt (A = C·s^-1), où Q est la charge qui traverse une section du conducteur pendant Δt.\nEx. 2,0 A pendant 10 s : Q = 20 C, soit 20 / (1,6 × 10^-19) ≈ 1,3 × 10^20 électrons.\nSource idéale de tension : tension constante quel que soit le courant. Source réelle : U = E − r × I, où E est la tension à vide (force électromotrice) et r la résistance interne.\nCaractéristique U = f(I) d'une source réelle : droite décroissante ; ordonnée à l'origine E, pente −r. Conséquence : la tension aux bornes d'une pile baisse quand elle débite davantage ; le courant de court-circuit vaut E/r.\nPuissance électrique reçue ou fournie par un dipôle : P = U × I (W). Énergie : E = P × Δt (J si Δt en s ; 1 kWh = 3,6 × 10^6 J).\nEffet Joule : un conducteur ohmique (U = R × I) convertit toute l'énergie électrique reçue en énergie thermique : PJ = R × I² = U² / R.\nBilan pour la source réelle : E × I (puissance produite) = U × I (puissance fournie au circuit) + r × I² (pertes par effet Joule).\nRendement d'un convertisseur : η = puissance utile / puissance reçue (sans unité, inférieur à 1). Ex. un moteur qui reçoit 200 W et fournit 150 W de puissance mécanique a un rendement de 75 %.\nOrdres de grandeur : LED quelques watts ; ordinateur portable quelques dizaines de watts ; four ou bouilloire environ 2 kW ; réacteur nucléaire environ 1 GW électrique.\nCapteurs : leur grandeur électrique (résistance, tension) varie avec une grandeur physique (température, lumière), ce qui permet une mesure avec un microcontrôleur."
+    },
+    {
+      "id": "energie-mecanique",
+      "titre": "Aspects énergétiques des phénomènes mécaniques : travail et énergie",
+      "ordre": 13,
+      "periode": "T3",
+      "notions": [
+        "Utiliser l'expression de l'énergie cinétique",
+        "Calculer le travail d'une force constante à l'aide du produit scalaire",
+        "Énoncer et exploiter le théorème de l'énergie cinétique",
+        "Établir et utiliser l'énergie potentielle de pesanteur",
+        "Identifier les situations de conservation ou de non-conservation de l'énergie mécanique",
+        "Calculer le travail d'une force de frottement à partir de la variation d'énergie mécanique"
+      ],
+      "motsCles": [
+        "énergie cinétique",
+        "travail d'une force",
+        "produit scalaire",
+        "travail moteur",
+        "travail résistant",
+        "théorème de l'énergie cinétique",
+        "force conservative",
+        "énergie potentielle de pesanteur",
+        "énergie mécanique",
+        "conservation",
+        "frottements",
+        "dissipation"
+      ],
+      "reference": "Énergie cinétique d'un système modélisé par un point matériel : Ec = ½ m v² (J, avec m en kg et v en m·s^-1).\nTravail d'une force constante F lors d'un déplacement de A à B : W(AB)(F) = F · AB = F × AB × cos α, où α est l'angle entre F et AB. Moteur si W > 0 (α < 90°), résistant si W < 0, nul si la force est perpendiculaire au déplacement.\nTravail du poids : W(AB)(P) = m g (zA − zB), avec z vertical vers le haut. Il ne dépend pas du chemin suivi.\nThéorème de l'énergie cinétique : ΔEc = Ec(B) − Ec(A) = somme des travaux des forces appliquées entre A et B.\nForce conservative : son travail ne dépend pas du chemin suivi (le poids). Énergie potentielle de pesanteur près de la Terre : Epp = m g z (référence z = 0 au choix).\nÉnergie mécanique : Em = Ec + Epp.\nSi seules des forces conservatives travaillent, Em se conserve : chute libre sans frottement, pendule sans frottement. Ex. un objet lâché sans vitesse d'une hauteur h atteint le sol avec v = √(2 g h) ; pour h = 5,0 m, v ≈ 9,9 m·s^-1.\nForces non conservatives (frottements) : ΔEm = W(forces non conservatives). Pour une force de frottement de valeur constante f sur une trajectoire rectiligne de longueur L : W = −f × L ; l'énergie mécanique diminue (dissipation en énergie thermique).\nUne variation d'énergie mécanique peut aussi être un gain si une force motrice non conservative agit (moteur, poussée).\nCapacité numérique : tracer Ec, Epp et Em en fonction du temps à partir d'un pointage vidéo, avec Python ou un tableur."
+    },
+    {
+      "id": "ondes-mecaniques",
+      "titre": "Ondes mécaniques progressives et périodiques",
+      "ordre": 14,
+      "periode": "T3",
+      "notions": [
+        "Décrire la propagation d'une perturbation mécanique dans un milieu",
+        "Exploiter la relation entre distance, durée de propagation et célérité",
+        "Utiliser le retard pour localiser une source ou mesurer une distance",
+        "Distinguer périodicité temporelle et périodicité spatiale",
+        "Utiliser la relation λ = v × T",
+        "Déterminer période, longueur d'onde et célérité à partir de représentations"
+      ],
+      "motsCles": [
+        "onde mécanique progressive",
+        "perturbation",
+        "milieu matériel",
+        "célérité",
+        "retard",
+        "onde périodique",
+        "onde sinusoïdale",
+        "période",
+        "fréquence",
+        "longueur d'onde",
+        "double périodicité",
+        "ultrasons"
+      ],
+      "reference": "Une onde mécanique progressive est la propagation d'une perturbation dans un milieu matériel, sans transport de matière mais avec transport d'énergie. Exemples : houle, ondes sismiques, son, onde le long d'une corde.\nModèle qualitatif : chaque point du milieu reproduit le mouvement de la source avec un retard ; les entités du milieu oscillent autour de leur position sans se déplacer avec l'onde.\nCélérité : v = d / Δt (m·s^-1). Elle dépend du milieu (nature, température, rigidité). Le son : environ 340 m·s^-1 dans l'air à 20 °C, environ 1 500 m·s^-1 dans l'eau, plusieurs milliers de m·s^-1 dans les solides. Le son ne se propage pas dans le vide.\nRetard d'un point M situé à la distance d de la source : τ = d / v.\nLocalisation : un orage à 1,7 km donne un tonnerre 5 s après l'éclair ; un sonar ou une échographie mesure la durée d'un aller-retour (d = v × Δt / 2).\nOnde périodique : la perturbation se répète. Double périodicité : dans le temps (période T, en s ; fréquence f = 1/T, en Hz) et dans l'espace (longueur d'onde λ, en m).\nLongueur d'onde : distance parcourue par l'onde pendant une période, ou plus petite distance entre deux points qui vibrent en phase. λ = v × T = v / f.\nEx. un son de 440 Hz dans l'air (v = 340 m·s^-1) a une longueur d'onde λ = 340/440 ≈ 0,77 m.\nOnde sinusoïdale : la perturbation en un point varie comme une fonction sinus du temps. Représentation temporelle (en un point) : on lit T. Représentation spatiale (à un instant) : on lit λ.\nUltrasons : fréquence supérieure à 20 kHz, inaudibles, utilisés en échographie et pour les télémètres."
+    },
+    {
+      "id": "lentilles-et-couleurs",
+      "titre": "Images par une lentille convergente et couleurs",
+      "ordre": 15,
+      "periode": "T3",
+      "notions": [
+        "Exploiter les relations de conjugaison et de grandissement d'une lentille mince convergente",
+        "Déterminer la position, la taille et le sens de l'image d'un objet réel",
+        "Distinguer image réelle et image virtuelle",
+        "Choisir entre synthèse additive et synthèse soustractive pour interpréter une situation",
+        "Interpréter la couleur perçue d'un objet selon la lumière qui l'éclaire",
+        "Prévoir l'effet d'un ou plusieurs filtres colorés"
+      ],
+      "motsCles": [
+        "lentille mince convergente",
+        "distance focale",
+        "relation de conjugaison",
+        "grandeurs algébriques",
+        "grandissement",
+        "image réelle",
+        "image virtuelle",
+        "synthèse additive",
+        "synthèse soustractive",
+        "couleurs complémentaires",
+        "filtre coloré",
+        "trichromie"
+      ],
+      "reference": "Lentille mince convergente de centre optique O, foyers F (objet) et F' (image). Distance focale f' = OF' > 0 (en m) ; vergence C = 1/f' (en dioptries δ).\nGrandeurs algébriques : on oriente l'axe optique dans le sens de la lumière. Un objet réel placé avant la lentille a OA < 0.\nRelation de conjugaison (fournie) : 1/OA' − 1/OA = 1/f'.\nGrandissement (fourni) : γ = A'B'/AB = OA'/OA. Si |γ| > 1, l'image est plus grande que l'objet ; si γ < 0, elle est renversée.\nExemple : f' = 10 cm, objet à OA = −30 cm : 1/OA' = 1/10 − 1/30 = 2/30, OA' = 15 cm ; γ = 15/(−30) = −0,5 : image réelle, renversée, deux fois plus petite.\nObjet au-delà du foyer F : image réelle (OA' > 0), renversée, recueillie sur un écran. Objet entre F et O : image virtuelle, droite, agrandie (loupe).\nMise au point : l'œil modifie la distance focale du cristallin (accommodation) ; un appareil photo déplace l'objectif par rapport au capteur. Le théorème de Thalès justifie le grandissement.\nSynthèse additive (superposition de lumières, écrans) : rouge + vert = jaune ; rouge + bleu = magenta ; vert + bleu = cyan ; rouge + vert + bleu = blanc.\nSynthèse soustractive (filtres, encres, peintures) : chaque filtre ou pigment absorbe une partie de la lumière. Un filtre jaune absorbe le bleu ; un filtre cyan absorbe le rouge ; un filtre magenta absorbe le vert. Jaune + cyan donnent du vert ; les trois superposés donnent du noir.\nCouleurs complémentaires : rouge/cyan, vert/magenta, bleu/jaune.\nCouleur d'un objet : elle dépend de la lumière incidente et de ce que l'objet absorbe, diffuse ou transmet. Un objet rouge éclairé en lumière cyan paraît noir.\nVision : la rétine contient trois types de cônes, sensibles surtout au bleu, au vert et au rouge (trichromie)."
+    },
+    {
+      "id": "modeles-ondulatoire-particulaire-lumiere",
+      "titre": "Modèles ondulatoire et particulaire de la lumière",
+      "ordre": 16,
+      "periode": "T3",
+      "notions": [
+        "Situer un domaine des ondes électromagnétiques sur une échelle de fréquences ou de longueurs d'onde",
+        "Utiliser la relation λ = c / ν",
+        "Citer des ordres de grandeur de longueurs d'onde et de fréquences utilisées",
+        "Utiliser l'expression de l'énergie d'un photon",
+        "Exploiter un diagramme de niveaux d'énergie (absorption et émission)",
+        "Interpréter un spectre de raies"
+      ],
+      "motsCles": [
+        "onde électromagnétique",
+        "spectre électromagnétique",
+        "longueur d'onde",
+        "fréquence",
+        "célérité de la lumière",
+        "photon",
+        "constante de Planck",
+        "électronvolt",
+        "niveaux d'énergie",
+        "quantification",
+        "absorption",
+        "émission"
+      ],
+      "reference": "La lumière est une onde électromagnétique ; dans le vide, elle se propage à c = 3,00 × 10^8 m·s^-1. Relation : λ = c / ν (λ en m, ν en Hz).\nDomaines, par longueur d'onde croissante : rayons gamma, rayons X (imagerie médicale), ultraviolets, visible (environ 400 à 800 nm), infrarouges, micro-ondes, ondes radio.\nOrdres de grandeur : rayons X vers 10^-10 m ; visible 400-800 nm ; four à micro-ondes et wifi à 2,45 GHz, soit λ ≈ 12 cm ; radio FM vers 100 MHz, soit λ ≈ 3 m.\nModèle particulaire : la lumière est formée de photons, particules sans masse transportant chacune l'énergie E = h ν = h c / λ, avec h = 6,63 × 10^-34 J·s.\nÉlectronvolt : 1 eV = 1,60 × 10^-19 J. Un photon de 500 nm transporte environ 4,0 × 10^-19 J, soit 2,5 eV.\nQuantification : l'énergie d'un atome ne peut prendre que certaines valeurs (niveaux d'énergie). Le niveau le plus bas est l'état fondamental, les autres sont des états excités.\nÉmission : quand l'atome passe d'un niveau Ep à un niveau inférieur En, il émet un photon d'énergie ΔE = Ep − En = h ν. Absorption : un photon n'est absorbé que si son énergie correspond exactement à l'écart entre deux niveaux.\nExemple de l'atome d'hydrogène : En = −13,6 / n² eV ; transition de n = 3 à n = 2 : ΔE ≈ 1,89 eV, λ = h c / ΔE ≈ 656 nm (raie rouge).\nConséquences : un gaz excité émet un spectre de raies caractéristique de ses éléments ; ses raies d'absorption sont aux mêmes longueurs d'onde. C'est ainsi qu'on identifie les éléments d'une étoile.\nLes deux modèles sont complémentaires ; ils sont approfondis en terminale."
+    }
+  ]
+}

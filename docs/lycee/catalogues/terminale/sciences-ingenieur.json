@@ -1,0 +1,300 @@
+{
+  "classe": "Terminale",
+  "matiere": "Sciences de l'ingénieur",
+  "programme": "Programme de l'enseignement de spécialité de sciences de l'ingénieur de première et terminale générales, arrêté du 17-1-2019, BO spécial n° 1 du 22 janvier 2019 (6 h hebdomadaires en terminale, dont un projet de 48 heures ; annexe lue en entier sur Eduscol, document 22492, le 05/12/2026), et programme de sciences physiques, complément des sciences de l'ingénieur de terminale générale (2 h hebdomadaires), BO spécial n° 8 du 25 juillet 2019 (annexe lue en entier sur Eduscol, document 22495, le 05/12/2026). Programme commun aux deux années : ce catalogue retient les contenus marqués « Tale » (« peuvent être développés sur l'ensemble du cycle et être acquis en fin de cycle ») ; les contenus « 1e » sont dans le catalogue de première et peuvent être mobilisés à l'épreuve. Épreuve terminale (coefficient 16) définie par la note de service du 11-9-2026 (NOR MENE2622645N, BO spécial n° 4 du 17 septembre 2026), applicable à compter de la session 2027 : écrit de 3 h 30 en deux parties indépendantes sur deux copies, sciences de l'ingénieur (durée indicative 2 h 30, coefficient 0,5 ; un produit innovant ; compétences « analyser » et « modéliser ») et sciences physiques (durée indicative 1 h, coefficient 0,25 ; deux exercices) ; partie pratique d'1 heure (coefficient 0,25 ; compétence « valider les performances d'un produit par les expérimentations et les simulations »), organisée par la note de service du 21-9-2026 (NOR MENE2624106N, BO n° 38 du 8 octobre 2026, non lue en détail) ; 2 points sur 20 de maîtrise de la langue dans chaque partie écrite. Aucune partie du programme n'est exclue de l'écrit de juin 2027 (pas de liste d'exclusion dans la note ; listes de la session 2023 abrogées par la note du 26-9-2023, NOR MENE2323020N) ; la note cible toutefois, pour l'écrit de SI, les compétences « analyser » et « modéliser », « innover » et « communiquer » étant surtout évaluées par le projet et le grand oral.",
+  "modele": "claude-opus-5-5 (abonnement)",
+  "genereLe": "2026-12-05",
+  "relu": false,
+  "chapitres": [
+    {
+      "id": "reversibilite-et-stockage-de-l-energie",
+      "titre": "Chaîne de puissance : réversibilité et stockage de l'énergie",
+      "ordre": 1,
+      "periode": "T1",
+      "notions": [
+        "Repérer le sens des transmissions de puissance dans une chaîne",
+        "Distinguer constituants réversibles et irréversibles",
+        "Expliquer le freinage récupératif d'un véhicule électrique",
+        "Comparer les moyens de stockage de l'énergie",
+        "Calculer une énergie stockée (batterie, condensateur, volant d'inertie)",
+        "Faire un bilan de puissance avec rendements et pertes"
+      ],
+      "motsCles": [
+        "chaîne de puissance",
+        "réversibilité",
+        "irréversible",
+        "moteur",
+        "génératrice",
+        "freinage récupératif",
+        "quadrant",
+        "batterie",
+        "capacité",
+        "supercondensateur",
+        "volant d'inertie",
+        "rendement"
+      ],
+      "reference": "Écrit de juin 2027 : évaluable (aucune partie exclue). Programme de SI du cycle terminal, compétence « Analyser », contenu « Tale » : analyser la réversibilité d'un élément de la chaîne de puissance (stockage de l'énergie ; réversibilité/irréversibilité des constituants d'une chaîne de puissance). S'appuie sur les acquis « 1e » : grandeurs d'effort et de flux, puissance instantanée et moyenne, rendements et pertes, sens des transmissions de puissance, modèles des composants de la chaîne de puissance.\nRéversibilité : un constituant est réversible s'il peut transmettre la puissance dans les deux sens. Une machine électrique fonctionne en moteur (énergie électrique vers énergie mécanique) ou en génératrice (énergie mécanique vers énergie électrique) : c'est le freinage récupératif des trottinettes, vélos et voitures électriques, qui recharge la batterie quand on ralentit ou dans une descente.\nIrréversibles : une diode ne laisse passer le courant que dans un sens ; un réducteur roue et vis sans fin peut être irréversible (la charge ne peut pas entraîner le moteur), ce qui sert de sécurité pour un portail ou un monte-charge.\nQuadrants : on représente le fonctionnement d'un moteur dans le plan (vitesse, couple) ; dans les quadrants où vitesse et couple sont de même signe, la machine est motrice ; de signes opposés, elle freine et peut renvoyer de l'énergie si la chaîne est réversible.\nStockage : batterie (énergie en Wh : E = U × Q avec Q, capacité en Ah ; une batterie de 36 V et 10 Ah stocke 360 Wh) ; supercondensateur (E = ½ C U², puissance élevée, faible énergie) ; volant d'inertie (E = ½ J ω²) ; réservoir d'air comprimé ; stockage gravitaire (station de pompage, énergie potentielle m g h) ; hydrogène.\nCritères de choix : énergie massique (Wh/kg), puissance massique (W/kg), nombre de cycles, coût, temps de charge, sécurité.\nBilan : P_utile = η × P_absorbée ; dans une chaîne, le rendement global est le produit des rendements (0,9 × 0,95 × 0,8 ≈ 0,68). Les pertes sont surtout thermiques (effet Joule, frottements).\nRappel des unités : 1 Wh = 3 600 J ; puissance mécanique P = C × ω (couple en N·m, ω en rad/s) ou F × v ; puissance électrique P = U × I.\nSujet type : à partir d'un diagramme de blocs, indiquer le sens des flux d'énergie en phase de freinage, calculer l'énergie récupérée ou l'autonomie d'un produit."
+    },
+    {
+      "id": "traitement-information-programmation-ia",
+      "titre": "Traiter l'information : programmes, diagrammes d'états et intelligence artificielle",
+      "ordre": 2,
+      "periode": "T1",
+      "notions": [
+        "Analyser un algorithme et le programme qui le traduit",
+        "Traduire un algorithme en programme exécutable (Python)",
+        "Analyser le comportement d'un objet avec un diagramme états-transitions",
+        "Documenter un programme par des commentaires",
+        "Comprendre le principe de l'intelligence artificielle par apprentissage",
+        "Distinguer données d'entraînement, de test et phase d'inférence"
+      ],
+      "motsCles": [
+        "algorithme",
+        "programme",
+        "Python",
+        "microcontrôleur",
+        "événement discret",
+        "diagramme états-transitions",
+        "état",
+        "transition",
+        "garde",
+        "intelligence artificielle",
+        "apprentissage automatique",
+        "inférence"
+      ],
+      "reference": "Écrit de juin 2027 : évaluable (aucune partie exclue). Programme de SI du cycle terminal, contenus « Tale » : analyser le traitement de l'information (algorithme, programme, langage informatique, notions sur l'intelligence artificielle) ; analyser le comportement d'un objet à partir d'une description à événements discrets (diagramme états-transitions, algorithme) ; traduire un algorithme en un programme exécutable (langage de programmation) ; documenter un programme informatique (commentaires). Le langage proposé est Python. L'intelligence artificielle est présentée dans une approche simplifiée (machine learning, moteur d'inférence), de type relation entrées/sorties, purement applicative, sans outils mathématiques, sous forme d'activités dirigées de simulation. Contenus « 1e » associés : structures algorithmiques, comportement séquentiel, diagramme d'états-transitions.\nChaîne d'information : acquérir (capteurs), traiter (microcontrôleur qui exécute le programme), communiquer (vers l'utilisateur ou un réseau) ; elle commande la chaîne de puissance.\nProgramme embarqué : souvent une initialisation puis une boucle infinie qui lit les capteurs, décide, commande les actionneurs. Exemple : while True: d = lire_distance() ; if d < 30: arreter_moteur() else: avancer().\nDiagramme états-transitions (SysML stm) : les états (rectangles arrondis : Veille, Ouverture, Ouvert, Fermeture), l'état initial (point noir), les transitions (flèches) déclenchées par un événement (appui bouton, fin de course), avec une garde éventuelle entre crochets [obstacle détecté] et une action. Exemple : portail en Fermeture qui passe en Ouverture si un obstacle est détecté.\nLire un diagramme : partir de l'état initial, suivre les événements donnés dans l'énoncé et dire dans quel état se trouve le système.\nIntelligence artificielle par apprentissage : on fournit à un modèle des exemples (entrées et sorties attendues) ; il ajuste ses paramètres pendant l'apprentissage ; on vérifie ses performances sur des données de test qu'il n'a jamais vues ; en service, il produit une sortie pour une nouvelle entrée (inférence). Exemples en SI : reconnaissance d'un geste ou d'une image, détection d'une panne d'après des vibrations, prédiction de la consommation.\nLimites : le modèle ne vaut que par la qualité et la représentativité des données ; taux d'erreur ; biais.\nCommentaires : expliquer le rôle des variables et des blocs, pas répéter le code.\nSujet type : compléter un algorithme ou un programme Python, prévoir l'état d'un système après une suite d'événements, interpréter une matrice de résultats d'un classifieur (bonnes et mauvaises détections)."
+    },
+    {
+      "id": "reseaux-objets-connectes-modulation",
+      "titre": "Communiquer en réseau : architectures, débits, objets connectés et modulation",
+      "ordre": 3,
+      "periode": "T1",
+      "notions": [
+        "Décrire une architecture client/serveur et le cloud",
+        "Analyser l'architecture d'un réseau de communication",
+        "Calculer une durée de transmission à partir d'un débit",
+        "Situer l'internet des objets et ses protocoles (LoRa, wifi, Bluetooth)",
+        "Expliquer qualitativement la modulation d'amplitude et de fréquence",
+        "Paramétrer une communication entre objets connectés"
+      ],
+      "motsCles": [
+        "client",
+        "serveur",
+        "cloud",
+        "réseau",
+        "adresse IP",
+        "débit",
+        "bit/s",
+        "internet des objets",
+        "LoRa",
+        "modulation",
+        "ASK",
+        "FSK"
+      ],
+      "reference": "Écrit de juin 2027 : évaluable (aucune partie exclue). Programme de SI du cycle terminal, contenus « Tale » : analyser et caractériser les échanges d'information d'un système avec un réseau de communication (architecture client/serveur, cloud ; architecture des réseaux de communication ; débit/vitesse de transmission) ; analyser les principes de modulation et démodulation numériques (internet des objets ; notions de modulation-démodulation de signaux numériques en amplitude, en fréquence) ; mettre en œuvre une communication entre objets dits intelligents (paramètres de configuration d'un réseau). Les flux d'information sont caractérisés en quantité de données et en vitesse de transmission ; la modulation est abordée de façon qualitative, à partir de simulations multi-physiques. Contenus « 1e » associés : protocoles, trames, encapsulation, supports filaires et sans fil, débit maximal et débit utile. Le programme cite LoRa parmi les protocoles des objets intelligents.\nClient/serveur : le client (application, objet connecté) envoie une requête ; le serveur la traite et répond. Le cloud : des serveurs distants, accessibles par Internet, qui stockent et traitent les données (par exemple les mesures d'une station météo connectée).\nArchitecture : réseau local (LAN), passerelle ou box, Internet ; chaque équipement a une adresse IP (couche réseau) et une adresse MAC (carte réseau). Les données sont découpées en trames ou paquets, avec des en-têtes (encapsulation).\nDébit : quantité de données transmise par seconde, en bit/s (1 octet = 8 bits). Durée de transmission = taille / débit : envoyer 2 Mo (16 × 10^6 bits) à 4 Mbit/s prend 4 s. Le débit utile est inférieur au débit brut à cause des en-têtes et des contrôles.\nObjets connectés : wifi (débit élevé, portée de quelques dizaines de mètres, consommation forte), Bluetooth basse consommation (courte portée), LoRa (longue portée, plusieurs kilomètres, très faible débit et très faible consommation, adapté aux capteurs sur batterie).\nModulation : pour transmettre un signal numérique (des 0 et des 1) par ondes radio, on modifie une onde porteuse. En amplitude (ASK) : l'amplitude change selon le bit ; en fréquence (FSK) : la fréquence change selon le bit. La démodulation retrouve les bits à la réception. La FSK résiste mieux aux parasites qui modifient l'amplitude.\nParamètres de configuration : adresse IP, masque, passerelle, identifiant du réseau, canal, fréquence d'émission, débit choisi.\nSujet type : vérifier qu'un débit suffit pour transmettre des mesures toutes les x secondes, choisir un protocole selon la portée et l'autonomie, identifier la modulation sur un chronogramme."
+    },
+    {
+      "id": "systemes-asservis",
+      "titre": "Systèmes asservis : boucle, correcteur proportionnel et précision",
+      "ordre": 4,
+      "periode": "T2",
+      "notions": [
+        "Distinguer chaîne directe et chaîne bouclée",
+        "Identifier consigne, grandeur de sortie, perturbation, comparateur et correcteur",
+        "Lire et compléter un schéma-bloc",
+        "Calculer l'erreur statique en régime permanent",
+        "Analyser l'effet d'un correcteur proportionnel sur la précision",
+        "Associer un modèle d'ordre 0, 1 ou 2 à un composant"
+      ],
+      "motsCles": [
+        "système asservi",
+        "boucle fermée",
+        "chaîne directe",
+        "consigne",
+        "grandeur de sortie",
+        "perturbation",
+        "comparateur",
+        "correcteur proportionnel",
+        "erreur statique",
+        "gain",
+        "premier ordre",
+        "constante de temps"
+      ],
+      "reference": "Écrit de juin 2027 : évaluable (aucune partie exclue). Programme de SI du cycle terminal, contenus « Tale » : analyser le comportement d'un système asservi (systèmes asservis linéaires en régime permanent : structures par chaîne directe ou bouclée, perturbation, comparateur, correcteur proportionnel, précision ou erreur statique) ; associer un modèle à un système asservi (consigne d'entrée, grandeur de sortie, perturbation, erreur, correcteur proportionnel) ; utiliser les lois et relations entre grandeurs effort et flux pour élaborer un modèle de connaissance (systèmes d'ordre 0, 1 ou 2 : gain pur, intégrateur, dérivateur).\nChaîne directe (boucle ouverte) : la commande ne dépend pas du résultat ; si une perturbation arrive (pente, vent, charge), la sortie s'écarte de la consigne sans correction.\nChaîne bouclée (boucle fermée) : un capteur mesure la sortie ; le comparateur calcule l'écart (erreur) ε = consigne - mesure ; le correcteur transforme cet écart en commande ; l'actionneur agit. Exemples : régulateur de vitesse d'une voiture, thermostat, stabilisation d'une caméra, drone.\nSchéma-bloc : chaque bloc a une entrée, une sortie et un gain (sortie = gain × entrée en régime permanent) ; le comparateur est un cercle avec + et - ; la perturbation entre par un second comparateur.\nCorrecteur proportionnel : commande = Kp × ε. Plus Kp est grand, plus l'erreur statique diminue, mais le système peut devenir oscillant ou instable ; avec un correcteur proportionnel seul, l'erreur statique ne s'annule pas en général si la chaîne ne contient pas d'intégrateur.\nExemple (régime permanent) : chaîne directe de gain K = Kp × G avec retour unitaire ; sortie = K / (1 + K) × consigne. Avec K = 9, la sortie vaut 90 % de la consigne : erreur statique de 10 %. Avec K = 99, erreur de 1 %.\nModèles de connaissance : gain pur (ordre 0) : s = K × e (réducteur, capteur) ; intégrateur : la sortie est l'intégrale de l'entrée (position à partir d'une vitesse) ; dérivateur : la sortie est la dérivée de l'entrée ; premier ordre (moteur à courant continu, échauffement) : la réponse à un échelon atteint 63 % de sa valeur finale au bout de τ et 95 % au bout de 3τ ; second ordre : réponse qui peut osciller avant de se stabiliser (dépassement).\nCritères de performance : précision (erreur statique), rapidité (temps de réponse à 5 %), stabilité (dépassement, oscillations).\nSujet type : compléter un schéma-bloc à partir d'une description, calculer une erreur statique, lire un temps de réponse sur une courbe, choisir Kp pour respecter une exigence de précision."
+    },
+    {
+      "id": "statique-et-frottement",
+      "titre": "Statique : équilibre des mécanismes et des structures, frottement",
+      "ordre": 5,
+      "periode": "T2",
+      "notions": [
+        "Isoler un solide et faire le bilan des actions mécaniques extérieures",
+        "Appliquer le principe fondamental de la statique (résultante et moment)",
+        "Déterminer des actions inconnues de liaison",
+        "Modéliser le frottement sec avec la loi de Coulomb",
+        "Distinguer charges permanentes et charges d'exploitation",
+        "Vérifier une exigence (adhérence, résistance, basculement)"
+      ],
+      "motsCles": [
+        "statique",
+        "isolement",
+        "bilan des actions mécaniques",
+        "principe fondamental de la statique",
+        "résultante",
+        "moment",
+        "torseur",
+        "action de liaison",
+        "frottement",
+        "loi de Coulomb",
+        "coefficient de frottement",
+        "charge d'exploitation"
+      ],
+      "reference": "Écrit de juin 2027 : évaluable (aucune partie exclue). Programme de SI du cycle terminal, contenus « Tale » : déterminer les actions mécaniques (inconnues statiques de liaisons ou action mécanique extérieure) menant à l'équilibre statique d'un mécanisme, d'un ouvrage ou d'une structure (principe fondamental de la statique ; modèle de frottement, loi de Coulomb) ; analyser les charges appliquées à un ouvrage ou une structure (charge permanente, charge d'exploitation). Contenus « 1e » associés : modélisation plane, torseurs d'actions mécaniques transmissibles, graphe des liaisons. Les méthodes graphiques peuvent être utilisées mais leur maîtrise n'est pas exigée.\nMéthode : isoler le solide (ou l'ensemble) ; faire le bilan de toutes les actions extérieures (poids, actions des liaisons, efforts imposés) ; écrire le principe fondamental de la statique ; résoudre.\nPFS : un solide en équilibre est soumis à des actions dont la somme des forces est nulle (résultante nulle) et dont la somme des moments en un point quelconque est nulle. En problème plan : deux équations de résultante (sur x et y) et une équation de moment, donc trois inconnues au plus.\nMoment d'une force par rapport à un point : M = F × d, avec d la distance du point à la droite d'action de la force (bras de levier), et un signe selon le sens de rotation. Astuce : écrire l'équation de moment au point où passent le plus d'inconnues pour les éliminer.\nCas de deux forces : elles sont opposées et ont la même droite d'action. Trois forces non parallèles : elles sont concourantes (méthode graphique).\nLoi de Coulomb (frottement sec) : tant qu'il y a adhérence, la composante tangentielle T reste inférieure ou égale à f × N (N, composante normale ; f, coefficient de frottement) ; au glissement, T = f × N. L'angle de frottement φ vérifie tan φ = f. Ordres de grandeur : pneu sur route sèche f ≈ 0,8 à 1 ; acier sur acier lubrifié ≈ 0,1.\nOuvrages : charges permanentes (poids propre de la structure, des revêtements) et charges d'exploitation (personnes, véhicules, mobilier, neige et vent selon les normes) ; on vérifie l'équilibre et le dimensionnement dans le cas le plus défavorable.\nSujet type : calculer l'effort dans un vérin ou une liaison pour maintenir une charge, vérifier qu'un robot ne glisse pas sur une pente, déterminer les réactions d'appui d'une passerelle."
+    },
+    {
+      "id": "dynamique-et-inertie",
+      "titre": "Dynamique : principe fondamental, inertie et dimensionnement d'un actionneur",
+      "ordre": 6,
+      "periode": "T2",
+      "notions": [
+        "Appliquer le principe fondamental de la dynamique en translation rectiligne",
+        "Appliquer le principe fondamental de la dynamique en rotation autour d'un axe fixe",
+        "Comprendre la notion de moment d'inertie",
+        "Calculer une inertie équivalente ramenée sur l'arbre moteur",
+        "Déterminer la vitesse quand les efforts sont imposés",
+        "Déterminer l'effort ou le couple quand le mouvement est imposé"
+      ],
+      "motsCles": [
+        "dynamique",
+        "principe fondamental de la dynamique",
+        "accélération",
+        "translation",
+        "rotation",
+        "moment d'inertie",
+        "inertie équivalente",
+        "couple moteur",
+        "couple résistant",
+        "accélération angulaire",
+        "loi de mouvement",
+        "trapèze de vitesse"
+      ],
+      "reference": "Écrit de juin 2027 : évaluable (aucune partie exclue). Programme de SI du cycle terminal, contenus « Tale » : déterminer la grandeur flux (vitesse linéaire ou angulaire) lorsque les actions mécaniques sont imposées, et déterminer la grandeur effort (force ou couple) lorsque le mouvement souhaité est imposé (principe fondamental de la dynamique ; solide en rotation autour d'un axe fixe dont le centre de gravité est sur l'axe de rotation ; notion d'inertie et d'inertie équivalente ; solide en translation rectiligne) ; quantifier les performances d'un objet en résolvant les équations de fonctionnement (méthodes de résolution analytique et numérique). Le programme précise que la résolution se fait surtout avec des outils numériques ; une résolution analytique est menée dans les cas simples.\nTranslation rectiligne : somme des forces extérieures = m × a (m en kg, a en m/s²). Exemple : un chariot de 200 kg qui doit accélérer à 0,5 m/s² malgré 100 N de résistance demande une force motrice de 200 × 0,5 + 100 = 200 N.\nRotation autour d'un axe fixe : somme des couples = J × dω/dt (J, moment d'inertie en kg·m² ; dω/dt, accélération angulaire en rad/s²). Le moment d'inertie mesure la résistance d'un solide à la mise en rotation ; il augmente avec la masse et surtout avec la distance de cette masse à l'axe (cylindre plein : J = ½ m R²).\nInertie équivalente : pour étudier une chaîne (moteur, réducteur, tambour, charge), on ramène toutes les masses et inerties sur l'arbre moteur en écrivant que l'énergie cinétique totale est la même : ½ J_eq ω_m² = ½ J_m ω_m² + ½ J_charge ω_charge² + ½ m v². Avec un rapport de réduction k = ω_charge / ω_m, l'inertie de la charge est multipliée par k² (un réducteur réduit fortement l'inertie ressentie par le moteur).\nLoi de mouvement en trapèze de vitesse : phase d'accélération, phase à vitesse constante, phase de décélération ; le couple moteur est maximal pendant l'accélération (couple résistant + J_eq × accélération angulaire).\nLien énergie : théorème de l'énergie cinétique et puissance (P = C × ω) permettent de vérifier le choix du moteur (couple et vitesse nominaux, puissance).\nSimulation : les logiciels multi-physiques résolvent ces équations et donnent les courbes de vitesse, de couple et de courant.\nSujet type : calculer le couple moteur nécessaire pendant l'accélération d'un ascenseur ou d'un robot, comparer avec la caractéristique du moteur choisi, lire une courbe simulée."
+    },
+    {
+      "id": "experimenter-simuler-valider",
+      "titre": "Expérimenter et simuler : instrumenter, mesurer, valider un modèle (épreuve pratique)",
+      "ordre": 7,
+      "periode": "T3",
+      "notions": [
+        "Proposer et justifier un protocole expérimental",
+        "Instrumenter un produit : capteurs, chaîne d'acquisition, carte microcontrôleur",
+        "Paramétrer une simulation numérique (durée, pas de calcul, grandeurs affichées)",
+        "Comparer les performances attendues, mesurées et simulées",
+        "Exploiter une série de mesures : moyenne, écart-type, incertitude-type",
+        "Valider un modèle et proposer des améliorations"
+      ],
+      "motsCles": [
+        "protocole expérimental",
+        "capteur",
+        "chaîne d'acquisition",
+        "microcontrôleur",
+        "simulation",
+        "jumeau numérique",
+        "pas de calcul",
+        "écart relatif",
+        "incertitude-type",
+        "écart-type",
+        "validation de modèle",
+        "trois réalités"
+      ],
+      "reference": "Écrit de juin 2027 : évaluable à l'écrit pour l'analyse des écarts et l'exploitation de résultats ; la compétence « valider les performances d'un produit par les expérimentations et les simulations » est surtout évaluée dans la partie pratique d'1 heure (coefficient 0,25 ; note de service du 11-9-2026, NOR MENE2622645N) : dans un laboratoire de SI, le candidat valide une performance d'un système pluritechnologique en comparant les trois réalités du système (cahier des charges, système virtuel, système matériel) ; banque nationale de situations d'évaluation constituée à chaque session ; tirage au sort ; un examinateur pour trois candidats au plus. Programme de SI du cycle terminal, contenus « Tale » : proposer et justifier un protocole expérimental ; instrumenter tout ou partie d'un produit (capteurs, composants d'une chaîne d'acquisition, paramétrage, carte microcontrôleur) ; modifier les paramètres influents et le programme de commande pour optimiser les performances (processus itératif d'amélioration) ; mettre en œuvre une simulation numérique à partir d'un modèle multi-physique (paramètres de simulation : durée, incrément temporel, choix des grandeurs affichées, échelles adaptées) ; valider un modèle numérique (écarts entre performances simulées et mesurées, limites de validité d'un modèle) ; analyser des résultats d'expérimentation et de simulation ; rechercher des causes aux écarts. Programme de sciences physiques complémentaire, partie « Mesure et incertitudes » : variabilité de la mesure, incertitude-type (évaluations de type A et B), incertitudes-types composées, écriture du résultat, comparaison à une valeur de référence avec le quotient |m_mes - m_ref| / u(m).\nTrois réalités : la performance attendue (cahier des charges), la performance mesurée (système réel), la performance simulée (modèle). Écart relatif = |valeur 1 - valeur 2| / valeur de référence, en %. Un écart entre mesure et simulation met en cause le modèle (hypothèses simplificatrices, paramètres mal connus, frottements négligés) ou le protocole ; un écart avec le cahier des charges met en cause la solution.\nChaîne d'acquisition : capteur, conditionnement du signal, conversion analogique-numérique, traitement par le microcontrôleur, stockage ou affichage ; fréquence d'échantillonnage adaptée à la rapidité du phénomène.\nSimulation : un pas de calcul trop grand donne des résultats faux ; une durée trop courte ne montre pas le régime permanent.\nIncertitudes : sur n mesures, l'incertitude-type de type A sur la moyenne vaut s / √n (s, écart-type expérimental) ; type B : à partir des données de l'appareil. Le résultat s'écrit avec un nombre de chiffres significatifs cohérent avec l'incertitude ; si |m_mes - m_ref| / u(m) est inférieur à 2 environ, la mesure est jugée compatible avec la référence (seuil usuel en physique-chimie, à vérifier dans l'énoncé).\nInnover (contenus « Tale ») : approche design, veille technologique, modeleur volumique, prototypage rapide et prototypage de la commande, mesures et tests de la solution, amélioration continue ; développés surtout dans le projet de 48 heures, support possible du grand oral.\nSujet type (écrit) : comparer une courbe mesurée et une courbe simulée, calculer un écart relatif et proposer une cause."
+    },
+    {
+      "id": "sp-mouvement-et-interactions",
+      "titre": "Sciences physiques : mouvements, deuxième loi de Newton et gravitation",
+      "ordre": 8,
+      "periode": "T1",
+      "notions": [
+        "Exprimer vitesse et accélération dans le repère de Frenet pour un mouvement circulaire",
+        "Caractériser l'accélération des mouvements rectilignes et circulaires",
+        "Appliquer la deuxième loi de Newton dans un référentiel galiléen",
+        "Établir les équations horaires et la trajectoire dans un champ uniforme",
+        "Étudier une particule chargée dans le champ d'un condensateur plan",
+        "Établir et exploiter la troisième loi de Kepler"
+      ],
+      "motsCles": [
+        "vecteur vitesse",
+        "vecteur accélération",
+        "repère de Frenet",
+        "deuxième loi de Newton",
+        "référentiel galiléen",
+        "centre de masse",
+        "champ de pesanteur",
+        "équations horaires",
+        "condensateur plan",
+        "énergie mécanique",
+        "lois de Kepler",
+        "satellite géostationnaire"
+      ],
+      "reference": "Écrit de juin 2027 : évaluable dans la partie sciences physiques (1 h, deux exercices indépendants, coefficient 0,25 ; aucune partie exclue). Programme de sciences physiques, complément des SI de terminale, thème « Mouvement et interactions » : décrire un mouvement (vecteurs vitesse et accélération, coordonnées dans le repère de Frenet pour un mouvement circulaire ; mouvements rectiligne uniformément accéléré et circulaire uniforme ; exploitation de vidéos ou chronophotographies) ; deuxième loi de Newton (centre de masse, référentiel galiléen, déduire l'accélération des forces ou les forces du mouvement) ; mouvement dans un champ uniforme (pesanteur, champ électrique d'un condensateur plan, particule chargée ; équations horaires, trajectoire ; conservation de l'énergie mécanique, théorème de l'énergie cinétique) ; mouvement dans un champ de gravitation (satellites et planètes, orbite, lois de Kepler, période de révolution, satellite géostationnaire ; troisième loi de Kepler établie pour une orbite circulaire). Capacités mathématiques : dériver, résoudre une équation différentielle, primitive, représentation paramétrique ; capacités numériques en Python.\nVitesse : v = dOM/dt ; accélération : a = dv/dt. Mouvement rectiligne uniforme : a = 0. Rectiligne uniformément accéléré : a constant, v = a t + v0.\nRepère de Frenet (mouvement circulaire de rayon R) : a = (dv/dt) T + (v²/R) N, N étant dirigé vers le centre. Circulaire uniforme : a = v²/R, dirigée vers le centre.\nDeuxième loi de Newton : dans un référentiel galiléen, somme des forces = m a (a, accélération du centre de masse). Référentiel terrestre : galiléen pour des mouvements courts.\nChute libre avec vitesse initiale v0 faisant un angle α avec l'horizontale : a = g (vers le bas) ; x(t) = v0 cos α × t ; y(t) = -½ g t² + v0 sin α × t ; trajectoire parabolique ; le mouvement est plan.\nCondensateur plan : champ E = U / d entre les armatures, uniforme ; une particule de charge q subit F = q E ; son accélération vaut q E / m (le poids est négligeable pour un électron).\nÉnergie mécanique : Em = Ec + Ep = ½ m v² + m g z, conservée en l'absence de frottements. Théorème de l'énergie cinétique : la variation de Ec est égale à la somme des travaux des forces.\nGravitation : force F = G M m / r² (G = 6,67 × 10^-11 N·m²·kg^-2). Satellite en orbite circulaire : mouvement uniforme, v = √(G M / r) ; période T = 2π r / v ; troisième loi de Kepler : T² / r³ = 4π² / (G M), la même pour tous les satellites d'un même astre.\nSatellite géostationnaire : orbite circulaire dans le plan de l'équateur, période égale à la rotation de la Terre (environ 23 h 56 min), altitude d'environ 36 000 km ; il paraît immobile vu du sol."
+    },
+    {
+      "id": "sp-energie-thermodynamique",
+      "titre": "Sciences physiques : énergie interne, premier principe et transferts thermiques",
+      "ordre": 9,
+      "periode": "T2",
+      "notions": [
+        "Citer les contributions microscopiques à l'énergie interne",
+        "Écrire le premier principe de la thermodynamique (ΔU = W + Q)",
+        "Exploiter ΔU = C ΔT pour un système incompressible",
+        "Décrire conduction, convection et rayonnement",
+        "Utiliser la résistance thermique (Φ = ΔT / Rth)",
+        "Modéliser l'évolution d'une température avec la loi de Newton"
+      ],
+      "motsCles": [
+        "énergie interne",
+        "premier principe",
+        "travail",
+        "transfert thermique",
+        "capacité thermique",
+        "capacité thermique massique",
+        "conduction",
+        "convection",
+        "rayonnement",
+        "flux thermique",
+        "résistance thermique",
+        "temps caractéristique"
+      ],
+      "reference": "Écrit de juin 2027 : évaluable dans la partie sciences physiques (aucune partie exclue). Programme de sciences physiques, complément des SI de terminale, thème « L'énergie : conversions et transferts » : énergie interne d'un système et aspects microscopiques ; premier principe de la thermodynamique, transfert thermique, travail (prévoir le sens d'un transfert thermique, distinguer la variation d'énergie du système des transferts avec l'extérieur) ; capacité thermique d'un système incompressible et variation de son énergie interne (bilan énergétique) ; modes de transfert thermique, flux thermique, résistance thermique (relation entre flux, résistance et écart de température, expression de la résistance donnée) ; loi phénoménologique de Newton et évolution de la température d'un système au contact d'un thermostat (équation différentielle du premier ordre, temps caractéristique). Capacité mathématique : résoudre une équation différentielle linéaire du premier ordre à coefficients constants avec second membre constant.\nÉnergie interne U : somme des énergies microscopiques (agitation thermique des particules, interactions entre elles).\nPremier principe : pour un système fermé au repos, ΔU = W + Q ; W, travail reçu ; Q, transfert thermique reçu ; une énergie reçue par le système est comptée positivement, une énergie cédée négativement.\nSystème incompressible (solide, liquide) : ΔU = C × ΔT = m × c × ΔT (c, capacité thermique massique ; eau liquide : c ≈ 4 180 J·kg^-1·K^-1). Chauffer 1 kg d'eau de 20 °C à 80 °C demande environ 2,5 × 10^5 J.\nSens du transfert : spontanément, du corps le plus chaud vers le plus froid.\nModes : conduction (de proche en proche dans la matière, sans déplacement de matière : paroi, métal) ; convection (déplacement d'un fluide : air chaud qui monte, radiateur) ; rayonnement (ondes électromagnétiques, même dans le vide : Soleil, infrarouge).\nFlux thermique Φ (en W) : énergie transférée par seconde. Φ = ΔT / Rth ; pour une paroi plane, Rth = e / (λ S) (e, épaisseur ; λ, conductivité thermique ; S, surface). Un bon isolant a une grande résistance thermique ; des résistances en série s'additionnent (double vitrage, isolation d'un mur).\nLoi de Newton : flux échangé avec l'extérieur Φ = h S (T - T_ext). Bilan : m c dT/dt = -h S (T - T_ext), soit dT/dt + (T - T_ext)/τ = 0 avec τ = m c / (h S). Solution : T(t) = T_ext + (T0 - T_ext) e^(-t/τ). Au bout de τ, 63 % de l'écart est comblé ; au bout de 5τ, la température est pratiquement égale à celle du thermostat.\nApplications SI : échauffement d'un moteur ou d'une batterie, dimensionnement d'un dissipateur, isolation d'un bâtiment."
+    },
+    {
+      "id": "sp-ondes-et-photons",
+      "titre": "Sciences physiques : ondes (son, diffraction, interférences, effet Doppler) et photons",
+      "ordre": 10,
+      "periode": "T3",
+      "notions": [
+        "Exploiter le niveau d'intensité sonore en décibels",
+        "Caractériser la diffraction et exploiter θ = λ / a",
+        "Établir les conditions d'interférences constructives et destructives",
+        "Exploiter l'interfrange dans le cas des ondes lumineuses",
+        "Établir et exploiter l'expression du décalage Doppler",
+        "Décrire l'effet photoélectrique et calculer le rendement d'une cellule photovoltaïque"
+      ],
+      "motsCles": [
+        "intensité sonore",
+        "décibel",
+        "atténuation",
+        "diffraction",
+        "angle caractéristique",
+        "interférences",
+        "différence de marche",
+        "interfrange",
+        "effet Doppler",
+        "photon",
+        "effet photoélectrique",
+        "cellule photovoltaïque"
+      ],
+      "reference": "Écrit de juin 2027 : évaluable dans la partie sciences physiques (aucune partie exclue). Programme de sciences physiques, complément des SI de terminale, thème « Ondes et signaux » : caractériser les phénomènes ondulatoires (intensité sonore, intensité de référence, niveau d'intensité sonore, atténuation en dB ; diffraction par une ouverture, angle caractéristique ; interférences de deux ondes, constructives et destructives, interfrange ; effet Doppler, décalage Doppler établi pour un observateur fixe et un émetteur mobile à une dimension) ; décrire la lumière par un flux de photons (énergie, vitesse, masse du photon ; effet photoélectrique, travail d'extraction ; absorption et émission de photons ; rendement d'une cellule photovoltaïque). Diffraction et interférences limitées aux ondes sinusoïdales. Capacité mathématique : logarithme décimal et sa réciproque.\nNiveau d'intensité sonore : L = 10 log(I / I0), avec I0 = 1,0 × 10^-12 W·m^-2 (seuil d'audibilité). Doubler l'intensité ajoute environ 3 dB ; multiplier l'intensité par 10 ajoute 10 dB. Atténuation (en dB) : différence de niveaux ; atténuation géométrique (l'énergie se répartit en s'éloignant de la source) et par absorption (le milieu absorbe).\nDiffraction : une onde qui traverse une ouverture ou contourne un obstacle de taille a proche de sa longueur d'onde λ s'étale. Angle caractéristique : θ = λ / a (θ en radians). Plus l'ouverture est petite, plus la diffraction est marquée.\nInterférences de deux ondes de même fréquence issues de sources en phase : en un point, la différence de marche δ détermine le résultat ; constructives si δ = k λ (k entier), destructives si δ = (k + ½) λ. Fentes d'Young : interfrange i = λ D / b (D, distance à l'écran ; b, distance entre les fentes ; expression donnée par l'énoncé).\nEffet Doppler : la fréquence perçue diffère de la fréquence émise quand l'émetteur et le récepteur se rapprochent ou s'éloignent (sirène d'ambulance plus aiguë quand elle approche). Émetteur s'approchant à la vitesse v d'un observateur fixe : f_R = f_E × c / (c - v) ; s'éloignant : f_R = f_E × c / (c + v) (c, célérité de l'onde). Décalage Doppler Δf = f_R - f_E ; pour v petit devant c, |Δf| ≈ f_E × v / c. Applications : radars de vitesse, échographie Doppler, astronomie.\nPhoton : particule de lumière, sans masse, de vitesse c dans le vide, d'énergie E = h ν = h c / λ (h = 6,63 × 10^-34 J·s ; 1 eV = 1,6 × 10^-19 J).\nEffet photoélectrique : un métal éclairé émet des électrons seulement si l'énergie de chaque photon dépasse le travail d'extraction W ; énergie cinétique maximale des électrons : Ec = h ν - W ; augmenter l'intensité lumineuse augmente le nombre d'électrons, pas leur énergie. Einstein l'explique en 1905 par le modèle du photon (prix Nobel 1921).\nCellule photovoltaïque : rendement η = P_électrique / P_lumineuse reçue (P_lumineuse = éclairement en W/m² × surface) ; souvent autour de 15 à 22 % pour le silicium. Autres applications : DEL, capteurs de lumière, spectroscopies UV-visible et IR."
+    }
+  ]
+}

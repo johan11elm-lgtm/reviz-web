@@ -1,0 +1,268 @@
+{
+  "classe": "Terminale",
+  "matiere": "Maths complémentaires",
+  "programme": "Programme d'enseignement optionnel de mathématiques complémentaires de terminale générale, BO spécial n° 8 du 25 juillet 2019 ; programme en vigueur en 2026-2027. Il sera remplacé à la rentrée 2027 par le programme publié au BO n° 14 du 2 avril 2026 (arrêté du 26-2-2026 ; NOR affiché MENE2902920A), dont les contenus sont presque identiques (voir NOTES-maths.md). Option de 3 h par semaine destinée surtout aux élèves qui ont arrêté la spécialité mathématiques en fin de première. Le programme combine des thèmes d'étude (modèles définis par une fonction, modèles d'évolution, approche historique du logarithme, calculs d'aires, répartition des richesses, inférence bayésienne, échantillonnage, temps d'attente, corrélation et causalité) et des contenus d'analyse, de probabilités et de statistique ; les chapitres suivent les contenus et citent le thème associé. Option évaluée en contrôle continu, sans épreuve terminale.",
+  "modele": "claude-opus-5-5 (abonnement)",
+  "genereLe": "2026-12-05",
+  "relu": false,
+  "chapitres": [
+    {
+      "id": "suites-et-modeles-discrets",
+      "titre": "Suites et modèles d'évolution discrets",
+      "ordre": 1,
+      "periode": "T1",
+      "notions": [
+        "Modéliser un phénomène par une suite donnée par une formule explicite ou une relation de récurrence",
+        "Approcher intuitivement la limite d'une suite, les opérations sur les limites et le théorème des gendarmes",
+        "Calculer la limite d'une suite géométrique de raison positive",
+        "Calculer la limite de la somme des termes d'une suite géométrique de raison comprise entre 0 et 1",
+        "Étudier une suite arithmético-géométrique grâce à une suite constante solution particulière",
+        "Représenter graphiquement une suite uₙ₊₁ = f(uₙ) et conjecturer son comportement",
+        "Calculer des termes et rechercher un seuil en Python"
+      ],
+      "motsCles": [
+        "suite",
+        "relation de récurrence",
+        "limite",
+        "suite géométrique",
+        "somme géométrique",
+        "suite arithmético-géométrique",
+        "suite auxiliaire",
+        "seuil",
+        "capital",
+        "emprunt",
+        "modèle de Malthus",
+        "modèle logistique"
+      ],
+      "reference": "Évaluation : option sans épreuve terminale, comptée dans le contrôle continu (moyennes annuelles). Rien n'est exclu. Thème d'étude associé : « Modèles d'évolution ».\nLimite de qⁿ pour q > 0 : si q > 1, qⁿ → +∞ ; si q = 1, qⁿ = 1 ; si 0 < q < 1, qⁿ → 0. Une suite géométrique u₀qⁿ (u₀ > 0) tend donc vers +∞, reste constante ou tend vers 0.\nSomme géométrique : 1 + q + … + qⁿ = (1 − qⁿ⁺¹)/(1 − q) pour q ≠ 1. Si 0 < q < 1, cette somme tend vers 1/(1 − q). Exemple : 1 + 1/2 + 1/4 + … tend vers 2.\nSuite arithmético-géométrique uₙ₊₁ = auₙ + b (a ≠ 1) : la suite constante ℓ = b/(1 − a) vérifie ℓ = aℓ + b ; vₙ = uₙ − ℓ est géométrique de raison a ; donc uₙ = ℓ + (u₀ − ℓ)aⁿ.\nExemple : u₀ = 1 000 et uₙ₊₁ = 0,9uₙ + 200 (effectif qui perd 10 % par an et gagne 200 membres). ℓ = 200/0,1 = 2 000, uₙ = 2 000 − 1 000 × 0,9ⁿ, et uₙ tend vers 2 000.\nGendarmes (approche intuitive) : si vₙ ⩽ uₙ ⩽ wₙ et si (vₙ) et (wₙ) tendent vers ℓ, alors (uₙ) tend vers ℓ.\nReprésentation de uₙ₊₁ = f(uₙ) : on trace la courbe de f et la droite y = x, puis on construit les termes « en escalier » ou « en escargot ». Les limites possibles sont à l'intersection de la courbe et de la droite.\nModèles : intérêts composés (capital × (1 + t)ⁿ), amortissement d'une dette, décroissance radioactive discrète, Malthus (géométrique), Verhulst (logistique, Nₜ₊₁ = Nₜ + rNₜ(k − Nₜ)), proie-prédateur.\nSeuil en Python : while u < 1900 : u = 0.9*u + 200 ; n = n + 1."
+    },
+    {
+      "id": "fonctions-limites-continuite-derivees",
+      "titre": "Fonctions : limites, continuité et dérivées",
+      "ordre": 2,
+      "periode": "T1",
+      "notions": [
+        "Connaître les limites et l'allure des fonctions de référence : carré, cube, racine carrée, inverse, exponentielle, logarithme",
+        "Relier une limite à une asymptote horizontale ou verticale",
+        "Utiliser intuitivement la continuité et le théorème des valeurs intermédiaires (admis)",
+        "Déterminer le nombre de solutions d'une équation f(x) = k avec le tableau de variations",
+        "Encadrer une solution par balayage, dichotomie ou méthode de Newton",
+        "Dériver f(ax + b), eᵘ⁽ˣ⁾, ln(u(x)) et u(x)²",
+        "Dresser un tableau de variations et résoudre un problème d'optimisation",
+        "Reconnaître une fonction réciproque sur des exemples : carré et racine carrée, exponentielle et logarithme"
+      ],
+      "motsCles": [
+        "limite",
+        "asymptote",
+        "continuité",
+        "théorème des valeurs intermédiaires",
+        "fonction dérivée",
+        "tableau de variations",
+        "extrémum",
+        "optimisation",
+        "dichotomie",
+        "fonction réciproque",
+        "coût marginal"
+      ],
+      "reference": "Évaluation : option sans épreuve terminale, comptée dans le contrôle continu (moyennes annuelles). Rien n'est exclu. Thème d'étude associé : « Modèles définis par une fonction d'une variable ».\nLimites de référence : x², x³, √x, eˣ et ln x tendent vers +∞ en +∞ ; 1/x tend vers 0 en ±∞ ; eˣ tend vers 0 en −∞ ; ln x tend vers −∞ en 0⁺ ; 1/x tend vers +∞ en 0⁺.\nAsymptotes : lim f(x) = ℓ en ±∞ donne la droite horizontale y = ℓ ; f(x) → ±∞ quand x → a donne la droite verticale x = a. La formalisation des limites n'est pas attendue.\nDérivées : (f(ax + b))′ = a f′(ax + b) ; (eᵘ)′ = u′eᵘ ; (ln u)′ = u′/u (u > 0) ; (u²)′ = 2u′u. Exemples : (e^(2x − 1))′ = 2e^(2x − 1) ; (ln(x² + 1))′ = 2x/(x² + 1).\nTVI (admis) : si f est continue sur [a ; b] et k entre f(a) et f(b), l'équation f(x) = k a au moins une solution. Si f est de plus strictement monotone, la solution est unique.\nExemple : f(x) = x eˣ sur [0 ; 1]. f′(x) = (1 + x)eˣ > 0, f(0) = 0 et f(1) = e ≈ 2,72 : l'équation f(x) = 1 a une unique solution α, et 0,56 < α < 0,57.\nFonction réciproque : la courbe de la réciproque est symétrique de celle de f par rapport à la droite y = x (carré sur [0 ; +∞[ et racine carrée, exp et ln). Pas de développement théorique.\nÉconomie : coût total C(q), coût moyen C(q)/q, coût marginal assimilé à C′(q). On minimise le coût moyen en étudiant les variations.\nToute fonction dérivable sur un intervalle est continue (admis)."
+    },
+    {
+      "id": "fonction-logarithme",
+      "titre": "Fonction logarithme népérien",
+      "ordre": 3,
+      "periode": "T1",
+      "notions": [
+        "Définir ln comme réciproque de l'exponentielle : y = ln x ⇔ x = eʸ (x > 0)",
+        "Utiliser l'équation fonctionnelle ln(ab) = ln a + ln b et ses conséquences",
+        "Résoudre des équations et inéquations avec ln et exp",
+        "Connaître la dérivée, les variations, les limites et la courbe de ln",
+        "Utiliser ln(qⁿ) = n ln q pour déterminer un seuil",
+        "Situer historiquement le logarithme : tables de Neper et de Briggs, quadrature de l'hyperbole"
+      ],
+      "motsCles": [
+        "logarithme népérien",
+        "ln",
+        "exponentielle",
+        "fonction réciproque",
+        "équation fonctionnelle",
+        "seuil",
+        "Neper",
+        "Briggs",
+        "hyperbole",
+        "dérivée de ln"
+      ],
+      "reference": "Évaluation : option sans épreuve terminale, comptée dans le contrôle continu (moyennes annuelles). Rien n'est exclu. Thème d'étude associé : « Approche historique de la fonction logarithme ».\nDéfinition : pour x > 0, ln x est l'unique réel y tel que eʸ = x. ln 1 = 0, ln e = 1, ln(eˣ) = x et e^(ln x) = x.\nPropriétés (a, b > 0, n entier) : ln(ab) = ln a + ln b ; ln(1/a) = −ln a ; ln(a/b) = ln a − ln b ; ln(aⁿ) = n ln a.\nVariations : (ln x)′ = 1/x, donc ln est strictement croissante sur ]0 ; +∞[ ; ln x < 0 si 0 < x < 1, ln x > 0 si x > 1.\nLimites : ln x → +∞ en +∞ et ln x → −∞ en 0⁺. Les courbes de ln et exp sont symétriques par rapport à y = x.\nÉquations : 3eˣ = 12 ⇔ eˣ = 4 ⇔ x = ln 4. ln(x − 2) ⩽ 0 ⇔ 0 < x − 2 ⩽ 1 ⇔ 2 < x ⩽ 3.\nSeuil : un capital placé à 3 % double quand 1,03ⁿ ⩾ 2 ⇔ n ln 1,03 ⩾ ln 2 ⇔ n ⩾ 23,4… donc au bout de 24 ans.\nHistoire : Neper (1614) fait correspondre une progression géométrique et une progression arithmétique pour remplacer les multiplications par des additions ; Briggs construit des tables de logarithmes décimaux ; l'aire sous l'hyperbole y = 1/x entre 1 et x vaut ln x (lien avec le calcul intégral).\nDémonstrations possibles : ln(ab) = ln a + ln b ; ln(1/a) = −ln a ; dérivée de ln (dérivabilité admise)."
+    },
+    {
+      "id": "convexite",
+      "titre": "Fonctions convexes",
+      "ordre": 4,
+      "periode": "T2",
+      "notions": [
+        "Calculer la dérivée seconde d'une fonction",
+        "Définir une fonction convexe ou concave par la position de la courbe et de ses sécantes",
+        "Relier la convexité à la position par rapport aux tangentes, à la croissance de f′ et au signe de f″",
+        "Reconnaître graphiquement une fonction convexe, concave et un point d'inflexion",
+        "Étudier la convexité d'une fonction deux fois dérivable",
+        "Interpréter la convexité d'une courbe de Lorenz"
+      ],
+      "motsCles": [
+        "dérivée seconde",
+        "convexe",
+        "concave",
+        "point d'inflexion",
+        "tangente",
+        "sécante",
+        "courbe de Lorenz",
+        "croissance de f′"
+      ],
+      "reference": "Évaluation : option sans épreuve terminale, comptée dans le contrôle continu (moyennes annuelles). Rien n'est exclu. Thème d'étude associé : « Répartition des richesses, inégalités » (courbe de Lorenz).\nf est convexe sur I si sa courbe est en dessous de chacune de ses sécantes entre les deux points ; concave si elle est au-dessus.\nÉquivalences admises (f dérivable) : f convexe ⇔ la courbe est au-dessus de ses tangentes ⇔ f′ croissante ⇔ f″ ⩾ 0 (si f″ existe).\nPoint d'inflexion : la courbe traverse sa tangente ; la convexité change ; f″ s'annule en changeant de signe.\nExemples : x² et eˣ sont convexes ; √x et ln x sont concaves. f(x) = x³ − 6x² : f″(x) = 6x − 12, concave sur ]−∞ ; 2], convexe sur [2 ; +∞[, inflexion au point (2 ; −16).\nConséquence : eˣ ⩾ x + 1 (tangente en 0, exp convexe) ; ln x ⩽ x − 1 (tangente en 1, ln concave).\nCourbe de Lorenz : fonction L continue, croissante et convexe de [0 ; 1] dans [0 ; 1] avec L(0) = 0 et L(1) = 1. Sa courbe est sous la bissectrice y = x. L(0,5) = 0,2 signifie que les 50 % les moins riches possèdent 20 % des richesses."
+    },
+    {
+      "id": "primitives-et-equations-differentielles",
+      "titre": "Primitives et équations différentielles",
+      "ordre": 5,
+      "periode": "T2",
+      "notions": [
+        "Vérifier qu'une fonction est solution d'une équation différentielle",
+        "Comprendre la notion de primitive à partir de l'équation y′ = f",
+        "Savoir que deux primitives d'une même fonction diffèrent d'une constante",
+        "Déterminer une primitive en reconnaissant 2uu′, u′eᵘ ou u′/u",
+        "Résoudre y′ = ay",
+        "Résoudre y′ = ay + b avec une solution particulière constante",
+        "Trouver la solution qui vérifie une condition initiale",
+        "Approcher une solution par la méthode d'Euler"
+      ],
+      "motsCles": [
+        "équation différentielle",
+        "primitive",
+        "constante",
+        "condition initiale",
+        "solution particulière",
+        "solution générale",
+        "décroissance radioactive",
+        "demi-vie",
+        "méthode d'Euler",
+        "modèle continu"
+      ],
+      "reference": "Évaluation : option sans épreuve terminale, comptée dans le contrôle continu (moyennes annuelles). Rien n'est exclu. Thème d'étude associé : « Modèles d'évolution » (modèle continu).\nPrimitive : F est une primitive de f sur I si F′ = f. Deux primitives d'une même fonction continue sur un intervalle diffèrent d'une constante.\nPrimitives à reconnaître : xⁿ → xⁿ⁺¹/(n + 1) (n entier positif) ; eˣ → eˣ ; 1/x → ln x (x > 0) ; 2u′u → u² ; u′eᵘ → eᵘ ; u′/u → ln u (u > 0). Exemple : une primitive de 3e^(3x) est e^(3x) ; de 2x/(x² + 1), c'est ln(x² + 1).\ny′ = ay : solutions x ↦ Ce^(ax), C réel.\ny′ = ay + b (a ≠ 0) : solution constante −b/a ; solution générale x ↦ Ce^(ax) − b/a.\nExemple : y′ = 0,5y − 1 avec y(0) = 4. Solution constante 2 ; y = Ce^(0,5x) + 2 ; C = 2 ; y = 2e^(0,5x) + 2.\nDécroissance radioactive : N′ = −λN donne N(t) = N₀e^(−λt). Demi-vie T : N(T) = N₀/2, soit T = ln 2/λ.\nAutres modèles : charge et décharge d'un condensateur, chute dans un fluide visqueux. L'équation logistique y′ = ay(b − y) peut apparaître dans un thème, sans connaissance exigible.\nMéthode d'Euler : y(x + h) ≈ y(x) + h × y′(x)."
+    },
+    {
+      "id": "integration",
+      "titre": "Intégration et calculs d'aires",
+      "ordre": 6,
+      "periode": "T2",
+      "notions": [
+        "Définir l'intégrale d'une fonction continue positive comme une aire sous la courbe",
+        "Utiliser la relation de Chasles et les propriétés d'additivité des aires",
+        "Approcher une intégrale par la méthode des rectangles ou des trapèzes",
+        "Calculer une intégrale avec une primitive",
+        "Calculer une valeur moyenne et l'aire entre deux courbes",
+        "Interpréter une intégrale dans un contexte (économie, physique, inégalités)",
+        "Calculer un indice de Gini"
+      ],
+      "motsCles": [
+        "intégrale",
+        "aire sous la courbe",
+        "unité d'aire",
+        "relation de Chasles",
+        "primitive",
+        "valeur moyenne",
+        "aire entre deux courbes",
+        "méthode des rectangles",
+        "méthode de Monte-Carlo",
+        "indice de Gini",
+        "courbe de Lorenz"
+      ],
+      "reference": "Évaluation : option sans épreuve terminale, comptée dans le contrôle continu (moyennes annuelles). Rien n'est exclu. Thèmes d'étude associés : « Calculs d'aires » et « Répartition des richesses, inégalités ».\nPour f continue et positive sur [a ; b], ∫ₐᵇ f(x) dx est l'aire sous la courbe, en unités d'aire. Relation de Chasles : l'intégrale de a à c est la somme des intégrales de a à b et de b à c.\nThéorème : si f est continue sur [a ; b], F(x) = ∫ₐˣ f(t) dt est dérivable et F′ = f. Calcul : ∫ₐᵇ f(x) dx = F(b) − F(a) pour toute primitive F. Exemple : ∫₀¹ eˣ dx = e − 1.\nValeur moyenne : μ = (1/(b − a)) ∫ₐᵇ f(x) dx ; elle est comprise entre le minimum et le maximum de f sur [a ; b].\nAire entre deux courbes : si f ⩾ g sur [a ; b], ∫ₐᵇ (f(x) − g(x)) dx.\nSigne quelconque : l'intégrale compte négativement les parties situées sous l'axe des abscisses.\nMéthode des rectangles : aire ≈ Σ f(xᵢ) × Δx avec n rectangles de largeur Δx = (b − a)/n. Monte-Carlo : proportion de points aléatoires tombés sous la courbe.\nIndice de Gini : G = 2 × aire entre la bissectrice et la courbe de Lorenz = 2∫₀¹ (x − L(x)) dx. G = 0 : égalité parfaite ; plus G est proche de 1, plus la répartition est inégale. Exemple : L(x) = x² donne G = 2(1/2 − 1/3) = 1/3.\nVolumes de révolution et quadratures historiques (Archimède, hyperbole) : pistes du thème « Calculs d'aires »."
+    },
+    {
+      "id": "probabilites-conditionnelles-et-loi-binomiale",
+      "titre": "Probabilités conditionnelles, inférence bayésienne et loi binomiale",
+      "ordre": 7,
+      "periode": "T3",
+      "notions": [
+        "Calculer des probabilités avec des probabilités conditionnelles et des répétitions d'expériences",
+        "Inverser un conditionnement avec la formule de Bayes",
+        "Interpréter un test de dépistage : sensibilité, spécificité, valeurs prédictives",
+        "Connaître la loi uniforme sur {1, …, n}, l'épreuve et la loi de Bernoulli",
+        "Représenter un schéma de Bernoulli par un arbre et obtenir les coefficients binomiaux par le triangle de Pascal",
+        "Calculer à la calculatrice P(X = k), P(X ⩽ k) pour une loi binomiale et utiliser son espérance",
+        "Déterminer un intervalle I tel que P(X ∈ I) ⩾ 1 − α (test d'une pièce, surréservation)",
+        "Simuler une variable aléatoire ou un échantillon en Python"
+      ],
+      "motsCles": [
+        "probabilité conditionnelle",
+        "formule de Bayes",
+        "probabilité a priori",
+        "probabilité a posteriori",
+        "sensibilité",
+        "spécificité",
+        "valeur prédictive",
+        "loi uniforme",
+        "loi de Bernoulli",
+        "loi binomiale",
+        "coefficient binomial",
+        "échantillonnage"
+      ],
+      "reference": "Évaluation : option sans épreuve terminale, comptée dans le contrôle continu (moyennes annuelles). Rien n'est exclu. Thèmes d'étude associés : « Inférence bayésienne » et « Répétition d'expériences indépendantes, échantillonnage ».\nP_A(B) = P(A ∩ B)/P(A). Probabilités totales : P(B) = P(A)P_A(B) + P(Ā)P_Ā(B).\nBayes : P_B(A) = P_A(B) × P(A)/P(B). P(A) est la probabilité a priori, P_B(A) la probabilité a posteriori. Ne pas confondre P_B(A) et P_A(B).\nDépistage : prévalence 1 %, sensibilité 99 % (P_M(T) = 0,99), spécificité 95 % (P_M̄(T̄) = 0,95). P(T) = 0,01 × 0,99 + 0,99 × 0,05 = 0,0594 et P_T(M) = 0,0099/0,0594 ≈ 0,17 : un test positif ne donne que 17 % de chances d'être malade.\nLoi uniforme sur {1, …, n} : P(X = k) = 1/n, E(X) = (n + 1)/2. Loi de Bernoulli : E(X) = p, σ(X) = √(p(1 − p)).\nCoefficient binomial (n k) : nombre de chemins de l'arbre à n épreuves qui comptent k succès ; triangle de Pascal ; symétrie (n k) = (n n−k).\nLoi binomiale ℬ(n, p) : P(X = k) = (n k)pᵏ(1 − p)ⁿ⁻ᵏ ; E(X) = np et σ(X) = √(np(1 − p)) (admis). Exemple : 20 tirs réussis chacun avec p = 0,7 : E(X) = 14.\nIntervalle : pour X suivant ℬ(n ; 1/2), on cherche un intervalle I centré en n/2 tel que P(X ∈ I) ⩾ 0,95 ; si la fréquence observée sort de I, on rejette l'hypothèse « la pièce est équilibrée » au risque de 5 %.\nSimulation : random() < p simule une épreuve de Bernoulli ; randint(1, 6) un dé."
+    },
+    {
+      "id": "loi-geometrique-et-lois-a-densite",
+      "titre": "Temps d'attente : loi géométrique et lois à densité",
+      "ordre": 8,
+      "periode": "T3",
+      "notions": [
+        "Reconnaître une loi géométrique comme rang du premier succès dans un schéma de Bernoulli",
+        "Calculer P(X = k) et P(X > k) pour une loi géométrique et utiliser son espérance",
+        "Utiliser la propriété d'absence de mémoire",
+        "Comprendre une loi à densité : probabilité comme aire, fonction de répartition",
+        "Déterminer si une fonction est une densité de probabilité",
+        "Utiliser la loi uniforme sur [a ; b] et la loi exponentielle",
+        "Calculer l'espérance d'une variable aléatoire à densité",
+        "Simuler une loi à partir de la loi uniforme sur [0 ; 1]"
+      ],
+      "motsCles": [
+        "temps d'attente",
+        "loi géométrique",
+        "absence de mémoire",
+        "loi à densité",
+        "densité de probabilité",
+        "fonction de répartition",
+        "loi uniforme",
+        "loi exponentielle",
+        "espérance",
+        "durée de vie"
+      ],
+      "reference": "Évaluation : option sans épreuve terminale, comptée dans le contrôle continu (moyennes annuelles). Rien n'est exclu. Thème d'étude associé : « Temps d'attente ».\nLoi géométrique de paramètre p : X est le rang du premier succès. P(X = k) = (1 − p)ᵏ⁻¹p pour k ⩾ 1 ; P(X > k) = (1 − p)ᵏ ; E(X) = 1/p (admis). Exemple : obtenir le premier 6 avec un dé : P(X = 3) = (5/6)² × 1/6 ≈ 0,116 et E(X) = 6.\nAbsence de mémoire : P_{X>j}(X > j + k) = P(X > k). Avoir déjà attendu ne change pas la loi de l'attente restante.\nDensité sur un intervalle I : fonction f continue, positive, d'intégrale 1 sur I. P(a ⩽ X ⩽ b) = ∫ₐᵇ f(t) dt ; P(X = a) = 0. Fonction de répartition : F(x) = P(X ⩽ x).\nEspérance : E(X) = ∫ t f(t) dt sur I ; variance : V(X) = ∫ (t − E(X))² f(t) dt.\nLoi uniforme sur [a ; b] : f(t) = 1/(b − a) ; P(c ⩽ X ⩽ d) = (d − c)/(b − a) ; E(X) = (a + b)/2 ; V(X) = (b − a)²/12. Exemple : bus toutes les 10 minutes, attente uniforme sur [0 ; 10], P(X ⩽ 3) = 0,3.\nLoi exponentielle de paramètre λ > 0 : f(t) = λe^(−λt) pour t ⩾ 0 ; P(X ⩽ t) = 1 − e^(−λt) ; P(X > t) = e^(−λt) ; E(X) = 1/λ ; absence de mémoire P_{X>s}(X > s + t) = P(X > t).\nExemple : durée de vie d'un composant avec λ = 0,2 par an : E(X) = 5 ans et P(X > 5) = e^(−1) ≈ 0,37.\nSimulation : si U suit la loi uniforme sur [0 ; 1], −ln(1 − U)/λ suit la loi exponentielle de paramètre λ."
+    },
+    {
+      "id": "statistique-a-deux-variables",
+      "titre": "Statistique à deux variables : corrélation et causalité",
+      "ordre": 9,
+      "periode": "T3",
+      "notions": [
+        "Représenter un nuage de points et calculer les coordonnées du point moyen",
+        "Déterminer la droite des moindres carrés à la calculatrice, au tableur ou par le calcul",
+        "Interpréter le coefficient de corrélation",
+        "Se ramener à un ajustement affine par changement de variable (par exemple z = ln y)",
+        "Interpoler et extrapoler avec un regard critique",
+        "Distinguer corrélation et causalité"
+      ],
+      "motsCles": [
+        "série statistique à deux variables",
+        "nuage de points",
+        "point moyen",
+        "ajustement affine",
+        "droite des moindres carrés",
+        "droite de régression",
+        "coefficient de corrélation",
+        "changement de variable",
+        "interpolation",
+        "extrapolation",
+        "causalité"
+      ],
+      "reference": "Évaluation : option sans épreuve terminale, comptée dans le contrôle continu (moyennes annuelles). Rien n'est exclu. Thème d'étude associé : « Corrélation et causalité ».\nPoint moyen : G(x̄ ; ȳ). La droite des moindres carrés y = ax + b passe par G ; elle minimise la somme des carrés des écarts verticaux Σ(yᵢ − axᵢ − b)².\nCalcul : a = cov(x, y)/V(x) avec cov(x, y) = moyenne des xᵢyᵢ − x̄ȳ ; b = ȳ − a x̄.\nExemple : (1 ; 2), (2 ; 4), (3 ; 5), (4 ; 7). x̄ = 2,5 ; ȳ = 4,5 ; cov = 13,25 − 11,25 = 2 ; V(x) = 7,5 − 6,25 = 1,25 ; a = 1,6 ; b = 0,5. Droite : y = 1,6x + 0,5.\nCoefficient de corrélation r (entre −1 et 1) : plus |r| est proche de 1, plus les points sont proches d'une droite. Le signe de r donne le sens de la liaison.\nChangement de variable : si y semble croître exponentiellement, on ajuste z = ln y par z = ax + b, puis y = e^b × e^(ax).\nInterpolation : estimer à l'intérieur des données. Extrapolation : prévoir au-delà ; le modèle peut cesser d'être valable (climat, loi de Moore).\nCorrélation n'est pas causalité : deux variables peuvent varier ensemble à cause d'un troisième facteur (ventes de glaces et noyades, liées toutes deux à la chaleur).\nDémonstration possible : la droite des moindres carrés (minimum d'un trinôme)."
+    }
+  ]
+}

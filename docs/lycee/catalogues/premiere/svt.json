@@ -1,0 +1,495 @@
+{
+  "classe": "Première",
+  "matiere": "SVT",
+  "programme": "Programme de l'enseignement de spécialité de sciences de la vie et de la Terre de la classe de première de la voie générale (4 h par semaine), arrêté du 17-1-2019 (JO du 20-1-2019), BO spécial n° 1 du 22 janvier 2019, en vigueur depuis la rentrée 2019. Toujours le programme en vigueur à la rentrée 2026 : la page Éduscol « Programmes et ressources en SVT - voie GT », consultée le 5 décembre 2026, donne l'annexe du BO spécial n° 1 du 22 janvier 2019 (spe648) pour la spécialité de première ; aucune révision publiée trouvée. Annexe lue en entier. Trois thèmes : La Terre, la vie et l'organisation du vivant ; Enjeux contemporains de la planète ; Corps humain et santé. L'ordre des chapitres est une proposition (le programme laisse l'ordre libre).",
+  "modele": "claude-opus-5-5 (abonnement)",
+  "genereLe": "2026-12-05",
+  "relu": false,
+  "chapitres": [
+    {
+      "id": "divisions-cellulaires-et-replication",
+      "titre": "Divisions cellulaires et réplication de l'ADN",
+      "ordre": 1,
+      "periode": "T1",
+      "notions": [
+        "Décrire les phases du cycle cellulaire eucaryote (G1, S, G2, mitose)",
+        "Relier l'aspect des chromosomes (une ou deux chromatides, condensation) aux étapes du cycle",
+        "Distinguer mitose (reproduction conforme) et méiose (cellules haploïdes)",
+        "Expliquer la réplication semi-conservative de l'ADN pendant la phase S",
+        "Exploiter l'expérience historique de Meselson et Stahl",
+        "Calculer une longueur d'ADN, une durée de réplication ou un nombre de copies obtenues par PCR"
+      ],
+      "motsCles": [
+        "cycle cellulaire",
+        "interphase",
+        "phase S",
+        "chromosome",
+        "chromatide",
+        "caryotype",
+        "mitose",
+        "méiose",
+        "diploïde",
+        "haploïde",
+        "réplication semi-conservative",
+        "ADN polymérase",
+        "clone",
+        "PCR"
+      ],
+      "reference": "Les chromosomes existent dans toutes les cellules eucaryotes (cellules à noyau). Chacun est formé d'une longue molécule d'ADN associée à des protéines.\nCycle cellulaire : interphase (G1, S = synthèse d'ADN, G2) puis mitose. En G1, chaque chromosome a une chromatide ; après la phase S, il en a deux, identiques, reliées au centromère.\nLes chromosomes se condensent pendant la division (visibles au microscope) et se décondensent en interphase.\nMitose : chaque chromatide d'un chromosome part dans une cellule fille (fuseau mitotique). Les deux cellules filles ont le même caryotype que la cellule mère (46 chromosomes chez l'être humain, 2n = 46) : c'est une reproduction conforme. Étapes : prophase, métaphase, anaphase, télophase.\nMéiose : deux divisions successives qui donnent quatre cellules haploïdes (n = 23 chez l'être humain) à partir d'une cellule diploïde. Les brassages génétiques sont vus en terminale.\nRéplication semi-conservative (phase S) : les deux brins se séparent ; chacun sert de modèle à la synthèse d'un brin complémentaire par l'ADN polymérase, selon l'appariement A-T et G-C. Chaque molécule fille contient un brin ancien et un brin nouveau.\nPreuve : expérience de Meselson et Stahl (1958) sur des bactéries cultivées avec de l'azote lourd (15N) puis léger (14N) : après une génération, tout l'ADN est de densité intermédiaire.\nUn ensemble de cellules issues d'une même cellule par mitoses successives, toutes génétiquement identiques, forme un clone.\nOrdres de grandeur : environ 3,2 × 10^9 paires de nucléotides par lot haploïde humain ; 0,34 nm par paire ; environ 2 m d'ADN dans une cellule diploïde, contenus dans un noyau de quelques micromètres.\nPCR (amplification en chaîne par polymérase) : cycles de dénaturation (environ 95 °C), d'hybridation des amorces (environ 50 à 65 °C) et d'élongation (environ 72 °C). Le nombre de copies double à chaque cycle : 2^n copies après n cycles (environ un million après 20 cycles).\nHors programme : machinerie enzymatique de la réplication, étude exhaustive des anomalies du caryotype."
+    },
+    {
+      "id": "mutations-et-variabilite-genetique",
+      "titre": "Mutations de l'ADN et variabilité génétique",
+      "ordre": 2,
+      "periode": "T1",
+      "notions": [
+        "Expliquer l'origine des mutations : erreurs de réplication et lésions de l'ADN",
+        "Distinguer mutations spontanées et mutations induites par un agent mutagène",
+        "Citer des agents mutagènes physiques et chimiques",
+        "Connaître l'existence de systèmes de réparation de l'ADN",
+        "Distinguer mutation somatique et mutation germinale",
+        "Relier mutations et diversité des allèles, et caractériser les effets d'une mutation"
+      ],
+      "motsCles": [
+        "mutation",
+        "allèle",
+        "erreur de réplication",
+        "agent mutagène",
+        "UV",
+        "mutation spontanée",
+        "mutation induite",
+        "réparation de l'ADN",
+        "substitution",
+        "insertion",
+        "délétion",
+        "cellule somatique",
+        "cellule germinale"
+      ],
+      "reference": "Une mutation est une modification de la séquence de l'ADN. Elle peut survenir lors de la réplication (erreur de l'ADN polymérase) ou en dehors (lésions de l'ADN).\nLes mutations surviennent au hasard. Leur fréquence est augmentée par des agents mutagènes : physiques (rayons UV, rayons X, rayonnements radioactifs) ou chimiques (benzopyrène de la fumée de tabac, certains solvants).\nLa plupart des erreurs et lésions sont corrigées par des systèmes de réparation (enzymes). Si la réparation échoue ou est incorrecte, la mutation persiste et est transmise aux cellules filles.\nTypes : substitution (un nucléotide remplacé par un autre), insertion ou délétion d'un ou plusieurs nucléotides (décalage possible du cadre de lecture).\nEffets variés : aucun effet (mutation silencieuse, grâce à la redondance du code génétique ou en dehors d'un gène), changement d'un acide aminé, protéine raccourcie (apparition d'un codon stop), protéine non fonctionnelle.\nUne mutation dans une cellule somatique est transmise au seul clone issu de cette cellule ; une mutation dans une cellule germinale (lignée des gamètes) peut être transmise à la descendance.\nLes mutations sont à l'origine de la diversité des allèles : versions différentes d'un même gène (ou d'un segment d'ADN, codant ou non). Dans une population, un gène peut avoir de nombreux allèles (polyallélisme).\nLes études de trios (père, mère, enfant) montrent qu'un enfant porte quelques dizaines de mutations nouvelles absentes chez ses parents (de l'ordre de 50 à 70 selon les études).\nExpérience type : exposer des levures (souche ade2) aux UV pendant des durées croissantes ; la survie diminue et le nombre de mutants (colonies blanches au lieu de rouges) augmente.\nÀ distinguer : les modifications introduites volontairement par génie génétique (OGM, thérapie génique) ne sont pas des mutations spontanées.\nHors programme : le détail des mécanismes de réparation et la liste exhaustive des mutations."
+    },
+    {
+      "id": "histoire-humaine-genome",
+      "titre": "L'histoire humaine lue dans son génome",
+      "ordre": 3,
+      "periode": "T1",
+      "notions": [
+        "Expliquer comment la diversité allélique permet d'identifier un individu et ses apparentés",
+        "Décrire comment le premier génome humain a été séquencé",
+        "Comparer des séquences entre génomes individuels avec des outils informatiques",
+        "Calculer le nombre théorique d'ancêtres d'un individu sur plusieurs générations",
+        "Exploiter les génomes de Néandertaliens et de Dénisoviens",
+        "Relier certaines variations génétiques à une sélection actuelle ou passée"
+      ],
+      "motsCles": [
+        "génome",
+        "séquençage",
+        "diversité allélique",
+        "parenté",
+        "ADN ancien",
+        "Néandertal",
+        "Denisova",
+        "métissage",
+        "généalogie",
+        "sélection naturelle",
+        "tolérance au lactose",
+        "haute altitude"
+      ],
+      "reference": "Deux génomes humains diffèrent en de nombreux endroits (diversité allélique), ce qui permet d'identifier un individu (empreinte génétique) et de reconstituer des liens de parenté : plus deux personnes sont apparentées, plus leurs génomes se ressemblent.\nSéquençage du génome humain : projet international (Human Genome Project) ; première ébauche publiée en 2001, version jugée achevée en 2003, séquence complète de bout en bout en 2022.\nNombre théorique d'ancêtres : avec environ 25 ans par génération, 1 000 ans représentent 40 générations, soit 2^40 ≈ 10^12 ancêtres théoriques, bien plus que la population humaine de l'époque : nous partageons donc beaucoup d'ancêtres communs.\nL'ADN se dégrade avec le temps mais on peut séquencer des génomes d'humains disparus à partir de fossiles (ADN ancien). Génome de Néandertal publié en 2010 (équipe de Svante Pääbo, prix Nobel 2022).\nLes populations actuelles non africaines portent environ 2 % d'ADN d'origine néandertalienne : il y a eu des croisements avec Homo sapiens après sa sortie d'Afrique.\nLes Dénisoviens sont connus par quelques fossiles de la grotte de Denisova (Sibérie) ; leur ADN est présent dans le génome actuel, notamment chez les populations de Mélanésie (quelques %).\nSélection actuelle ou récente : la persistance de la lactase à l'âge adulte (tolérance au lactose) s'est répandue dans les populations d'éleveurs depuis quelques milliers d'années ; chez les Tibétains, un allèle du gène EPAS1, hérité des Dénisoviens, favorise la vie en haute altitude.\nSélection passée : certaines épidémies (comme la peste) ont favorisé des allèles de gènes impliqués dans l'immunité.\nLes génomes portent les traces de l'histoire de nos ancêtres : migrations, croisements, adaptations.\nNon exigible : les différents composants d'un génome (pseudogènes, éléments mobiles, séquences répétées)."
+    },
+    {
+      "id": "expression-patrimoine-genetique",
+      "titre": "L'expression du patrimoine génétique : de l'ADN aux protéines",
+      "ordre": 4,
+      "periode": "T1",
+      "notions": [
+        "Décrire la transcription de l'ADN en ARN",
+        "Expliquer le rôle de l'ARN messager et la localisation des étapes chez les eucaryotes",
+        "Utiliser le code génétique pour traduire une séquence d'ARNm",
+        "Expliquer les propriétés du code génétique : redondance, universalité, codons initiateur et stop",
+        "Relier génotype et phénotype à différentes échelles",
+        "Calculer le nombre de séquences possibles de nucléotides ou d'acides aminés"
+      ],
+      "motsCles": [
+        "gène",
+        "transcription",
+        "ARN polymérase",
+        "pré-ARNm",
+        "maturation",
+        "ARN messager",
+        "traduction",
+        "ribosome",
+        "codon",
+        "code génétique",
+        "acide aminé",
+        "génotype",
+        "phénotype"
+      ],
+      "reference": "L'ADN est une suite de quatre désoxyribonucléotides (A, T, G, C) : sa séquence est une information transmise de génération en génération.\nTranscription (dans le noyau chez les eucaryotes) : un brin de l'ADN sert de modèle pour synthétiser une molécule d'ARN par complémentarité (A-U, T-A, G-C, C-G). L'ARN contient du ribose et de l'uracile (U) à la place de la thymine ; il est simple brin.\nL'ARN obtenu (pré-ARNm) subit une maturation (épissage), puis l'ARN messager (ARNm) est exporté dans le cytoplasme.\nTraduction (dans le cytoplasme, au niveau des ribosomes) : l'ARNm est lu par groupes de trois nucléotides (codons) ; chaque codon correspond à un acide aminé selon le code génétique.\nCode génétique : 4^3 = 64 codons pour 20 acides aminés. Il est redondant (plusieurs codons pour un même acide aminé) et universel (le même chez presque tous les êtres vivants). AUG est le codon initiateur (méthionine) ; UAA, UAG et UGA sont des codons stop.\nUniversalité : une bactérie transgénique peut produire une protéine humaine (insuline humaine produite par des bactéries depuis 1982).\nHistoire : Nirenberg et Matthaei (1961) montrent qu'un ARN artificiel poly-U fait synthétiser un polypeptide de phénylalanine : UUU code la phénylalanine.\nCombinatoire : 4^n séquences possibles de n nucléotides, 20^n séquences de n acides aminés ; pour n = 10, cela fait environ 10^6 et 10^13.\nLe phénotype résulte des produits de l'ADN (protéines et ARN) présents dans la cellule. Exemple de la drépanocytose : à l'échelle moléculaire, une substitution dans le gène de la bêta-globine remplace l'acide glutamique 6 par une valine (hémoglobine S) ; à l'échelle cellulaire, les globules rouges prennent une forme de faucille ; à l'échelle de l'organisme, anémie et crises douloureuses.\nL'activité des gènes est régulée par des facteurs internes (développement) et externes (environnement).\nHors programme : catégories d'ARN, mécanismes moléculaires de la transcription et de la traduction (ARNt, ARNr)."
+    },
+    {
+      "id": "enzymes-biocatalyseurs",
+      "titre": "Les enzymes, des biomolécules aux propriétés catalytiques",
+      "ordre": 5,
+      "periode": "T1",
+      "notions": [
+        "Définir une enzyme comme un catalyseur biologique de nature protéique",
+        "Relier la structure tridimensionnelle d'une enzyme à son site actif",
+        "Expliquer la double spécificité d'une enzyme : de substrat et de réaction",
+        "Concevoir une expérience montrant la spécificité d'une enzyme",
+        "Déterminer une vitesse initiale avec la tangente à l'origine",
+        "Relier l'équipement enzymatique d'une cellule à sa spécialisation"
+      ],
+      "motsCles": [
+        "enzyme",
+        "catalyseur",
+        "protéine",
+        "substrat",
+        "produit",
+        "site actif",
+        "complexe enzyme-substrat",
+        "spécificité",
+        "vitesse initiale",
+        "tangente",
+        "métabolisme",
+        "amylase"
+      ],
+      "reference": "Les enzymes sont des protéines qui catalysent (accélèrent) des réactions chimiques spécifiques du métabolisme cellulaire, sans être consommées. Elles sont issues de l'expression de gènes.\nLeur structure tridimensionnelle délimite un site actif où se fixe le substrat : formation d'un complexe enzyme-substrat, puis transformation du substrat en produit(s) et libération de l'enzyme.\nSpécificité de substrat : l'enzyme ne reconnaît qu'un substrat ou quelques substrats de forme complémentaire de son site actif. Spécificité de réaction : elle catalyse une seule réaction.\nExemples : l'amylase hydrolyse l'amidon en maltose (test à l'eau iodée : le bleu-noir disparaît) mais n'agit pas sur la cellulose ; la glucose oxydase oxyde le glucose mais pas le fructose ; la catalase décompose l'eau oxygénée.\nModélisation moléculaire (logiciel) : on visualise la complémentarité de forme et les acides aminés du site actif ; une modification de ces acides aminés (mutation) peut rendre l'enzyme inactive.\nVitesse initiale v0 : pente de la tangente à l'origine de la courbe [produit] = f(t) (ou de la courbe de disparition du substrat).\nSi on augmente la concentration en enzyme, v0 augmente. Si on augmente la concentration en substrat, v0 augmente puis atteint un plateau (toutes les enzymes sont occupées).\nLes cellules différenciées n'expriment pas les mêmes gènes : leur équipement enzymatique est un marqueur de leur spécialisation (ex. cellules du pancréas qui produisent des enzymes digestives, hépatocytes du foie).\nPas attendu : cinétique enzymatique détaillée, compétition au site actif ; l'effet de la température et du pH peut être utilisé mais n'est pas exigible."
+    },
+    {
+      "id": "structure-du-globe-terrestre",
+      "titre": "La structure du globe terrestre",
+      "ordre": 6,
+      "periode": "T2",
+      "notions": [
+        "Expliquer la répartition bimodale des altitudes par le contraste croûte continentale / croûte océanique",
+        "Comparer composition, densité et épaisseur des croûtes",
+        "Expliquer comment la propagation des ondes sismiques révèle la structure interne de la Terre",
+        "Distinguer lithosphère et asthénosphère par leur comportement mécanique",
+        "Décrire le gradient géothermique et les modes de transfert thermique (conduction, convection)",
+        "Interpréter des données de tomographie sismique"
+      ],
+      "motsCles": [
+        "altitudes bimodales",
+        "croûte continentale",
+        "croûte océanique",
+        "granite",
+        "basalte",
+        "gabbro",
+        "péridotite",
+        "séisme",
+        "ondes P",
+        "ondes S",
+        "zone d'ombre",
+        "modèle PREM",
+        "lithosphère",
+        "asthénosphère",
+        "gradient géothermique",
+        "convection"
+      ],
+      "reference": "Les altitudes terrestres se répartissent selon deux pics : l'un proche du niveau de la mer (continents), l'autre vers −4 à −5 km (fonds océaniques). Ce contraste reflète deux croûtes différentes.\nCroûte continentale : roches variées en surface (magmatiques, sédimentaires, métamorphiques) mais surtout granitique en profondeur ; densité environ 2,7 ; épaisseur environ 30 km, jusqu'à 70 km sous les montagnes ; très ancienne par endroits (plus de 4 milliards d'années).\nCroûte océanique : basalte en surface, gabbro en dessous (mêmes minéraux, refroidissement plus lent pour le gabbro) ; densité environ 2,9 à 3 ; épaisseur environ 7 km. Le manteau est formé de péridotite (densité environ 3,3).\nUn séisme est une libération brutale d'énergie lors de la rupture de roches soumises à des contraintes, le long d'une faille. Il émet des ondes P (de compression, les plus rapides, traversent solides et liquides) et S (de cisaillement, ne traversent pas les liquides).\nLa vitesse des ondes change aux discontinuités (réflexion, réfraction) : Moho (base de la croûte, Mohorovičić, 1909) ; limite manteau-noyau à environ 2 900 km (Gutenberg, 1914), qui crée une zone d'ombre ; noyau externe liquide (pas d'ondes S) et noyau interne solide (Lehmann, 1936), limite vers 5 150 km.\nModèle PREM (1981) : profil moyen de vitesse et de densité en fonction de la profondeur.\nLithosphère : croûte + manteau supérieur rigide et cassant (environ 100 km, plus mince sous les océans que sous les continents). Asthénosphère en dessous : manteau plus chaud et ductile (zone où les ondes ralentissent).\nLa température augmente avec la profondeur : gradient géothermique d'environ 30 °C par km près de la surface. Il ne peut pas rester constant (sinon le centre dépasserait 190 000 °C) ; on estime la température du centre à environ 5 000 à 6 000 °C.\nTransferts thermiques : conduction (sans mouvement de matière) dans la lithosphère, d'où un fort gradient ; convection (mouvements lents de matière) dans le manteau, mécanisme plus efficace, d'où un faible gradient.\nTomographie sismique : des zones où les ondes sont plus lentes que prévu par PREM sont interprétées comme plus chaudes, plus rapides comme plus froides. Les écarts sont de quelques pourcents au plus."
+    },
+    {
+      "id": "mobilite-et-divergence",
+      "titre": "Mobilité des plaques et dynamique des zones de divergence",
+      "ordre": 7,
+      "periode": "T2",
+      "notions": [
+        "Identifier les plaques lithosphériques à partir de la répartition des séismes",
+        "Quantifier les mouvements des plaques par différentes méthodes (GPS, anomalies magnétiques, âge des roches, points chauds)",
+        "Décrire une dorsale et la formation d'une nouvelle lithosphère océanique",
+        "Expliquer le magmatisme des dorsales par la décompression du manteau",
+        "Expliquer l'hydrothermalisme et ses effets sur les roches",
+        "Relier refroidissement, épaississement et augmentation de densité de la lithosphère océanique"
+      ],
+      "motsCles": [
+        "plaque lithosphérique",
+        "GPS",
+        "anomalies magnétiques",
+        "âge des sédiments",
+        "point chaud",
+        "dorsale",
+        "rift",
+        "faille normale",
+        "divergence",
+        "décompression",
+        "fusion partielle",
+        "hydrothermalisme",
+        "serpentinite",
+        "densité"
+      ],
+      "reference": "La lithosphère est découpée en une douzaine de grandes plaques mobiles, dont les limites sont soulignées par les séismes et le volcanisme.\nMéthodes de mesure des mouvements : mesures géodésiques (GPS, laser) donnant des vitesses de quelques cm par an ; âge des roches du plancher océanique et des sédiments, qui augmente symétriquement de part et d'autre de la dorsale (le plus ancien plancher océanique a moins de 200 millions d'années) ; bandes d'anomalies magnétiques symétriques ; alignements volcaniques liés aux points chauds (archipel d'Hawaï).\nLes zones de divergence (dorsales) et de convergence ont des caractéristiques sismiques, thermiques et pétrologiques différentes (flux de chaleur fort aux dorsales).\nUne dorsale est un relief sous-marin avec un fossé central (rift) bordé de failles normales. La divergence des plaques y crée une nouvelle lithosphère océanique (accrétion).\nMagmatisme : la remontée du manteau sous la dorsale diminue la pression ; la péridotite fond partiellement (décompression) ; le magma forme le basalte (refroidi rapidement en surface, coussins) et le gabbro (refroidi lentement en profondeur).\nDorsales lentes (Atlantique, quelques cm par an) : magmatisme réduit, le manteau peut affleurer directement. Dorsales rapides (Pacifique Est) : magmatisme abondant.\nHydrothermalisme : l'eau de mer circule dans la croûte et le manteau superficiel et transforme les minéraux en minéraux hydratés (péridotite en serpentinite, gabbro à hornblende). Ces roches hydratées joueront un rôle en subduction.\nEn s'éloignant de la dorsale, la lithosphère océanique se refroidit et s'épaissit (son épaisseur augmente avec la racine carrée de son âge), ce qui augmente sa densité moyenne.\nPas attendu : l'interprétation des inversions du champ magnétique."
+    },
+    {
+      "id": "subduction-et-collision",
+      "titre": "Dynamique des zones de convergence : subduction et collision",
+      "ordre": 8,
+      "periode": "T2",
+      "notions": [
+        "Décrire une zone de subduction et identifier le plan de Wadati-Benioff",
+        "Relier le magmatisme des zones de subduction à l'hydratation du manteau",
+        "Relier la minéralogie des roches magmatiques (andésite, rhyolite, granitoïdes) à des magmas riches en eau",
+        "Expliquer le rôle de la densité de la lithosphère dans la subduction et la convection",
+        "Décrire les marqueurs de la collision : raccourcissement et empilement",
+        "Exploiter des données de terrain et des profils sismiques (ECORS)"
+      ],
+      "motsCles": [
+        "subduction",
+        "fosse océanique",
+        "plan de Wadati-Benioff",
+        "plaque chevauchante",
+        "panneau plongeant",
+        "volcanisme explosif",
+        "andésite",
+        "granitoïde",
+        "métamorphisme",
+        "schiste bleu",
+        "éclogite",
+        "collision",
+        "pli",
+        "chevauchement",
+        "nappe de charriage"
+      ],
+      "reference": "Dans une zone de subduction, la lithosphère océanique plonge sous une autre plaque. Marqueurs : fosse océanique, séismes de plus en plus profonds vers la plaque chevauchante (plan de Wadati-Benioff, jusqu'à environ 700 km), anomalies thermiques.\nVolcanisme de type explosif sur la plaque chevauchante (Andes, Japon, Mont Saint Helens en 1980). Les roches volcaniques (andésite, rhyolite) et plutoniques (granitoïdes comme la granodiorite) contiennent des minéraux hydroxylés (amphibole, mica) : le magma était riche en eau.\nOrigine du magma : fusion partielle du coin de manteau (péridotite) sous la plaque chevauchante. L'eau abaisse la température de fusion de la péridotite (diagramme de phases).\nCette eau provient du panneau plongeant : en s'enfonçant, ses roches (hydratées à la dorsale) se transforment sous l'effet de la pression et de la température (métamorphisme) et se déshydratent. Séquence typique : métagabbro des schistes verts, puis schiste bleu (glaucophane), puis éclogite (grenat et pyroxène).\nLes magmas peuvent cristalliser en profondeur ou se modifier en remontant, d'où la diversité des roches.\nMoteur : la lithosphère océanique, refroidie et épaissie, devient plus dense que l'asthénosphère sous-jacente (après quelques dizaines de millions d'années) ; elle plonge et entraîne la plaque (traction du panneau). Ces mouvements descendants de convection participent aux mouvements ascendants : les plaques font partie de la convection du manteau.\nCollision : quand deux lithosphères continentales de même densité s'affrontent, aucune ne plonge vraiment : la croûte se raccourcit et s'empile, et s'épaissit (jusqu'à environ 70 km sous l'Himalaya).\nMarqueurs tectoniques à toutes les échelles : plis, failles inverses, chevauchements, nappes de charriage. Exemples : Himalaya (collision Inde-Asie), Alpes, Pyrénées.\nProfils sismiques ECORS (années 1980) : ils montrent sous les Alpes et les Pyrénées un Moho approfondi et des écailles crustales empilées.\nPas attendu : étude exhaustive des roches des zones de subduction ; l'isostasie n'est pas utilisée en première."
+    },
+    {
+      "id": "ecosystemes-interactions",
+      "titre": "Les écosystèmes : des interactions dynamiques",
+      "ordre": 9,
+      "periode": "T2",
+      "notions": [
+        "Définir un écosystème : biocénose et biotope",
+        "Décrire les interactions biotiques par leur effet sur la valeur sélective des partenaires",
+        "Représenter un réseau d'interactions et un réseau trophique",
+        "Décrire les flux de matière et le recyclage dans un écosystème",
+        "Construire un cycle biogéochimique simplifié et faire un bilan de matière",
+        "Expliquer l'équilibre dynamique, les perturbations et la résilience"
+      ],
+      "motsCles": [
+        "écosystème",
+        "biocénose",
+        "biotope",
+        "facteur abiotique",
+        "compétition",
+        "prédation",
+        "parasitisme",
+        "mutualisme",
+        "symbiose",
+        "valeur sélective",
+        "réseau trophique",
+        "biomasse",
+        "cycle du carbone",
+        "résilience"
+      ],
+      "reference": "Un écosystème est formé d'une communauté d'êtres vivants (biocénose) en interaction avec son milieu de vie (biotope). La répartition des espèces dépend des conditions abiotiques (lumière, eau, température, sol).\nInteractions biotiques classées selon leur effet sur la valeur sélective (capacité à survivre et se reproduire) : compétition (pour la lumière, l'eau, les nutriments : effet négatif pour les deux) ; exploitation, avec prédation et parasitisme (bénéfice pour l'un, coût pour l'autre) ; coopération ou mutualisme (bénéfice réciproque), dont la symbiose (association durable et obligatoire).\nExemples forestiers : mycorhizes (champignon associé aux racines : il apporte eau et sels minéraux, reçoit des sucres) ; galle sur une feuille (parasitisme par un insecte) ; lichen (champignon et algue).\nCes interactions structurent la biodiversité, la dynamique des populations et le fonctionnement de l'écosystème.\nFlux de matière : entrées (photosynthèse, absorption racinaire), circulation le long du réseau trophique (producteurs, consommateurs, décomposeurs), sorties (respiration, évapotranspiration, érosion, exportation de bois). Une partie est recyclée par les décomposeurs du sol.\nBiomasse : masse de matière vivante ; production : biomasse produite par unité de temps. À chaque niveau trophique, une grande partie de la matière et de l'énergie est perdue (de l'ordre de 90 %).\nCycle biogéochimique simplifié du carbone : réservoirs (atmosphère, biomasse, sol, océans) et flux. Un écosystème est un système ouvert ; son bilan entrées/sorties indique s'il stocke du carbone (puits) ou en libère (source).\nMême sans l'action humaine, les écosystèmes subissent des perturbations (incendies, tempêtes, maladies). La complexité du réseau d'interactions et la diversité fonctionnelle favorisent la résilience : capacité à retrouver un état proche de l'état initial, jusqu'à un certain seuil.\nIl n'y a donc pas d'équilibre stable mais un équilibre dynamique, susceptible d'être bousculé de façon parfois irréversible.\nRappel : les agrosystèmes et les sols ont été vus en seconde."
+    },
+    {
+      "id": "services-ecosystemiques",
+      "titre": "L'humanité et les écosystèmes : services écosystémiques et gestion",
+      "ordre": 10,
+      "periode": "T2",
+      "notions": [
+        "Situer l'espèce humaine comme un élément des écosystèmes",
+        "Identifier les impacts des activités humaines sur les écosystèmes",
+        "Classer les services écosystémiques : approvisionnement, régulation, culturels",
+        "Expliquer le lien entre santé humaine et santé des écosystèmes",
+        "Présenter des solutions de gestion durable et l'ingénierie écologique",
+        "Discuter de la monétarisation des services écosystémiques"
+      ],
+      "motsCles": [
+        "services écosystémiques",
+        "approvisionnement",
+        "régulation",
+        "services culturels",
+        "biodiversité",
+        "érosion de la biodiversité",
+        "espèce invasive",
+        "gestion durable",
+        "ingénierie écologique",
+        "restauration",
+        "compensation écologique",
+        "Une seule santé"
+      ],
+      "reference": "L'espèce humaine est un élément des écosystèmes qu'elle a colonisés, en interaction avec d'autres espèces (parasites, commensales, domestiquées, exploitées).\nElle modifie les écosystèmes : exploitation des ressources (bois, pêche), modification du biotope local (déforestation, érosion des sols, urbanisation) ou global (changement climatique), introduction d'espèces invasives (frelon asiatique, ragondin).\nConséquence : perte mondiale de biodiversité. Selon l'IPBES (2019), environ un million d'espèces animales et végétales sont menacées d'extinction.\nServices écosystémiques : bénéfices que l'humanité tire gratuitement des écosystèmes. Approvisionnement (bois, champignons, fruits, eau, pollinisation des cultures) ; régulation (épuration de l'eau et de l'air, lutte contre l'érosion, contrôle des ravageurs et des maladies, stockage de carbone, recyclage de la matière organique) ; culturels (loisirs, valeur patrimoniale, paysages).\nNotre santé dépend de celle des écosystèmes (approche « Une seule santé », One Health) : la dégradation des milieux favorise certaines maladies (zoonoses) et pollue l'eau.\nL'écologie scientifique permet une gestion rationnelle : exploiter une forêt sans dépasser sa capacité de renouvellement, préserver la diversité des essences, suivre les populations par des protocoles reproductibles.\nIngénierie écologique : techniques pour manipuler, réparer ou exploiter les écosystèmes durablement : conservation, restauration (replanter des haies, reméandrer une rivière), compensation écologique (en France, séquence éviter-réduire-compenser).\nMonétarisation : donner une valeur économique aux services pour les intégrer dans les décisions ; débattue, car certains services n'ont pas de prix et le calcul repose sur des hypothèses.\nLa démarche scientifique (données avant, pendant et après une perturbation) éclaire des choix de société qui relèvent d'un débat démocratique.\nPas de recensement exhaustif des menaces : l'étude approfondie d'une menace et de ses solutions suffit."
+    },
+    {
+      "id": "mutations-patrimoine-genetique-sante",
+      "titre": "Mutations, patrimoine génétique et santé",
+      "ordre": 11,
+      "periode": "T3",
+      "notions": [
+        "Établir l'origine génétique d'une maladie à partir d'un arbre généalogique",
+        "Expliquer la transmission d'une maladie monogénique autosomique récessive",
+        "Calculer un risque génétique (conseil génétique)",
+        "Relier génotype et phénotype dans le cas de la mucoviscidose ou d'un autre exemple",
+        "Expliquer l'origine multifactorielle de nombreuses maladies",
+        "Présenter les principes et les limites de l'épidémiologie"
+      ],
+      "motsCles": [
+        "maladie génétique",
+        "maladie monogénique",
+        "autosomique récessive",
+        "homozygote",
+        "hétérozygote",
+        "porteur sain",
+        "arbre généalogique",
+        "risque génétique",
+        "mucoviscidose",
+        "thérapie génique",
+        "maladie multifactorielle",
+        "épidémiologie",
+        "étude de cohorte",
+        "facteur de risque"
+      ],
+      "reference": "Certaines mutations, héritées ou nouvelles, causent des maladies parce qu'elles modifient l'expression d'un gène ou altèrent son produit (protéine).\nMaladie monogénique autosomique récessive : seuls les homozygotes pour l'allèle muté (a//a) sont atteints ; les hétérozygotes (A//a) sont des porteurs sains.\nArbre généalogique : deux parents sains ayant un enfant atteint indiquent un allèle récessif, les deux parents étant hétérozygotes. Pour un allèle dominant, tout enfant atteint a au moins un parent atteint.\nRisque : deux parents hétérozygotes ont, à chaque naissance, une probabilité 1/4 d'avoir un enfant atteint. Si un parent a une probabilité 1/30 d'être porteur, on multiplie les probabilités : 1/30 × 1/30 × 1/4.\nMucoviscidose : maladie autosomique récessive due à des mutations du gène CFTR (chromosome 7), qui code un canal à ions chlorure. Plus de 2 000 allèles mutés connus ; la mutation F508del est la plus fréquente. Mucus épais dans les bronches et le pancréas. En France, environ 1 personne sur 30 serait porteuse saine (ordre de grandeur courant, à vérifier).\nTraitements : compenser la fonction altérée (kinésithérapie respiratoire, enzymes pancréatiques), médicaments correcteurs de la protéine CFTR (modulateurs) ; la thérapie génique vise à apporter un allèle fonctionnel dans les cellules du tissu atteint.\nLa plupart des maladies à composante génétique sont multifactorielles : plusieurs gènes, dont certains allèles augmentent la probabilité de la maladie, interagissent avec le mode de vie et l'environnement (diabète de type 2, maladies cardiovasculaires).\nÉpidémiologie : étude statistique de la fréquence des maladies et de leurs facteurs. Descriptive (qui, où, quand) ou analytique : étude de cohorte (suivi de personnes exposées ou non) et étude cas-témoins (comparaison de malades et de non-malades).\nEsprit critique : une corrélation ne prouve pas une causalité ; un facteur de risque augmente une probabilité, il ne détermine pas la maladie. Se méfier des affirmations sur « le gène de » une maladie.\nAucune connaissance sur une maladie précise n'est exigée : l'élève doit savoir raisonner sur documents (maladies autosomiques monogéniques)."
+    },
+    {
+      "id": "cancerisation",
+      "titre": "Altérations du génome et cancérisation",
+      "ordre": 12,
+      "periode": "T3",
+      "notions": [
+        "Expliquer qu'un cancer naît d'une cellule somatique dont le génome est altéré",
+        "Identifier les facteurs de cancérisation : agents mutagènes, virus, susceptibilité génétique",
+        "Estimer l'augmentation du taux de mutation due à un agent mutagène",
+        "Relier les causes d'un cancer aux mesures de prévention",
+        "Expliquer l'intérêt de la vaccination contre certains virus cancérigènes",
+        "Citer les principaux types de traitements"
+      ],
+      "motsCles": [
+        "cancer",
+        "cellule somatique",
+        "prolifération incontrôlée",
+        "tumeur",
+        "métastase",
+        "agent mutagène",
+        "tabac",
+        "UV",
+        "papillomavirus",
+        "hépatite B",
+        "facteur de risque",
+        "susceptibilité génétique",
+        "prévention",
+        "dépistage"
+      ],
+      "reference": "Au cours de la vie, des mutations surviennent dans les cellules somatiques, spontanément ou induites par des agents mutagènes ou certaines infections virales.\nQuand plusieurs altérations s'accumulent dans une même cellule, elle peut se diviser de manière incontrôlée et former une lignée cellulaire anormale : c'est la cancérisation. La tumeur peut envahir les tissus voisins et essaimer à distance (métastases).\nAgents mutagènes : fumée de tabac (benzopyrène), UV du soleil et des cabines de bronzage, amiante, radon, certains produits chimiques, alcool.\nVirus : les papillomavirus humains (HPV) causent la quasi-totalité des cancers du col de l'utérus et une partie des cancers ORL et de l'anus ; le virus de l'hépatite B favorise le cancer du foie.\nSusceptibilité héritée : certains allèles augmentent le risque (ex. allèles mutés des gènes BRCA1 et BRCA2 pour le cancer du sein et de l'ovaire).\nChiffres France : environ 430 000 nouveaux cas de cancer par an (estimation 2023). Le tabac est la première cause évitable : environ 20 % des cancers lui sont attribuables selon le CIRC (données de 2015).\nPrévention : éviter les agents mutagènes (politique antitabac, protection solaire, lutte contre les pollutions) ; vaccination contre l'hépatite B et les HPV (recommandée pour les filles et les garçons de 11 à 14 ans, proposée au collège en 5e depuis 2023) ; dépistage selon l'âge (col de l'utérus, sein, côlon).\nTraitements : chirurgie, radiothérapie, chimiothérapie, immunothérapie (anticorps monoclonaux), thérapies ciblées.\nLes mécanismes moléculaires de la cancérisation ne sont pas au programme."
+    },
+    {
+      "id": "resistance-aux-antibiotiques",
+      "titre": "Variation génétique bactérienne et résistance aux antibiotiques",
+      "ordre": 13,
+      "periode": "T3",
+      "notions": [
+        "Expliquer l'apparition de bactéries résistantes par des mutations aléatoires",
+        "Expliquer la sélection des bactéries résistantes par un antibiotique",
+        "Interpréter un antibiogramme",
+        "Calculer un taux d'apparition de résistances dans une population",
+        "Relier l'usage massif des antibiotiques à l'augmentation des résistances",
+        "Proposer des pratiques responsables d'utilisation des antibiotiques"
+      ],
+      "motsCles": [
+        "bactérie",
+        "antibiotique",
+        "mutation",
+        "résistance",
+        "sélection naturelle",
+        "antibiogramme",
+        "multirésistance",
+        "santé publique",
+        "élevage",
+        "raisonnement évolutionniste",
+        "pénicilline",
+        "bon usage"
+      ],
+      "reference": "Les antibiotiques sont des molécules qui tuent les bactéries ou bloquent leur multiplication. Ils sont inefficaces contre les virus. Premier antibiotique : la pénicilline, découverte par Alexander Fleming en 1928.\nDans une population bactérienne immense, des mutations aléatoires se produisent à chaque génération ; certaines confèrent par hasard une résistance à un antibiotique, avant tout traitement.\nSélection : l'antibiotique élimine les bactéries sensibles ; les mutants résistants survivent et, débarrassés de leurs compétitrices, se multiplient. La fréquence des résistantes augmente : c'est un cas de sélection naturelle observable.\nCalcul : si 3 colonies résistantes apparaissent sur une boîte contenant un antibiotique après étalement de 10^8 bactéries, le taux d'apparition est de 3 × 10^-8.\nAntibiogramme : des pastilles d'antibiotiques sont déposées sur une culture ; un halo sans bactéries autour d'une pastille indique une sensibilité, l'absence de halo une résistance.\nL'usage systématique des antibiotiques en médecine humaine, vétérinaire et en élevage augmente la fréquence des résistances et fait apparaître des bactéries multirésistantes. Le nombre de familles d'antibiotiques est limité et peu de nouvelles familles sont découvertes.\nEnjeu de santé publique mondial : environ 1,27 million de décès directement attribuables aux bactéries résistantes dans le monde en 2019 (étude publiée dans The Lancet en 2022).\nBon usage : n'utiliser les antibiotiques que sur prescription et pour une infection bactérienne, respecter la durée du traitement, limiter les usages en élevage. Campagne française « Les antibiotiques, c'est pas automatique » (2002).\nRaisonnement évolutionniste en médecine : tenir compte de l'avantage compétitif des résistants (alterner ou associer des traitements).\nMécanismes moléculaires de la résistance non attendus ; manipulations de micro-organismes avec des protocoles stricts de sécurité."
+    },
+    {
+      "id": "immunite-innee",
+      "titre": "L'immunité innée et la réaction inflammatoire",
+      "ordre": 14,
+      "periode": "T3",
+      "notions": [
+        "Définir l'immunité et décrire l'organisation du système immunitaire",
+        "Caractériser l'immunité innée : présente dès la naissance, rapide, conservée au cours de l'évolution",
+        "Décrire la réaction inflammatoire aiguë et ses symptômes",
+        "Décrire les étapes de la phagocytose",
+        "Expliquer le rôle des médiateurs chimiques et des interleukines",
+        "Expliquer l'effet des médicaments anti-inflammatoires"
+      ],
+      "motsCles": [
+        "immunité",
+        "immunité innée",
+        "organe lymphoïde",
+        "macrophage",
+        "granulocyte",
+        "cellule dendritique",
+        "phagocytose",
+        "récepteurs de surface",
+        "réaction inflammatoire",
+        "médiateurs chimiques",
+        "interleukines",
+        "anti-inflammatoire"
+      ],
+      "reference": "Le système immunitaire est formé d'organes, de cellules et de molécules qui protègent l'organisme contre les agents infectieux, les cellules cancéreuses et les lésions des tissus.\nOrganes lymphoïdes : primaires (moelle osseuse, thymus), où naissent ou mûrissent les cellules immunitaires ; secondaires (ganglions lymphatiques, rate), où elles se rencontrent et s'activent.\nDeux niveaux de défense : l'immunité innée, apparue chez l'ancêtre commun des animaux, et l'immunité adaptative, propre aux vertébrés, qui s'y ajoute.\nL'immunité innée est génétiquement déterminée, présente dès la naissance, sans apprentissage préalable. Elle fait intervenir une dizaine de types cellulaires (macrophages, granulocytes, cellules dendritiques, mastocytes) portant des récepteurs de surface qui reconnaissent des motifs moléculaires partagés par de nombreux intrus, et une centaine de molécules circulantes.\nElle agit très vite et partout, en première ligne, puis se prolonge pendant toute la réaction immunitaire.\nRéaction inflammatoire aiguë : accumulation de cellules et de molécules immunitaires au lieu de l'infection ou de la lésion. Quatre symptômes : rougeur, chaleur, gonflement, douleur.\nMécanisme : des cellules sentinelles détectent l'intrus et libèrent des médiateurs chimiques (histamine, prostaglandines, interleukines) ; dilatation des vaisseaux et augmentation de leur perméabilité ; les leucocytes sortent des vaisseaux et affluent.\nPhagocytose (macrophages, granulocytes) : adhésion de l'élément étranger, ingestion dans une vésicule, digestion par des enzymes.\nLes cellules dendritiques migrent ensuite vers les ganglions lymphatiques : la réaction inflammatoire prépare le déclenchement de l'immunité adaptative.\nMédicaments : les anti-inflammatoires non stéroïdiens (ibuprofène, aspirine) bloquent la synthèse des prostaglandines et réduisent la douleur et l'inflammation ; les corticoïdes ont un effet plus large. Les antalgiques (paracétamol) diminuent la douleur.\nHors programme : description des récepteurs PRR et des motifs PAMP."
+    },
+    {
+      "id": "immunite-adaptative",
+      "titre": "L'immunité adaptative",
+      "ordre": 15,
+      "periode": "T3",
+      "notions": [
+        "Expliquer la spécificité de l'immunité adaptative",
+        "Décrire la réponse à médiation humorale : lymphocytes B, plasmocytes et anticorps",
+        "Décrire le rôle des lymphocytes T CD4 (auxiliaires) et CD8 (cytotoxiques)",
+        "Expliquer la diversité des récepteurs par la recombinaison de segments de gènes",
+        "Expliquer sélection, amplification et différenciation clonales",
+        "Expliquer la mémoire immunitaire et le mode d'action du VIH"
+      ],
+      "motsCles": [
+        "immunité adaptative",
+        "antigène",
+        "lymphocyte B",
+        "plasmocyte",
+        "anticorps",
+        "immunoglobuline",
+        "complexe immun",
+        "lymphocyte T CD4",
+        "lymphocyte T auxiliaire",
+        "lymphocyte T CD8",
+        "lymphocyte T cytotoxique",
+        "sélection clonale",
+        "cellule mémoire",
+        "VIH"
+      ],
+      "reference": "L'immunité adaptative, propre aux vertébrés, complète l'immunité innée. Elle est spécifique : chaque lymphocyte reconnaît un antigène précis (motif moléculaire d'un agent infectieux ou d'une cellule anormale).\nLymphocytes B : ils portent des anticorps membranaires. Activés, ils se différencient en plasmocytes qui sécrètent des anticorps circulants.\nAnticorps (immunoglobulines) : protéines en forme de Y, formées de deux chaînes lourdes et deux chaînes légères, avec des parties constantes et des parties variables qui forment les sites de fixation de l'antigène. La liaison forme un complexe immun, ensuite éliminé par phagocytose.\nLymphocytes T CD4 : activés par des cellules présentatrices de l'antigène (CMH, évoqué sans détail), ils deviennent des lymphocytes T auxiliaires qui sécrètent des interleukines stimulant la multiplication des lymphocytes B et T CD8.\nLymphocytes T CD8 : ils se différencient en lymphocytes T cytotoxiques qui détruisent les cellules infectées par un virus.\nParadoxe de la diversité : le génome humain compte environ 20 000 gènes codant des protéines, mais l'organisme produit des milliards de récepteurs différents. La recombinaison aléatoire de segments de gènes (parties variables) et l'assemblage des chaînes lourdes et légères créent une combinatoire immense.\nPremière sélection : les lymphocytes reconnaissant le soi sont éliminés lors de leur maturation (tolérance au soi).\nDeuxième sélection, lors d'une infection : seuls les lymphocytes reconnaissant l'antigène sont activés (sélection clonale), se multiplient (amplification ou expansion clonale) et se différencient en cellules effectrices. D'où un délai de plusieurs jours.\nMémoire : des cellules mémoire à longue durée de vie persistent ; lors d'un second contact, la réponse est plus rapide et plus intense. C'est le fondement de la vaccination.\nVIH : il infecte et détruit les lymphocytes T CD4 ; sans traitement, l'immunité adaptative s'effondre (sida) et des maladies opportunistes apparaissent.\nLe système immunitaire interagit avec le reste du corps (cerveau, intestin). Non attendus : le détail de la présentation de l'antigène, des recombinaisons et des classes d'immunoglobulines."
+    },
+    {
+      "id": "vaccination-et-immunotherapie",
+      "titre": "Vaccination et immunothérapie",
+      "ordre": 16,
+      "periode": "T3",
+      "notions": [
+        "Expliquer le principe de la vaccination préventive",
+        "Décrire la composition d'un vaccin et le rôle de l'adjuvant",
+        "Expliquer l'intérêt des rappels",
+        "Calculer et interpréter un taux de couverture vaccinale",
+        "Distinguer vaccination préventive et immunothérapie",
+        "Expliquer l'utilisation des anticorps monoclonaux contre certains cancers"
+      ],
+      "motsCles": [
+        "vaccin",
+        "vaccination préventive",
+        "antigène",
+        "adjuvant",
+        "mémoire immunitaire",
+        "rappel",
+        "réponse secondaire",
+        "couverture vaccinale",
+        "immunité de groupe",
+        "porteur sain",
+        "immunothérapie",
+        "anticorps monoclonaux"
+      ],
+      "reference": "La vaccination préventive consiste à injecter un produit immunogène mais non pathogène (virus atténué ou inactivé, fragment, protéine, ARN messager codant un antigène) pour provoquer la formation de cellules mémoire dirigées contre un agent infectieux.\nL'adjuvant déclenche une réaction innée locale qui prépare la réaction adaptative, comme l'inflammation le fait lors d'une infection naturelle.\nRappels : ils renforcent la mémoire ; la réponse secondaire est plus rapide, plus intense et durable.\nHistoire : Edward Jenner (1796) protège contre la variole avec la vaccine ; Louis Pasteur (1885) vaccin contre la rage. La variole a été déclarée éradiquée par l'OMS en 1980 ; la poliomyélite a presque disparu.\nProtection collective : on peut transmettre un agent infectieux sans être malade (porteur sain). Au-delà d'un certain taux de couverture vaccinale, l'agent ne circule plus et protège même les non-vaccinés (immunité de groupe).\nModèle simple : seuil de couverture = 1 − 1/R0, où R0 est le nombre moyen de personnes contaminées par un malade. Pour la rougeole (R0 de l'ordre de 12 à 18), il faut environ 92 à 95 % de vaccinés.\nEn France, 11 vaccinations sont obligatoires pour les enfants nés depuis le 1er janvier 2018.\nBénéfice et risque : le bénéfice collectif est très largement supérieur au risque individuel lié au vaccin.\nCertains vaccins préviennent indirectement des cancers : hépatite B (cancer du foie), papillomavirus (cancer du col de l'utérus).\nImmunothérapie : utiliser l'immunité pour soigner. Vaccins thérapeutiques ; anticorps monoclonaux (tous identiques, produits par un clone de cellules ; technique des hybridomes de Köhler et Milstein, 1975), utilisés par exemple contre certains cancers du sein (trastuzumab) ou du côlon. Ces traitements sont coûteux.\nDifférence : la vaccination est préventive ; l'immunothérapie traite une maladie déjà présente. La liste exhaustive des types de vaccins n'est pas attendue."
+    }
+  ]
+}

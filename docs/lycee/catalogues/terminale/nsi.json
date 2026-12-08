@@ -1,0 +1,445 @@
+{
+  "classe": "Terminale",
+  "matiere": "NSI",
+  "programme": "Programme de l'enseignement de spécialité de numérique et sciences informatiques de terminale générale, arrêté du 19-7-2019, BO spécial n° 8 du 25 juillet 2019 (6 h hebdomadaires ; annexe lue en entier sur Eduscol, document 30010, le 05/12/2026). Six rubriques : histoire de l'informatique (transversale), structures de données, bases de données, architectures matérielles-systèmes d'exploitation-réseaux, langages et programmation, algorithmique ; au moins un quart de l'horaire réservé aux projets ; langage Python 3. Épreuve terminale (coefficient 16) définie par la note de service du 11-9-2026 (NOR MENE2622643N, BO spécial n° 4 du 17 septembre 2026), applicable à compter de la session 2027 : partie écrite de 3 h 30 (trois exercices indépendants, coefficient 0,75, dont 2 points sur 20 pour la maîtrise de la langue) et partie pratique d'1 heure sur ordinateur (coefficient 0,25), organisée par la note de service du 21-9-2026 (NOR MENE2624043N, BO n° 38 du 8 octobre 2026). L'épreuve porte sur le programme de terminale ; les notions de première non approfondies en terminale doivent être connues mais ne peuvent pas être le ressort essentiel du sujet. Aucune partie du programme n'est exclue de l'écrit de juin 2027 : la note de 2026 ne contient aucune liste d'exclusion, et les listes d'exclusion de la session 2023 ont été abrogées par la note du 26-9-2023 (NOR MENE2323020N, BO n° 36 du 28 septembre 2023).",
+  "modele": "claude-opus-5-5 (abonnement)",
+  "genereLe": "2026-12-05",
+  "relu": false,
+  "chapitres": [
+    {
+      "id": "programmation-objet",
+      "titre": "Programmation orientée objet : classes, attributs, méthodes",
+      "ordre": 1,
+      "periode": "T1",
+      "notions": [
+        "Écrire la définition d'une classe en Python",
+        "Créer des objets (instances) avec le constructeur __init__",
+        "Accéder aux attributs et appeler les méthodes d'un objet",
+        "Comprendre le rôle de self",
+        "Utiliser des objets pour représenter une structure de données",
+        "Situer le paradigme objet parmi les autres paradigmes"
+      ],
+      "motsCles": [
+        "classe",
+        "objet",
+        "instance",
+        "attribut",
+        "méthode",
+        "constructeur",
+        "__init__",
+        "self",
+        "encapsulation",
+        "interface",
+        "None",
+        "paradigme objet"
+      ],
+      "reference": "Écrit de juin 2027 : évaluable (aucune partie exclue). Programme de NSI de terminale, rubrique « Structures de données » : vocabulaire de la programmation objet (classes, attributs, méthodes, objets) ; écrire la définition d'une classe, accéder aux attributs et méthodes d'une classe. On n'aborde pas tous les aspects de la programmation objet, comme le polymorphisme et l'héritage. Le paradigme objet peut servir à implémenter les structures de données, sans être la seule façon de faire.\nClasse : un modèle qui décrit des objets d'un même type. Objet (ou instance) : un exemplaire construit à partir de la classe.\nExemple : class Compte: puis def __init__(self, titulaire, solde): self.titulaire = titulaire ; self.solde = solde. Une méthode : def deposer(self, montant): self.solde = self.solde + montant.\nUtilisation : c = Compte('Lina', 50) crée un objet ; c.deposer(20) appelle la méthode ; c.solde vaut alors 70.\nself désigne l'objet sur lequel on appelle la méthode ; c.deposer(20) revient à Compte.deposer(c, 20). Il faut écrire self en premier paramètre de chaque méthode.\nAttribut : variable attachée à un objet (self.solde). Méthode : fonction définie dans la classe, qui agit sur l'objet.\nEncapsulation : on manipule l'objet par ses méthodes (son interface) sans dépendre de la façon dont il est codé à l'intérieur. Par convention, un nom qui commence par _ signale un attribut à ne pas utiliser de l'extérieur.\nObjets et structures de données : une classe Maillon avec les attributs valeur et suivant, ou une classe Noeud avec gauche, valeur, droite, permet de construire des listes chaînées et des arbres ; None marque l'absence de suivant ou de fils.\nPiège fréquent : oublier self (self.solde et non solde), ou oublier les parenthèses à l'appel d'une méthode.\nParadigmes : impératif (suite d'instructions qui modifient l'état), fonctionnel (fonctions sans effet de bord), objet (objets qui regroupent données et traitements). Le programme demande de les distinguer sur des exemples (voir le chapitre sur les langages)."
+    },
+    {
+      "id": "structures-lineaires",
+      "titre": "Structures de données linéaires : interface, listes chaînées, piles, files et dictionnaires",
+      "ordre": 2,
+      "periode": "T1",
+      "notions": [
+        "Spécifier une structure de données par son interface",
+        "Distinguer interface et implémentation",
+        "Écrire plusieurs implémentations d'une même structure",
+        "Implémenter une liste chaînée avec des maillons",
+        "Distinguer pile (LIFO) et file (FIFO) par leurs opérations",
+        "Choisir entre liste et dictionnaire selon le coût de la recherche"
+      ],
+      "motsCles": [
+        "interface",
+        "implémentation",
+        "type abstrait",
+        "liste chaînée",
+        "maillon",
+        "pile",
+        "LIFO",
+        "empiler",
+        "dépiler",
+        "file",
+        "FIFO",
+        "dictionnaire"
+      ],
+      "reference": "Écrit de juin 2027 : évaluable (aucune partie exclue). Programme de NSI de terminale, rubrique « Structures de données » : structures de données, interface et implémentation (spécifier une structure par son interface, distinguer interface et implémentation, écrire plusieurs implémentations d'une même structure ; l'abstraction est introduite après plusieurs implémentations d'une structure simple comme la file, avec un tableau ou avec deux piles) ; listes, piles, files (distinguer des structures par le jeu des méthodes qui les caractérisent, choisir une structure adaptée, modes FIFO et LIFO) ; dictionnaires, index et clé (distinguer la recherche d'une valeur dans une liste et dans un dictionnaire).\nInterface : la liste des opérations disponibles et ce qu'elles font (creer_pile(), est_vide(p), empiler(p, x), depiler(p)). Implémentation : la façon dont on les programme (avec une list Python, avec des maillons chaînés, avec une classe). L'utilisateur n'a besoin que de l'interface.\nListe chaînée : suite de maillons ; chaque maillon contient une valeur et une référence vers le maillon suivant ; le dernier pointe vers None. Ajouter en tête coûte un temps constant ; accéder au k-ième élément oblige à parcourir k maillons.\nPile (LIFO, dernier entré premier sorti) : on empile et on dépile au sommet. Exemples : bouton retour du navigateur, annulation (Ctrl+Z), pile des appels récursifs, vérification des parenthèses d'une expression.\nFile (FIFO, premier entré premier sorti) : on enfile en queue et on défile en tête. Exemples : file d'impression, file d'attente des processus, parcours en largeur.\nFile avec deux piles : on enfile dans la pile d'entrée ; pour défiler, si la pile de sortie est vide, on y renverse toute la pile d'entrée, puis on dépile la sortie.\nEn Python : append et pop() donnent une pile efficace ; pop(0) sur une list coûte un temps proportionnel à la longueur (décalage de tous les éléments).\nDictionnaire : associe des clés à des valeurs (d['Paris'] = 2.1). La recherche par clé se fait en temps quasi constant en moyenne (table de hachage), alors que chercher une valeur dans une liste demande un parcours, de coût linéaire. Les clés doivent être non mutables (int, str, tuple).\nSujet type : on donne l'interface d'une pile et on demande d'écrire une fonction qui l'utilise (inverser une pile, tester un parenthésage, évaluer une expression postfixée) sans connaître l'implémentation."
+    },
+    {
+      "id": "recursivite",
+      "titre": "Récursivité",
+      "ordre": 3,
+      "periode": "T1",
+      "notions": [
+        "Écrire une fonction récursive avec un cas de base",
+        "Vérifier que les appels récursifs se rapprochent du cas de base",
+        "Analyser le fonctionnement d'un programme récursif avec la pile d'appels",
+        "Comparer une version récursive et une version itérative",
+        "Repérer le risque de dépassement de la pile d'appels",
+        "Reconnaître les problèmes qui se prêtent à la récursivité"
+      ],
+      "motsCles": [
+        "récursivité",
+        "fonction récursive",
+        "cas de base",
+        "appel récursif",
+        "pile d'appels",
+        "terminaison",
+        "factorielle",
+        "puissance rapide",
+        "RecursionError",
+        "itératif",
+        "arbre d'appels",
+        "structure récursive"
+      ],
+      "reference": "Écrit de juin 2027 : évaluable (aucune partie exclue). Programme de NSI de terminale, rubrique « Langages et programmation » : récursivité (écrire un programme récursif, analyser le fonctionnement d'un programme récursif ; exemples de domaines variés à privilégier). La récursivité est présentée comme une méthode fondamentale de programmation, reprise dans les rubriques arbres, graphes et « diviser pour régner ».\nFonction récursive : fonction qui s'appelle elle-même. Elle comporte au moins un cas de base, qui renvoie un résultat sans appel, et un cas général qui appelle la fonction sur un problème plus petit.\nExemple : def fact(n): if n == 0: return 1 else: return n * fact(n - 1). fact(4) = 4 × fact(3) = 4 × 3 × fact(2) = … = 24.\nTerminaison : chaque appel doit se rapprocher du cas de base (ici n diminue de 1 et atteint 0). Sans cas de base, ou si on ne s'en rapproche pas, les appels ne s'arrêtent pas.\nPile d'appels : chaque appel en attente est stocké dans la pile d'exécution ; les résultats remontent quand le cas de base est atteint. Python limite la profondeur (environ 1 000 appels par défaut) et lève RecursionError au-delà.\nSomme d'une liste : def somme(t): if t == []: return 0 else: return t[0] + somme(t[1:]).\nPuissance rapide : x^n = (x^(n/2))² si n est pair, x × x^(n-1) sinon ; le nombre d'appels est de l'ordre de log2(n).\nFibonacci naïf : fib(n) = fib(n-1) + fib(n-2) recalcule les mêmes valeurs un très grand nombre de fois ; le coût explose. Solution : mémoriser les résultats (voir programmation dynamique).\nItératif ou récursif : tout programme récursif peut s'écrire avec une boucle (et parfois une pile) ; la version récursive est souvent plus courte et plus proche de la définition mathématique, la version itérative évite la limite de la pile.\nStructures récursives : une liste chaînée est vide ou un maillon suivi d'une liste ; un arbre binaire est vide ou un nœud avec deux sous-arbres. Les algorithmes sur ces structures s'écrivent naturellement en récursif.\nSujet type : prévoir la valeur renvoyée par une fonction récursive donnée, compter les appels, ou compléter le cas de base."
+    },
+    {
+      "id": "arbres-binaires",
+      "titre": "Arbres : structures hiérarchiques et arbres binaires",
+      "ordre": 4,
+      "periode": "T1",
+      "notions": [
+        "Identifier des situations qui demandent une structure arborescente",
+        "Connaître le vocabulaire : racine, nœud, feuille, sous-arbre gauche et droit",
+        "Calculer la taille et la hauteur d'un arbre binaire",
+        "Encadrer la hauteur d'un arbre binaire en fonction de sa taille",
+        "Implémenter un arbre binaire avec une classe Noeud",
+        "Écrire des fonctions récursives de mesure"
+      ],
+      "motsCles": [
+        "arbre",
+        "arbre binaire",
+        "racine",
+        "nœud",
+        "feuille",
+        "sous-arbre gauche",
+        "sous-arbre droit",
+        "taille",
+        "hauteur",
+        "profondeur",
+        "arbre vide",
+        "arbre filiforme"
+      ],
+      "reference": "Écrit de juin 2027 : évaluable (aucune partie exclue). Programme de NSI de terminale, rubrique « Structures de données » : arbres, structures hiérarchiques ; arbres binaires (nœuds, racines, feuilles, sous-arbres gauches, sous-arbres droits) ; identifier des situations nécessitant une structure arborescente ; évaluer quelques mesures des arbres binaires (taille, encadrement de la hauteur, etc.). Lien avec la rubrique « Algorithmique ».\nExemples d'arbres : arborescence des fichiers, organigramme, arbre généalogique, page HTML (DOM), expression arithmétique, tournoi à élimination directe.\nArbre binaire : soit vide, soit un nœud qui porte une valeur et possède un sous-arbre gauche et un sous-arbre droit, eux-mêmes arbres binaires. La racine est le nœud du haut ; une feuille est un nœud dont les deux sous-arbres sont vides.\nImplémentation : class Noeud: def __init__(self, g, v, d): self.gauche = g ; self.valeur = v ; self.droit = d. L'arbre vide est représenté par None.\nTaille : nombre de nœuds. def taille(a): if a is None: return 0 else: return 1 + taille(a.gauche) + taille(a.droit).\nHauteur : attention, deux conventions existent. Souvent, l'arbre réduit à un seul nœud a une hauteur 1 et l'arbre vide 0 ; d'autres sujets prennent 0 pour un seul nœud et -1 pour l'arbre vide. L'énoncé précise toujours la convention : la relire avant de calculer.\ndef hauteur(a): if a is None: return 0 else: return 1 + max(hauteur(a.gauche), hauteur(a.droit)) (convention : un nœud seul a une hauteur 1).\nEncadrement (convention nœud seul = 1) : pour un arbre binaire de taille n et de hauteur h, on a h ≤ n ≤ 2^h - 1, donc log2(n + 1) ≤ h ≤ n. Arbre filiforme (un fils par nœud) : h = n. Arbre parfait (tous les niveaux remplis) : n = 2^h - 1.\nConséquence : dans un arbre bien équilibré, la hauteur est de l'ordre de log2(n) ; avec un million de nœuds, environ 20 niveaux.\nSujet type : dessiner l'arbre décrit par un code, calculer taille et hauteur, écrire une fonction qui compte les feuilles."
+    },
+    {
+      "id": "algorithmes-arbres-et-abr",
+      "titre": "Parcours d'arbres et arbres binaires de recherche",
+      "ordre": 5,
+      "periode": "T1",
+      "notions": [
+        "Parcourir un arbre en ordre préfixe, infixe et suffixe",
+        "Parcourir un arbre en largeur d'abord avec une file",
+        "Définir un arbre binaire de recherche (ABR)",
+        "Rechercher une clé dans un ABR",
+        "Insérer une clé dans un ABR",
+        "Relier la hauteur de l'arbre au coût de la recherche"
+      ],
+      "motsCles": [
+        "parcours préfixe",
+        "parcours infixe",
+        "parcours suffixe",
+        "parcours en largeur",
+        "parcours en profondeur",
+        "arbre binaire de recherche",
+        "ABR",
+        "clé",
+        "insertion",
+        "arbre équilibré",
+        "coût logarithmique",
+        "file"
+      ],
+      "reference": "Écrit de juin 2027 : évaluable (aucune partie exclue). Programme de NSI de terminale, rubrique « Algorithmique » : algorithmes sur les arbres binaires et sur les arbres binaires de recherche (calculer la taille et la hauteur d'un arbre ; parcourir un arbre de différentes façons : ordres infixe, préfixe ou suffixe, ordre en largeur d'abord ; rechercher une clé dans un arbre de recherche, insérer une clé). Une structure de données récursive adaptée est utilisée ; la recherche dans un arbre de recherche équilibré est de coût logarithmique.\nParcours en profondeur (récursifs) : préfixe = racine, puis sous-arbre gauche, puis sous-arbre droit ; infixe = gauche, racine, droit ; suffixe (ou postfixe) = gauche, droit, racine.\nExemple : racine 8, fils gauche 3 (fils 1 et 6), fils droit 10 (fils droit 14). Préfixe : 8 3 1 6 10 14. Infixe : 1 3 6 8 10 14. Suffixe : 1 6 3 14 10 8.\nParcours en largeur : niveau par niveau, de gauche à droite (8 3 10 1 6 14). On utilise une file : on enfile la racine, puis tant que la file n'est pas vide, on défile un nœud, on le traite et on enfile ses fils.\nArbre binaire de recherche : pour chaque nœud, toutes les clés du sous-arbre gauche sont plus petites que la sienne et toutes celles du sous-arbre droit sont plus grandes. Propriété clé : le parcours infixe d'un ABR donne les clés dans l'ordre croissant.\nRecherche : on compare la clé cherchée à la racine ; plus petite, on descend à gauche ; plus grande, à droite ; on s'arrête si on la trouve ou si on tombe sur un arbre vide. Le nombre de comparaisons est au plus la hauteur.\nInsertion : on descend comme pour une recherche et on accroche la nouvelle clé comme feuille à l'endroit où on tombe sur un arbre vide.\nCoût : il dépend de la hauteur. Arbre équilibré : hauteur de l'ordre de log2(n), recherche rapide. Clés insérées déjà triées (1, 2, 3, 4…) : l'arbre devient filiforme, hauteur n, recherche aussi lente que dans une liste.\nMinimum d'un ABR : descendre toujours à gauche ; maximum : toujours à droite.\nSujet type : vérifier qu'un arbre est un ABR, insérer une suite de clés et dessiner l'arbre obtenu, donner l'ordre d'un parcours, compléter le code récursif de la recherche."
+    },
+    {
+      "id": "graphes",
+      "titre": "Graphes : modéliser des relations et les représenter",
+      "ordre": 6,
+      "periode": "T2",
+      "notions": [
+        "Modéliser une situation par un graphe orienté ou non orienté",
+        "Connaître le vocabulaire : sommet, arête, arc, voisin, degré, chemin, cycle",
+        "Représenter un graphe par une matrice d'adjacence",
+        "Représenter un graphe par une liste de successeurs ou de prédécesseurs",
+        "Passer d'une représentation à l'autre",
+        "Choisir la représentation selon le traitement voulu"
+      ],
+      "motsCles": [
+        "graphe",
+        "sommet",
+        "arête",
+        "arc",
+        "graphe orienté",
+        "graphe non orienté",
+        "graphe pondéré",
+        "voisin",
+        "degré",
+        "matrice d'adjacence",
+        "liste d'adjacence",
+        "successeurs"
+      ],
+      "reference": "Écrit de juin 2027 : évaluable (aucune partie exclue). Programme de NSI de terminale, rubrique « Structures de données » : graphes, structures relationnelles ; sommets, arcs, arêtes, graphes orientés ou non orientés ; modéliser des situations sous forme de graphes ; écrire les implémentations correspondantes d'un graphe : matrice d'adjacence, liste de successeurs/de prédécesseurs ; passer d'une représentation à une autre. Exemples cités : réseau routier, réseau électrique, Internet, réseaux sociaux. Le choix de la représentation dépend du traitement : lien avec l'algorithmique.\nGraphe : un ensemble de sommets reliés par des arêtes (graphe non orienté, relation symétrique : amitié Facebook) ou par des arcs (graphe orienté, relation à sens unique : abonnement Instagram, rue à sens unique).\nGraphe pondéré : chaque arête porte un poids (distance, durée, coût).\nVocabulaire : deux sommets reliés sont voisins (ou adjacents) ; le degré d'un sommet est son nombre de voisins ; un chemin est une suite de sommets reliés deux à deux ; un cycle est un chemin qui revient à son point de départ ; un graphe est connexe si tous ses sommets sont reliés par des chemins.\nMatrice d'adjacence : tableau n × n où la case (i, j) vaut 1 s'il y a une arête de i vers j, 0 sinon (ou le poids). Matrice symétrique pour un graphe non orienté. Tester une arête est immédiat ; la place mémoire est n² même si le graphe a peu d'arêtes.\nListe d'adjacence (de successeurs) : pour chaque sommet, la liste de ses voisins, souvent un dictionnaire en Python : g = {'A': ['B', 'C'], 'B': ['A'], 'C': ['A']}. Peu de mémoire pour un graphe creux ; parcourir les voisins d'un sommet est rapide.\nPasser de l'une à l'autre : parcourir la matrice ligne par ligne et ajouter j aux voisins de i quand la case vaut 1 ; ou l'inverse.\nImplémentation objet possible : une classe Graphe avec les méthodes ajouter_sommet, ajouter_arete, voisins.\nSujet type : dessiner un graphe à partir de sa matrice, écrire le dictionnaire correspondant, calculer des degrés, dire si le graphe est orienté."
+    },
+    {
+      "id": "algorithmes-graphes",
+      "titre": "Algorithmes sur les graphes : parcours, cycles et chemins",
+      "ordre": 7,
+      "periode": "T2",
+      "notions": [
+        "Parcourir un graphe en profondeur d'abord",
+        "Parcourir un graphe en largeur d'abord",
+        "Marquer les sommets déjà visités pour ne pas boucler",
+        "Repérer la présence d'un cycle dans un graphe",
+        "Chercher un chemin entre deux sommets",
+        "Relier les parcours aux labyrinthes et au routage"
+      ],
+      "motsCles": [
+        "parcours en profondeur",
+        "DFS",
+        "parcours en largeur",
+        "BFS",
+        "pile",
+        "file",
+        "sommets visités",
+        "cycle",
+        "chemin",
+        "plus court chemin",
+        "labyrinthe",
+        "routage"
+      ],
+      "reference": "Écrit de juin 2027 : évaluable (aucune partie exclue). Programme de NSI de terminale, rubrique « Algorithmique » : algorithmes sur les graphes (parcourir un graphe en profondeur d'abord, en largeur d'abord ; repérer la présence d'un cycle dans un graphe ; chercher un chemin dans un graphe). Exemples cités : parcours d'un labyrinthe, routage dans Internet ; les graphes permettent d'illustrer l'utilisation des classes.\nPrincipe commun : partir d'un sommet, visiter ses voisins, puis les voisins des voisins, en gardant un ensemble (ou dictionnaire) des sommets déjà visités ; sans ce marquage, un cycle fait tourner l'algorithme sans fin.\nParcours en largeur (BFS) : avec une file. On enfile le départ ; tant que la file n'est pas vide, on défile un sommet et on enfile ses voisins non encore visités. On visite les sommets par distance croissante (en nombre d'arêtes) au départ : le BFS donne le plus court chemin en nombre d'arêtes dans un graphe non pondéré.\nParcours en profondeur (DFS) : avec une pile ou en récursif. On s'enfonce le plus loin possible le long d'un chemin, puis on revient en arrière (comme dans un labyrinthe en suivant un mur). def dfs(g, s, vus): vus.add(s) ; for v in g[s]: if v not in vus: dfs(g, v, vus).\nChemin entre deux sommets : on fait un parcours depuis le départ en mémorisant, pour chaque sommet découvert, le sommet par lequel on l'a atteint (son parent) ; on reconstitue le chemin en remontant les parents depuis l'arrivée.\nCycle dans un graphe non orienté : pendant un parcours, si on rencontre un voisin déjà visité qui n'est pas le parent du sommet courant, il y a un cycle. Dans un graphe orienté, on détecte un cycle quand le DFS retombe sur un sommet encore en cours d'exploration.\nOrdre de visite : il dépend de l'ordre des voisins dans la liste d'adjacence ; les sujets le précisent (souvent l'ordre alphabétique).\nLien réseau : les protocoles de routage cherchent des chemins dans le graphe des routeurs (RIP : nombre de sauts ; OSPF : coût minimal, voir le chapitre réseaux). L'algorithme de Dijkstra n'est pas nommé dans le programme ; il apparaît parfois dans des sujets, guidé pas à pas.\nSujet type : donner l'ordre de visite d'un BFS ou d'un DFS depuis un sommet, compléter le code d'un parcours, adapter un parcours pour tester si deux sommets sont reliés."
+    },
+    {
+      "id": "diviser-pour-regner",
+      "titre": "Méthode « diviser pour régner » et tri fusion",
+      "ordre": 8,
+      "periode": "T2",
+      "notions": [
+        "Reconnaître les trois étapes : diviser, résoudre, combiner",
+        "Écrire un algorithme récursif « diviser pour régner »",
+        "Écrire le tri fusion et la fonction de fusion de deux listes triées",
+        "Comparer le coût du tri fusion (n log n) et des tris de première (n²)",
+        "Revoir la recherche dichotomique comme « diviser pour régner »",
+        "Étudier la rotation d'une image d'un quart de tour"
+      ],
+      "motsCles": [
+        "diviser pour régner",
+        "diviser",
+        "régner",
+        "combiner",
+        "tri fusion",
+        "fusion",
+        "récursivité",
+        "n log n",
+        "dichotomie",
+        "coût quadratique",
+        "logarithme en base 2",
+        "rotation d'image"
+      ],
+      "reference": "Écrit de juin 2027 : évaluable (aucune partie exclue). Programme de NSI de terminale, rubrique « Algorithmique » : méthode « diviser pour régner » (écrire un algorithme utilisant cette méthode) ; exemples cités : rotation d'une image bitmap d'un quart de tour avec un coût en mémoire constant, tri fusion (récursivité et coût en n log2 n dans le pire des cas). Le programme insiste sur l'intérêt de passer d'un coût en n² à n log2 n, ou de n à log2 n ; le logarithme en base 2 est un simple outil de comptage.\nPrincipe : diviser le problème en sous-problèmes plus petits de même nature, les résoudre (souvent récursivement), puis combiner leurs solutions.\nTri fusion : diviser la liste en deux moitiés, trier chaque moitié par un appel récursif, fusionner les deux moitiés triées. Une liste de 0 ou 1 élément est déjà triée (cas de base).\nFusion de deux listes triées : on compare les premiers éléments des deux listes, on prend le plus petit, on recommence ; quand une liste est vide, on recopie le reste de l'autre. Coût linéaire.\nExemple : [5, 2, 8, 1] → [5, 2] et [8, 1] → [2, 5] et [1, 8] → fusion : [1, 2, 5, 8].\nCoût : il y a environ log2(n) niveaux de découpage et chaque niveau demande environ n opérations de fusion : coût en n log2 n, même dans le pire des cas. Pour n = 1 000 000 : environ 20 millions d'opérations, contre environ 10^12 pour un tri par sélection ou par insertion (n²).\nRecherche dichotomique (vue en première) : on coupe la zone de recherche en deux à chaque étape et on ne garde qu'une moitié ; coût log2(n).\nRotation d'un quart de tour d'une image carrée de côté 2^k : on découpe l'image en quatre carrés, on tourne récursivement chaque carré, puis on permute circulairement les quatre carrés.\nAutre exemple : calcul rapide de x^n (voir récursivité).\nSujet type : compléter la fonction fusion, dérouler le tri fusion sur une petite liste, justifier le coût en n log2 n."
+    },
+    {
+      "id": "programmation-dynamique-et-recherche-textuelle",
+      "titre": "Programmation dynamique et recherche textuelle (Boyer-Moore)",
+      "ordre": 9,
+      "periode": "T2",
+      "notions": [
+        "Repérer des sous-problèmes qui se répètent",
+        "Mémoriser les résultats intermédiaires (mémoïsation ou tableau)",
+        "Résoudre le rendu de monnaie par programmation dynamique",
+        "Comparer avec l'algorithme glouton vu en première",
+        "Comprendre le principe de l'algorithme de Boyer-Moore",
+        "Expliquer l'intérêt du prétraitement du motif"
+      ],
+      "motsCles": [
+        "programmation dynamique",
+        "mémoïsation",
+        "sous-problème",
+        "tableau des résultats",
+        "rendu de monnaie",
+        "glouton",
+        "Fibonacci",
+        "alignement de séquences",
+        "recherche textuelle",
+        "motif",
+        "Boyer-Moore",
+        "table des sauts"
+      ],
+      "reference": "Écrit de juin 2027 : évaluable (aucune partie exclue). Programme de NSI de terminale, rubrique « Algorithmique » : programmation dynamique (utiliser la programmation dynamique pour écrire un algorithme ; exemples de l'alignement de séquences ou du rendu de monnaie ; discussion possible sur le coût en mémoire) ; recherche textuelle (étudier l'algorithme de Boyer-Moore pour la recherche d'un motif dans un texte ; l'intérêt du prétraitement du motif est mis en avant ; l'étude du coût, difficile, ne peut être exigée).\nProgrammation dynamique : quand un problème se ramène à des sous-problèmes qui se chevauchent, on calcule chaque sous-problème une seule fois et on stocke le résultat. Deux façons : de haut en bas avec mémoïsation (fonction récursive + dictionnaire des résultats déjà calculés), ou de bas en haut en remplissant un tableau.\nFibonacci : la version naïve recalcule fib(n-2) de nombreuses fois (coût exponentiel) ; avec un tableau f[0..n], chaque valeur est calculée une fois (coût linéaire).\nRendu de monnaie (nombre minimal de pièces) : nb[0] = 0 et, pour chaque somme s, nb[s] = 1 + min(nb[s - p]) sur les pièces p ≤ s. Avec les pièces 1, 3 et 4 pour rendre 6, l'algorithme glouton de première prend 4 + 1 + 1 (3 pièces) alors que la solution optimale est 3 + 3 (2 pièces) : la programmation dynamique trouve l'optimum.\nAlignement de séquences : on remplit un tableau de scores ligne par ligne, chaque case se calculant à partir de ses voisines déjà remplies (utilisé en bio-informatique pour comparer des brins d'ADN).\nContrepartie : on gagne du temps mais on utilise de la mémoire pour stocker les résultats.\nRecherche textuelle naïve : on place le motif à chaque position du texte et on compare caractère par caractère.\nBoyer-Moore : on compare le motif au texte de droite à gauche (en partant de la fin du motif). En cas de différence, on décale le motif de plusieurs cases d'un coup grâce à une table calculée à l'avance sur le motif (prétraitement) : si le caractère du texte n'apparaît pas dans le motif, on saute toute la longueur du motif ; sinon, on aligne sa dernière occurrence dans le motif. La version enseignée est souvent la variante simplifiée dite de Horspool (règle du mauvais caractère seule) ; à vérifier sur les sujets.\nIntérêt : sur un long texte, on examine beaucoup moins de caractères que la recherche naïve, d'autant plus que le motif est long.\nSujet type : compléter la table des résultats du rendu de monnaie, montrer qu'un glouton n'est pas optimal, dérouler les décalages de Boyer-Moore sur un exemple."
+    },
+    {
+      "id": "bases-de-donnees-relationnelles",
+      "titre": "Bases de données relationnelles : modèle relationnel et SGBD",
+      "ordre": 10,
+      "periode": "T2",
+      "notions": [
+        "Identifier les concepts du modèle relationnel : relation, attribut, domaine",
+        "Repérer clé primaire et clé étrangère",
+        "Écrire et lire un schéma relationnel",
+        "Distinguer la structure d'une base de son contenu",
+        "Repérer des anomalies (redondances, anomalies d'insertion, de suppression, de mise à jour)",
+        "Identifier les services rendus par un SGBD"
+      ],
+      "motsCles": [
+        "base de données",
+        "modèle relationnel",
+        "relation",
+        "table",
+        "attribut",
+        "domaine",
+        "enregistrement",
+        "clé primaire",
+        "clé étrangère",
+        "schéma relationnel",
+        "contrainte d'intégrité",
+        "SGBD"
+      ],
+      "reference": "Écrit de juin 2027 : évaluable (aucune partie exclue). Programme de NSI de terminale, rubrique « Bases de données » : modèle relationnel (relation, attribut, domaine, clef primaire, clef étrangère, schéma relationnel ; ces concepts expriment les contraintes d'intégrité de domaine, de relation et de référence) ; base de données relationnelle (distinguer la structure d'une base de son contenu, repérer des anomalies dans le schéma : redondances, anomalies d'insertion, de suppression, de mise à jour) ; système de gestion de bases de données relationnelles (identifier les services rendus : persistance des données, gestion des accès concurrents, efficacité de traitement des requêtes, sécurisation des accès, sans détailler le fonctionnement). Il convient de sensibiliser à un usage critique et responsable des données.\nRelation (ou table) : ensemble de lignes (enregistrements, n-uplets) ayant les mêmes attributs (colonnes). Domaine : ensemble des valeurs permises pour un attribut (entier, texte, date).\nClé primaire : attribut (ou groupe d'attributs) qui identifie chaque ligne de façon unique ; deux lignes ne peuvent pas avoir la même. Exemple : id_eleve.\nClé étrangère : attribut d'une table qui fait référence à la clé primaire d'une autre table. Exemple : Emprunt(id_emprunt, #id_eleve, #id_livre, date) ; id_eleve renvoie à la table Eleve.\nSchéma relationnel : Eleve(id_eleve, nom, prenom, classe) ; on souligne la clé primaire et on marque les clés étrangères d'un # (conventions variables selon les sujets).\nContraintes d'intégrité : de domaine (la valeur respecte le type), de relation (clé primaire unique et non vide), de référence (une clé étrangère doit correspondre à une clé primaire existante : on ne peut pas enregistrer l'emprunt d'un livre qui n'existe pas, ni supprimer un élève qui a des emprunts).\nStructure ou contenu : le schéma (tables, attributs, clés) est la structure ; les lignes sont le contenu, qui change sans cesse.\nAnomalies : stocker l'adresse d'un client dans chaque ligne de commande crée des redondances ; changer d'adresse oblige à modifier plusieurs lignes (anomalie de mise à jour). Solution : une table Client séparée, reliée par une clé étrangère.\nSGBD (MySQL, PostgreSQL, SQLite…) : assure la persistance (les données survivent à l'arrêt du programme), gère les accès simultanés de nombreux utilisateurs, optimise les requêtes, contrôle les droits d'accès.\nSujet type : identifier les clés d'un schéma donné, expliquer pourquoi une insertion est refusée, proposer un découpage en tables pour supprimer une redondance."
+    },
+    {
+      "id": "langage-sql",
+      "titre": "Langage SQL : interroger et mettre à jour une base",
+      "ordre": 11,
+      "periode": "T2",
+      "notions": [
+        "Identifier les composants d'une requête SQL",
+        "Écrire des requêtes d'interrogation avec SELECT, FROM, WHERE",
+        "Faire une jointure avec JOIN … ON",
+        "Utiliser DISTINCT, ORDER BY et les fonctions d'agrégation",
+        "Insérer, modifier et supprimer des lignes (INSERT, UPDATE, DELETE)",
+        "Prévoir le résultat d'une requête"
+      ],
+      "motsCles": [
+        "SQL",
+        "requête",
+        "SELECT",
+        "FROM",
+        "WHERE",
+        "JOIN",
+        "ORDER BY",
+        "DISTINCT",
+        "COUNT",
+        "INSERT INTO",
+        "UPDATE",
+        "DELETE"
+      ],
+      "reference": "Écrit de juin 2027 : évaluable (aucune partie exclue). Programme de NSI de terminale, rubrique « Bases de données » : langage SQL, requêtes d'interrogation et de mise à jour (identifier les composants d'une requête ; construire des requêtes d'interrogation à l'aide des clauses SELECT, FROM, WHERE, JOIN ; construire des requêtes d'insertion et de mise à jour avec UPDATE, INSERT, DELETE). On peut utiliser DISTINCT, ORDER BY ou les fonctions d'agrégation sans utiliser les clauses GROUP BY et HAVING (hors programme).\nSélection : SELECT nom, prenom FROM Eleve WHERE classe = 'TG3'; renvoie les noms et prénoms des élèves de TG3. SELECT * renvoie tous les attributs.\nConditions : =, <>, <, >, <=, >=, AND, OR, NOT ; LIKE 'Ma%' pour un texte qui commence par Ma. Les textes s'écrivent entre apostrophes.\nTri et doublons : ORDER BY nom ASC (ou DESC) trie le résultat ; SELECT DISTINCT ville supprime les doublons.\nAgrégation : COUNT(*) compte les lignes, SUM, AVG, MIN, MAX calculent sur une colonne. SELECT COUNT(*) FROM Emprunt WHERE id_eleve = 12; renvoie un seul nombre.\nJointure : SELECT Eleve.nom, Livre.titre FROM Emprunt JOIN Eleve ON Emprunt.id_eleve = Eleve.id_eleve JOIN Livre ON Emprunt.id_livre = Livre.id_livre; La condition ON relie la clé étrangère à la clé primaire. Oublier ON (ou se tromper d'attribut) donne des associations absurdes.\nInsertion : INSERT INTO Eleve VALUES (31, 'Diallo', 'Awa', 'TG3'); ou en nommant les colonnes : INSERT INTO Eleve (id_eleve, nom) VALUES (31, 'Diallo');\nMise à jour : UPDATE Eleve SET classe = 'TG1' WHERE id_eleve = 31; Sans WHERE, toutes les lignes sont modifiées : piège classique.\nSuppression : DELETE FROM Emprunt WHERE date < '2026-09-01'; Sans WHERE, la table est vidée.\nRefus du SGBD : insérer une clé primaire déjà présente, ou une clé étrangère qui ne correspond à rien, est refusé (contraintes d'intégrité).\nSQL et Python : on peut envoyer une requête depuis un programme Python (module sqlite3) et traiter le résultat comme une liste de tuples.\nSujet type : décrire en français ce que renvoie une requête, écrire la requête qui répond à une question, corriger une requête fautive."
+    },
+    {
+      "id": "langages-calculabilite-paradigmes",
+      "titre": "Langages : programme comme donnée, calculabilité, paradigmes, modularité et mise au point",
+      "ordre": 12,
+      "periode": "T3",
+      "notions": [
+        "Comprendre que tout programme est aussi une donnée",
+        "Comprendre que la calculabilité ne dépend pas du langage",
+        "Montrer sans formalisme que le problème de l'arrêt est indécidable",
+        "Distinguer les paradigmes impératif, fonctionnel et objet",
+        "Utiliser une API ou une bibliothèque, créer et documenter un module",
+        "Répondre aux causes typiques de bugs"
+      ],
+      "motsCles": [
+        "programme comme donnée",
+        "interpréteur",
+        "compilateur",
+        "calculabilité",
+        "décidabilité",
+        "problème de l'arrêt",
+        "Turing",
+        "paradigme",
+        "fonctionnel",
+        "module",
+        "API",
+        "bug"
+      ],
+      "reference": "Écrit de juin 2027 : évaluable (aucune partie exclue). Programme de NSI de terminale, rubrique « Langages et programmation » : notion de programme en tant que donnée, calculabilité, décidabilité (comprendre que tout programme est aussi une donnée, que la calculabilité ne dépend pas du langage, montrer sans formalisme théorique que le problème de l'arrêt est indécidable) ; modularité (utiliser des API ou des bibliothèques, exploiter leur documentation, créer des modules simples et les documenter) ; paradigmes de programmation (distinguer sur des exemples les paradigmes impératif, fonctionnel et objet, choisir le paradigme selon le champ d'application) ; mise au point des programmes, gestion des bugs (typage, effets de bord non désirés, débordements dans les tableaux, instruction conditionnelle non exhaustive, choix des inégalités, comparaisons et calculs entre flottants, mauvais nommage des variables).\nProgramme comme donnée : un interpréteur lit un programme comme un texte et l'exécute ; un compilateur le traduit ; un logiciel téléchargé est un fichier ; un système d'exploitation charge des programmes en mémoire. Un programme peut donc prendre un autre programme en entrée.\nCalculabilité : un problème est calculable s'il existe un algorithme qui le résout. Tous les langages de programmation usuels peuvent calculer exactement les mêmes choses (ils sont équivalents à une machine de Turing, 1936).\nProblème de l'arrêt : on suppose qu'il existe une fonction arret(prog, x) qui dit toujours si prog s'arrête sur l'entrée x. On écrit paradoxe(p) : si arret(p, p) renvoie True, boucler à l'infini, sinon s'arrêter. Que fait paradoxe(paradoxe) ? S'il s'arrête, c'est qu'arret a répondu False, donc il ne s'arrête pas ; et inversement. Contradiction : la fonction arret ne peut pas exister. Le problème de l'arrêt est indécidable (Turing).\nParadigmes : impératif (instructions qui modifient des variables, boucles) ; fonctionnel (fonctions sans effet de bord, pas de modification de variables, récursivité, fonctions passées en paramètre comme map ou lambda) ; objet (classes et méthodes). Python permet les trois, et un même programme peut les mélanger.\nModularité : import math, from random import randint ; help() et la documentation donnent l'interface d'une bibliothèque. Un module est un fichier .py ; on documente ses fonctions par des docstrings.\nBugs typiques : indice hors du tableau (IndexError, t[len(t)]) ; < au lieu de <= ; if sans cas else oublié ; 0.1 + 0.2 == 0.3 est False ; liste modifiée par effet de bord dans une fonction ; addition d'un str et d'un int.\nOutils : assertions (assert), jeux de tests, spécifications (préconditions, postconditions), noms de variables explicites.\nSujet type : expliquer le raisonnement sur l'arrêt, classer des extraits de code par paradigme, trouver et corriger le bug d'une fonction."
+    },
+    {
+      "id": "systemes-sur-puce-et-processus",
+      "titre": "Systèmes sur puce et gestion des processus par le système d'exploitation",
+      "ordre": 13,
+      "periode": "T3",
+      "notions": [
+        "Identifier les principaux composants d'un système sur puce (SoC)",
+        "Expliquer les avantages de l'intégration en vitesse et en consommation",
+        "Décrire la création d'un processus et ses états",
+        "Décrire l'ordonnancement de plusieurs processus",
+        "Mettre en évidence le risque d'interblocage",
+        "Observer les processus d'une machine avec des outils standard"
+      ],
+      "motsCles": [
+        "système sur puce",
+        "SoC",
+        "microprocesseur",
+        "GPU",
+        "processus",
+        "PID",
+        "état prêt",
+        "état élu",
+        "état bloqué",
+        "ordonnancement",
+        "interblocage",
+        "ressource"
+      ],
+      "reference": "Écrit de juin 2027 : évaluable (aucune partie exclue). Programme de NSI de terminale, rubrique « Architectures matérielles, systèmes d'exploitation et réseaux » : composants intégrés d'un système sur puce (identifier les principaux composants sur un schéma de circuit et les avantages de leur intégration en termes de vitesse et de consommation ; le circuit d'un téléphone est un exemple : microprocesseurs, mémoires locales, interfaces radio et filaires, gestion d'énergie, contrôleurs vidéo, accélérateur graphique, réseaux sur puce) ; gestion des processus et des ressources par un système d'exploitation (décrire la création d'un processus, l'ordonnancement de plusieurs processus par le système ; mettre en évidence le risque de l'interblocage ; observer avec des outils standard les processus actifs ou en attente ; présentation débranchée possible de l'interblocage).\nSystème sur puce (SoC) : un seul circuit qui regroupe processeur (plusieurs cœurs), processeur graphique, mémoires, modem radio (4G, 5G, wifi, Bluetooth), gestion de l'énergie, contrôleurs d'entrées-sorties. Avantages : composants très proches donc échanges plus rapides, moins d'énergie consommée, moins de place, coût réduit en grande série. Inconvénient : on ne peut pas remplacer un composant seul.\nProcessus : un programme en cours d'exécution, avec ses données en mémoire et son identifiant (PID). Un même programme lancé deux fois donne deux processus. Un processus peut en créer d'autres (processus fils).\nÉtats d'un processus : prêt (il attend le processeur), élu (il s'exécute), bloqué (il attend une ressource ou une entrée-sortie, par exemple une lecture sur disque) ; puis terminé.\nOrdonnancement : le système partage le processeur entre les processus prêts en leur donnant tour à tour la main, très vite, ce qui donne l'impression qu'ils tournent en même temps. Politiques classiques : premier arrivé premier servi, plus court d'abord, tourniquet (round robin, chaque processus reçoit un quantum de temps), priorités.\nInterblocage (deadlock) : P1 détient la ressource A et attend B, pendant que P2 détient B et attend A ; aucun ne peut avancer. Cela arrive quand des processus gardent des ressources tout en en attendant d'autres, en attente circulaire.\nOutils : ps, top ou htop sous Linux, le gestionnaire des tâches sous Windows ; kill termine un processus par son PID.\nSujet type : compléter un chronogramme d'ordonnancement en tourniquet, dire quel processus s'exécute à un instant donné, repérer un interblocage dans un scénario de réservation de ressources."
+    },
+    {
+      "id": "routage-et-securisation-des-communications",
+      "titre": "Réseaux : protocoles de routage et sécurisation des communications",
+      "ordre": 14,
+      "periode": "T3",
+      "notions": [
+        "Lire une table de routage",
+        "Trouver la route d'un paquet avec RIP (nombre de sauts)",
+        "Trouver la route d'un paquet avec OSPF (coût des liaisons)",
+        "Décrire le chiffrement symétrique (clé partagée)",
+        "Décrire le chiffrement asymétrique (clé publique, clé privée)",
+        "Expliquer l'échange d'une clé symétrique sécurisé par un protocole asymétrique (HTTPS)"
+      ],
+      "motsCles": [
+        "routeur",
+        "table de routage",
+        "RIP",
+        "saut",
+        "OSPF",
+        "coût",
+        "bande passante",
+        "chiffrement symétrique",
+        "chiffrement asymétrique",
+        "clé publique",
+        "clé privée",
+        "HTTPS"
+      ],
+      "reference": "Écrit de juin 2027 : évaluable (aucune partie exclue). Programme de NSI de terminale, rubrique « Architectures matérielles, systèmes d'exploitation et réseaux » : protocoles de routage (identifier, suivant le protocole utilisé, la route empruntée par un paquet ; en mode débranché, les tables de routage étant données, on se réfère au nombre de sauts, protocole RIP, ou au coût des routes, protocole OSPF ; lien avec les algorithmes de recherche de chemin sur un graphe) ; sécurisation des communications (décrire les principes de chiffrement symétrique, à clef partagée, et asymétrique, avec clef privée et clef publique ; décrire l'échange d'une clef symétrique en utilisant un protocole asymétrique pour sécuriser une communication HTTPS ; la négociation de la méthode de chiffrement du protocole SSL n'est pas abordée).\nRoutage : sur Internet, chaque paquet est acheminé de routeur en routeur. Chaque routeur possède une table de routage qui indique, pour chaque réseau de destination, la passerelle (le routeur voisin) à qui transmettre le paquet et la distance ou le coût.\nRIP (Routing Information Protocol) : la meilleure route est celle qui a le moins de sauts (de routeurs traversés). Les routeurs échangent régulièrement leurs tables avec leurs voisins ; une distance de 16 sauts signifie « inaccessible ».\nOSPF (Open Shortest Path First) : la meilleure route est celle de coût total minimal ; le coût d'une liaison dépend de son débit. Convention fréquente dans les sujets : coût = 10^8 / débit en bit/s (une liaison à 100 Mbit/s coûte 1, à 10 Mbit/s coûte 10) ; la formule est donnée par l'énoncé. Chaque routeur connaît la carte du réseau et calcule les plus courts chemins (algorithme de Dijkstra).\nRIP et OSPF peuvent choisir des routes différentes : un chemin court en sauts peut passer par des liaisons lentes.\nChiffrement symétrique : la même clé sert à chiffrer et à déchiffrer (César, XOR, AES). Rapide, mais il faut d'abord transmettre la clé de façon sûre.\nChiffrement asymétrique : chacun possède une clé publique, diffusée à tous, et une clé privée, gardée secrète. Un message chiffré avec la clé publique de Bob ne peut être déchiffré qu'avec la clé privée de Bob (RSA). Sûr pour l'échange, mais lent.\nHTTPS : le navigateur récupère la clé publique du serveur (dans un certificat signé par une autorité de certification) ; il génère une clé symétrique de session, la chiffre avec cette clé publique et l'envoie ; seul le serveur peut la déchiffrer. La suite de l'échange est chiffrée en symétrique, plus rapide.\nSujet type : compléter la table de routage d'un routeur, donner la route d'un paquet en RIP puis en OSPF, expliquer pourquoi on combine les deux types de chiffrement."
+    },
+    {
+      "id": "epreuve-pratique",
+      "titre": "Épreuve pratique : programmer sur ordinateur en une heure",
+      "ordre": 15,
+      "periode": "T3",
+      "notions": [
+        "Connaître le déroulement de la partie pratique (1 h, sur ordinateur, avec un examinateur)",
+        "Écrire une fonction complète à partir d'une spécification",
+        "Compléter un programme à trous en respectant sa logique",
+        "Tester son code avec les exemples et les assertions fournis",
+        "Expliquer oralement ses choix à l'examinateur",
+        "Réviser les algorithmes classiques de première et de terminale en Python"
+      ],
+      "motsCles": [
+        "épreuve pratique",
+        "banque de sujets",
+        "spécification",
+        "docstring",
+        "assert",
+        "jeu de tests",
+        "code à trous",
+        "parcours de tableau",
+        "dichotomie",
+        "tri",
+        "récursivité",
+        "dialogue avec l'examinateur"
+      ],
+      "reference": "Partie pratique de l'épreuve terminale de NSI, coefficient 0,25 dans la note de l'épreuve (note de service du 11-9-2026, NOR MENE2622643N) : durée 1 heure ; il s'agit de programmer sur ordinateur une application informatique à partir d'un document fourni ; le candidat est évalué sur la base d'un dialogue avec un professeur-examinateur, qui évalue au plus quatre élèves à la fois et ne peut pas évaluer ses propres élèves de l'année. Absence non justifiée : zéro. Candidats individuels et du privé hors contrat : dispensés (la note est alors celle de l'écrit) ; les candidats du Cned ne sont pas dispensés.\nOrganisation (note de service du 21-9-2026, NOR MENE2624043N, BO n° 38 du 8 octobre 2026) : les situations d'évaluation sont regroupées dans une banque publiée sur le site sujets.examens-concours.gouv.fr (rubrique bgt/nsi) au plus tard le 24 mars de chaque session ; l'établissement retient des sujets dans la banque et le jury attribue le sujet au candidat ; la note est sur 20, au demi-point près, avec un commentaire qualitatif. Les sujets de la banque ne doivent pas être utilisés tels quels en classe.\nFormat non confirmé pour 2027 : la note du 7-1-2025 (sessions 2025 et 2026) précisait deux exercices indissociables notés chacun sur 10 (en pratique, le premier demande d'écrire une fonction courte à partir d'une spécification, le second de compléter un programme à trous). La note de 2026 ne reprend pas cette précision ; il faudra vérifier la banque publiée au printemps 2027. La note du 21-9-2026 renvoie encore à la note du 4 juillet 2025, pourtant abrogée par celle du 11-9-2026.\nMéthode : lire toute la spécification (paramètres, valeur renvoyée, exemples) ; écrire la fonction ; la tester immédiatement sur les exemples donnés (ils sont souvent écrits sous forme d'assert) ; ajouter un cas limite (liste vide, un seul élément) ; dans le code à trous, relire les noms de variables déjà utilisés et ne rien renommer.\nAlgorithmes à savoir écrire sans aide : parcours d'une liste (maximum, moyenne, comptage d'occurrences, recherche), recherche dichotomique, tri par sélection et par insertion, manipulations de chaînes de caractères et de dictionnaires, conversion en binaire, fonctions récursives simples, méthodes d'une classe (pile, file, arbre), parcours d'arbre.\nÀ l'oral : expliquer ce que fait la fonction, pourquoi la boucle s'arrête, comment on a testé ; reconnaître une erreur et la corriger fait partie de l'évaluation.\nPièges : print au lieu de return ; modifier la liste reçue en paramètre ; range(len(t) + 1) qui déborde ; oublier de renvoyer une valeur dans un des cas."
+    }
+  ]
+}

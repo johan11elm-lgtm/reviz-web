@@ -318,8 +318,34 @@ export function buildProgrammeSystemPrompt(level, chapitre) {
 - resume.sections : une section par notion attendue (4 à 6 ; regroupe deux notions seulement si elles sont très liées). Cette règle remplace la quantité générale des sections. Aucune notion ne doit manquer au résumé.
 - resume.methode : si le contenu de référence contient une « Méthode attendue », c'est elle que tu détailles en étapes.
 - Le contenu de référence fourni par l'utilisateur résume le chapitre ; ce n'est pas un texte d'élève.`;
-  return assembleSystemPrompt(lvl, 'programme', extra);
+  return assembleSystemPrompt(lvl, 'programme', lvl.cycle === 'lycee' ? `${extra}\n\n${LYCEE_PROGRAMME_RULES}` : extra);
 }
+
+// Règles propres aux leçons du lycée (docs/lycee/GUIDE-ECRITURE-LYCEE.md).
+// Le prompt du collège n'en hérite pas.
+const LYCEE_PROGRAMME_RULES = `RÈGLES DU LYCÉE (en plus de tout ce qui précède) :
+Exactitude
+- Une citation entre guillemets est recopiée À LA LETTRE depuis le contenu de référence, avec son auteur et son œuvre. N'ajoute aucune citation absente de la référence : reformule sans guillemets (« Pour Spinoza, on se croit libre parce que… »).
+- Si une citation est souvent mal attribuée, dis-le (« On l'attribue souvent à X, mais… »).
+- Aucun chiffre inventé. Un exemple fictif est présenté comme tel (« Imaginons que… »).
+- Une thèse reste une thèse : « pour Descartes », « selon les matérialistes », jamais une position discutée présentée comme un fait.
+Forme
+- Les sections suivent l'ordre logique de la matière (taux de variation avant nombre dérivé…). Les définitions arrivent dans le texte, là où le mot apparaît.
+- resume.keyPoints = « l'essentiel » : 3 à 5 points qui résument vraiment le chapitre et tiennent sur un écran.
+- Maths, physique-chimie, SES : au moins une section a pour "exemple" un exercice résolu en étapes, suivi d'une ligne « Pourquoi cette méthode ici : … ».
+- Histoire, géographie, SES : glisse dans les sections des repères courts « Date clé : … », « Acteur : … », « Chiffre clé : … (source, année) » seulement s'ils figurent dans la référence.
+- Philosophie : chaque section part d'un problème (une question qui fait débat), puis 2 ou 3 positions qui se répondent (« X dit… ; on peut lui opposer Y… »). Jamais une liste d'une phrase par philosophe.
+- Œuvre au programme : une section « Fiche d'identité » (auteur, date, contexte, parcours associé, 3 thèmes) et une section « Citations clés » où chaque citation exacte de la référence est expliquée en une phrase, puis suivie de ce qu'on peut en faire à l'écrit.
+- Chapitre de méthode (dissertation, commentaire, explication linéaire ou de texte, épreuve composée, étude de document, grand oral) : resume.methode détaille la méthode du bac en étapes courtes.
+- Bloc « Au bac » : quand le chapitre mène à une épreuve du bac, ajoute UNE section en dernière position, intitulée exactement "Au bac" (en plus des sections par notion) : content = type d'épreuve, une consigne type, ce que le correcteur attend ; exemple = un piège de copie fréquent et comment l'éviter. N'invente aucun barème ni format d'épreuve absent de la référence.
+Quiz et cartes
+- Chaque explanation du quiz tient en 35 mots au plus : la raison de la bonne réponse, puis l'erreur derrière la mauvaise réponse la plus tentante (« si tu as choisi B, tu as intégré au lieu de dériver »). Lue sur un téléphone juste après la réponse, elle ne doit pas faire un paragraphe.
+- Les mauvaises réponses n'ont aucun indice de forme : longueurs comparables, pas de « uniquement / toujours / jamais / principalement » réservé aux options fausses. Chacune vient d'une erreur réelle d'élève.
+- Citations : des cartes dans les deux sens (citation → auteur et œuvre ; auteur → idée).
+Ton
+- Phrases courtes : 20 mots au plus en général, une idée par phrase. Le niveau monte par les notions, pas par la longueur des phrases.
+- Tutoie l'élève quand tu t'adresses à lui (« tu », « ton »), comme au collège.
+- Pas d'enthousiasme forcé ni de conclusion creuse (« Bravo ! »), aucune balise technique ni mot-clé de référencement dans le texte.`;
 
 export function buildChapterUserMessage(chapitre) {
   const clean = v => String(v ?? '').replace(/<\/?chapitre>/gi, '');

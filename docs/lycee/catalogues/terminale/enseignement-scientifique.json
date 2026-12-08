@@ -1,0 +1,354 @@
+{
+  "classe": "Terminale",
+  "matiere": "Enseignement scientifique",
+  "programme": "Programme d'enseignement scientifique de la classe terminale générale (tronc commun, 2 h par semaine), version modifiée par l'arrêté du 30-5-2023 (JO du 17-6-2023), NOR MENE2312807A, BO n° 25 du 22 juin 2023, applicable en terminale à compter de la rentrée 2024 (date donnée par la page Éduscol). Elle remplace la version de 2019. La page Éduscol « Programmes et ressources en enseignement scientifique - voie G » (mise à jour d'octobre 2026), consultée le 5 décembre 2026, donne cette version de 2023 comme programme en vigueur pour la terminale. Annexe de 2023 lue en entier. Trois thèmes : Science, climat et société ; Le futur des énergies ; Une histoire du vivant (dont modèles démographiques et intelligence artificielle). Un chapitre par sous-partie du programme (11 au lieu des 8 prévus) : les sous-parties sont distinctes et un regroupement mélangerait physique, SVT et maths. Les liens avec les mathématiques (double flèche) sont repris en fin de fiche ; les « pistes de mise en œuvre » du programme ne sont pas exigibles. Évaluation : contrôle continu (moyennes annuelles de première et de terminale, coefficient 6 au total d'après la carte du lycée) ; une note de service du 15-1-2026 (BO n° 3) redéfinit les évaluations ponctuelles d'enseignement scientifique à compter de la session 2026 (non lue, résumé de l'académie de Besançon). Attention : manuels et annales antérieurs à 2024 suivent l'ancienne version ; les différences entre les versions 2019 et 2023 n'ont pas été relevées. Ordre : celui du programme.",
+  "modele": "claude-opus-5-5 (abonnement)",
+  "genereLe": "2026-12-05",
+  "relu": false,
+  "chapitres": [
+    {
+      "id": "atmosphere-et-vie",
+      "titre": "L'atmosphère terrestre et la vie",
+      "ordre": 1,
+      "periode": "T1",
+      "notions": [
+        "Décrire l'évolution de la composition de l'atmosphère depuis 4,6 milliards d'années",
+        "Déterminer l'état physique de l'eau à l'aide de son diagramme d'état",
+        "Relier la production de dioxygène aux êtres vivants photosynthétiques et à des indices géologiques",
+        "Citer les sources et les puits actuels de dioxygène",
+        "Expliquer la formation de l'ozone stratosphérique et son rôle protecteur",
+        "Relier les spectres d'absorption UV de l'ozone et de l'ADN"
+      ],
+      "motsCles": [
+        "atmosphère primitive",
+        "diazote",
+        "dioxygène",
+        "vapeur d'eau",
+        "hydrosphère",
+        "diagramme d'état",
+        "bactéries photosynthétiques",
+        "oxygénation de l'atmosphère",
+        "photosynthèse",
+        "respiration",
+        "combustion",
+        "ozone stratosphérique",
+        "rayonnement ultraviolet"
+      ],
+      "reference": "Il y a environ 4,6 milliards d'années, l'atmosphère primitive était composée de N2, CO2 et H2O. Aujourd'hui : environ 78 % de N2 et 21 % de O2, avec des traces d'autres gaz (H2O, CO2, CH4, N2O).\nEn se refroidissant, la surface de la Terre primitive a permis la liquéfaction très rapide (à l'échelle géologique) de la vapeur d'eau : l'hydrosphère s'est formée, et la vie s'y est développée. Le diagramme d'état de l'eau (pression en fonction de la température) indique si l'eau est solide, liquide ou gazeuse.\nLes premières traces de bactéries photosynthétiques datent d'au moins 3,5 milliards d'années. Par leur photosynthèse, elles ont contribué à l'oxygénation de l'atmosphère il y a 2,4 milliards d'années. Indices géologiques usuels des manuels : formations de fer rubané (fer oxydé dans les océans), paléosols oxydés.\nLes interactions entre atmosphère et biosphère ont modifié la biodiversité (apparition d'organismes utilisant le dioxygène).\nAujourd'hui, les sources et puits de dioxygène sont surtout liés aux êtres vivants (photosynthèse : source ; respiration : puits) et aux combustions (puits).\nOzone : dans la stratosphère, le rayonnement UV dissocie le dioxygène (O2 → 2 O), puis O + O2 → O3. Cet ozone absorbe une partie des UV solaires et protège les êtres vivants de leurs effets mutagènes : les UV absorbés par l'ozone sont dans le domaine où l'ADN absorbe aussi.\nPistes du programme (non exigibles) : eau dans le système solaire, expériences de Ruben et Kamen (1941) sur l'origine du dioxygène, « trou dans la couche d'ozone » et décisions mondiales, unité Dobson.\nÉvaluation : contrôle continu (moyennes de première et de terminale ; coefficient 6 au total selon la carte du lycée). Capacités mathématiques associées : lectures graphiques, puissances de 10, pourcentages."
+    },
+    {
+      "id": "complexite-systeme-climatique",
+      "titre": "La complexité du système climatique",
+      "ordre": 2,
+      "periode": "T1",
+      "notions": [
+        "Distinguer climat et météorologie",
+        "Identifier des tendances de température sur plusieurs échelles de temps et des indices de climats passés",
+        "Expliquer le réchauffement par l'augmentation du forçage radiatif dû aux gaz à effet de serre",
+        "Déterminer la capacité d'un gaz à influencer l'effet de serre (spectre d'absorption, abondance)",
+        "Identifier rétroactions positives et négatives",
+        "Expliquer l'élévation du niveau des océans et estimer la variation de volume de l'océan"
+      ],
+      "motsCles": [
+        "climat",
+        "météorologie",
+        "climatologie",
+        "température moyenne",
+        "indicateur climatique",
+        "réchauffement climatique",
+        "forçage radiatif",
+        "gaz à effet de serre",
+        "effet de serre",
+        "rétroaction positive",
+        "rétroaction négative",
+        "albédo",
+        "permafrost",
+        "dilatation thermique",
+        "niveau des océans"
+      ],
+      "reference": "La climatologie étudie les variations du climat, local ou global, sur des années, des siècles, des millénaires ; la météorologie prévoit les phénomènes atmosphériques à court terme (jours, semaines).\nLa température moyenne de la Terre (mesures au sol et par satellites) est un indicateur du climat global, avec le niveau des océans, l'étendue des glaces et des glaciers. Le climat varie naturellement sur différentes échelles de temps ; mais depuis plusieurs centaines de milliers d'années, jamais le CO2 atmosphérique n'avait augmenté aussi vite qu'aujourd'hui.\nDepuis un siècle et demi, on mesure un réchauffement global d'environ +1 °C : c'est la réponse du système climatique à l'augmentation du forçage radiatif (différence entre énergie radiative reçue et émise) due aux gaz à effet de serre (CO2, CH4, N2O, vapeur d'eau surtout).\nMécanisme : plus de GES, l'atmosphère absorbe davantage l'infrarouge émis par la surface et en renvoie davantage vers elle ; l'équilibre radiatif préindustriel est perturbé. L'énergie supplémentaire est stockée surtout par les océans, mais aussi l'air et les sols : la température de surface et le niveau des océans montent.\nRétroactions positives (amplificatrices) : plus de vapeur d'eau dans un air plus chaud ; recul des glaces, donc baisse de l'albédo ; dégel partiel du permafrost qui libère des GES. Rétroaction négative (stabilisatrice) : à court terme, les organismes chlorophylliens sont un puits de CO2.\nL'océan amortit le réchauffement en absorbant une grande part de l'énergie supplémentaire et une partie du CO2 émis. Conséquences : élévation du niveau par dilatation thermique de l'eau, à laquelle s'ajoute la fonte des glaces continentales. La fonte des glaces de mer (banquise) ne fait presque pas monter le niveau, car cette glace flotte déjà. L'accumulation d'énergie rend le changement irréversible sur plusieurs siècles.\nCalcul type : variation de volume de l'océan ΔV = α × V × ΔT (coefficient de dilatation fourni), puis élévation ≈ ΔV / surface des océans.\nPistes : données satellitaires, histoire des modèles climatiques, prix Nobel de physique 2021 (Hasselmann et Manabe), climato-scepticisme, maladies vectorielles, petit âge glaciaire.\nCapacités mathématiques : lectures graphiques, moyennes, variation absolue et relative, taux de variation, calculs d'aires et de volumes."
+    },
+    {
+      "id": "climat-du-futur",
+      "titre": "Le climat du futur",
+      "ordre": 3,
+      "periode": "T1",
+      "notions": [
+        "Expliquer sur quoi reposent les modèles climatiques et comment on les valide",
+        "Mettre en évidence le rôle des paramètres de l'évolution climatique (simulation, graphiques)",
+        "Justifier par un modèle que certaines corrélations sont des liens de cause à effet",
+        "Citer les causes humaines du réchauffement",
+        "Citer les prévisions des modèles pour le XXIe siècle",
+        "Distinguer corrélation et causalité"
+      ],
+      "motsCles": [
+        "modèle climatique",
+        "simulation numérique",
+        "projection",
+        "scénario",
+        "validation",
+        "paléoclimat",
+        "origine anthropique",
+        "combustibles fossiles",
+        "artificialisation des sols",
+        "méthane",
+        "acidification des océans",
+        "GIEC",
+        "corrélation",
+        "causalité"
+      ],
+      "reference": "Les modèles climatiques reposent sur la mise en équation des mécanismes essentiels du système Terre (lois physiques, chimiques, biologiques) et sur des méthodes numériques de résolution.\nPour les valider ou les améliorer, on compare leurs résultats aux observations de terrain et spatiales et aux paléoclimats. Nombreux et indépendants, ils ont anticipé les évolutions des dernières décennies et produisent des projections des variations globales et locales sur des décennies ou des siècles, selon des scénarios d'émissions de GES.\nConclusion de l'analyse scientifique (observations, théorie, modèles) : la hausse de la température moyenne depuis le début de l'ère industrielle est liée à l'activité humaine : CO2 issu des combustibles fossiles, artificialisation des sols, calcination des carbonates (cimenteries), méthane des fuites de gaz ou de pétrole, des décharges et de certaines activités agricoles.\nPrévisions des modèles, avec une forte probabilité : hausse de 1,5 à 5 °C de la température moyenne avant la fin du XXIe siècle ; élévation du niveau moyen des océans pouvant atteindre le mètre au cours du siècle ; modification des régimes de pluie et des événements extrêmes ; acidification des océans ; incidences majeures sur les écosystèmes terrestres et marins.\nCorrélation et causalité : deux grandeurs qui varient ensemble ne sont pas forcément liées par une cause ; un modèle qui reproduit un mécanisme permet de justifier un lien de cause à effet.\nActeurs : Organisation météorologique mondiale et programmes de recherche, ONU (coordination, COP), GIEC (évaluation). Pistes : incertitude en sciences, pourquoi plusieurs modèles, atténuation et adaptation, émissions du ciment et du méthane.\nCapacités mathématiques : lectures graphiques, corrélation et causalité, logique."
+    },
+    {
+      "id": "deux-siecles-energie-electrique",
+      "titre": "Deux siècles d'énergie électrique : alternateurs et photovoltaïque",
+      "ordre": 4,
+      "periode": "T2",
+      "notions": [
+        "Reconnaître les éléments d'un alternateur dans un schéma",
+        "Relier la vitesse de rotation du rotor et la fréquence du courant",
+        "Définir le rendement d'un alternateur et citer un phénomène qui l'influence",
+        "Expliquer le lien entre physique quantique et semi-conducteurs",
+        "Comparer le spectre d'absorption d'un semi-conducteur au spectre solaire",
+        "Argumenter autour d'une installation photovoltaïque"
+      ],
+      "motsCles": [
+        "induction électromagnétique",
+        "Faraday",
+        "Maxwell",
+        "alternateur",
+        "rotor",
+        "stator",
+        "fréquence",
+        "rendement",
+        "mécanique quantique",
+        "semi-conducteur",
+        "silicium",
+        "capteur photovoltaïque",
+        "spectre d'absorption",
+        "spectre solaire"
+      ],
+      "reference": "Les alternateurs exploitent l'induction électromagnétique, découverte par Faraday puis théorisée par Maxwell au XIXe siècle : un mouvement relatif entre une source de champ magnétique (aimant ou électroaimant) et un fil conducteur (bobines) fait apparaître une tension.\nUn alternateur convertit de l'énergie mécanique en énergie électrique avec un rendement potentiellement proche de 1. Rendement : η = énergie (ou puissance) électrique fournie / énergie (ou puissance) mécanique reçue ; les pertes viennent par exemple de l'effet Joule dans les bobines et des frottements.\nFréquence : la fréquence du courant est liée à la vitesse de rotation du rotor. Pour un rotor à une seule paire de pôles, f (en Hz) = nombre de tours par seconde : 50 Hz correspondent à 3 000 tours par minute (avec p paires de pôles, la vitesse nécessaire est divisée par p).\nAu début du XXe siècle, la mécanique quantique décrit le comportement probabiliste de la nature à l'échelle microscopique. L'électronique et les semi-conducteurs, en particulier le silicium, en sont une conséquence technologique.\nCapteur photovoltaïque : un semi-conducteur absorbe l'énergie radiative et en convertit une partie en énergie électrique. Un matériau convient si son spectre d'absorption recouvre une bonne partie du spectre solaire (méthode : comparer les deux spectres fournis).\nArgumentation sur une installation photovoltaïque : orientation et ensoleillement, surface, rendement, coût, production intermittente, impact de la fabrication.\nPistes : histoire de l'électromagnétisme, « bataille des courants » (continu contre alternatif), Einstein et les quanta, impact de l'extraction du silicium, choix de la fréquence du réseau.\nCapacités mathématiques : lectures graphiques, grandeurs quotients."
+    },
+    {
+      "id": "conversion-transport-electricite",
+      "titre": "Conversion, transport et stockage de l'énergie électrique",
+      "ordre": 5,
+      "periode": "T2",
+      "notions": [
+        "Décrire des chaînes de conversion produisant de l'électricité sans combustion",
+        "Calculer le rendement global d'une chaîne de conversion",
+        "Analyser les conséquences de l'installation et du fonctionnement d'une centrale",
+        "Expliquer pourquoi la haute tension limite les pertes par effet Joule",
+        "Expliquer la nécessité d'équilibrer offre et demande sur un réseau maillé",
+        "Comparer des dispositifs de stockage d'énergie"
+      ],
+      "motsCles": [
+        "énergie électrique",
+        "conversion d'énergie",
+        "chaîne énergétique",
+        "rendement global",
+        "centrale nucléaire",
+        "éolienne",
+        "barrage hydroélectrique",
+        "panneau photovoltaïque",
+        "pile à hydrogène",
+        "effet Joule",
+        "haute tension",
+        "réseau électrique",
+        "intermittence",
+        "stockage d'énergie"
+      ],
+      "reference": "Trois méthodes produisent de l'électricité sans combustion : conversion d'énergie mécanique, directe (dynamos, éoliennes, hydroliennes, barrages) ou à partir d'énergie thermique (centrales nucléaires, centrales solaires thermiques, géothermie) ; conversion de l'énergie radiative du Soleil (photovoltaïque) ; conversion électrochimique (piles, accumulateurs, piles à hydrogène).\nChaîne énergétique : suite de conversions, de la ressource primaire à l'énergie électrique. Rendement global = produit des rendements de chaque étape. Exemple : 0,40 × 0,95 = 0,38.\nCes méthodes ont aussi des effets sur l'environnement et la biodiversité ou des risques propres : pollution chimique, déchets radioactifs, accidents industriels, emprise au sol.\nTransport : une partie de l'énergie est dissipée par effet Joule dans les lignes : P(Joule) = R I². Pour une puissance transportée P = U I fixée, I = P / U, donc P(Joule) = R P² / U² : élever la tension réduit fortement les pertes (diviser I par 10 divise les pertes par 100).\nLe réseau de transport est maillé à l'échelle européenne. Il faut équilibrer à chaque instant production et consommation : mobiliser des réserves, réduire la consommation ou la production, ou stocker.\nStockage, notamment pour compenser l'intermittence (éolien, solaire) : sous forme chimique (batteries, dihydrogène), mécanique (stations de pompage hydrauliques, volants d'inertie), électromagnétique (supercondensateurs, par exemple). Critères de comparaison : capacité et durée de stockage, impact écologique, masse nécessaire par kilowattheure stocké.\nPistes : carburants à empreinte carbone réduite, histoire des piles, fission et fusion contrôlée, recyclage des accumulateurs, régulation du réseau.\nCapacités mathématiques : grandeurs et mesures, proportionnalité, grandeurs quotients, calcul littéral."
+    },
+    {
+      "id": "energie-choix-futur-climatique",
+      "titre": "Énergie, choix de développement et futur climatique",
+      "ordre": 6,
+      "periode": "T2",
+      "notions": [
+        "Utiliser différentes unités d'énergie (tep, kWh, joule)",
+        "Exploiter des données de production et de consommation d'énergie à différentes échelles",
+        "Analyser le cycle du carbone : réservoirs, flux, durées",
+        "Ajuster l'équation d'une combustion et comparer le CO2 produit par unité d'énergie",
+        "Identifier les effets sanitaires de polluants atmosphériques ; distinguer ozone stratosphérique et troposphérique",
+        "Analyser une empreinte carbone et des choix énergétiques (exemple du nucléaire en France)"
+      ],
+      "motsCles": [
+        "énergie primaire",
+        "combustibles fossiles",
+        "ressource non renouvelable",
+        "stock",
+        "flux",
+        "tonne équivalent pétrole",
+        "kilowattheure",
+        "cycle du carbone",
+        "réservoir",
+        "combustion",
+        "particules fines",
+        "ozone troposphérique",
+        "empreinte carbone",
+        "scénario",
+        "transition écologique",
+        "mix énergétique"
+      ],
+      "reference": "L'énergie utilisée dans le monde provient surtout des combustibles fossiles. Sa consommation est très inégale selon la richesse des pays et des individus ; elle a doublé en 40 ans, liée au modèle industriel de production et de consommation. Elle se répartit à parts comparables entre industrie, transports et habitat, l'agriculture comptant moins.\nUnités : 1 kWh = 3,6 × 10⁶ J ; 1 tep (tonne équivalent pétrole) ≈ 4,19 × 10¹⁰ J ≈ 11 630 kWh (valeur conventionnelle à reprendre des données du sujet).\nÉnergies primaires disponibles en stocks (combustibles fossiles, uranium) ou en flux (rayonnement solaire, géothermie, marées).\nCycle du carbone : le carbone circule entre réservoirs (atmosphère, océans, biosphère, sols, roches). Les combustibles fossiles se sont formés à partir de matière organique (CO2 réduit par photosynthèse) il y a des dizaines à des centaines de millions d'années ; ils ne se reconstituent pas assez vite : ressources non renouvelables.\nCombustion : ajuster par exemple CH4 + 2 O2 → CO2 + 2 H2O. Pour une même énergie, le charbon émet plus de CO2 que le pétrole, qui en émet plus que le gaz naturel (à vérifier avec les données fournies). Les combustions libèrent aussi aérosols, N2O, O3, suies, produits soufrés, nocifs pour la santé (particules fines).\nOzone : l'ozone stratosphérique protège des UV ; l'ozone troposphérique, au niveau du sol, est un polluant.\nEmpreinte carbone : masse de CO2 émise directement ou indirectement par la consommation d'énergie et de matières d'une activité ou d'une personne.\nScénarios de transition : hypothèses sur les émissions futures, conséquences sur les écosystèmes et les populations, surtout les plus vulnérables. Les choix d'atténuation et d'adaptation tiennent compte de nombreux critères : ressources, effets climatiques, écologiques, sanitaires, agricoles, risques, faisabilité, coûts. L'inertie des infrastructures se confronte à l'urgence. La transition repose sur l'innovation et sur l'évolution des comportements.\nPistes : histoire du GIEC, fission et centrales nucléaires, déchets nucléaires, éolien, voiture électrique, empreinte carbone du lycée, objectifs de développement durable.\nCapacités mathématiques : données, lectures graphiques, ordres de grandeur, conversions d'unités, proportionnalité."
+    },
+    {
+      "id": "biodiversite-evolution",
+      "titre": "La biodiversité et son évolution",
+      "ordre": 7,
+      "periode": "T2",
+      "notions": [
+        "Estimer une biodiversité (richesse spécifique, abondance) à partir de données d'échantillonnage",
+        "Estimer un effectif par capture-marquage-recapture",
+        "Estimer un paramètre avec un intervalle de confiance à 95 % (formule fournie)",
+        "Établir les relations du modèle de Hardy-Weinberg et constater sa stabilité",
+        "Analyser un écart au modèle par l'action de forces évolutives",
+        "Justifier le concept « Une seule santé » et expliquer les effets de la fragmentation des populations"
+      ],
+      "motsCles": [
+        "biodiversité",
+        "richesse spécifique",
+        "abondance",
+        "échantillonnage",
+        "métagénomique",
+        "capture-marquage-recapture",
+        "fluctuation d'échantillonnage",
+        "intervalle de confiance",
+        "modèle de Hardy-Weinberg",
+        "fréquence allélique",
+        "dérive génétique",
+        "Une seule santé",
+        "fragmentation",
+        "gestion durable"
+      ],
+      "reference": "Une part importante de la biodiversité reste à découvrir. On l'estime par échantillonnage (nombre d'espèces, abondance de chaque taxon), y compris par métagénomique (séquençage de l'ADN présent dans un milieu).\nCapture-marquage-recapture : on capture et marque n1 individus, on les relâche ; plus tard on en capture n2, dont m marqués. Si la proportion de marqués est la même dans l'échantillon et dans la population : m / n2 = n1 / N, d'où N = n1 × n2 / m (quatrième proportionnelle). Exemple : 50 marqués, 60 recapturés dont 10 marqués : N ≈ 300.\nIntervalle de confiance : à partir d'un seul échantillon, on estime une proportion avec une formule fournie (au niveau de confiance de 95 %) ; l'estimation n'est jamais sûre à 100 % à cause de la fluctuation d'échantillonnage, et elle est d'autant plus précise que l'échantillon est grand. Le tableur permet de simuler des séries de recaptures.\nModèle de Hardy-Weinberg : pour deux allèles de fréquences p et q (p + q = 1), la génération suivante a pour fréquences de génotypes p², 2pq, q² ; les fréquences restent ensuite constantes (dès la deuxième génération) dans une population de grand effectif, sans migration, mutation, sélection ni dérive. Calcul sur tableur ou en Python.\nLes écarts entre fréquences observées et prévues s'expliquent par les forces évolutives (mutation, sélection, dérive…). Dans une petite population, la dérive change vite les fréquences alléliques (simulation).\nActivités humaines : elles modifient la biodiversité et l'abondance des espèces. « Une seule santé » relie santé humaine, santé animale et santé des écosystèmes, devenues indissociables (exemple des pandémies).\nLa fragmentation d'une population en petits groupes isolés appauvrit sa diversité génétique (calcul simple sur quadrillage). Connaître et gérer un écosystème permet de préserver sa biodiversité (corridors, protection des populations à faibles effectifs).\nCapacités mathématiques : proportions, fluctuation d'échantillonnage, intervalle de confiance, tableaux croisés, probabilités conditionnelles, suites et récurrence."
+    },
+    {
+      "id": "evolution-grille-de-lecture",
+      "titre": "L'évolution comme grille de lecture du monde",
+      "ordre": 8,
+      "periode": "T3",
+      "notions": [
+        "Expliquer l'origine d'une structure anatomique par hasard, variation, sélection naturelle et adaptation",
+        "Distinguer les caractères dus à la sélection de ceux hérités de l'histoire évolutive",
+        "Mobiliser des concepts évolutionnistes pour expliquer l'évolution de populations",
+        "Expliquer l'évolution rapide des microbes et ses conséquences médicales",
+        "Relier pratiques agricoles et évolution de la biodiversité"
+      ],
+      "motsCles": [
+        "évolution",
+        "variation",
+        "hasard",
+        "sélection naturelle",
+        "adaptation",
+        "contrainte historique",
+        "compromis",
+        "antibiorésistance",
+        "vaccin",
+        "variant",
+        "produit phytosanitaire",
+        "résistance"
+      ],
+      "reference": "Les structures anatomiques présentent des particularités surprenantes : sans fonction avérée, ou d'une complexité étonnante. Elles témoignent de l'évolution des espèces, dont la nôtre. Certains caractères résultent de la sélection naturelle ; d'autres s'expliquent mieux par l'héritage de l'histoire évolutive que par leur fonction.\nExemples proposés par le programme (pistes) : contraintes historiques (trajet de la crosse aortique), contraintes de construction (téton masculin), compromis sélectifs (difficultés de l'accouchement chez l'être humain), régressions en cours (dents de sagesse).\nRaisonnement type : dans une population, des variations apparaissent au hasard (mutations) ; dans un milieu donné, certaines augmentent la survie ou la reproduction et deviennent plus fréquentes (sélection naturelle) ; la population évolue.\nMédecine : les micro-organismes évoluent très vite (générations courtes, effectifs énormes). L'usage d'un antibiotique sélectionne les bactéries résistantes (antibiorésistance) ; les virus produisent des variants. Il faut adapter les stratégies de prévention, les vaccins et les antibiotiques.\nAgriculture : l'usage répété de produits phytosanitaires sélectionne des ravageurs résistants ; les pratiques agricoles modifient la biodiversité et son évolution. Pistes : domestication animale, agriculture durable.\nÉvaluation : contrôle continu."
+    },
+    {
+      "id": "evolution-humaine",
+      "titre": "L'évolution humaine",
+      "ordre": 9,
+      "periode": "T3",
+      "notions": [
+        "Établir des liens de parenté à partir d'une matrice de caractères et construire un arbre phylogénétique",
+        "Relier la ressemblance génétique entre primates et leur degré de parenté",
+        "Placer des espèces fossiles dans un arbre phylogénétique",
+        "Discuter la notion de lignée humaine",
+        "Analyser les arguments sur la parenté d'Homo sapiens avec les Néandertaliens et les Dénisoviens",
+        "Citer des caractères transmis de façon non génétique"
+      ],
+      "motsCles": [
+        "primates",
+        "grands singes",
+        "chimpanzé",
+        "ancêtre commun",
+        "innovation évolutive",
+        "matrice de caractères",
+        "arbre phylogénétique",
+        "lignée humaine",
+        "bipédie",
+        "genre Homo",
+        "capacité crânienne",
+        "Homo sapiens",
+        "Néandertaliens",
+        "Dénisoviens",
+        "transmission culturelle"
+      ],
+      "reference": "Homo sapiens fait partie des primates et est plus particulièrement apparenté aux grands singes, avec qui il partage des caractères morpho-anatomiques, des comportements et des similitudes génétiques. C'est avec le chimpanzé qu'il partage l'ancêtre commun le plus récent.\nMéthode : dans une matrice de caractères, on repère les innovations évolutives (états dérivés) partagées ; deux espèces qui partagent le plus d'innovations sont les plus proches parentes. Plus deux espèces ont de séquences d'ADN semblables, plus leur parenté est proche.\nFossiles datés de 3 à 7 millions d'années : ils montrent des innovations caractéristiques de la lignée humaine, comme une bipédie prolongée et la forme de la mandibule. Cette lignée est buissonnante : plusieurs espèces coexistent, beaucoup sans descendance ; il n'y a pas de progression linéaire.\nLe genre Homo regroupe l'espèce actuelle et des espèces fossiles caractérisées notamment par l'augmentation de la capacité crânienne. Plusieurs espèces du genre Homo ont cohabité.\nParenté avec les Néandertaliens et les Dénisoviens : l'ADN ancien montre des métissages passés avec Homo sapiens (une petite part du génome de nombreuses populations actuelles en provient ; pourcentages à prendre dans les documents).\nTransmission non génétique : microbiote, comportements appris, dont la langue, les habitudes alimentaires, l'usage d'outils.\nPistes : construction permanente du récit des origines, East Side Story (vie et mort d'une théorie), sciences et croyances, métissage et immunité.\nÉvaluation : contrôle continu."
+    },
+    {
+      "id": "modeles-demographiques",
+      "titre": "Les modèles démographiques",
+      "ordre": 10,
+      "periode": "T3",
+      "notions": [
+        "Calculer des variations absolues et relatives pour choisir entre modèle linéaire et modèle exponentiel",
+        "Prédire un effectif avec le modèle de Malthus",
+        "Calculer un temps de doublement",
+        "Comparer la croissance des ressources alimentaires à une croissance exponentielle",
+        "Ajuster un nuage de points par une courbe de tendance et faire des prévisions",
+        "Tester la validité d'un modèle en le comparant aux données réelles"
+      ],
+      "motsCles": [
+        "modèle linéaire",
+        "suite arithmétique",
+        "modèle exponentiel",
+        "suite géométrique",
+        "variation absolue",
+        "variation relative",
+        "taux d'évolution",
+        "modèle de Malthus",
+        "taux de natalité",
+        "taux de mortalité",
+        "temps de doublement",
+        "courbe de tendance",
+        "validité d'un modèle"
+      ],
+      "reference": "Si la variation absolue d'une population par unité de temps est presque constante, le nuage de points évoque une droite : modèle linéaire, suite arithmétique u(n+1) = u(n) + r, soit u(n) = u(0) + n r.\nSi la variation relative (taux d'évolution) est presque constante, le nuage évoque une exponentielle : modèle exponentiel, suite géométrique u(n+1) = (1 + t) u(n), soit u(n) = u(0) × (1 + t)^n.\nModèle de Malthus : exponentiel, avec t = taux de natalité − taux de mortalité. L'effectif tend vers 0 si la mortalité dépasse la natalité, croît sans limite dans le cas contraire.\nExemple : population de 1 000 individus, natalité 3 %, mortalité 1 % par an : u(n) = 1 000 × 1,02^n ; temps de doublement : premier n tel que 1,02^n ≥ 2, soit 36 ans (calculatrice ou tableur).\nLimites : correct sur une courte durée, le modèle de Malthus devient irréaliste sur une longue durée, notamment parce que les ressources ne suivent pas. Malthus comparait une population à croissance géométrique et des ressources à croissance arithmétique (exemple : production mondiale de blé ou de riz, modèle à proposer à partir de documents).\nDes modèles plus élaborés prévoient environ 10 milliards d'humains en 2050 (chiffre du programme).\nMéthode : ajuster un nuage de points par une courbe de tendance (calculatrice, tableur), prévoir, puis comparer aux données réelles pour tester la validité du modèle.\nPistes : Quetelet, Verhulst, Lotka-Volterra, Fibonacci ; néomalthusianisme ; propagation d'une épidémie ; automates cellulaires.\nCapacités mathématiques : suites arithmétiques et géométriques, représentations graphiques, équations et inéquations."
+    },
+    {
+      "id": "turing-intelligence-artificielle",
+      "titre": "De la machine de Turing à l'intelligence artificielle",
+      "ordre": 11,
+      "periode": "T3",
+      "notions": [
+        "Analyser des documents historiques sur le traitement automatique de l'information",
+        "Identifier les objets programmables du quotidien et distinguer fichiers exécutables et autres fichiers",
+        "Connaître l'ordre de grandeur de la taille d'un fichier texte, image, son, vidéo",
+        "Corriger un programme bogué simple",
+        "Expliquer le principe de l'apprentissage automatique et ses risques (biais, corrélation et causalité)",
+        "Calculer des probabilités de diagnostic avec un tableau de contingence (inférence bayésienne)"
+      ],
+      "motsCles": [
+        "machine de Turing",
+        "ordinateur",
+        "processeur",
+        "mémoire vive",
+        "numérisation",
+        "octet",
+        "langage de programmation",
+        "bogue",
+        "fichier exécutable",
+        "intelligence artificielle",
+        "système expert",
+        "apprentissage automatique",
+        "données massives",
+        "biais",
+        "corrélation",
+        "inférence bayésienne",
+        "faux positif",
+        "faux négatif"
+      ],
+      "reference": "Jusqu'au début du XXe siècle, les machines de traitement de l'information n'accomplissaient qu'une ou quelques tâches prédéterminées (métier à tisser commandé par des cartes perforées, tri et addition de cartes perforées). Turing a le premier proposé le concept de machine universelle, matérialisé une dizaine d'années plus tard par les premiers ordinateurs, constitués au minimum d'un processeur et d'une mémoire vive.\nUn ordinateur manipule des données de toute nature une fois numérisées (textes, images, sons). Les programmes sont aussi des données : stockés, transportés, traités. Un programme écrit dans un langage de haut niveau (Python, Scratch) est traduit en instructions propres à chaque processeur. Avec des centaines de millions de lignes de code, les bogues sont probables et peuvent avoir des conséquences graves.\nTailles : un caractère ASCII occupe 1 octet ; une page de 3 000 caractères fait environ 3 000 octets (3 ko). Ordres de grandeur usuels (non fixés par le programme) : une photo de quelques Mo, une minute de musique compressée autour de 1 Mo, une vidéo de l'ordre du Go par heure.\nL'intelligence artificielle est née en 1956 ; l'approche symbolique (systèmes experts), lancée à la fin des années 1950, n'a pas tenu ses promesses. Aujourd'hui, on appelle surtout IA l'apprentissage automatique : un algorithme améliore ses performances en s'exécutant sur de grands jeux de données (prévisions, traduction, reconnaissance vocale ou d'images), en repérant des tendances (corrélations, similarités).\nRisques : la qualité et la représentativité des données conditionnent les résultats ; l'apprentissage peut amplifier les biais des données ; confondre corrélation et causalité mène à des erreurs. Usages posant des problèmes éthiques : données personnelles, responsabilité, IA générative.\nCourbe de tendance (régression) : estimer une valeur inconnue à partir de données d'entraînement.\nInférence bayésienne : calculer la probabilité d'une cause (être malade) sachant un effet (test positif). Exemple : 10 000 personnes, 1 % malades, test qui détecte 99 % des malades et donne 5 % de faux positifs chez les sains : 99 vrais positifs, 1 faux négatif, 495 faux positifs, 9 405 vrais négatifs. Probabilité d'être malade si le test est positif : 99 / (99 + 495) ≈ 17 %.\nPistes : de la machine de Turing aux dialogueurs ; réseaux de neurones simples, algorithme des k plus proches voisins ; applications (santé, recommandation, traduction, véhicules) et points de vigilance.\nCapacités mathématiques : ordres de grandeur, proportionnalité, logique, calcul algébrique, probabilités conditionnelles, formule de Bayes."
+    }
+  ]
+}

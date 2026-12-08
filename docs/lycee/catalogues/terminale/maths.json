@@ -1,0 +1,474 @@
+{
+  "classe": "Terminale",
+  "matiere": "Maths",
+  "programme": "Programme d'enseignement de spécialité de mathématiques de la classe terminale de la voie générale, BO spécial n° 8 du 25 juillet 2019 ; programme en vigueur en 2026-2027 (Eduscol, « Programmes en vigueur », consulté le 5-12-2026). Il sera remplacé à la rentrée 2027 par le programme publié au BO n° 14 du 2 avril 2026 (arrêté du 26-2-2026, NOR MENE2602919A) ; les différences sont listées dans NOTES-maths.md. Les élèves de Terminale 2026-2027 ont suivi en Première le programme de 2019. Parties transversales (vocabulaire ensembliste et logique, algorithmique et programmation en Python) travaillées dans tous les chapitres. Évalué à l'épreuve écrite de spécialité (4 h, juin 2027) définie par la note de service du 11-9-2026, BO spécial n° 4 du 17 septembre 2026, NOR MENE2622642N : quatre exercices indépendants de 4 à 8 points, maîtrise de la langue comptée pour 2 points sur 20, aucune partie du programme exclue ; les notions de Première peuvent être mobilisées.",
+  "modele": "claude-opus-5-5 (abonnement)",
+  "genereLe": "2026-12-05",
+  "relu": false,
+  "chapitres": [
+    {
+      "id": "raisonnement-par-recurrence",
+      "titre": "Raisonnement par récurrence",
+      "ordre": 1,
+      "periode": "T1",
+      "notions": [
+        "Comprendre le principe de récurrence : initialisation, hérédité, conclusion",
+        "Démontrer par récurrence la formule explicite d'une suite définie par récurrence",
+        "Démontrer par récurrence une inégalité, un encadrement ou le sens de variation d'une suite",
+        "Démontrer l'inégalité de Bernoulli (1 + a)ⁿ ⩾ 1 + na",
+        "Repérer une hérédité vraie dont l'initialisation est fausse",
+        "Mobiliser la logique : implication, réciproque, contraposée, contre-exemple, négation d'une proposition quantifiée",
+        "Rédiger une démonstration par récurrence complète"
+      ],
+      "motsCles": [
+        "récurrence",
+        "initialisation",
+        "hérédité",
+        "hypothèse de récurrence",
+        "conclusion",
+        "inégalité de Bernoulli",
+        "suite définie par récurrence",
+        "contre-exemple",
+        "contraposée",
+        "implication"
+      ],
+      "reference": "Bac (écrit de juin 2027) : au programme de l'épreuve écrite de spécialité. La note de service du 11-9-2026 n'exclut aucune partie du programme. La récurrence apparaît dans environ 10 des 14 sujets de 2026 lus (recherche par mots-clés).\nPrincipe : soit P(n) une propriété qui dépend d'un entier n. Si P(n₀) est vraie (initialisation) et si, pour tout n ⩾ n₀, P(n) vraie entraîne P(n + 1) vraie (hérédité), alors P(n) est vraie pour tout n ⩾ n₀.\nRédaction type : « Initialisation : … donc P(0) est vraie. Hérédité : soit n ⩾ 0 tel que P(n) est vraie ; montrons P(n + 1). … Conclusion : P(0) est vraie et P est héréditaire, donc P(n) est vraie pour tout entier naturel n. »\nFormule explicite : u₀ = 1 et uₙ₊₁ = 2uₙ + 1. On montre uₙ = 2ⁿ⁺¹ − 1. Initialisation : 2¹ − 1 = 1 = u₀. Hérédité : uₙ₊₁ = 2(2ⁿ⁺¹ − 1) + 1 = 2ⁿ⁺² − 1.\nInégalité de Bernoulli : pour a > 0 et tout entier n, (1 + a)ⁿ ⩾ 1 + na. Hérédité : (1 + a)ⁿ⁺¹ ⩾ (1 + na)(1 + a) = 1 + (n + 1)a + na² ⩾ 1 + (n + 1)a. Elle sert à démontrer que qⁿ tend vers +∞ quand q > 1.\nEncadrement et monotonie : u₀ = 0 et uₙ₊₁ = √(uₙ + 2). P(n) : 0 ⩽ uₙ ⩽ uₙ₊₁ ⩽ 2. Comme x ↦ √(x + 2) est croissante, on applique la fonction aux trois membres de P(n) pour obtenir P(n + 1).\nPiège : l'hérédité seule ne suffit pas. « 10ⁿ + 1 est divisible par 9 » est héréditaire (10ⁿ⁺¹ + 1 = 10(10ⁿ + 1) − 9), mais fausse pour n = 0 (10⁰ + 1 = 2), et en fait pour tout n.\nVérifier les premiers termes à la calculatrice ou en Python permet de conjecturer, pas de démontrer.\nLogique (partie transversale) : la contraposée de P ⇒ Q est non Q ⇒ non P et a la même valeur de vérité ; la réciproque Q ⇒ P peut être fausse. Un contre-exemple suffit à réfuter une proposition universelle. Les symboles ∀ et ∃ ne sont pas exigibles."
+    },
+    {
+      "id": "limites-de-suites",
+      "titre": "Limites de suites et convergence monotone",
+      "ordre": 2,
+      "periode": "T1",
+      "notions": [
+        "Comprendre la définition d'une suite qui tend vers +∞, vers −∞ ou qui converge vers un réel ℓ",
+        "Connaître les limites des suites de référence (n, n², √n, 1/n) et de qⁿ selon la valeur de q",
+        "Utiliser les opérations sur les limites et reconnaître les formes indéterminées",
+        "Lever une indétermination en factorisant le terme prépondérant",
+        "Utiliser les théorèmes de comparaison et le théorème des gendarmes",
+        "Utiliser le théorème de convergence monotone : toute suite croissante majorée converge",
+        "Savoir qu'une suite croissante non majorée tend vers +∞",
+        "Déterminer un seuil à l'aide d'une boucle while en Python"
+      ],
+      "motsCles": [
+        "limite",
+        "convergence",
+        "divergence",
+        "forme indéterminée",
+        "terme prépondérant",
+        "théorème de comparaison",
+        "théorème des gendarmes",
+        "suite géométrique",
+        "suite majorée",
+        "convergence monotone",
+        "seuil",
+        "boucle while"
+      ],
+      "reference": "Bac (écrit de juin 2027) : au programme de l'épreuve écrite de spécialité. La note de service du 11-9-2026 n'exclut aucune partie du programme.\nDéfinitions : (uₙ) tend vers +∞ si tout intervalle [A ; +∞[ contient tous les termes à partir d'un certain rang. (uₙ) converge vers ℓ si tout intervalle ouvert contenant ℓ contient tous les termes à partir d'un certain rang. Une suite qui ne converge pas est divergente (elle peut tendre vers ±∞ ou n'avoir aucune limite, comme (−1)ⁿ).\nLimites de qⁿ : si q > 1, qⁿ → +∞ ; si q = 1, qⁿ = 1 ; si −1 < q < 1, qⁿ → 0 ; si q ⩽ −1, pas de limite. Démonstration pour q > 1 : on écrit q = 1 + a et on utilise (1 + a)ⁿ ⩾ 1 + na.\nFormes indéterminées : « ∞ − ∞ », « 0 × ∞ », « ∞/∞ », « 0/0 ».\nTerme prépondérant : uₙ = (3n² + 1)/(n² + 5) = (3 + 1/n²)/(1 + 5/n²) → 3. uₙ = n² − 5n = n²(1 − 5/n) → +∞.\nComparaison : si uₙ ⩾ vₙ à partir d'un rang et vₙ → +∞, alors uₙ → +∞. Exemple : n + (−1)ⁿ ⩾ n − 1, donc n + (−1)ⁿ → +∞.\nGendarmes : si vₙ ⩽ uₙ ⩽ wₙ à partir d'un rang et si (vₙ) et (wₙ) convergent vers la même limite ℓ, alors (uₙ) converge vers ℓ. Exemple : −1/n ⩽ (−1)ⁿ/n ⩽ 1/n, donc (−1)ⁿ/n → 0.\nConvergence monotone (théorème admis) : toute suite croissante majorée converge, toute suite décroissante minorée converge. Le théorème donne l'existence de la limite, pas sa valeur. Toute suite croissante non majorée tend vers +∞ (démonstration au programme).\nSomme géométrique (rappel de première) : 1 + q + … + qⁿ = (1 − qⁿ⁺¹)/(1 − q) pour q ≠ 1 ; si −1 < q < 1, elle tend vers 1/(1 − q).\nSeuil : plus petit n tel que 0,8ⁿ < 0,01. En Python : n = 0, u = 1, puis while u >= 0.01 : u = 0.8*u ; n = n + 1. On trouve n = 21 (0,8²⁰ ≈ 0,0115 et 0,8²¹ ≈ 0,0092). Avec le logarithme : n > ln(0,01)/ln(0,8) ≈ 20,6."
+    },
+    {
+      "id": "denombrement",
+      "titre": "Combinatoire et dénombrement",
+      "ordre": 3,
+      "periode": "T1",
+      "notions": [
+        "Utiliser le principe additif (réunion d'ensembles disjoints) et le principe multiplicatif (produit cartésien)",
+        "Dénombrer les k-uplets d'un ensemble à n éléments : nᵏ",
+        "Dénombrer les k-uplets d'éléments distincts et les permutations : n!",
+        "Dénombrer les parties d'un ensemble à n éléments : 2ⁿ",
+        "Dénombrer les combinaisons de k éléments parmi n avec le coefficient binomial",
+        "Utiliser la symétrie, la relation de Pascal et le triangle de Pascal",
+        "Choisir une représentation adaptée (arbre, tableau, mots, chemins) et reconnaître les objets à dénombrer",
+        "Générer des coefficients binomiaux ou des permutations en Python"
+      ],
+      "motsCles": [
+        "dénombrement",
+        "cardinal",
+        "produit cartésien",
+        "k-uplet",
+        "permutation",
+        "factorielle",
+        "combinaison",
+        "coefficient binomial",
+        "relation de Pascal",
+        "triangle de Pascal",
+        "parties d'un ensemble",
+        "arbre"
+      ],
+      "reference": "Bac (écrit de juin 2027) : au programme de l'épreuve écrite de spécialité. La note de service du 11-9-2026 n'exclut aucune partie du programme. Le dénombrement sert surtout dans les exercices de probabilités (loi binomiale, tirages).\nPrincipe additif : si A et B sont disjoints, Card(A ∪ B) = Card(A) + Card(B). Principe multiplicatif : Card(A × B) = Card(A) × Card(B).\nk-uplets (ordre compte, répétitions permises) : nᵏ. Exemple : codes à 4 chiffres : 10⁴ = 10 000.\nk-uplets d'éléments distincts (ordre compte, sans répétition) : n × (n − 1) × … × (n − k + 1) = n!/(n − k)!. Exemple : podiums possibles avec 8 coureurs : 8 × 7 × 6 = 336.\nPermutations d'un ensemble à n éléments : n! = 1 × 2 × … × n, avec 0! = 1. Exemple : anagrammes de MATHS (lettres distinctes) : 5! = 120.\nParties d'un ensemble à n éléments : 2ⁿ (chaque élément est pris ou non). Lien avec les mots de longueur n sur {0 ; 1} et les issues de n épreuves de Bernoulli.\nCombinaisons (ordre ne compte pas, sans répétition) : (n k) = n!/(k!(n − k)!) = n(n − 1)…(n − k + 1)/k!. Exemple : mains de 5 cartes dans un jeu de 32 : (32 5) = 201 376.\nValeurs : (n 0) = 1, (n 1) = n, (n 2) = n(n − 1)/2. Symétrie : (n k) = (n n−k). Pascal : (n k) + (n k+1) = (n+1 k+1). Somme : (n 0) + (n 1) + … + (n n) = 2ⁿ.\n(n k) compte aussi les mots de longueur n avec k lettres « 1 », et les chemins d'un arbre à n niveaux qui passent par k succès : c'est le coefficient de la loi binomiale.\nMéthode : se demander si l'ordre compte et si les répétitions sont permises. Ordre + répétitions : nᵏ ; ordre sans répétition : n!/(n − k)! ; sans ordre ni répétition : (n k)."
+    },
+    {
+      "id": "vecteurs-droites-plans-espace",
+      "titre": "Vecteurs, droites et plans de l'espace",
+      "ordre": 4,
+      "periode": "T1",
+      "notions": [
+        "Étendre à l'espace les vecteurs, les translations et les combinaisons linéaires",
+        "Caractériser une droite par un point et un vecteur directeur",
+        "Caractériser un plan par un point et deux vecteurs non colinéaires",
+        "Reconnaître des vecteurs colinéaires et des vecteurs coplanaires",
+        "Décrire la position relative de deux droites, d'une droite et d'un plan, de deux plans",
+        "Lire sur une figure si trois vecteurs forment une base et décomposer un vecteur dans une base",
+        "Utiliser les coordonnées dans un repère de l'espace",
+        "Démontrer un alignement, un parallélisme ou une coplanarité"
+      ],
+      "motsCles": [
+        "vecteur",
+        "espace",
+        "combinaison linéaire",
+        "colinéaires",
+        "coplanaires",
+        "vecteur directeur",
+        "direction d'un plan",
+        "base",
+        "repère",
+        "coordonnées",
+        "position relative",
+        "cube"
+      ],
+      "reference": "Bac (écrit de juin 2027) : au programme de l'épreuve écrite de spécialité. La note de service du 11-9-2026 n'exclut aucune partie du programme. La géométrie dans l'espace est présente dans presque tous les sujets de 2026 lus.\nColinéarité : u et v (non nuls) sont colinéaires s'il existe un réel k tel que v = ku. A, B, C sont alignés si AB et AC sont colinéaires.\nDroite : la droite passant par A et de vecteur directeur u (non nul) est l'ensemble des points M tels que AM = tu, t réel.\nPlan : le plan passant par A et dirigé par u et v (non colinéaires) est l'ensemble des points M tels que AM = su + tv. Trois vecteurs sont coplanaires si l'un est combinaison linéaire des deux autres. Quatre points A, B, C, D sont coplanaires si AB, AC et AD sont coplanaires.\nBase : trois vecteurs non coplanaires forment une base de l'espace ; tout vecteur s'écrit de façon unique xi + yj + zk. Avec une origine O, (O ; i, j, k) est un repère et M a pour coordonnées (x ; y ; z).\nPositions relatives : deux droites sont coplanaires (sécantes ou parallèles) ou non coplanaires. Une droite est incluse dans un plan, strictement parallèle à lui ou sécante en un point. Deux plans sont parallèles (confondus ou strictement parallèles) ou sécants selon une droite.\nUne droite est parallèle à un plan si un vecteur directeur de la droite est combinaison linéaire de deux vecteurs non colinéaires du plan.\nExemple, cube ABCDEFGH (ABCD face du bas, E au-dessus de A) : AG = AB + AD + AE. Dans le repère (A ; AB, AD, AE), G(1 ; 1 ; 1) et le milieu I de [FG] a pour coordonnées (1 ; 1/2 ; 1).\nLes problèmes se traduisent souvent par un système linéaire : décider si trois vecteurs forment une base, trouver les coordonnées d'un vecteur dans une base."
+    },
+    {
+      "id": "limites-de-fonctions",
+      "titre": "Limites de fonctions",
+      "ordre": 5,
+      "periode": "T1",
+      "notions": [
+        "Déterminer une limite finie ou infinie en +∞, en −∞ ou en un réel",
+        "Interpréter une limite par une asymptote horizontale ou verticale",
+        "Connaître les limites des fonctions de référence : puissances, racine carrée, inverse, exponentielle",
+        "Utiliser les opérations sur les limites et la composition en contexte",
+        "Lever une indétermination : factorisation du terme prépondérant, croissances comparées",
+        "Utiliser les théorèmes de comparaison et des gendarmes pour les fonctions",
+        "Connaître les croissances comparées de xⁿ et de exp en +∞ et en −∞"
+      ],
+      "motsCles": [
+        "limite",
+        "asymptote horizontale",
+        "asymptote verticale",
+        "limite à droite",
+        "limite à gauche",
+        "forme indéterminée",
+        "croissances comparées",
+        "exponentielle",
+        "composition",
+        "gendarmes"
+      ],
+      "reference": "Bac (écrit de juin 2027) : au programme de l'épreuve écrite de spécialité. La note de service du 11-9-2026 n'exclut aucune partie du programme.\nAsymptotes : si lim f(x) = ℓ quand x → +∞ (ou −∞), la droite y = ℓ est asymptote horizontale. Si f(x) tend vers ±∞ quand x tend vers a, la droite x = a est asymptote verticale.\nLimites de référence : x², x³, √x tendent vers +∞ en +∞ ; 1/x tend vers 0 en ±∞, vers +∞ en 0⁺ et vers −∞ en 0⁻. eˣ tend vers +∞ en +∞ et vers 0 en −∞ (asymptote y = 0).\nExemple : f(x) = (2x + 1)/(x − 3). En ±∞, f(x) = (2 + 1/x)/(1 − 3/x) → 2 : asymptote y = 2. En 3⁺, le numérateur tend vers 7 et le dénominateur vers 0⁺, donc f(x) → +∞ : asymptote x = 3.\nCroissances comparées : pour tout entier n, eˣ/xⁿ → +∞ quand x → +∞ et xⁿeˣ → 0 quand x → −∞. L'exponentielle « l'emporte » sur les puissances.\nExemple : eˣ − x = x(eˣ/x − 1) → +∞ en +∞. (x² + 1)e⁻ˣ = x²/eˣ + 1/eˣ → 0 en +∞.\nComposition (en contexte) : quand x → +∞, −x² → −∞ et e^X → 0 quand X → −∞, donc e^(−x²) → 0.\nComparaison : si f(x) ⩾ g(x) pour x assez grand et g(x) → +∞, alors f(x) → +∞. Gendarmes : si g ⩽ f ⩽ h et g, h ont la même limite ℓ, alors f tend vers ℓ. Exemple : −1/x ⩽ cos(x)/x ⩽ 1/x pour x > 0, donc cos(x)/x → 0 en +∞.\nDémonstration au programme : croissance comparée de xⁿ et exp en +∞."
+    },
+    {
+      "id": "derivation-et-convexite",
+      "titre": "Compléments sur la dérivation et convexité",
+      "ordre": 6,
+      "periode": "T2",
+      "notions": [
+        "Dériver une fonction composée : (v ∘ u)′ = (v′ ∘ u) × u′",
+        "Dériver eᵘ, uⁿ, √u, g(ax + b) et des fonctions construites à partir des fonctions de référence",
+        "Calculer la dérivée seconde d'une fonction",
+        "Définir une fonction convexe ou concave par la position de la courbe et de ses sécantes",
+        "Caractériser la convexité par les tangentes, la croissance de f′ ou le signe de f″",
+        "Déterminer un point d'inflexion",
+        "Démontrer une inégalité grâce à la convexité",
+        "Lire la convexité sur la courbe de f, de f′ ou de f″ et esquisser une courbe à partir de tableaux"
+      ],
+      "motsCles": [
+        "fonction composée",
+        "dérivée",
+        "dérivée seconde",
+        "convexe",
+        "concave",
+        "point d'inflexion",
+        "tangente",
+        "sécante",
+        "inégalité de convexité",
+        "tableau de variations"
+      ],
+      "reference": "Bac (écrit de juin 2027) : au programme de l'épreuve écrite de spécialité. La note de service du 11-9-2026 n'exclut aucune partie du programme. La convexité apparaît dans environ la moitié des sujets de 2026 lus (recherche par mots-clés).\nComposée : (v ∘ u)(x) = v(u(x)) et (v ∘ u)′(x) = v′(u(x)) × u′(x).\nFormules utiles : (eᵘ)′ = u′eᵘ ; (uⁿ)′ = nu′uⁿ⁻¹ ; (√u)′ = u′/(2√u) pour u > 0 ; (g(ax + b))′ = a g′(ax + b). Exemples : (e^(−2x+1))′ = −2e^(−2x+1) ; ((3x − 1)⁴)′ = 12(3x − 1)³ ; (√(x² + 1))′ = x/√(x² + 1).\nDérivée seconde : f″ est la dérivée de f′.\nConvexe sur I : la courbe est en dessous de ses sécantes entre les deux points. Pour f deux fois dérivable, équivalences admises : f convexe ⇔ la courbe est au-dessus de ses tangentes ⇔ f′ croissante ⇔ f″ ⩾ 0. Concave : tout est inversé (f″ ⩽ 0).\nPoint d'inflexion : point où la courbe traverse sa tangente ; la convexité change. Si f″ s'annule en changeant de signe en a, le point d'abscisse a est un point d'inflexion.\nExemple : f(x) = x³ − 3x, f″(x) = 6x. f est concave sur ]−∞ ; 0], convexe sur [0 ; +∞[ ; le point (0 ; 0) est un point d'inflexion.\nInégalité de convexité : exp est convexe (exp″ = exp > 0) ; sa tangente en 0 est y = x + 1, donc eˣ ⩾ x + 1 pour tout réel x. De même ln est concave, donc ln x ⩽ x − 1 pour x > 0.\nLecture graphique : f convexe là où la courbe de f′ monte, là où la courbe de f″ est au-dessus de l'axe des abscisses.\nDémonstration au programme : si f″ est positive, la courbe de f est au-dessus de ses tangentes."
+    },
+    {
+      "id": "continuite-et-valeurs-intermediaires",
+      "titre": "Continuité, théorème des valeurs intermédiaires et suites uₙ₊₁ = f(uₙ)",
+      "ordre": 7,
+      "periode": "T2",
+      "notions": [
+        "Définir la continuité d'une fonction en un point et sur un intervalle",
+        "Savoir que toute fonction dérivable est continue (réciproque fausse)",
+        "Appliquer le théorème des valeurs intermédiaires",
+        "Démontrer l'existence et l'unicité d'une solution de f(x) = k pour une fonction continue strictement monotone",
+        "Encadrer une solution par balayage ou par dichotomie (algorithme en Python)",
+        "Utiliser l'image d'une suite convergente par une fonction continue",
+        "Étudier une suite uₙ₊₁ = f(uₙ) et déterminer sa limite comme solution de f(ℓ) = ℓ"
+      ],
+      "motsCles": [
+        "continuité",
+        "théorème des valeurs intermédiaires",
+        "strictement monotone",
+        "unicité",
+        "dichotomie",
+        "balayage",
+        "encadrement",
+        "suite récurrente",
+        "point fixe",
+        "fonction continue"
+      ],
+      "reference": "Bac (écrit de juin 2027) : au programme de l'épreuve écrite de spécialité. La note de service du 11-9-2026 n'exclut aucune partie du programme.\nContinuité : f est continue en a si f(x) tend vers f(a) quand x tend vers a ; continue sur I si elle l'est en tout point de I. Les fonctions de référence et celles construites à partir d'elles sont continues là où elles sont définies. Justifier la continuité n'est pas un objectif du programme.\nToute fonction dérivable en a est continue en a. La réciproque est fausse : x ↦ |x| est continue en 0 mais pas dérivable en 0.\nTVI : si f est continue sur [a ; b], pour tout réel k compris entre f(a) et f(b), l'équation f(x) = k a au moins une solution dans [a ; b].\nCas strictement monotone : si f est continue et strictement monotone sur [a ; b], l'équation f(x) = k a une unique solution pour tout k entre f(a) et f(b). Dans un tableau de variations, une flèche oblique signale une fonction continue et strictement monotone.\nExemple : f(x) = x³ + x − 1 sur [0 ; 1]. f′(x) = 3x² + 1 > 0, f(0) = −1 et f(1) = 1 : l'équation f(x) = 0 a une unique solution α, et 0,68 < α < 0,69 (f(0,68) ≈ −0,006 et f(0,69) ≈ 0,019).\nDichotomie : on coupe l'intervalle en deux et on garde la moitié où f change de signe ; après n étapes, la longueur est (b − a)/2ⁿ.\nSuite uₙ₊₁ = f(uₙ) : si (uₙ) converge vers ℓ et si f est continue en ℓ, alors f(ℓ) = ℓ.\nExemple : u₀ = 0 et uₙ₊₁ = √(uₙ + 2). Par récurrence, (uₙ) est croissante et majorée par 2, donc elle converge vers ℓ ⩾ 0 avec ℓ = √(ℓ + 2), soit ℓ² − ℓ − 2 = 0, donc ℓ = 2.\nRédaction type : « (uₙ) est croissante et majorée, donc elle converge (convergence monotone). f est continue, donc la limite ℓ vérifie f(ℓ) = ℓ. »"
+    },
+    {
+      "id": "fonction-logarithme",
+      "titre": "Fonction logarithme népérien",
+      "ordre": 8,
+      "periode": "T2",
+      "notions": [
+        "Définir ln comme la fonction réciproque de l'exponentielle : y = ln x ⇔ x = eʸ (x > 0)",
+        "Utiliser les propriétés algébriques : ln(ab), ln(a/b), ln(1/a), ln(aⁿ), ln(√a)",
+        "Résoudre des équations et inéquations avec ln et exp",
+        "Connaître la dérivée de ln et celle de ln(u), le sens de variation et le signe de ln",
+        "Connaître les limites de ln en 0 et en +∞ et la position des courbes de ln et exp",
+        "Utiliser les croissances comparées de ln et de xⁿ en 0 et en +∞",
+        "Utiliser n ln q pour déterminer un seuil"
+      ],
+      "motsCles": [
+        "logarithme népérien",
+        "ln",
+        "fonction réciproque",
+        "exponentielle",
+        "équation fonctionnelle",
+        "ln(ab)",
+        "dérivée de ln",
+        "croissances comparées",
+        "seuil",
+        "symétrie y = x"
+      ],
+      "reference": "Bac (écrit de juin 2027) : au programme de l'épreuve écrite de spécialité. La note de service du 11-9-2026 n'exclut aucune partie du programme. Le logarithme apparaît dans environ 10 des 14 sujets de 2026 lus (recherche par mots-clés).\nDéfinition : pour x > 0, ln x est l'unique réel y tel que eʸ = x. ln(eˣ) = x pour tout réel x et e^(ln x) = x pour x > 0. ln 1 = 0, ln e = 1.\nPropriétés (a, b > 0, n entier) : ln(ab) = ln a + ln b ; ln(a/b) = ln a − ln b ; ln(1/a) = −ln a ; ln(aⁿ) = n ln a ; ln(√a) = (1/2) ln a.\nVariations : (ln x)′ = 1/x > 0, donc ln est strictement croissante sur ]0 ; +∞[. ln x < 0 sur ]0 ; 1[, ln x > 0 sur ]1 ; +∞[. Pour a, b > 0 : ln a = ln b ⇔ a = b et ln a < ln b ⇔ a < b.\nComposée : (ln u)′ = u′/u pour u > 0. Exemple : (ln(x² + 1))′ = 2x/(x² + 1).\nLimites : ln x → +∞ en +∞ et ln x → −∞ en 0⁺ (asymptote x = 0). Croissances comparées : ln(x)/x → 0 en +∞ et x ln x → 0 en 0⁺ ; plus généralement ln(x)/xⁿ → 0 en +∞ et xⁿ ln x → 0 en 0⁺.\nCourbes : celles de ln et exp sont symétriques par rapport à la droite y = x. La tangente à la courbe de ln en 1 a pour équation y = x − 1.\nÉquations : eˣ = 5 ⇔ x = ln 5. ln(2x − 1) = 0 (avec x > 1/2) ⇔ 2x − 1 = 1 ⇔ x = 1. Toujours commencer par le domaine de validité.\nSeuil : 2ⁿ > 1 000 ⇔ n ln 2 > ln 1 000 ⇔ n > 9,96… donc n ⩾ 10. Attention : si 0 < q < 1, ln q < 0 et le sens de l'inégalité change quand on divise.\nDémonstrations au programme : dérivée de ln (dérivabilité admise) ; limite de x ln x en 0."
+    },
+    {
+      "id": "orthogonalite-et-distances-espace",
+      "titre": "Produit scalaire, orthogonalité et distances dans l'espace",
+      "ordre": 9,
+      "periode": "T2",
+      "notions": [
+        "Étendre le produit scalaire à l'espace : bilinéarité, symétrie",
+        "Calculer un produit scalaire, une norme et une distance dans un repère orthonormé",
+        "Développer ‖u + v‖² et utiliser les formules de polarisation",
+        "Caractériser l'orthogonalité de deux vecteurs, de deux droites, d'une droite et d'un plan",
+        "Utiliser un vecteur normal à un plan",
+        "Déterminer le projeté orthogonal d'un point sur une droite ou sur un plan et en déduire une distance",
+        "Calculer un angle, une longueur, une aire ou un volume dans l'espace"
+      ],
+      "motsCles": [
+        "produit scalaire",
+        "repère orthonormé",
+        "norme",
+        "distance",
+        "orthogonalité",
+        "vecteur normal",
+        "projeté orthogonal",
+        "polarisation",
+        "angle",
+        "plan médiateur",
+        "volume"
+      ],
+      "reference": "Bac (écrit de juin 2027) : au programme de l'épreuve écrite de spécialité. La note de service du 11-9-2026 n'exclut aucune partie du programme. Le projeté orthogonal apparaît dans environ 10 des 14 sujets de 2026 lus (recherche par mots-clés).\nDans un repère orthonormé, pour u(x ; y ; z) et v(x′ ; y′ ; z′) : u · v = xx′ + yy′ + zz′ ; ‖u‖ = √(x² + y² + z²) ; AB = √((x_B − x_A)² + (y_B − y_A)² + (z_B − z_A)²).\n‖u + v‖² = ‖u‖² + 2u · v + ‖v‖². Polarisation : u · v = (1/2)(‖u + v‖² − ‖u‖² − ‖v‖²).\nOrthogonalité : u et v sont orthogonaux ⇔ u · v = 0. Exemple : u(1 ; 2 ; −2) et v(2 ; 1 ; 2) : u · v = 2 + 2 − 4 = 0. ‖u‖ = √(1 + 4 + 4) = 3.\nAngle : cos(u, v) = u · v/(‖u‖ × ‖v‖).\nDroite et plan : une droite est orthogonale à un plan si elle est orthogonale à deux droites sécantes de ce plan, c'est-à-dire si son vecteur directeur est orthogonal à deux vecteurs non colinéaires du plan. Ce vecteur est alors normal au plan.\nPlan passant par A et de vecteur normal n : ensemble des points M tels que AM · n = 0.\nProjeté orthogonal : le projeté H de M sur un plan P est le point de P tel que MH est normal à P. C'est le point de P le plus proche de M (démonstration au programme) ; la distance de M à P est MH.\nPlan médiateur de [AB] : ensemble des points équidistants de A et B ; c'est le plan passant par le milieu de [AB] et de vecteur normal AB.\nVolume d'un tétraèdre : (1/3) × aire de la base × hauteur ; la hauteur se calcule souvent comme la distance d'un sommet au plan de la base (projeté orthogonal)."
+    },
+    {
+      "id": "representations-parametriques-et-equations-de-plans",
+      "titre": "Représentations paramétriques et équations cartésiennes",
+      "ordre": 10,
+      "periode": "T2",
+      "notions": [
+        "Déterminer une représentation paramétrique d'une droite et reconnaître une droite ainsi donnée",
+        "Déterminer l'équation cartésienne d'un plan connaissant un point et un vecteur normal",
+        "Lire un vecteur normal sur une équation cartésienne",
+        "Vérifier qu'un point appartient à une droite ou à un plan",
+        "Déterminer l'intersection d'une droite et d'un plan",
+        "Étudier la position relative de deux droites par un système",
+        "Calculer les coordonnées du projeté orthogonal d'un point sur un plan ou sur une droite",
+        "Traduire un problème de configuration par un système linéaire et le résoudre dans des cas simples"
+      ],
+      "motsCles": [
+        "représentation paramétrique",
+        "paramètre",
+        "équation cartésienne",
+        "vecteur normal",
+        "vecteur directeur",
+        "intersection",
+        "système linéaire",
+        "projeté orthogonal",
+        "droites coplanaires",
+        "distance d'un point à un plan"
+      ],
+      "reference": "Bac (écrit de juin 2027) : au programme de l'épreuve écrite de spécialité. La note de service du 11-9-2026 n'exclut aucune partie du programme. Une représentation paramétrique apparaît dans 13 des 14 sujets de 2026 lus (recherche par mots-clés) : c'est le cœur de l'exercice de géométrie.\nDroite passant par A(x_A ; y_A ; z_A) et dirigée par u(a ; b ; c) : x = x_A + at, y = y_A + bt, z = z_A + ct, t ∈ ℝ. Une même droite a une infinité de représentations paramétriques.\nPlan de vecteur normal n(a ; b ; c) : équation ax + by + cz + d = 0. On trouve d en écrivant que le point connu vérifie l'équation. Réciproquement, ax + by + cz + d = 0 (a, b, c non tous nuls) définit un plan de vecteur normal n(a ; b ; c). Démonstration au programme.\nIntersection droite-plan : on remplace x, y, z par leurs expressions en t dans l'équation du plan. Une solution unique : point d'intersection ; aucune : droite strictement parallèle ; une infinité : droite incluse.\nDeux droites : si leurs vecteurs directeurs sont colinéaires, elles sont parallèles (ou confondues). Sinon on résout le système avec deux paramètres t et s : une solution, elles sont sécantes ; aucune, elles sont non coplanaires.\nExemple de projeté : P : x + 2y − 2z + 3 = 0 et M(1 ; 1 ; 1). La droite passant par M de vecteur directeur n(1 ; 2 ; −2) : x = 1 + t, y = 1 + 2t, z = 1 − 2t. On remplace : 4 + 9t = 0, t = −4/9. H(5/9 ; 1/9 ; 17/9) et MH = (4/9) × ‖n‖ = (4/9) × 3 = 4/3.\nDeux plans sont parallèles si leurs vecteurs normaux sont colinéaires. L'intersection de deux plans sécants est une droite (sa détermination est un approfondissement possible du programme).\nPoint sur une droite : on cherche un même t pour les trois coordonnées. Point dans un plan : on vérifie l'équation."
+    },
+    {
+      "id": "epreuves-independantes-et-loi-binomiale",
+      "titre": "Succession d'épreuves indépendantes et loi binomiale",
+      "ordre": 11,
+      "periode": "T2",
+      "notions": [
+        "Réinvestir les probabilités conditionnelles, l'indépendance et la formule des probabilités totales",
+        "Modéliser une succession d'épreuves indépendantes par un produit cartésien ou un arbre",
+        "Reconnaître une épreuve de Bernoulli et sa loi",
+        "Modéliser une situation par un schéma de Bernoulli et une loi binomiale ℬ(n, p)",
+        "Calculer P(X = k) avec les coefficients binomiaux, et P(X ⩽ k), P(k ⩽ X ⩽ k′) à la calculatrice",
+        "Résoudre un problème de seuil sur le nombre d'épreuves (P(X ⩾ 1) ⩾ …)",
+        "Chercher un intervalle I tel que P(X ∈ I) dépasse 1 − α, ou le plus petit k tel que P(X > k) ⩽ α",
+        "Simuler un échantillon ou une planche de Galton en Python"
+      ],
+      "motsCles": [
+        "épreuves indépendantes",
+        "arbre pondéré",
+        "probabilités totales",
+        "probabilité conditionnelle",
+        "épreuve de Bernoulli",
+        "schéma de Bernoulli",
+        "loi binomiale",
+        "succès",
+        "coefficient binomial",
+        "seuil",
+        "surréservation"
+      ],
+      "reference": "Bac (écrit de juin 2027) : au programme de l'épreuve écrite de spécialité. La note de service du 11-9-2026 n'exclut aucune partie du programme. Une loi binomiale apparaît dans environ 10 des 14 sujets de 2026 lus (recherche par mots-clés), souvent après un arbre de probabilités conditionnelles.\nRappels de première : P_A(B) = P(A ∩ B)/P(A) ; probabilités totales : P(B) = P(A ∩ B) + P(Ā ∩ B) = P(A)P_A(B) + P(Ā)P_Ā(B). A et B sont indépendants si P(A ∩ B) = P(A) × P(B).\nÉpreuves indépendantes : la probabilité d'une issue (x₁ ; … ; xₙ) est le produit des probabilités de chaque composante.\nÉpreuve de Bernoulli : deux issues, succès (probabilité p) et échec (1 − p). Loi de Bernoulli : X vaut 1 ou 0, E(X) = p, V(X) = p(1 − p).\nLoi binomiale : X compte les succès dans n épreuves de Bernoulli identiques et indépendantes. P(X = k) = (n k) pᵏ(1 − p)ⁿ⁻ᵏ pour 0 ⩽ k ⩽ n. E(X) = np, V(X) = np(1 − p), σ(X) = √(np(1 − p)).\nExemple : X suit ℬ(10 ; 0,3). P(X = 2) = 45 × 0,3² × 0,7⁸ ≈ 0,233. P(X ⩾ 1) = 1 − 0,7¹⁰ ≈ 0,972.\nJustification attendue : « on répète n fois, de façon identique et indépendante, une épreuve à deux issues ; X compte les succès, donc X suit la loi binomiale de paramètres n et p ». Un tirage sans remise n'est pas un schéma de Bernoulli (sauf approximation annoncée).\nSeuil : plus petit n tel que 1 − 0,9ⁿ ⩾ 0,99 : 0,9ⁿ ⩽ 0,01, n ⩾ ln(0,01)/ln(0,9) ≈ 43,7, donc n = 44.\nSurréservation : on cherche le plus petit k tel que P(X > k) ⩽ α, par la calculatrice ou une boucle Python qui cumule les probabilités.\nDémonstration au programme : expression de la probabilité de k succès."
+    },
+    {
+      "id": "fonctions-sinus-et-cosinus",
+      "titre": "Fonctions sinus et cosinus",
+      "ordre": 12,
+      "periode": "T3",
+      "notions": [
+        "Relier les fonctions sinus et cosinus au cercle trigonométrique",
+        "Connaître la parité et la périodicité de sin et cos",
+        "Connaître les dérivées de sin et cos, puis de sin(ax + b) et cos(ax + b)",
+        "Étudier les variations et tracer les courbes de sin et cos",
+        "Résoudre une équation cos(x) = a ou une inéquation cos(x) ⩽ a sur [−π ; π]",
+        "Étudier une fonction simple construite avec sin et cos pour trouver des variations ou un optimum"
+      ],
+      "motsCles": [
+        "sinus",
+        "cosinus",
+        "cercle trigonométrique",
+        "radian",
+        "périodicité",
+        "parité",
+        "dérivée",
+        "valeurs remarquables",
+        "équation trigonométrique",
+        "optimum"
+      ],
+      "reference": "Bac (écrit de juin 2027) : au programme de l'épreuve écrite de spécialité. La note de service du 11-9-2026 n'exclut aucune partie du programme. Les élèves de Terminale 2026-2027 ont vu en Première (programme de 2019) les courbes, la parité et la périodicité.\nCercle trigonométrique : le point associé au réel x a pour coordonnées (cos x ; sin x). cos²x + sin²x = 1, −1 ⩽ cos x ⩽ 1, −1 ⩽ sin x ⩽ 1.\nValeurs : cos 0 = 1, sin 0 = 0 ; cos(π/6) = √3/2, sin(π/6) = 1/2 ; cos(π/4) = sin(π/4) = √2/2 ; cos(π/3) = 1/2, sin(π/3) = √3/2 ; cos(π/2) = 0, sin(π/2) = 1 ; cos π = −1.\nPériodicité : cos(x + 2π) = cos x, sin(x + 2π) = sin x. Parité : cos(−x) = cos x (courbe symétrique par rapport à l'axe des ordonnées), sin(−x) = −sin x (courbe symétrique par rapport à l'origine).\nDérivées : sin′ = cos, cos′ = −sin. Composées : (sin(ax + b))′ = a cos(ax + b) ; (cos(ax + b))′ = −a sin(ax + b).\nVariations : sur [0 ; π], cos décroît de 1 à −1 ; sur [−π/2 ; π/2], sin croît de −1 à 1.\nÉquation : sur [−π ; π], cos x = 1/2 ⇔ x = π/3 ou x = −π/3. Inéquation : cos x ⩽ 1/2 ⇔ x ∈ [−π ; −π/3] ∪ [π/3 ; π]. Lire les solutions sur le cercle.\nComme sin′(0) = cos 0 = 1, sin(x)/x tend vers 1 quand x tend vers 0 (c'est la définition du nombre dérivé).\nExemple d'étude : f(x) = x + 2cos x sur [0 ; π]. f′(x) = 1 − 2 sin x, qui s'annule en π/6 et 5π/6 : f croît sur [0 ; π/6], décroît sur [π/6 ; 5π/6], croît sur [5π/6 ; π]."
+    },
+    {
+      "id": "primitives-et-equations-differentielles",
+      "titre": "Primitives et équations différentielles",
+      "ordre": 13,
+      "periode": "T3",
+      "notions": [
+        "Comprendre l'équation différentielle y′ = f et la notion de primitive",
+        "Savoir que deux primitives d'une même fonction diffèrent d'une constante",
+        "Connaître les primitives des fonctions de référence",
+        "Calculer une primitive de la forme (v′ ∘ u) × u′ (u′eᵘ, u′uⁿ, u′/u, u′/√u)",
+        "Vérifier qu'une fonction est solution d'une équation différentielle",
+        "Résoudre y′ = ay et y′ = ay + b, et trouver la solution qui vérifie une condition initiale",
+        "Résoudre y′ = ay + f à partir d'une solution particulière donnée",
+        "Approcher une solution par la méthode d'Euler"
+      ],
+      "motsCles": [
+        "primitive",
+        "équation différentielle",
+        "condition initiale",
+        "solution particulière",
+        "solution générale",
+        "y′ = ay + b",
+        "exponentielle",
+        "constante",
+        "méthode d'Euler",
+        "modélisation"
+      ],
+      "reference": "Bac (écrit de juin 2027) : au programme de l'épreuve écrite de spécialité. La note de service du 11-9-2026 n'exclut aucune partie du programme. Une équation différentielle apparaît dans environ 12 des 14 sujets de 2026 lus (recherche par mots-clés).\nPrimitive : F est une primitive de f sur I si F′ = f. Toute fonction continue sur un intervalle admet des primitives ; deux primitives diffèrent d'une constante (démonstration au programme).\nPrimitives de référence : xⁿ → xⁿ⁺¹/(n + 1) (n entier, n ≠ −1) ; 1/x → ln x (x > 0) ; 1/x² → −1/x ; 1/√x → 2√x ; eˣ → eˣ ; sin → −cos ; cos → sin.\nFormes composées : u′eᵘ → eᵘ ; u′uⁿ → uⁿ⁺¹/(n + 1) ; u′/u → ln u (u > 0) ; u′/√u → 2√u ; u′/u² → −1/u. Exemple : une primitive de 2x e^(x²) est e^(x²) ; de x/(x² + 1), c'est (1/2)ln(x² + 1).\ny′ = ay (a réel) : les solutions sont les fonctions x ↦ Ce^(ax), C réel (démonstration au programme). Si a > 0 les courbes « explosent », si a < 0 elles tendent vers 0.\ny′ = ay + b (a ≠ 0) : solution constante −b/a ; solutions : x ↦ Ce^(ax) − b/a.\nExemple : y′ = −2y + 6 avec y(0) = 1. Solution constante 3 ; y = Ce^(−2x) + 3 ; y(0) = C + 3 = 1, donc C = −2 et y = 3 − 2e^(−2x).\ny′ = ay + f : si g est une solution particulière, les solutions sont g + Ce^(ax). On vérifie d'abord que g est solution, puis on remarque que y − g est solution de y′ = ay.\nUne condition initiale y(x₀) = y₀ fixe une unique solution.\nMéthode d'Euler : y(x + h) ≈ y(x) + h y′(x), programmée avec une boucle."
+    },
+    {
+      "id": "calcul-integral",
+      "titre": "Calcul intégral",
+      "ordre": 14,
+      "periode": "T3",
+      "notions": [
+        "Définir l'intégrale d'une fonction continue positive comme une aire sous la courbe",
+        "Savoir que x ↦ ∫ₐˣ f(t) dt est la primitive de f qui s'annule en a",
+        "Calculer une intégrale avec une primitive : ∫ₐᵇ f(x) dx = F(b) − F(a)",
+        "Utiliser la linéarité, la positivité, l'intégration des inégalités et la relation de Chasles",
+        "Calculer une valeur moyenne",
+        "Intégrer par parties",
+        "Calculer l'aire entre deux courbes",
+        "Encadrer une intégrale, étudier une suite d'intégrales, approcher une aire par la méthode des rectangles"
+      ],
+      "motsCles": [
+        "intégrale",
+        "aire sous la courbe",
+        "unité d'aire",
+        "primitive",
+        "relation de Chasles",
+        "linéarité",
+        "positivité",
+        "valeur moyenne",
+        "intégration par parties",
+        "aire entre deux courbes",
+        "méthode des rectangles",
+        "suite d'intégrales"
+      ],
+      "reference": "Bac (écrit de juin 2027) : au programme de l'épreuve écrite de spécialité. La note de service du 11-9-2026 n'exclut aucune partie du programme. L'intégration par parties apparaît dans environ 5 des 14 sujets de 2026 lus (recherche par mots-clés).\nDéfinition : pour f continue et positive sur [a ; b], ∫ₐᵇ f(x) dx est l'aire, en unités d'aire, du domaine entre la courbe, l'axe des abscisses et les droites x = a et x = b.\nThéorème : si f est continue, F(x) = ∫ₐˣ f(t) dt est la primitive de f qui s'annule en a. Pour toute primitive F de f : ∫ₐᵇ f(x) dx = [F(x)]ₐᵇ = F(b) − F(a). Exemple : ∫₀² x² dx = 8/3.\nPropriétés : linéarité ; si f ⩾ 0 sur [a ; b] (a ⩽ b), l'intégrale est positive ; si f ⩽ g sur [a ; b], ∫ₐᵇ f ⩽ ∫ₐᵇ g ; Chasles : l'intégrale de a à c est la somme des intégrales de a à b et de b à c.\nValeur moyenne de f sur [a ; b] : μ = (1/(b − a)) ∫ₐᵇ f(x) dx.\nIntégration par parties : ∫ₐᵇ u(x)v′(x) dx = [u(x)v(x)]ₐᵇ − ∫ₐᵇ u′(x)v(x) dx (u et v dérivables à dérivées continues). Démonstration au programme.\nExemples : ∫₀¹ x eˣ dx = [x eˣ]₀¹ − ∫₀¹ eˣ dx = e − (e − 1) = 1. ∫₁ᵉ ln x dx = [x ln x − x]₁ᵉ = 0 − (−1) = 1.\nAire entre deux courbes : si f ⩾ g sur [a ; b], l'aire est ∫ₐᵇ (f(x) − g(x)) dx. Exemple : entre y = x et y = x² sur [0 ; 1] : 1/2 − 1/3 = 1/6.\nSigne quelconque : l'intégrale compte négativement les parties sous l'axe ; pour une aire, découper selon le signe.\nSuite d'intégrales : Iₙ = ∫₀¹ xⁿ dx = 1/(n + 1), qui tend vers 0. Méthodes : signe, monotonie par comparaison des intégrandes, relation de récurrence par intégration par parties.\nMéthode des rectangles : on approche l'aire par une somme Σ f(xᵢ)Δx, programmée en Python."
+    },
+    {
+      "id": "sommes-de-variables-aleatoires",
+      "titre": "Sommes de variables aléatoires",
+      "ordre": 15,
+      "periode": "T3",
+      "notions": [
+        "Représenter une variable aléatoire comme somme de variables plus simples",
+        "Utiliser la linéarité de l'espérance : E(X + Y) = E(X) + E(Y) et E(aX + b) = aE(X) + b",
+        "Utiliser V(aX + b) = a²V(X)",
+        "Utiliser l'additivité de la variance pour des variables indépendantes",
+        "Retrouver l'espérance et la variance de la loi binomiale comme somme de variables de Bernoulli",
+        "Calculer l'espérance, la variance et l'écart type de la somme Sₙ et de la moyenne Mₙ d'un échantillon"
+      ],
+      "motsCles": [
+        "variable aléatoire",
+        "espérance",
+        "variance",
+        "écart type",
+        "linéarité de l'espérance",
+        "variables indépendantes",
+        "somme de variables",
+        "échantillon",
+        "moyenne d'un échantillon",
+        "loi de Bernoulli",
+        "loi binomiale"
+      ],
+      "reference": "Bac (écrit de juin 2027) : au programme de l'épreuve écrite de spécialité. La note de service du 11-9-2026 n'exclut aucune partie du programme. Variance et espérance apparaissent dans environ 8 des 14 sujets de 2026 lus (recherche par mots-clés).\nRappels : E(X) = Σ xᵢ P(X = xᵢ) ; V(X) = E((X − E(X))²) = E(X²) − E(X)² ; σ(X) = √V(X).\nLinéarité (toujours vraie) : E(X + Y) = E(X) + E(Y) ; E(aX + b) = aE(X) + b. Exemple : si E(X) = 4, le gain Y = 2X − 3 a pour espérance 5.\nV(aX + b) = a²V(X) : ajouter une constante ne change pas la dispersion.\nAdditivité : si X et Y sont indépendantes (cadre de la succession d'épreuves indépendantes), V(X + Y) = V(X) + V(Y). Sans indépendance, la formule est fausse en général. Justifier l'indépendance de variables données a priori n'est pas au programme.\nExemple : somme de deux dés. Pour un dé, E = 3,5 et V = 35/12. Pour la somme : E = 7 et V = 35/6.\nLoi binomiale : X = X₁ + … + Xₙ avec Xᵢ de Bernoulli indépendantes, donc E(X) = np et V(X) = np(1 − p). Démonstration au programme.\nÉchantillon de taille n : (X₁, …, Xₙ) indépendantes de même loi, d'espérance μ et de variance V. Sₙ = X₁ + … + Xₙ : E(Sₙ) = nμ, V(Sₙ) = nV. Mₙ = Sₙ/n : E(Mₙ) = μ, V(Mₙ) = V/n, σ(Mₙ) = σ/√n.\nLa relation E(XY) = E(X)E(Y) n'est pas un attendu du programme."
+    },
+    {
+      "id": "concentration-et-loi-des-grands-nombres",
+      "titre": "Inégalité de Bienaymé-Tchebychev, concentration et loi des grands nombres",
+      "ordre": 16,
+      "periode": "T3",
+      "notions": [
+        "Appliquer l'inégalité de Bienaymé-Tchebychev",
+        "Interpréter l'écart type comme unité naturelle de dispersion autour de l'espérance",
+        "Appliquer l'inégalité de concentration à la moyenne d'un échantillon",
+        "Déterminer une taille d'échantillon en fonction de la précision et du risque choisis",
+        "Énoncer et interpréter la loi des grands nombres",
+        "Comparer la majoration de Bienaymé-Tchebychev avec une probabilité binomiale calculée ou simulée"
+      ],
+      "motsCles": [
+        "inégalité de Bienaymé-Tchebychev",
+        "inégalité de concentration",
+        "loi des grands nombres",
+        "écart type",
+        "dispersion",
+        "taille d'échantillon",
+        "précision",
+        "risque",
+        "moyenne d'un échantillon",
+        "fréquence"
+      ],
+      "reference": "Bac (écrit de juin 2027) : au programme de l'épreuve écrite de spécialité. La note de service du 11-9-2026 n'exclut aucune partie du programme. Bienaymé-Tchebychev ou la concentration apparaissent dans environ 4 des 14 sujets de 2026 lus (recherche par mots-clés).\nBienaymé-Tchebychev : pour X d'espérance μ et de variance V, et tout δ > 0 : P(|X − μ| ⩾ δ) ⩽ V/δ². Forme équivalente : P(|X − μ| < δ) ⩾ 1 − V/δ².\nAvec δ = kσ : P(|X − μ| ⩾ kσ) ⩽ 1/k². Un écart de 2σ a une probabilité au plus 1/4. Cette majoration est universelle mais grossière.\nExemple : X suit ℬ(100 ; 0,5), μ = 50, V = 25. P(|X − 50| ⩾ 10) ⩽ 25/100 = 0,25.\nConcentration : si Mₙ est la moyenne d'un échantillon de taille n d'une loi d'espérance μ et de variance V, pour tout δ > 0 : P(|Mₙ − μ| ⩾ δ) ⩽ V/(nδ²).\nTaille d'échantillon : fréquence d'un caractère de proportion p, V = p(1 − p) ⩽ 1/4. Pour P(|Fₙ − p| ⩾ 0,05) ⩽ 0,05, il suffit que 0,25/(n × 0,0025) ⩽ 0,05, soit n ⩾ 2 000.\nLoi des grands nombres : pour tout δ > 0, P(|Mₙ − μ| ⩾ δ) tend vers 0 quand n tend vers +∞. La moyenne d'un échantillon se rapproche de l'espérance ; la fréquence observée se rapproche de la probabilité.\nRédaction : vérifier les hypothèses (échantillon de variables indépendantes de même loi), identifier μ, V, δ, puis conclure par une condition suffisante sur n."
+    }
+  ]
+}

@@ -1,0 +1,416 @@
+{
+  "classe": "Première",
+  "matiere": "Histoire",
+  "programme": "Histoire-géographie, enseignement commun de première générale : histoire « Nations, empires, nationalités (de 1789 aux lendemains de la Première Guerre mondiale) » (arrêté du 17-1-2019, NOR MENE1901577A, annexe 2, BO spécial n° 1 du 22 janvier 2019, en vigueur depuis la rentrée 2019 ; aucun nouveau programme trouvé pour la rentrée 2026, vérifié sur le BO le 05/12/2026) ; 4 thèmes, 11 chapitres. EMC : programme de 2024 (arrêté du 29-5-2024, NOR MENE2413934A, BO n° 24 du 13 juin 2024, abrogeant le programme de 2019), thème de première « Cohésion et diversité dans une société démocratique », en application en première depuis la rentrée 2025",
+  "modele": "claude-opus-5-5 (abonnement)",
+  "genereLe": "2026-12-05",
+  "relu": false,
+  "chapitres": [
+    {
+      "id": "revolution-empire-nation",
+      "titre": "La Révolution française et l'Empire : une nouvelle conception de la nation",
+      "ordre": 1,
+      "periode": "T1",
+      "notions": [
+        "Montrer l'ampleur de la rupture révolutionnaire avec l'Ancien Régime",
+        "Expliquer les principes de la Déclaration des droits de l'homme et du citoyen",
+        "Situer les grandes étapes et les conflits de la Révolution (journées révolutionnaires, Église, guerre, Terreur)",
+        "Expliquer le procès et la mort de Louis XVI",
+        "Décrire l'ordre autoritaire établi par Napoléon Bonaparte et ce qu'il conserve de la Révolution",
+        "Expliquer la diffusion des principes révolutionnaires en Europe et la fragilité de l'empire napoléonien"
+      ],
+      "motsCles": [
+        "Ancien Régime",
+        "souveraineté nationale",
+        "DDHC",
+        "monarchie constitutionnelle",
+        "sans-culottes",
+        "Terreur",
+        "Constitution civile du clergé",
+        "Madame Roland",
+        "Consulat",
+        "Code civil",
+        "Grande Armée",
+        "sentiment national"
+      ],
+      "reference": "Programme de première générale (arrêté du 17-1-2019), thème 1 « L'Europe face aux révolutions », chapitre 1. Points de passage et d'ouverture : Madame Roland, une femme en révolution ; décembre 1792-janvier 1793, procès et mort de Louis XVI ; 1804, le Code civil.\nRupture de 1789 : réunion des états généraux (5 mai) ; le tiers état se proclame Assemblée nationale (17 juin) ; serment du Jeu de paume (20 juin) ; prise de la Bastille (14 juillet) ; abolition des privilèges (nuit du 4 août) ; DDHC (26 août) : égalité en droits, souveraineté de la nation (art. 3), séparation des pouvoirs (art. 16), propriété.\nRévolution et Église : nationalisation des biens du clergé (novembre 1789), Constitution civile du clergé (12 juillet 1790), divisions entre prêtres jureurs et réfractaires.\nFuite du roi arrêtée à Varennes (juin 1791). Constitution de 1791 : monarchie constitutionnelle, suffrage censitaire. Guerre déclarée à l'Autriche (20 avril 1792). Journée du 10 août 1792 : chute de la monarchie. Convention élue au suffrage universel masculin, République proclamée le 21-22 septembre 1792 ; victoire de Valmy (20 septembre 1792).\nLouis XVI jugé par la Convention (décembre 1792), condamné à mort, guillotiné le 21 janvier 1793.\nTerreur (1793-1794) : guerre extérieure, insurrection de Vendée, loi des suspects (septembre 1793), Comité de salut public dominé par Robespierre, exécuté le 28 juillet 1794 (10 thermidor an II). Sans-culottes : militants populaires parisiens.\nMadame Roland : animatrice d'un salon girondin, guillotinée le 8 novembre 1793 ; les femmes participent à la Révolution (marche sur Versailles, octobre 1789 ; Olympe de Gouges, Déclaration des droits de la femme et de la citoyenne, 1791) mais restent exclues de la citoyenneté politique.\nDirectoire (1795-1799). Coup d'État du 18 brumaire an VIII (9 novembre 1799) : Consulat ; Bonaparte Premier consul. Concordat (1801), préfets (1800), Banque de France (1800), lycées (1802), Légion d'honneur (1802). Code civil (21 mars 1804) : égalité devant la loi, propriété, autorité du père et du mari. Sacre de Napoléon Ier (2 décembre 1804).\nEmpire : Austerlitz (2 décembre 1805) ; le Code civil est exporté dans les pays conquis. Résistances nationales : Espagne (soulèvement du 2 mai 1808), Prusse, Russie (campagne de 1812). Défaite de Leipzig (1813), abdication (1814), Cent-Jours et Waterloo (18 juin 1815).\nDe la nation en armes (levée en masse, août 1793) à la Grande Armée multinationale de Napoléon."
+    },
+    {
+      "id": "europe-restauration-revolution",
+      "titre": "L'Europe entre restauration et révolution (1814-1848)",
+      "ordre": 2,
+      "periode": "T1",
+      "notions": [
+        "Expliquer la volonté de clore la Révolution par la restauration de l'ordre monarchique",
+        "Décrire les deux monarchies constitutionnelles françaises (Charte de 1814, Charte révisée de 1830)",
+        "Présenter le congrès de Vienne et le nouveau système diplomatique européen",
+        "Expliquer l'essor du mouvement des nationalités et la circulation des idées politiques",
+        "Analyser les révolutions de 1830 et de 1848 en France et en Europe",
+        "Expliquer l'écho européen de la guerre d'indépendance grecque (massacre de Chios)"
+      ],
+      "motsCles": [
+        "Restauration",
+        "Charte",
+        "monarchie de Juillet",
+        "congrès de Vienne",
+        "Metternich",
+        "Sainte-Alliance",
+        "concert européen",
+        "libéralisme",
+        "nationalité",
+        "Mazzini",
+        "Trois Glorieuses",
+        "printemps des peuples"
+      ],
+      "reference": "Programme de première générale, thème 1, chapitre 2. Points de passage et d'ouverture : 1815, Metternich et le congrès de Vienne ; 1822, le massacre de Chios ; 1830, les Trois Glorieuses.\nCongrès de Vienne (septembre 1814-juin 1815) : les vainqueurs de Napoléon (Autriche, Prusse, Russie, Royaume-Uni) redessinent l'Europe selon le principe de légitimité dynastique et l'équilibre des puissances, sans tenir compte des aspirations nationales. Metternich, chancelier autrichien, en est la figure centrale. Sainte-Alliance (septembre 1815) des monarques de Russie, Autriche et Prusse ; Quadruple-Alliance, puis système des congrès (concert européen).\nFrance : Restauration des Bourbons. Louis XVIII octroie la Charte (4 juin 1814) : monarchie constitutionnelle, deux chambres, suffrage censitaire très restreint. Charles X (1824-1830) mène une politique ultra ; ses ordonnances de juillet 1830 provoquent les Trois Glorieuses (27-29 juillet 1830). Louis-Philippe, « roi des Français », monarchie de Juillet ; Charte révisée (août 1830) : drapeau tricolore, cens abaissé.\nMouvement des nationalités : idée qu'un peuple partageant langue, culture et histoire doit former un État. Circulation des idées par écrits, discours et sociétés secrètes (carbonari ; Jeune-Italie fondée par Giuseppe Mazzini en 1831).\nGrèce : insurrection contre l'Empire ottoman à partir de 1821. Massacre de Chios par les troupes ottomanes (avril 1822), représenté par Delacroix (Scènes des massacres de Scio, Salon de 1824) : mouvement philhellène (Byron meurt à Missolonghi en 1824). Bataille de Navarin (1827) ; indépendance reconnue en 1830 (protocole de Londres).\n1830 en Europe : indépendance de la Belgique ; insurrection polonaise écrasée par la Russie (1831).\n1848, « printemps des peuples » : révolution de février à Paris (Deuxième République), soulèvements à Vienne (départ de Metternich), Berlin, Milan, Budapest, Parlement de Francfort ; échec presque partout en 1849."
+    },
+    {
+      "id": "deuxieme-republique-second-empire",
+      "titre": "La difficile entrée dans l'âge démocratique : la Deuxième République et le Second Empire",
+      "ordre": 3,
+      "periode": "T1",
+      "notions": [
+        "Expliquer les avancées démocratiques de 1848 (suffrage universel masculin, abolition de l'esclavage)",
+        "Analyser les tensions qui font échouer le projet républicain",
+        "Présenter l'élection de Louis-Napoléon Bonaparte et le coup d'État de 1851",
+        "Décrire les traits du Second Empire, régime autoritaire appuyé sur le suffrage universel",
+        "Présenter les oppositions au Second Empire et la répression",
+        "Connaître le rôle de Lamartine et de George Sand en 1848"
+      ],
+      "motsCles": [
+        "Deuxième République",
+        "suffrage universel masculin",
+        "abolition de l'esclavage",
+        "Ateliers nationaux",
+        "journées de Juin",
+        "Lamartine",
+        "George Sand",
+        "Louis-Napoléon Bonaparte",
+        "coup d'État",
+        "plébiscite",
+        "Second Empire",
+        "proscription"
+      ],
+      "reference": "Programme de première générale, thème 2 « La France dans l'Europe des nationalités : politique et société (1848-1871) », chapitre 1. Points de passage : Alphonse de Lamartine en 1848 ; George Sand, femme de lettres engagée en politique ; Louis-Napoléon Bonaparte, premier président de la République.\nRévolution de février 1848 (22-24 février) : abdication de Louis-Philippe, gouvernement provisoire. Lamartine proclame la République depuis l'Hôtel de Ville et défend le drapeau tricolore contre le drapeau rouge (25 février).\nMesures : suffrage universel masculin (décret du 5 mars 1848) ; abolition de l'esclavage dans les colonies (décret du 27 avril 1848, préparé par Victor Schœlcher) ; liberté de presse et de réunion ; Ateliers nationaux pour les chômeurs.\nÉlections d'avril 1848 : Assemblée constituante modérée, vote des campagnes. Fermeture des Ateliers nationaux : insurrection ouvrière des journées de Juin (23-26 juin 1848), réprimée par Cavaignac (plusieurs milliers de morts).\nGeorge Sand rédige des Bulletins de la République pour le gouvernement provisoire ; les femmes restent exclues du vote.\nConstitution du 4 novembre 1848 : président élu au suffrage universel pour 4 ans, non rééligible. Louis-Napoléon Bonaparte élu le 10 décembre 1848 avec environ 74 % des voix. Loi du 31 mai 1850 restreignant le suffrage. Coup d'État du 2 décembre 1851, approuvé par plébiscite ; proclamation de l'Empire le 2 décembre 1852 (Napoléon III).\nSecond Empire : régime autoritaire (pouvoir personnel, candidatures officielles, presse surveillée), appuyé sur le suffrage universel masculin et les plébiscites ; prospérité économique, grands travaux, politique de grandeur (guerre de Crimée, Italie, Mexique). Libéralisation à partir de 1860 ; Empire libéral (1870).\nOppositions et répression : proscriptions ; Victor Hugo en exil à Jersey puis Guernesey (Les Châtiments, 1853) ; Edgar Quinet en exil. Chute de l'Empire le 4 septembre 1870 après Sedan."
+    },
+    {
+      "id": "industrialisation-france",
+      "titre": "L'industrialisation et l'accélération des transformations économiques et sociales en France",
+      "ordre": 4,
+      "periode": "T2",
+      "notions": [
+        "Décrire les transformations des modes de production (mécanisation, essor du salariat)",
+        "Expliquer le rôle du Second Empire dans la modernisation économique",
+        "Montrer l'importance du monde rural et les débuts de l'exode rural",
+        "Analyser la transformation de Paris par Haussmann",
+        "Présenter l'action des frères Pereire et le rôle des banques",
+        "Expliquer l'importance politique de la question sociale et le droit de grève de 1864"
+      ],
+      "motsCles": [
+        "industrialisation",
+        "révolution industrielle",
+        "mécanisation",
+        "salariat",
+        "chemin de fer",
+        "Haussmann",
+        "frères Pereire",
+        "Crédit mobilier",
+        "exode rural",
+        "question sociale",
+        "droit de grève",
+        "mouvement ouvrier"
+      ],
+      "reference": "Programme de première générale, thème 2, chapitre 2. Points de passage : Paris haussmannien, la transformation d'une ville ; les frères Pereire, acteurs de la modernisation économique ; 25 mai 1864, le droit de grève.\nIndustrialisation française plus progressive que celle du Royaume-Uni : charbon, machine à vapeur, textile, métallurgie ; essor décisif sous le Second Empire. Réseau ferré : environ 3 000 km en 1851, près de 17 000 km en 1870. Traité de libre-échange franco-britannique (1860).\nBanques : Crédit mobilier fondé en 1852 par Émile et Isaac Pereire, banque d'affaires qui finance chemins de fer (Compagnie du Midi), immobilier parisien, Compagnie générale transatlantique ; faillite en 1867. Crédit lyonnais (1863), Société générale (1864).\nParis haussmannien : le baron Haussmann, préfet de la Seine (1853-1870), perce de grands boulevards, construit égouts, adductions d'eau, parcs (bois de Boulogne et de Vincennes), gares et halles ; immeubles de rapport standardisés ; annexion des communes périphériques en 1860 (20 arrondissements). Objectifs : hygiène, circulation, ordre public ; les classes populaires sont repoussées vers l'est et la périphérie.\nMonde rural : la France reste majoritairement rurale (environ deux tiers de la population vivent à la campagne vers 1870) ; début de l'exode rural vers les villes industrielles.\nQuestion sociale : conditions de vie et de travail ouvrières (longues journées, travail des enfants : loi de 1841 limitant le travail des enfants), paupérisme. Loi Ollivier du 25 mai 1864 : suppression du délit de coalition, la grève devient légale sous conditions. Fondation de l'Association internationale des travailleurs à Londres (1864). Napoléon III, auteur de L'Extinction du paupérisme (1844), cherche le soutien ouvrier. Tolérance des chambres syndicales en 1868 (syndicats légalisés en 1884)."
+    },
+    {
+      "id": "unites-italienne-allemande",
+      "titre": "La France et la construction de nouveaux États par la guerre et la diplomatie",
+      "ordre": 5,
+      "periode": "T2",
+      "notions": [
+        "Expliquer le rôle du Second Empire dans la marche vers l'unité italienne",
+        "Présenter le rattachement de Nice et de la Savoie à la France",
+        "Expliquer comment Bismarck réalise l'unité allemande par la guerre",
+        "Analyser la guerre de 1870 et la chute du Second Empire",
+        "Expliquer la proclamation de l'Empire allemand à Versailles et ses conséquences",
+        "Distinguer le rôle des monarchies, de la guerre, de la diplomatie et du mouvement des nationalités"
+      ],
+      "motsCles": [
+        "Risorgimento",
+        "Cavour",
+        "Garibaldi",
+        "Victor-Emmanuel II",
+        "Magenta",
+        "Solférino",
+        "plébiscite",
+        "Bismarck",
+        "Sadowa",
+        "Sedan",
+        "Reich",
+        "Alsace-Moselle"
+      ],
+      "reference": "Programme de première générale, thème 2, chapitre 3. Points de passage : le rattachement de Nice et de la Savoie à la France ; 1871, Bismarck et la proclamation du Reich.\nItalie : Cavour, président du Conseil du royaume de Piémont-Sardaigne (roi Victor-Emmanuel II), s'allie à Napoléon III (entrevue de Plombières, 1858). Guerre contre l'Autriche (1859) : victoires de Magenta et Solférino ; le Piémont obtient la Lombardie.\nTraité de Turin (24 mars 1860) : Nice et la Savoie cédées à la France, rattachement confirmé par plébiscites (avril 1860).\nExpédition des Mille de Garibaldi en Sicile et à Naples (1860). Royaume d'Italie proclamé le 17 mars 1861. Vénétie obtenue en 1866 ; Rome, protégée par les troupes françaises, devient capitale après leur départ en 1870.\nAllemagne : Bismarck, ministre-président de Prusse à partir de 1862 (« par le fer et le sang »). Guerre des Duchés contre le Danemark (1864) ; victoire sur l'Autriche à Sadowa (3 juillet 1866) ; Confédération de l'Allemagne du Nord (1867).\nGuerre franco-prussienne : dépêche d'Ems ; la France déclare la guerre le 19 juillet 1870 ; capitulation de Napoléon III à Sedan (2 septembre) ; République proclamée à Paris le 4 septembre 1870 ; siège de Paris.\nProclamation de l'Empire allemand (Reich) dans la galerie des Glaces de Versailles le 18 janvier 1871 ; Guillaume Ier empereur. Traité de Francfort (10 mai 1871) : la France cède l'Alsace et une partie de la Lorraine (Moselle) et paie 5 milliards de francs-or.\nBilan : les unités sont réalisées par des monarchies qui s'appuient sur le sentiment national, la guerre et la diplomatie ; la France de Napoléon III favorise l'unité italienne mais subit l'unité allemande."
+    },
+    {
+      "id": "troisieme-republique-projet-republicain",
+      "titre": "La mise en œuvre du projet républicain sous la Troisième République",
+      "ordre": 6,
+      "periode": "T2",
+      "notions": [
+        "Expliquer l'instauration de la République et de la démocratie parlementaire (1870-1875)",
+        "Présenter les grandes lois de libertés fondamentales des années 1880",
+        "Montrer comment la République unifie la nation autour des valeurs de 1789 (symboles, lois scolaires)",
+        "Analyser les oppositions : Commune, Église, antisémitisme et affaire Dreyfus, nationalisme",
+        "Expliquer la loi de séparation des Églises et de l'État de 1905",
+        "Expliquer le refus du droit de vote des femmes"
+      ],
+      "motsCles": [
+        "Troisième République",
+        "Commune de Paris",
+        "Louise Michel",
+        "lois constitutionnelles de 1875",
+        "Jules Ferry",
+        "laïcité",
+        "Marianne",
+        "14 Juillet",
+        "affaire Dreyfus",
+        "antisémitisme",
+        "loi de 1905",
+        "nationalisme"
+      ],
+      "reference": "Programme de première générale, thème 3 « La Troisième République avant 1914 : un régime politique, un empire colonial », chapitre 1. Points de passage : 1871, Louise Michel pendant la Commune de Paris ; 1885, les funérailles nationales de Victor Hugo ; 1905, la loi de séparation des Églises et de l'État : débats et mise en œuvre.\nCommune de Paris (18 mars-28 mai 1871) : insurrection contre l'Assemblée monarchiste (gouvernement Thiers à Versailles) ; mesures sociales et démocratiques ; écrasée lors de la « Semaine sanglante » (21-28 mai). Louise Michel, institutrice, combattante, déportée en Nouvelle-Calédonie, amnistiée en 1880.\nInstauration : amendement Wallon (30 janvier 1875) ; lois constitutionnelles de 1875 : Chambre des députés élue au suffrage universel masculin, Sénat, président élu par les deux chambres pour 7 ans. Crise du 16 mai 1877 : victoire républicaine ; démission de Mac Mahon (1879), régime parlementaire.\nSymboles : La Marseillaise hymne national (1879), 14 Juillet fête nationale (1880), devise et bustes de Marianne dans les mairies.\nLibertés : réunion et presse (lois de 1881), syndicats (loi Waldeck-Rousseau, 1884), associations (1901).\nLois Ferry : école primaire gratuite (1881), obligatoire de 6 à 13 ans et laïque (28 mars 1882) ; laïcisation du personnel (loi Goblet, 1886). Les « hussards noirs de la République ».\nFunérailles nationales de Victor Hugo (1er juin 1885) : plus d'un million de personnes, inhumation au Panthéon.\nOppositions : boulangisme (1886-1889) ; antisémitisme (Drumont, La France juive, 1886) ; affaire Dreyfus : capitaine juif condamné à tort pour espionnage (1894) ; « J'accuse… ! » de Zola dans L'Aurore (13 janvier 1898) ; dreyfusards (Ligue des droits de l'homme, 1898) contre antidreyfusards ; réhabilitation en 1906.\nLoi du 9 décembre 1905 : liberté de conscience et libre exercice des cultes (art. 1), la République ne reconnaît, ne salarie ni ne subventionne aucun culte (art. 2) ; fin du Concordat de 1801 ; querelle des inventaires (1906) ; condamnation par le pape Pie X.\nLes femmes restent privées du droit de vote (obtenu seulement en 1944) malgré les suffragistes (Hubertine Auclert) ; le Sénat bloque les propositions de loi."
+    },
+    {
+      "id": "societe-francaise-1914",
+      "titre": "Permanences et mutations de la société française jusqu'en 1914",
+      "ordre": 7,
+      "periode": "T2",
+      "notions": [
+        "Montrer que la France s'industrialise tout en restant majoritairement rurale",
+        "Présenter l'industrialisation et les progrès techniques de la Belle Époque",
+        "Expliquer la question ouvrière et l'organisation du mouvement ouvrier",
+        "Décrire l'immigration et la place des étrangers",
+        "Décrire les difficultés du monde rural",
+        "Analyser l'évolution de la place des femmes"
+      ],
+      "motsCles": [
+        "deuxième révolution industrielle",
+        "électricité",
+        "exposition universelle",
+        "Le Creusot",
+        "Schneider",
+        "paternalisme",
+        "CGT",
+        "SFIO",
+        "Fourmies",
+        "1er Mai",
+        "immigration",
+        "Belle Époque"
+      ],
+      "reference": "Programme de première générale, thème 3, chapitre 2. Points de passage : 1891, la fusillade de Fourmies du 1er mai ; les expositions universelles de 1889 et 1900 ; Le Creusot et la famille Schneider.\nDeuxième révolution industrielle (fin XIXe siècle) : électricité, moteur à explosion, chimie, acier ; automobile (Renault, Peugeot), aviation (Blériot traverse la Manche en 1909), cinéma (frères Lumière, 1895).\nExpositions universelles de Paris : 1889 (centenaire de la Révolution, tour Eiffel) ; 1900 (près de 50 millions de visites, première ligne de métro, Grand et Petit Palais).\nLe Creusot : ville-usine de la famille Schneider (depuis 1836) : métallurgie, armement, locomotives ; paternalisme (logements, écoles, hôpital) en échange de discipline ; grèves de 1899-1900.\nMouvement ouvrier : syndicats légaux en 1884 ; Bourses du travail ; CGT (1895), charte d'Amiens (1906) ; SFIO fondée en 1905 (Jean Jaurès, Jules Guesde). Fusillade de Fourmies (Nord) le 1er mai 1891 : la troupe tire sur des manifestants réclamant la journée de 8 heures, 9 morts. Lois sociales : accidents du travail (1898), retraites ouvrières et paysannes (1910), repos hebdomadaire (1906).\nImmigration : environ 1 million d'étrangers vers 1911 (Belges, Italiens surtout) ; xénophobie : massacre des Italiens à Aigues-Mortes (1893). Loi de 1889 sur la nationalité (droit du sol).\nMonde rural : en 1911, environ 56 % des Français vivent encore à la campagne (communes de moins de 2 000 habitants) ; crise du phylloxéra, révolte des vignerons du Midi (1907) ; exode rural.\nFemmes : accès à l'enseignement secondaire public (loi Camille Sée, 1880) ; ouvrières, employées, institutrices ; Marie Curie, prix Nobel (1903 et 1911) ; libre disposition du salaire pour les femmes mariées (1907) ; mais incapacité juridique de la femme mariée (Code civil) et absence de droits politiques."
+    },
+    {
+      "id": "metropole-et-colonies",
+      "titre": "Métropole et colonies",
+      "ordre": 8,
+      "periode": "T2",
+      "notions": [
+        "Expliquer les acteurs, les motivations et les territoires de l'expansion coloniale française",
+        "Présenter les débats suscités par la colonisation",
+        "Expliquer les rivalités entre puissances, notamment la crise de Fachoda",
+        "Présenter le cas particulier de l'Algérie",
+        "Décrire le fonctionnement des sociétés coloniales et le code de l'indigénat",
+        "Analyser une ville coloniale : Saigon"
+      ],
+      "motsCles": [
+        "colonisation",
+        "empire colonial",
+        "Jules Ferry",
+        "mission civilisatrice",
+        "protectorat",
+        "conférence de Berlin",
+        "Fachoda",
+        "Algérie",
+        "indigénat",
+        "sujet",
+        "Indochine",
+        "Saigon"
+      ],
+      "reference": "Programme de première générale, thème 3, chapitre 3. Points de passage : 1887, le code de l'indigénat algérien est généralisé à toutes les colonies françaises ; 1898, Fachoda, le choc des impérialismes ; Saigon, ville coloniale.\nExpansion : l'Algérie est conquise à partir de 1830 (prise d'Alger) ; résistance d'Abd el-Kader, qui se rend en 1847 ; en 1848, l'Algérie est divisée en trois départements français. Sous la IIIe République : Tunisie (protectorat, 1881), Annam et Tonkin (1883-1885), Madagascar (1896), Afrique-Occidentale française (1895) et Afrique-Équatoriale française (1910), Maroc (protectorat, 1912). Vers 1914, l'empire couvre environ 11 millions de km².\nMotivations : économiques (matières premières, débouchés), stratégiques (escales, prestige après 1871), idéologiques (« mission civilisatrice »). Acteurs : militaires, explorateurs (Savorgnan de Brazza), missionnaires, Parti colonial.\nDébat à la Chambre (juillet 1885) : Jules Ferry défend le « devoir » des « races supérieures » ; Clemenceau dénonce la colonisation et ses violences ; la droite nationaliste préfère la revanche sur l'Allemagne.\nRivalités : conférence de Berlin (1884-1885) fixant les règles du partage de l'Afrique ; Fachoda (Soudan, 1898) : la mission Marchand se heurte aux troupes britanniques de Kitchener ; la France recule ; Entente cordiale (1904). Crises marocaines avec l'Allemagne (1905, 1911).\nSociétés coloniales : colons minoritaires (environ 750 000 Européens en Algérie en 1911) ; colonisés « sujets » et non citoyens ; code de l'indigénat (Algérie, 1881, généralisé en 1887) : peines spéciales sans jugement, travail forcé ; impôt de capitation. Résistances (Samory Touré, capturé en 1898), violences, mais aussi négociations, contacts, échanges (élites lettrées, tirailleurs).\nSaigon : capitale de la Cochinchine (colonie dès 1862) ; ville planifiée à l'européenne (cathédrale, poste, plan en damier), séparation des quartiers européens et de Cholon, ville chinoise et vietnamienne."
+    },
+    {
+      "id": "premiere-guerre-mondiale-etapes",
+      "titre": "Un embrasement mondial et ses grandes étapes (1914-1918)",
+      "ordre": 9,
+      "periode": "T3",
+      "notions": [
+        "Expliquer les motivations et les buts de guerre des belligérants",
+        "Retracer l'extension progressive du conflit et ses grandes étapes",
+        "Expliquer le passage de la guerre de mouvement à la guerre de position",
+        "Présenter les formes de la guerre : terrestre, navale et aérienne",
+        "Montrer l'implication des empires coloniaux britannique et français",
+        "Expliquer la désintégration de l'Empire russe"
+      ],
+      "motsCles": [
+        "Triple-Entente",
+        "Triple-Alliance",
+        "Sarajevo",
+        "guerre de mouvement",
+        "guerre de position",
+        "tranchées",
+        "Marne",
+        "Tannenberg",
+        "Dardanelles",
+        "Somme",
+        "guerre sous-marine",
+        "armistice"
+      ],
+      "reference": "Programme de première générale, thème 4 « La Première Guerre mondiale : le « suicide de l'Europe » et la fin des empires européens », chapitre 1. Points de passage : août-septembre 1914, Tannenberg et la Marne ; 1915, l'offensive des Dardanelles ; 1916, la bataille de la Somme ; mars 1918, la dernière offensive allemande.\nCauses : rivalités impériales et nationalistes, système d'alliances (Triple-Entente : France, Royaume-Uni, Russie ; Triple-Alliance : Allemagne, Autriche-Hongrie, Italie). Assassinat de l'archiduc François-Ferdinand à Sarajevo (28 juin 1914) ; l'Autriche-Hongrie déclare la guerre à la Serbie (28 juillet), engrenage des mobilisations ; l'Allemagne déclare la guerre à la Russie (1er août) et à la France (3 août), envahit la Belgique ; le Royaume-Uni entre en guerre (4 août).\n1914 : plan Schlieffen ; victoire allemande sur les Russes à Tannenberg (fin août) ; victoire franco-britannique de la Marne (6-12 septembre) ; « course à la mer », front stabilisé de la mer du Nord à la Suisse : guerre de position dans les tranchées.\nExtension : Empire ottoman avec les Empires centraux (novembre 1914), Italie avec l'Entente (1915), Bulgarie (1915) ; guerre mondiale par les empires coloniaux (troupes indiennes, australiennes et néo-zélandaises — ANZAC —, tirailleurs sénégalais).\nDardanelles (1915) : tentative franco-britannique pour forcer les détroits et atteindre Constantinople ; débarquement à Gallipoli (25 avril 1915), échec, évacuation en janvier 1916.\n1916 : Verdun (février-décembre) ; la Somme (1er juillet-novembre) : offensive franco-britannique, près de 20 000 soldats britanniques tués le premier jour, plus d'un million de victimes au total, premiers chars (septembre 1916).\nGuerre navale : blocus britannique, guerre sous-marine allemande (Lusitania, 1915 ; guerre sous-marine à outrance, 1917) qui entraîne l'entrée en guerre des États-Unis (6 avril 1917). Guerre aérienne : reconnaissance, chasse, bombardements.\nRussie : révolutions de février et d'octobre 1917 ; traité de Brest-Litovsk (3 mars 1918) : la Russie bolchevique sort de la guerre et perd de vastes territoires.\n1918 : dernière offensive allemande (à partir du 21 mars) ; contre-offensives alliées sous Foch à partir de juillet ; armistice du 11 novembre 1918 à Rethondes."
+    },
+    {
+      "id": "societes-en-guerre",
+      "titre": "Les sociétés en guerre : des civils acteurs et victimes de la guerre",
+      "ordre": 10,
+      "periode": "T3",
+      "notions": [
+        "Expliquer les dimensions économique, industrielle et scientifique d'une guerre longue",
+        "Définir la guerre totale et la mobilisation des civils",
+        "Analyser les conséquences de la guerre sur la place des femmes",
+        "Expliquer le génocide des Arméniens en le reliant aux massacres de 1894-1896",
+        "Présenter Marie Curie et l'engagement des scientifiques",
+        "Expliquer les grèves et les contestations de 1917"
+      ],
+      "motsCles": [
+        "guerre totale",
+        "économie de guerre",
+        "Union sacrée",
+        "front intérieur",
+        "propagande",
+        "censure",
+        "munitionnettes",
+        "Marie Curie",
+        "génocide",
+        "Arméniens",
+        "crime contre l'humanité",
+        "mutineries"
+      ],
+      "reference": "Programme de première générale, thème 4, chapitre 2. Points de passage : Marie Curie dans la guerre ; 24 mai 1915, la déclaration de la Triple Entente à propos des « crimes contre l'humanité et la civilisation » perpétrés contre les Arméniens de l'Empire ottoman ; les grèves de l'année 1917.\nGuerre totale : mobilisation de toutes les ressources humaines, économiques, scientifiques et morales. En France, Union sacrée (août 1914) ; ministère de l'Armement (Albert Thomas) ; emprunts nationaux ; reconversion des usines ; main-d'œuvre coloniale et étrangère. Science : gaz de combat (Ypres, avril 1915), chars, aviation, médecine.\nPropagande, censure (« bourrage de crâne ») ; civils victimes : bombardements, occupation du Nord et de la Belgique, déportations de travailleurs.\nFemmes : remplacent les hommes dans les champs, les usines (« munitionnettes »), les transports, comme infirmières. Après la guerre, retour au foyer encouragé ; pas de droit de vote en France, mais vote obtenu au Royaume-Uni (1918, femmes de plus de 30 ans) et en Allemagne (1918-1919).\nMarie Curie : crée avec sa fille Irène des unités mobiles de radiologie (« petites Curies », une vingtaine de voitures) et forme des manipulatrices ; plus d'un million d'examens radiologiques réalisés selon les estimations courantes.\nArméniens : massacres hamidiens (1894-1896, estimations de 100 000 à 300 000 morts). Génocide à partir du 24 avril 1915 (arrestation des élites à Constantinople) : déportations, marches de la mort, massacres orchestrés par le gouvernement Jeunes-Turcs ; environ 1,2 à 1,5 million de morts selon les historiens. Le 24 mai 1915, France, Royaume-Uni et Russie dénoncent des « crimes contre l'humanité et la civilisation » et menacent les responsables. La France reconnaît le génocide par la loi du 29 janvier 2001.\n1917, année des refus : échec de l'offensive Nivelle au Chemin des Dames (avril) ; mutineries (mai-juin), environ 3 500 condamnations et une trentaine d'exécutions effectives selon les historiens ; grèves (couturières parisiennes, « midinettes », en mai-juin 1917 ; usines d'armement) ; révolutions en Russie. Clemenceau président du Conseil (novembre 1917)."
+    },
+    {
+      "id": "sortir-de-la-guerre",
+      "titre": "Sortir de la guerre : la tentative de construction d'un ordre des nations démocratiques",
+      "ordre": 11,
+      "periode": "T3",
+      "notions": [
+        "Dresser le bilan humain et matériel de la Première Guerre mondiale",
+        "Expliquer les principes de Wilson et la fondation de la Société des Nations",
+        "Présenter les traités de paix et la fin des empires multinationaux européens",
+        "Expliquer la guerre civile et les interventions étrangères en Russie jusqu'en 1922",
+        "Analyser les enjeux de mémoire de la Grande Guerre (Soldat inconnu, monuments aux morts)",
+        "Expliquer le passeport Nansen et la question des apatrides"
+      ],
+      "motsCles": [
+        "bilan humain",
+        "gueules cassées",
+        "Quatorze points",
+        "Wilson",
+        "SDN",
+        "traité de Versailles",
+        "diktat",
+        "droit des peuples à disposer d'eux-mêmes",
+        "Soldat inconnu",
+        "monument aux morts",
+        "passeport Nansen",
+        "apatride"
+      ],
+      "reference": "Programme de première générale, thème 4, chapitre 3. Points de passage : 1919-1923, les traités de paix ; 1920, le Soldat inconnu et les enjeux mémoriels ; 1922, le passeport Nansen et le statut des apatrides.\nBilan : environ 10 millions de soldats tués (près de 1,4 million de Français), des millions de blessés et de mutilés (« gueules cassées »), veuves et orphelins ; régions dévastées dans le nord-est de la France ; endettement, inflation. Grippe espagnole (1918-1919).\nWilson : Quatorze points (8 janvier 1918) : diplomatie ouverte, liberté des mers, droit des peuples à disposer d'eux-mêmes, création d'une Société des Nations. SDN créée par le pacte inclus dans le traité de Versailles, siège à Genève (1920) ; le Sénat américain refuse de ratifier : les États-Unis n'y entrent pas.\nTraités : Versailles avec l'Allemagne (28 juin 1919) : Alsace-Moselle rendue à la France, corridor de Dantzig, armée limitée à 100 000 hommes, démilitarisation de la Rhénanie, réparations, article 231 sur la responsabilité allemande, ressenti comme un « diktat ». Saint-Germain-en-Laye (Autriche, 1919), Neuilly (Bulgarie, 1919), Trianon (Hongrie, 1920), Sèvres (Empire ottoman, 1920) remplacé par Lausanne (1923) après la victoire de Mustafa Kemal. Disparition des empires allemand, austro-hongrois, russe et ottoman ; naissance de la Pologne, de la Tchécoslovaquie, du royaume des Serbes, Croates et Slovènes ; minorités nationales nombreuses.\nRussie : guerre civile entre Rouges et Blancs (1918-1921/1922), interventions étrangères (britanniques, françaises, japonaises, américaines) ; victoire bolchevique ; création de l'URSS (30 décembre 1922).\nMémoire : Soldat inconnu choisi à Verdun et inhumé sous l'Arc de triomphe le 11 novembre 1920 (flamme ravivée depuis 1923) ; monuments aux morts dans presque toutes les communes ; 11 novembre jour férié (loi de 1922) ; mémoire des fusillés pour l'exemple, réhabilitations partielles.\nApatrides : réfugiés russes privés de nationalité par les bolcheviks (décret de 1921), puis Arméniens (1924). Fridtjof Nansen, haut-commissaire de la SDN pour les réfugiés, crée en juillet 1922 un certificat d'identité (« passeport Nansen ») reconnu par plus de 50 États ; prix Nobel de la paix 1922."
+    },
+    {
+      "id": "emc-solidarite-egalite",
+      "titre": "EMC – Solidarité, fraternité et égalité femmes-hommes : les valeurs de la République à l'épreuve de la cohésion sociale",
+      "ordre": 12,
+      "periode": "T1",
+      "notions": [
+        "Expliquer que la devise et l'article 1er de la Constitution portent un projet social",
+        "Définir la solidarité et ses formes (impôt, assurance, assistance, dons)",
+        "Expliquer la valeur constitutionnelle du principe de fraternité (décision de 2018)",
+        "Montrer que les inégalités économiques et sociales menacent la cohésion sociale",
+        "Retracer l'évolution juridique de l'égalité femmes-hommes et ses limites statistiques",
+        "Montrer que les violences sexistes et sexuelles portent atteinte à la cohésion d'une société démocratique"
+      ],
+      "motsCles": [
+        "cohésion sociale",
+        "solidarité",
+        "fraternité",
+        "redistribution",
+        "assurance",
+        "assistance",
+        "pauvreté",
+        "mixité sociale",
+        "égalité femmes-hommes",
+        "parité",
+        "stéréotype",
+        "violences sexistes et sexuelles"
+      ],
+      "reference": "Programme d'EMC 2024 (arrêté du 29-5-2024, NOR MENE2413934A, BO n° 24 du 13 juin 2024), en application en première générale et technologique depuis la rentrée 2025 (article 3 de l'arrêté, vérifié sur le BO le 05/12/2026). Thème de première : « Cohésion et diversité dans une société démocratique ». Axe 1 « Les valeurs et les principes de la République à l'épreuve de la cohésion sociale » (9 heures), notions solidarité et fraternité, égalité femmes-hommes.\nDevise « Liberté, Égalité, Fraternité » (article 2 de la Constitution) ; article 1er : République « indivisible, laïque, démocratique et sociale ».\nSolidarité : conditions formelles (rôle de l'impôt, logique d'assurance — cotisations ouvrant des droits — et d'assistance — aide sans contrepartie —, contributions obligatoires ou dons volontaires comme le don de sang) et modalités (redistribution, secours). Exemple du programme : financement de l'école publique, fonds sociaux pour les élèves. Sécurité sociale créée en 1945.\nFraternité : décision du Conseil constitutionnel n° 2018-717/718 QPC du 6 juillet 2018 (affaire Cédric Herrou) : la fraternité est un principe à valeur constitutionnelle dont découle la liberté d'aider autrui, dans un but humanitaire, sans considération de la régularité de son séjour.\nInégalités : taux de pauvreté monétaire (seuil à 60 % du revenu médian) autour de 15 % de la population selon l'Insee (chiffre récent à vérifier) ; inégalités territoriales. Agence nationale de la cohésion des territoires (ANCT, créée le 1er janvier 2020) : programmes Action cœur de ville, Petites villes de demain, politique de la ville (quartiers prioritaires) ; loi SRU (2000) : 20 à 25 % de logements sociaux dans certaines communes pour la mixité sociale.\nÉgalité femmes-hommes : droit de vote (ordonnance du 21 avril 1944) ; Préambule de 1946 ; loi Neuwirth (1967) ; loi Veil (1975) ; loi Roudy sur l'égalité professionnelle (1983) ; révision constitutionnelle de 1999 et loi sur la parité (6 juin 2000) ; loi Copé-Zimmermann (2011, 40 % de femmes dans les conseils d'administration) ; index de l'égalité professionnelle (2019). Écart de salaire à temps de travail égal d'environ 14 % (Insee, années 2020, à vérifier). Stéréotypes : orientation genrée des formations et des métiers (peu de filles en filières numériques).\nViolences sexistes et sexuelles (en lien avec l'éducation à la vie affective, relationnelle et sexuelle) : outrage sexiste (2018), numéro 3919, loi du 21 avril 2021 sur les mineurs ; Grenelle des violences conjugales (2019) ; définition pénale du viol intégrant le non-consentement (loi de novembre 2025, à vérifier)."
+    },
+    {
+      "id": "emc-discriminations-laicite",
+      "titre": "EMC – Lutter contre les discriminations, le racisme et l'antisémitisme ; la laïcité garante du pluralisme",
+      "ordre": 13,
+      "periode": "T2",
+      "notions": [
+        "Distinguer la définition juridique des discriminations et leur ressenti",
+        "Présenter les moyens de l'État pour mesurer et combattre les discriminations",
+        "Expliquer l'idée de société inclusive envers les personnes en situation de handicap",
+        "Connaître les lois qui punissent le racisme, l'antisémitisme, l'antitsiganisme, la xénophobie et la haine anti-LGBT",
+        "Expliquer comment la laïcité permet la coexistence pacifique des convictions",
+        "Analyser le traitement médiatique des minorités (EMI)"
+      ],
+      "motsCles": [
+        "discrimination",
+        "critère prohibé",
+        "Défenseur des droits",
+        "Dilcrah",
+        "CNCDH",
+        "société inclusive",
+        "handicap",
+        "racisme",
+        "antisémitisme",
+        "loi Pleven",
+        "loi Gayssot",
+        "laïcité"
+      ],
+      "reference": "Programme d'EMC 2024, première, axe 1 « Les valeurs et les principes de la République à l'épreuve de la cohésion sociale », notions discriminations et société inclusive ; racisme, antisémitisme, antitsiganisme, xénophobie, haine anti-LGBT ; pluralisme.\nDiscrimination (Code pénal, art. 225-1 et suivants) : distinction opérée entre des personnes sur le fondement d'un critère prohibé (origine, sexe, situation de famille, apparence physique, patronyme, lieu de résidence, état de santé, handicap, orientation sexuelle, identité de genre, âge, opinions, appartenance vraie ou supposée à une ethnie, une nation, une prétendue race ou une religion…), plus de 25 critères ; punie (art. 225-2) jusqu'à 3 ans d'emprisonnement et 45 000 € d'amende lorsqu'elle consiste par exemple à refuser un bien, un service ou une embauche. Mesure : testing, enquêtes de victimation (Insee, Ined « Trajectoires et origines »).\nInstitutions : Défenseur des droits (autorité constitutionnelle indépendante créée par la révision de 2008, installée en 2011, qui a absorbé la Halde créée en 2004) ; Dilcrah (Délégation interministérielle à la lutte contre le racisme, l'antisémitisme et la haine anti-LGBT, créée en 2012) ; CNCDH (Commission nationale consultative des droits de l'homme, 1947), rapport annuel sur le racisme. Associations : SOS Racisme, LICRA, MRAP, SOS Homophobie.\nSociété inclusive : loi du 11 février 2005 pour l'égalité des droits et des chances des personnes handicapées (accessibilité, scolarisation, compensation).\nLois : loi Pleven du 1er juillet 1972 (provocation à la haine raciale) ; loi Gayssot du 13 juillet 1990 (délit de contestation des crimes contre l'humanité) ; loi du 30 décembre 2004 (Halde, provocations à la haine sexiste et homophobe). Circonstance aggravante pour les crimes et délits racistes ou homophobes.\nLaïcité et pluralisme : loi de 1905 : l'État n'intervient pas dans les croyances mais exerce une autorité arbitrale (police des cultes, art. 27 et 28 : manifestations extérieures, interdiction d'apposer des signes religieux sur les monuments publics) ; il garantit la coexistence des options philosophiques et religieuses. La CEDH (art. 9 de la Convention) admet des restrictions à la liberté de manifester sa religion si elles sont prévues par la loi et nécessaires dans une société démocratique (arrêt S.A.S. c. France, 2014, sur la loi de 2010 interdisant la dissimulation du visage).\nEMI : traitement médiatique des minorités (stéréotypes, invisibilisation, représentation dans les médias ; baromètre de la diversité de l'Arcom)."
+    },
+    {
+      "id": "emc-republique-nation",
+      "titre": "EMC – La République et la Nation : indivisibilité, nationalité, mémoire et défense",
+      "ordre": 14,
+      "periode": "T3",
+      "notions": [
+        "Expliquer l'équilibre entre unité de la Nation et diversité des territoires (indivisibilité, décentralisation)",
+        "Présenter les collectivités territoriales et le statut des territoires ultramarins",
+        "Distinguer droit du sang et droit du sol et connaître les modes d'acquisition de la nationalité française",
+        "Présenter les droits liés à la citoyenneté européenne",
+        "Analyser les enjeux mémoriels et la notion de « devoir de mémoire »",
+        "Expliquer la notion de sécurité nationale et les dispositifs d'engagement des jeunes"
+      ],
+      "motsCles": [
+        "indivisibilité",
+        "décentralisation",
+        "collectivités territoriales",
+        "outre-mer",
+        "langues régionales",
+        "nationalité",
+        "droit du sol",
+        "droit du sang",
+        "naturalisation",
+        "citoyenneté européenne",
+        "devoir de mémoire",
+        "sécurité nationale"
+      ],
+      "reference": "Programme d'EMC 2024, première, axe 2 « La République et la Nation » (9 heures). Notions : indivisibilité de la République, décentralisation, nationalité et citoyenneté, défense et sécurité nationale, société numérique. Le programme cite le recueil Portraits de France, le Livre blanc de 2008 et le service national universel.\nConstitution, art. 1 : République indivisible ; « son organisation est décentralisée » (ajout de la révision du 28 mars 2003). Lois Defferre (1982-1983) : suppression de la tutelle préfectorale, région collectivité territoriale ; transferts de compétences (collèges aux départements, lycées aux régions, écoles aux communes). Collectivités : communes (environ 34 900), départements (101), régions (18 depuis 2016).\nOutre-mer : départements et régions d'outre-mer (art. 73 : Guadeloupe, Martinique, Guyane, La Réunion, Mayotte) ; collectivités d'outre-mer (art. 74 : Polynésie française, Saint-Pierre-et-Miquelon, Wallis-et-Futuna, Saint-Barthélemy, Saint-Martin) ; Nouvelle-Calédonie (titre XIII, accords de Matignon 1988 et de Nouméa 1998, trois référendums 2018-2021, accord de Bougival de juillet 2025 dont la mise en œuvre est à vérifier).\nLangues régionales : art. 75-1 (2008) « appartiennent au patrimoine de la France » ; loi Molac (2021).\nNationalité : droit du sang (enfant dont au moins un parent est français) ; droit du sol (enfant né en France de parents étrangers, français à sa majorité s'il réside en France depuis 5 ans depuis ses 11 ans ; double droit du sol pour un enfant né en France d'un parent lui-même né en France) ; naturalisation par décret (en principe 5 ans de résidence, assimilation, connaissance de la langue et des valeurs) ; déclaration par mariage (après 4 ans). Régime restreint à Mayotte (lois de 2018 et 2025). Citoyenneté européenne (traité de Maastricht, 1992) : libre circulation, vote et éligibilité aux élections municipales et européennes dans l'État de résidence, protection consulaire.\nMémoire : commémorations (8 mai, 11 novembre, 27 mai Journée nationale de la Résistance, 10 mai mémoire de l'esclavage) ; lois mémorielles (Gayssot 1990, génocide arménien 2001, loi Taubira 2001 sur la traite et l'esclavage crimes contre l'humanité) ; panthéonisations ; débats sur le « devoir de mémoire » et le travail d'histoire. Patriotisme constitutionnel (Jürgen Habermas) : attachement aux principes démocratiques.\nDéfense : Livre blanc sur la défense et la sécurité nationale (2008) introduit la notion de sécurité nationale (menaces militaires, terrorisme, cyberattaques, crises sanitaires) ; dissuasion nucléaire ; défense européenne (PSDC) ; guerres hybrides (désinformation, cyberattaques). Service national universel (lancé en 2019, avenir à vérifier), service militaire volontaire, cadets de la République, classes de défense et de sécurité globales, Journée défense et citoyenneté (JDC)."
+    }
+  ]
+}

@@ -1,0 +1,418 @@
+{
+  "classe": "2nde",
+  "matiere": "Anglais",
+  "programme": "Programme d'anglais du lycée général et technologique, classe de seconde, LVA (niveau visé B1+) : arrêté du 5-5-2025, BO n° 22 du 29 mai 2025 (NOR MENE2504621A), en application en seconde depuis la rentrée 2025 (article 4 de l’arrêté, vérifié sur le BO le 04/12/2026) ; il remplace le programme de 2019 (BO spécial n° 1 du 22 janvier 2019, thématique « L'art de vivre ensemble »). Six axes, dont cinq à traiter, l'axe 6 étant obligatoire en voie générale ; livret d'accompagnement Eduscol 2026",
+  "modele": "claude-opus-5-5 (abonnement)",
+  "genereLe": "2026-12-04",
+  "relu": false,
+  "chapitres": [
+    {
+      "id": "representation-de-soi-rapport-a-autrui",
+      "titre": "Axe 1 — Représentation de soi et rapport à autrui (appearance, norms, identity)",
+      "ordre": 1,
+      "periode": "T1",
+      "notions": [
+        "Décrire l'apparence d'une personne et nuancer son jugement (to look, to seem, to appear)",
+        "Analyser comment les arts et les médias construisent des normes de beauté",
+        "Présenter des formes de contestation des normes (body positivity, mode engagée)",
+        "Situer quelques repères : les Préraphaélites, les concours de beauté, la mode des années 1960-1970",
+        "Décrire et interpréter une photographie ou un portrait",
+        "Exprimer un point de vue nuancé sur l'image de soi et les réseaux sociais"
+      ],
+      "motsCles": [
+        "appearance",
+        "beauty standards",
+        "body positivity",
+        "self-esteem",
+        "Pre-Raphaelites",
+        "beauty pageant",
+        "fashion",
+        "identity",
+        "stereotype",
+        "prejudice",
+        "selfie",
+        "to look like"
+      ],
+      "reference": "Programme 2025 (seconde), axe 1 : interroger ce que l'on donne à voir de soi et des autres ; les arts visuels, la littérature, les médias imposent-ils une beauté normée ou permettent-ils l'affirmation des différences ? Objets d'étude possibles : les normes en question (conformité, contestation, réappropriation) ; identités multiples à travers les arts ; la construction des canons de beauté des Préraphaélites aux beauty pageants ; la mode comme revendication.\nPre-Raphaelite Brotherhood : founded in London in 1848 by Dante Gabriel Rossetti, John Everett Millais and William Holman Hunt ; idealised women with long flowing hair and pale skin (Millais, Ophelia, 1851-1852).\nBeauty pageants : Miss America (first held in Atlantic City, 1921) ; feminist protest against Miss America in 1968. Debates : objectification, narrow standards, later inclusion of more diverse contestants.\nFashion as a statement : Mary Quant and the miniskirt (London, 1960s) ; punk and Vivienne Westwood (1970s) ; red-carpet activism.\nBody positivity vs body shaming : movement against narrow standards ; social media filters and the pressure of the 'perfect' image. 'Selfie' was named Oxford Dictionaries Word of the Year in 2013.\nVocabulary (A2+ to B1+) : to look + adj (She looks confident), to look like + noun (He looks like a rock star), to seem, to appear, good-looking, attractive, handsome, features, complexion, posture, demeanour, self-esteem, to fit the stereotype, cliché, prejudice, outfit, trend, fad, to dress up / down, to be excluded from, to reject.\nDescribing a picture : In the foreground / background, on the left / right, in the top right-hand corner ; It looks as if… ; She must be… (déduction) ; She might be… (hypothèse) ; The photographer wants to show / denounce…\nExpressing a nuanced opinion : On the one hand… on the other hand… ; I have mixed feelings about… ; While some people argue that…, others… ; To my mind…\nProblématique possible : Is beauty a social construction ? Do images free us or trap us ?"
+    },
+    {
+      "id": "expression-du-passe",
+      "titre": "Raconter au passé : prétérit simple, prétérit be + -ing, used to, would, past perfect",
+      "ordre": 2,
+      "periode": "T1",
+      "notions": [
+        "Former et employer le prétérit simple (verbes réguliers et irréguliers)",
+        "Employer le prétérit be + -ing pour une action en cours dans le passé",
+        "Exprimer une habitude passée révolue avec used to et would",
+        "Exprimer l'antériorité dans le passé avec le past perfect",
+        "Situer précisément dans le temps avec ago, when, while, as soon as",
+        "Raconter un récit cohérent au passé (biographie, événement historique)"
+      ],
+      "motsCles": [
+        "simple past",
+        "past continuous",
+        "used to",
+        "would",
+        "past perfect",
+        "irregular verbs",
+        "ago",
+        "while",
+        "when",
+        "by the time",
+        "narrative",
+        "timeline"
+      ],
+      "reference": "Programme 2025 (seconde, A2+/B1+) : l'expression du passé (prétérit simple, prétérit be + -ing) ; au niveau B1+ : exprimer l'habitude dans le passé et le futur dans le passé.\nSimple past : action terminée, datée ou située dans un passé coupé du présent. Réguliers en -ed (worked, /t/ /d/ /ɪd/ : walked, played, wanted) ; irréguliers à connaître (go-went-gone, take-took-taken, write-wrote-written, bring-brought-brought, think-thought-thought). Négation : didn't + base verbale ; question : Did + sujet + base verbale ?\nMarqueurs : yesterday, last year, in 1948, two days ago (ago = il y a, placé après la durée), when I was ten.\nPast continuous (be + -ing au prétérit : was / were + V-ing) : action en cours à un moment du passé, souvent interrompue : I was reading when the phone rang. While + action en cours : While they were marching, the police arrived.\nUsed to + base verbale : habitude ou état passés révolus (She used to live in Lagos ; There used to be a factory here). Ne pas confondre avec be used to + V-ing (être habitué à).\nWould + base verbale : habitude passée dans un récit, souvent nostalgique (Every Sunday, my grandfather would tell us stories) ; pas avec les verbes d'état.\nPast perfect (had + participe passé) : antériorité dans le passé : When we arrived, the film had already started. By the time she was 20, she had published two novels.\nFutur dans le passé : was / were going to, would (He knew he would never see her again).\nRaconter : organiser chronologiquement avec first, then, after that, eventually, finally ; as soon as, until, by the time ; varier les temps pour distinguer premier plan (simple past) et arrière-plan (past continuous, past perfect).\nExemple de biographie : Nelson Mandela was born in 1918. He was sentenced to life imprisonment in 1964 and spent 27 years in prison. He was released in 1990 and became South Africa's first Black president in 1994."
+    },
+    {
+      "id": "present-perfect-bilan",
+      "titre": "Le present perfect : relier passé et présent (bilan, expérience, durée)",
+      "ordre": 3,
+      "periode": "T1",
+      "notions": [
+        "Former le present perfect simple et be + -ing (have / has been + V-ing)",
+        "Exprimer une expérience ou un bilan (ever, never, already, yet, just)",
+        "Exprimer une durée qui dure encore avec for et since",
+        "Distinguer present perfect et prétérit selon les marqueurs temporels",
+        "Employer le present perfect be + -ing pour une activité en cours et ses traces",
+        "Traduire « depuis » et « il y a » correctement"
+      ],
+      "motsCles": [
+        "present perfect",
+        "present perfect continuous",
+        "for",
+        "since",
+        "ever",
+        "never",
+        "already",
+        "yet",
+        "just",
+        "How long",
+        "so far",
+        "recently"
+      ],
+      "reference": "Programme 2025 (seconde) : l'expression du passé en lien avec le présent : le present perfect.\nForme : have / has + participe passé (They have moved to Toronto). Négation : haven't / hasn't ; question : Have you ever… ?\nValeurs : expérience (Have you ever been to India ? — I've never been there) ; bilan ou résultat présent (She has lost her keys : elle ne les a pas) ; action récente (The Prime Minister has just resigned) ; already, yet (en question et négation : Have you finished yet ? I haven't finished yet).\nDurée qui se prolonge dans le présent : for + durée (for ten years), since + point de départ (since 2015, since she was a child). How long have you lived here ? — I've lived here for five years (= j'habite ici depuis cinq ans : présent en français, present perfect en anglais).\nPresent perfect be + -ing (have / has been + V-ing) : activité qui dure jusqu'à maintenant ou dont on voit les traces (I've been waiting for an hour ; You look tired, have you been running ?). Les verbes d'état (know, like, believe) restent au present perfect simple : I've known her since 2020.\nOpposition avec le prétérit : prétérit avec une date ou un moment passé terminé (I visited London in 2023 ; not *I have visited London in 2023). Present perfect : pas de date, lien avec le présent (I have visited London twice).\nBeen / gone : He has been to Australia (il y est allé et revenu) ; He has gone to Australia (il y est, il n'est pas revenu).\nIl y a : ago avec le prétérit (He left two years ago) ; depuis : for / since avec le present perfect.\nMarqueurs typiques : so far, up to now, recently, lately, this week, over the last few years (Over the last decade, renewable energy has grown fast).\nUsage en contexte culturel : dresser un bilan (Australia has made progress towards reconciliation, but…), parler de ses expériences de lecture ou de voyage."
+    },
+    {
+      "id": "vivre-entre-generations",
+      "titre": "Axe 2 — Vivre entre générations (family, heritage, generation gap)",
+      "ordre": 4,
+      "periode": "T1",
+      "notions": [
+        "Décrire l'évolution de la cellule familiale dans le monde anglophone",
+        "Présenter les relations intergénérationnelles dans une diaspora (exemple de la diaspora indienne)",
+        "Expliquer le lien entre logement, héritage et classes sociales au Royaume-Uni",
+        "Débattre de l'écologie comme possible fracture entre générations",
+        "Nommer les générations (baby boomers, millennials, Gen Z) et leurs clichés",
+        "Exprimer accord, désaccord et nuance dans un débat"
+      ],
+      "motsCles": [
+        "generation gap",
+        "blended family",
+        "diaspora",
+        "heritage",
+        "to inherit",
+        "baby boomers",
+        "millennials",
+        "Gen Z",
+        "housing crisis",
+        "council estate",
+        "mortgage",
+        "climate anxiety"
+      ],
+      "reference": "Programme 2025 (seconde), axe 2 : comment la famille et les relations entre générations ont-elles évolué sous l'influence des transformations économiques, démographiques et culturelles ? Comment se transmet le patrimoine matériel et immatériel ? Objets d'étude possibles : relations intergénérationnelles dans la diaspora indienne ; évolution de la cellule familiale ; patrimoine immobilier et société de classes au Royaume-Uni ; l'écologie, une fracture générationnelle ?\nFamily structures : nuclear family, single-parent family, blended family (stepfamily), extended family, same-sex parents. Same-sex marriage legal in England and Wales since 2014, nationwide in the USA since 2015 (Supreme Court, Obergefell v. Hodges).\nIndian diaspora : large communities in the UK, the USA, Canada, South Africa ; tension between tradition and assimilation, second-generation immigrants. Works : Gurinder Chadha, Bend It Like Beckham (film, 2002) ; Jhumpa Lahiri, The Namesake (novel, 2003).\nHousing and class in Britain : landed gentry and country houses ; council estates (social housing) ; Right to Buy introduced by Margaret Thatcher's government (Housing Act 1980) ; today's housing crisis, high rents and house prices make home ownership harder for young people ('Generation Rent').\nGenerations (approximate dates) : baby boomers (born 1946-1964), Generation X (1965-1980), millennials (1981-1996), Generation Z (1997-2012). 'OK boomer' became a viral retort in 2019.\nEcology and generations : youth climate strikes (Fridays for Future, 2018-2019) ; climate anxiety ; but many older people also campaign (David Attenborough, born 1926).\nVocabulary : relatives, ancestors, descendants, siblings, in-laws, next of kin, kinship, household, the elderly, to look after, to bring up, to hand down, heir, legacy, to inherit (from), inheritance, property, real estate, to rent, mortgage, loan, gentrification.\nDebating : I see your point, but… ; I couldn't agree more ; I'm not sure I agree ; That's a fair point ; Let me put it another way.\nProblématique possible : Do generations understand each other better or worse than before ?"
+    },
+    {
+      "id": "modaux-probabilite-obligation",
+      "titre": "Les modaux : capacité, permission, obligation, conseil, probabilité",
+      "ordre": 5,
+      "periode": "T2",
+      "notions": [
+        "Employer can, could, be able to pour la capacité au présent, au passé et au futur",
+        "Exprimer l'obligation et l'absence d'obligation (must, have to, mustn't, don't have to)",
+        "Donner un conseil ou exprimer le devoir moral (should, ought to)",
+        "Exprimer des degrés de probabilité (must, may, might, could, can't)",
+        "Faire une déduction sur le passé avec modal + have + participe passé",
+        "Choisir le modal adapté pour nuancer une analyse de document"
+      ],
+      "motsCles": [
+        "modal verbs",
+        "can",
+        "could",
+        "be able to",
+        "must",
+        "have to",
+        "should",
+        "ought to",
+        "may",
+        "might",
+        "probability",
+        "deduction"
+      ],
+      "reference": "Programme 2025 (seconde) : les auxiliaires de modalité, notamment pour exprimer la possibilité et les degrés de probabilité (can, may, must) ; au niveau B1+ : modaux et formes périphrastiques pour la capacité, l'obligation et le devoir moral (be able to, have to, shall, ought to).\nRègles de forme : modal + base verbale sans to (She can swim, not *She can to swim), pas de -s à la 3e personne, négation et question sans do (He mustn't go ; Can you help ?). Exception : ought to.\nCapacité : can / can't (présent), could (passé général : I could read at four), was able to (réussite ponctuelle : He was able to escape), will be able to (futur).\nPermission : can, could (plus poli), may (soutenu) : May I come in ?\nObligation : must (obligation ressentie par celui qui parle ou règle écrite), have to (obligation extérieure), had to (passé), will have to (futur). Interdiction : mustn't (You mustn't smoke here). Absence d'obligation : don't have to / needn't (You don't have to come).\nConseil, devoir moral : should, ought to (We should reduce waste ; You ought to apologise). Reproche sur le passé : should have + participe passé (You should have told me).\nProbabilité, du plus certain au moins certain : must (quasi-certitude : He must be exhausted), will, should, may, might / could (possibilité), can't (impossibilité logique : That can't be true).\nDéduction sur le passé : must have + participe passé (She must have missed the train), may / might have + pp, can't have + pp (He can't have seen us).\nAutres moyens de nuancer : probably, certainly, perhaps, maybe ; be likely to (Prices are likely to rise) ; it seems that…\nApplication à l'analyse d'un document : This photograph must have been taken in the 1960s ; The man in the background might be a journalist ; The author wants to show that we should…"
+    },
+    {
+      "id": "passe-dans-le-present",
+      "titre": "Axe 3 — Le passé dans le présent (heritage, memory, reconciliation)",
+      "ordre": 6,
+      "periode": "T2",
+      "notions": [
+        "Expliquer comment le patrimoine matériel et immatériel témoigne du passé",
+        "Présenter la culture aborigène et sa place dans l'Australie contemporaine",
+        "Expliquer le rôle des commissions de vérité et de réconciliation",
+        "Analyser le débat sur les statues et monuments contestés",
+        "Présenter la monarchie britannique, entre neutralité et continuité",
+        "Argumenter sur la manière de transmettre les pages sombres de l'histoire"
+      ],
+      "motsCles": [
+        "heritage",
+        "memory",
+        "to commemorate",
+        "Aboriginal",
+        "Stolen Generations",
+        "apology",
+        "Truth and Reconciliation Commission",
+        "statue",
+        "to topple",
+        "constitutional monarchy",
+        "the Crown",
+        "legacy"
+      ],
+      "reference": "Programme 2025 (seconde), axe 3 : comment le patrimoine culturel témoigne-t-il du passé ? Comment le protéger et l'interpréter ? Comment un pays tire-t-il les leçons des pages sombres de son histoire ? Objets d'étude possibles : la culture aborigène dans l'Australie contemporaine ; les commissions de réconciliation ; une Couronne britannique inscrite dans le temps ; architecture et sculptures, témoins d'une époque.\nAboriginal and Torres Strait Islander peoples : present in Australia for at least 50,000 years (estimates often exceed 60,000) ; the Dreaming (spiritual beliefs) ; Uluru, sacred site. Stolen Generations : children forcibly removed from their families (roughly 1910s-1970s) ; report Bringing Them Home (1997) ; national apology by Prime Minister Kevin Rudd on 13 February 2008. Mabo decision (1992) recognised native title. Referendum on an Indigenous Voice to Parliament rejected on 14 October 2023.\nTruth and Reconciliation Commissions : South Africa (set up in 1995, hearings from 1996, chaired by Archbishop Desmond Tutu) after apartheid ; Canada (2008-2015) on residential schools for Indigenous children.\nContested monuments : statue of slave trader Edward Colston toppled in Bristol on 7 June 2020 during Black Lives Matter protests ; Rhodes Must Fall movement (Cape Town, 2015 ; Oxford) ; removal of Confederate monuments in the United States.\nThe Crown : constitutional monarchy, the monarch reigns but does not govern. Elizabeth II reigned from 1952 to 2022 (70 years) ; Charles III has been King since 8 September 2022. The monarch is also Head of the Commonwealth and head of state of several Commonwealth realms.\nHeritage institutions : the National Trust (founded 1895) ; UNESCO World Heritage sites (Stonehenge, the Tower of London).\nVocabulary : heritage, legacy, memory, to remember, to commemorate, to pay tribute to, a memorial, to bequeath, to acknowledge, to apologise, wrongdoing, reconciliation, to atone for, to erase, to rewrite history.\nUseful structures : passive voice (The statue was erected in 1895 and was pulled down in 2020) ; present perfect for a bilan (The country has acknowledged its past).\nProblématique possible : Should we remove the monuments of the past or explain them ?"
+    },
+    {
+      "id": "futur-conditionnel-hypothese",
+      "titre": "Parler de l'avenir et faire des hypothèses : futur, conditionnel, if, wish",
+      "ordre": 7,
+      "periode": "T2",
+      "notions": [
+        "Choisir entre will, be going to et le présent be + -ing pour parler du futur",
+        "Construire les phrases conditionnelles (types 0, 1, 2 et 3)",
+        "Employer would + base verbale pour l'hypothèse et la politesse",
+        "Exprimer le souhait et le regret avec wish et if only",
+        "Reconnaître l'inversion hypothétique (Had I known…)",
+        "Formuler des projets, des prévisions et des propositions pour l'avenir"
+      ],
+      "motsCles": [
+        "will",
+        "be going to",
+        "present continuous",
+        "conditional",
+        "if clause",
+        "would",
+        "unless",
+        "wish",
+        "if only",
+        "regret",
+        "hypothesis",
+        "Had I known"
+      ],
+      "reference": "Programme 2025 (seconde) : l'expression du futur avec le présent be + -ing, will et be going to + base verbale ; le conditionnel avec would ; subordonnées hypothétiques et conditionnelles ; au niveau B1+ : souhait et regret avec wish, hypothèse par inversion du sujet (Had she known…).\nWill + base verbale : prédiction, décision prise sur le moment, promesse (I'll help you ; Sea levels will rise). Be going to : intention déjà formée ou prévision fondée sur un indice présent (I'm going to study law ; Look at those clouds, it's going to rain). Présent be + -ing : projet organisé (I'm flying to Dublin on Monday).\nAprès when, as soon as, until, before dans une subordonnée de temps : présent et non will (I'll call you when I arrive).\nType 0 (vérité générale) : If you heat ice, it melts. Type 1 (réel, probable) : If + présent, will + base verbale (If we act now, we will save the reef). Unless = if… not (Unless we act, the reef will die).\nType 2 (irréel du présent) : If + prétérit, would + base verbale (If I were Prime Minister, I would ban plastic bags ; were possible à toutes les personnes).\nType 3 (irréel du passé) : If + past perfect, would have + participe passé (If they had listened to scientists, they would have acted earlier).\nInversion hypothétique (soutenu) : Had she known, she would have stayed (= If she had known) ; Were I in your shoes… ; Should you need help…\nWish / if only : regret sur le présent avec le prétérit modal (I wish I lived by the sea ; I wish I were taller) ; regret sur le passé avec le past perfect (I wish I had listened) ; souhait de changement chez autrui avec would (I wish you would stop).\nWould : conditionnel (I would love to visit Sydney), politesse (Would you mind closing the window ?), I'd rather + base verbale (préférence).\nApplication : imaginer la ville de demain, écrire un discours de candidat (If I am elected, I will…), exprimer des regrets d'un personnage historique."
+    },
+    {
+      "id": "defis-et-transitions",
+      "titre": "Axe 4 — Défis et transitions (mobilisation, cities, transport, consumption)",
+      "ordre": 8,
+      "periode": "T2",
+      "notions": [
+        "Présenter des formes de mobilisation populaire, des syndicats aux hashtags",
+        "Expliquer comment les transports ont restructuré l'espace dans le monde anglophone",
+        "Analyser la transformation d'une ville face aux évolutions démographiques (exemple de Détroit)",
+        "Décrire le cycle des objets : production, consommation, recyclage",
+        "Mettre un enjeu contemporain en perspective historique",
+        "Rédiger un discours ou un article engagé sur un défi écologique ou social"
+      ],
+      "motsCles": [
+        "trade union",
+        "strike",
+        "grassroots movement",
+        "hashtag activism",
+        "urban renewal",
+        "shrinking city",
+        "gentrification",
+        "public transport",
+        "suburbs",
+        "consumer society",
+        "fast fashion",
+        "recycling"
+      ],
+      "reference": "Programme 2025 (seconde), axe 4 : dans quelle mesure les bouleversements écologiques, démographiques et sociaux changent-ils notre rapport à l'espace et à la nature ? Objets d'étude possibles : les formes de mobilisation populaire, des trade unions au hashtag ; transports et (re)structuration des espaces ; repenser l'espace urbain face aux évolutions démographiques ; le monde des objets : production, consommation, recyclage.\nMobilisation : Tolpuddle Martyrs (1834), farm labourers transported to Australia for forming a union ; UK miners' strike (1984-1985) against Margaret Thatcher's government ; Montgomery bus boycott (1955-1956) after Rosa Parks's arrest ; #BlackLivesMatter (2013) ; #MeToo (viral in October 2017).\nTransport and space : London Underground, the world's first underground railway (1863) ; First Transcontinental Railroad in the USA (completed 1869) ; Route 66 (1926) ; Federal-Aid Highway Act (1956) creating the Interstate system ; growth of suburbs (Levittown, late 1940s) ; car culture vs public transport and cycling today.\nDetroit case study (exemple du livret d'accompagnement Eduscol 2026) : 'Motor City', home of Ford, General Motors and Chrysler ; population peak in the 1950s, then decline ; largest municipal bankruptcy in US history (2013) ; Michigan Central Station, abandoned for decades, reopened by Ford in 2024 as a mobility and innovation hub.\nUrban vocabulary : downtown, inner city, suburbs, sprawl, derelict, vacant, shrinking city, urban renewal, regeneration, gentrification, affordable housing, commuter, congestion, to revitalise.\nConsumption : consumer society, the American Dream, planned obsolescence, fast fashion vs slow fashion, sweatshops, second-hand, thrift shops, refurbished, to recycle, to upcycle, waste. Rana Plaza factory collapse in Bangladesh (24 April 2013) raised awareness of fast fashion's human cost.\nEcological vocabulary : greenhouse gas emissions, renewables, carbon footprint, to phase out, tipping point, environmentally friendly.\nWriting a speech : address the audience (Ladies and gentlemen, my fellow citizens), use rhetorical questions, repetition, the rule of three, a call to action (Let's…, We must…).\nProblématique possible : How can a city reinvent itself after a crisis ?"
+    },
+    {
+      "id": "groupe-nominal-comparaison-quantifieurs",
+      "titre": "Le groupe nominal : quantifieurs, comparatifs et superlatifs, gérondif, noms composés",
+      "ordre": 9,
+      "periode": "T2",
+      "notions": [
+        "Employer les quantifieurs selon le type de nom (much, many, a few, a little, few, little)",
+        "Utiliser les structures partitives (some of them, most of us)",
+        "Former comparatifs et superlatifs, y compris irréguliers et structures complexes",
+        "Employer le gérondif (V-ing) en position sujet et complément",
+        "Construire un groupe nominal complexe (nom + nom, génitif 's, N of N)",
+        "Employer correctement les pronoms possessifs et réfléchis",
+        "Employer les pronoms possessifs, réfléchis et démonstratifs (a friend of mine, themselves, this / that / these / those)"
+      ],
+      "motsCles": [
+        "countable",
+        "uncountable",
+        "much",
+        "many",
+        "a few",
+        "a little",
+        "comparative",
+        "superlative",
+        "gerund",
+        "compound noun",
+        "genitive",
+        "reflexive pronoun"
+      ],
+      "reference": "Programme 2025 (seconde) : accords dans le GN, pluriels irréguliers, structures partitives, quantifieurs, comparatifs et superlatifs, adverbes de degré ; au niveau B1+ : a few / few, a little / little, gérondif sujet et objet, comparatifs complexes, groupes nominaux complexes (NN, N+N, N of N, N's N).\nPluriels irréguliers : child-children, man-men, woman-women, tooth-teeth, foot-feet, mouse-mice, person-people. Indénombrables (pas de a, pas de pluriel) : information, advice, news, furniture, luggage, knowledge, research, progress (a piece of advice).\nQuantifieurs : much + indénombrable (much money), many + dénombrable pluriel (many people) ; a lot of pour les deux ; some (affirmation, offre), any (question, négation), no. A few / a little = quelques-uns, un peu (sens positif) ; few / little = peu (sens négatif : Few people came).\nPartitifs : some of them, most of us, all of them, none of them, both of them, each of them.\nComparatif de supériorité : adjectif court + -er + than (taller than), adjectif long : more + adj + than (more colourful than) ; égalité as… as ; infériorité less… than / not as… as. Superlatif : the + adj-est (the tallest), the most + adj (the most beautiful), the least popular. Irréguliers : good-better-the best, bad-worse-the worst, far-farther / further-the farthest / furthest.\nStructures complexes : twice as much as, three times bigger than, the more…, the more… (The more you read, the more you learn), comparatif + and + comparatif (bigger and bigger).\nGérondif (V-ing nominal) : sujet (Reading is my passion), après préposition (She is good at drawing ; by recycling), après certains verbes (enjoy, avoid, mind, can't stand, look forward to).\nNoms composés : nom + nom, le premier nom qualifie le second (a teacup, a sportsman, a climate crisis, a Home Secretary). Génitif 's pour une relation d'appartenance avec un possesseur animé (the Queen's speech, a children's book, a day's work) ; N of N pour un contenu ou une partie (a cup of tea, the end of the film).\nPronoms possessifs : mine, yours, his, hers, ours, theirs (a friend of mine) ; its (possessif) vs it's (it is). Pronoms réfléchis : myself, yourself, himself, herself, itself, ourselves, yourselves, themselves (She introduced herself) ; réciproque : each other (They help each other).\nAdverbes de degré : extremely, quite, rather, fairly, so, too, enough (good enough, too expensive)."
+    },
+    {
+      "id": "creer-et-recreer",
+      "titre": "Axe 5 — Créer et recréer (myths, legends, adaptations, Hollywood)",
+      "ordre": 10,
+      "periode": "T3",
+      "notions": [
+        "Expliquer comment un mythe (le cowboy) évolue avec la société",
+        "Comparer plusieurs réécritures d'un conte, d'une légende ou d'une œuvre classique",
+        "Présenter le fonctionnement de la machine hollywoodienne",
+        "Analyser l'affiche ou la bande-annonce d'une adaptation",
+        "Rédiger une critique de film ou de livre",
+        "Réinventer une histoire en changeant le point de vue ou l'époque"
+      ],
+      "motsCles": [
+        "myth",
+        "legend",
+        "cowboy",
+        "Western",
+        "adaptation",
+        "rewriting",
+        "remake",
+        "Hollywood",
+        "studio system",
+        "Romeo and Juliet",
+        "West Side Story",
+        "review"
+      ],
+      "reference": "Programme 2025 (seconde), axe 5 : comment mythes, légendes et œuvres classiques sont-ils revisités ou exploités, et comment suivent-ils ou provoquent-ils des changements dans la société ? Objets d'étude possibles : évolution d'un mythe, le cowboy ; réinterprétations d'un conte ou d'une légende ; grandes œuvres classiques déclinées au fil des époques ; la machine hollywoodienne.\nThe cowboy myth : the Frontier and the Wild West (second half of the 19th century) ; Buffalo Bill's Wild West show (from 1883) turned the West into a spectacle ; classic Westerns (John Ford, Stagecoach, 1939, starring John Wayne) celebrate a lone, white, masculine hero ; revisionist Westerns question violence and racism (Clint Eastwood, Unforgiven, 1992) ; Brokeback Mountain (Ang Lee, 2005, from Annie Proulx's 1997 short story) ; historians stress that many cowboys were Black, Mexican or Native American.\nLegends and tales : Robin Hood (medieval English ballads, countless films) ; King Arthur and the Knights of the Round Table ; Cinderella (Perrault 1697, the Grimm brothers 1812, Disney 1950, modern versions).\nClassics rewritten : Shakespeare's Romeo and Juliet (about 1595) became the musical West Side Story (Broadway, 1957 ; films in 1961 and by Steven Spielberg in 2021) ; Jane Austen's Pride and Prejudice (1813) inspired Bridget Jones's Diary (Helen Fielding, 1996) ; Mary Shelley's Frankenstein (1818) and its many adaptations.\nHollywood : film industry in Los Angeles from the 1910s ; the Hollywood sign built in 1923 (originally 'Hollywoodland') ; studio system (1920s-1950s) ; first Academy Awards ceremony in 1929 ; soft power, blockbusters, franchises, remakes, reboots, sequels.\nVocabulary : to adapt, adaptation, to rewrite, retelling, remake, sequel, prequel, plot, setting, character, storyline, cliffhanger, playwright, novelist, director, to cast, to be faithful to, to update, to subvert.\nWriting a review : title, genre, director / author, short plot summary (present simple), strengths and weaknesses, recommendation (I would definitely recommend it to… ; It's a must-see).\nComparing versions : Whereas the original…, the adaptation… ; Both versions… ; Unlike…\nProblématique possible : Why do we keep retelling the same stories ?"
+    },
+    {
+      "id": "relatives-discours-indirect-connecteurs",
+      "titre": "Construire des phrases complexes : relatives, discours indirect, connecteurs logiques",
+      "ordre": 11,
+      "periode": "T3",
+      "notions": [
+        "Employer les pronoms relatifs who, which, that, whose, whom, where, when",
+        "Distinguer relatives déterminatives et non déterminatives (avec virgules)",
+        "Passer du discours direct au discours indirect (concordance, pronoms, marqueurs)",
+        "Exprimer cause, conséquence, but, opposition et concession",
+        "Exprimer le moyen (by + V-ing) et le but (to, in order to, so as to)",
+        "Organiser un texte argumentatif cohérent avec une large gamme de connecteurs",
+        "Construire des phrases exclamatives (How courageous they were! What an ordeal!)"
+      ],
+      "motsCles": [
+        "relative clause",
+        "who",
+        "which",
+        "whose",
+        "reported speech",
+        "to ask if",
+        "however",
+        "whereas",
+        "although",
+        "consequently",
+        "in order to",
+        "linking words"
+      ],
+      "reference": "Programme 2025 (seconde) : la proposition relative avec who, that ; subordonnées hypothétiques ; passage du discours direct au discours indirect ; opposition, concession, contraste ; moyen et but ; au niveau B1+ : whose, who / whom, large gamme de connecteurs, phrase exclamative.\nRelatifs : who (personnes), which (choses), that (personnes ou choses, dans les relatives déterminatives), whose (appartenance : the writer whose novel won the Booker Prize), whom (complément, soutenu : the man to whom I spoke), where (lieu), when (temps).\nRelative déterminative : indispensable, sans virgules, le relatif complément peut être omis (The book (that) I read was great). Relative non déterminative : information supplémentaire entre virgules, jamais that ni omission (Lagos, which is Nigeria's largest city, is growing fast).\nDiscours indirect : verbes introducteurs say, tell somebody, explain, ask, wonder ; décalage des temps si le verbe introducteur est au passé (présent → prétérit, present perfect et prétérit → past perfect, will → would, can → could) ; changement des pronoms et des marqueurs (now → then, today → that day, tomorrow → the next day, here → there).\nQuestions indirectes : ordre sujet-verbe et pas d'auxiliaire do : He asked me if I wanted to go to the cinema ; She asked where I lived. Ordres : He told us to sit down / not to move.\nCause : because, as, since, because of, due to. Conséquence : so, therefore, consequently, as a result, so… that, such a… that.\nOpposition, concession : but, yet, however, whereas, while, on the one hand… on the other hand, although / though / even though + proposition, despite / in spite of + nom ou V-ing, nevertheless.\nBut : to, in order to, so as to + base verbale ; so that + modal (so that everyone can hear). Moyen : by + V-ing (by recycling plastic).\nAddition et illustration : moreover, furthermore, besides, in addition, for instance, such as, like. Conclusion : to sum up, all in all, in conclusion.\nPhrase exclamative : How courageous they were ! What an ordeal it must have been ! What a great idea !"
+    },
+    {
+      "id": "commonwealth-heritages-unite-diversite",
+      "titre": "Axe 6 — Les pays du Commonwealth : héritages, unité, diversité",
+      "ordre": 12,
+      "periode": "T3",
+      "notions": [
+        "Présenter le Commonwealth of Nations : origines, fonctionnement, membres",
+        "Retracer le passage de l'Empire britannique aux indépendances",
+        "Identifier les héritages politiques britanniques (parlementarisme, Westminster system, common law)",
+        "Découvrir la littérature anglophone des pays du Commonwealth",
+        "Présenter la génération Windrush et les migrations vers le Royaume-Uni",
+        "Débattre du sens et de l'avenir du Commonwealth aujourd'hui"
+      ],
+      "motsCles": [
+        "Commonwealth of Nations",
+        "British Empire",
+        "independence",
+        "decolonisation",
+        "Commonwealth realm",
+        "Head of the Commonwealth",
+        "Westminster system",
+        "Commonwealth Games",
+        "Windrush",
+        "postcolonial",
+        "Booker Prize",
+        "diversity"
+      ],
+      "reference": "Programme 2025 (seconde), axe 6 (obligatoire en voie générale) : le Commonwealth rassemble des pays qui partagent un patrimoine linguistique et un héritage politique complexe ; quelle place occupe-t-il dans l'aire anglophone ? Comment les membres affirment-ils leur singularité ? Objets d'étude possibles : la littérature anglophone, témoignage de l'histoire et d'histoires ; de l'empire aux indépendances ; permanence et rupture dans les héritages politiques britanniques ; représenter le Commonwealth.\nOrigins : Balfour Declaration (1926) and Statute of Westminster (1931) recognised the autonomy of the dominions (Canada, Australia, New Zealand, South Africa…) ; London Declaration (1949) created the modern Commonwealth of 'free and equal' members, allowing republics such as India to join.\nToday : 56 member states (since Gabon and Togo joined in 2022), about 2.5 billion people ; voluntary association ; Commonwealth Charter (2013) on democracy, human rights, rule of law. Mozambique (1995) and Rwanda (2009) joined without a British colonial past. Commonwealth Day : second Monday in March. Commonwealth Games : first held in 1930 in Hamilton, Canada (as the British Empire Games).\nHead of the Commonwealth : King Charles III since 2022 (a symbolic role). Commonwealth realms : 15 countries, including the UK, Canada, Australia, New Zealand and Jamaica, keep the British monarch as head of state ; Barbados became a republic on 30 November 2021.\nDecolonisation : independence of India and Pakistan (August 1947, partition) ; Ghana (1957), first sub-Saharan African colony to gain independence ; Kenya (1963) ; South Africa left in 1961 under apartheid and rejoined in 1994.\nBritish political legacy : parliamentary democracy (Westminster system), common law, the English language, cricket and rugby ; but also memories of colonial violence and exploitation.\nWindrush generation : HMT Empire Windrush arrived at Tilbury on 22 June 1948 with Caribbean migrants invited to help rebuild Britain ; the Windrush scandal (revealed in 2018) ; Windrush Day celebrated every 22 June since 2018.\nLiterature : Chinua Achebe, Things Fall Apart (Nigeria, 1958) ; Wole Soyinka, Nobel Prize 1986 ; Salman Rushdie, Midnight's Children (1981, Booker Prize) ; Arundhati Roy, The God of Small Things (1997, Booker Prize) ; Alice Munro (Canada), Nobel Prize 2013 ; Chimamanda Ngozi Adichie, Half of a Yellow Sun (2006) ; Bernardine Evaristo, Girl, Woman, Other (2019, Booker Prize, joint winner).\nProblématique possible : Is the Commonwealth a postcolonial family or a relic of the Empire ?"
+    },
+    {
+      "id": "phrasal-verbs-causatives-tags",
+      "titre": "Enrichir son expression : phrasal verbs, structures causatives et résultatives, tags",
+      "ordre": 13,
+      "periode": "T3",
+      "notions": [
+        "Comprendre et utiliser des phrasal verbs courants",
+        "Employer les structures causatives (make, have, get, let)",
+        "Construire des structures résultatives (She slammed the door shut)",
+        "Former des question tags et des reprises par auxiliaire",
+        "Employer la voix passive à différents temps",
+        "Réutiliser ces structures pour rendre l'oral plus naturel"
+      ],
+      "motsCles": [
+        "phrasal verbs",
+        "give up",
+        "look forward to",
+        "make somebody do",
+        "have something done",
+        "let",
+        "question tags",
+        "short answers",
+        "passive voice",
+        "get by",
+        "figure out",
+        "cheer up"
+      ],
+      "reference": "Programme 2025 (seconde, B1+) : un large répertoire de phrasal verbs (give up, look forward to, get by, cheer up, figure out) ; réponses courtes par auxiliaire et tags ; quelques structures causatives et résultatives (His death made me cry ; She slammed the door shut) ; verbes suivis de pronoms réfléchis et réciproques.\nPhrasal verbs : verbe + particule (adverbe ou préposition) au sens souvent figuré : give up (abandonner), look forward to + V-ing (avoir hâte de), get by (se débrouiller), cheer up (remonter le moral), figure out (comprendre, trouver), find out (découvrir), bring up (élever ; aborder un sujet), turn down (refuser), set up (créer), carry on (continuer), put off (repousser), take off (décoller ; connaître un succès soudain), stand up for (défendre).\nPlace de l'objet : avec un nom, avant ou après la particule (turn the offer down / turn down the offer) ; avec un pronom, obligatoirement avant (turn it down).\nCausatives : make + objet + base verbale (contrainte ou effet : The film made me cry) ; have + objet + base verbale (faire faire par quelqu'un : I had the mechanic check the car) ; have / get + objet + participe passé (faire faire : She had her hair cut ; I got my phone repaired) ; let + objet + base verbale (laisser, permettre : My parents let me go) ; get + objet + to + base verbale (persuader).\nRésultatives : verbe + objet + adjectif ou particule indiquant le résultat : She slammed the door shut ; He painted the wall white ; They laughed him out of the room.\nQuestion tags : auxiliaire + pronom, de polarité inverse à la phrase : It's beautiful, isn't it ? You don't like Westerns, do you ? She went home, didn't she ? Intonation montante = vraie question ; descendante = demande de confirmation.\nRéponses courtes et reprises : Yes, I have. / No, she didn't. ; So do I / Neither do I ; But should he ? I already have.\nVoix passive : be (au temps voulu) + participe passé : The bridge was built in 1932 ; The stadium is being renovated ; New laws have been passed ; complément d'agent avec by. Passive avec say / believe : He is said to be the richest man in the country.\nRéciproques et réfléchis : each other / one another (They hate each other) ; enjoy yourself, help yourself, behave yourself."
+    },
+    {
+      "id": "methodes-comprendre-s-exprimer-phonologie",
+      "titre": "Méthodes : comprendre un document, s'exprimer, faire une médiation ; phonologie",
+      "ordre": 14,
+      "periode": "T3",
+      "notions": [
+        "Appliquer des stratégies de compréhension orale et écrite (anticiper, repérer, inférer)",
+        "Prendre des notes et rendre compte d'un document en anglais ou en français (médiation)",
+        "Rédiger un texte argumenté ou narratif structuré (essay, article, letter, speech)",
+        "Prendre la parole en continu et en interaction de façon organisée",
+        "Respecter l'accentuation, le rythme et l'intonation de l'anglais",
+        "Prononcer correctement les sons difficiles (th, h, voyelles longues, diphtongues, -ed, -ate)"
+      ],
+      "motsCles": [
+        "listening comprehension",
+        "skimming",
+        "scanning",
+        "inference",
+        "note-taking",
+        "mediation",
+        "essay",
+        "stress",
+        "intonation",
+        "diphthong",
+        "schwa",
+        "CEFR B1+"
+      ],
+      "reference": "Niveaux visés par le programme 2025 (fin de seconde) : LVA B1+ (le « + » signifie que le niveau supérieur, B2, est atteint dans au moins une activité langagière) ; LVB A2+ ; LVC A1+. Fin de terminale : B2 en LVA. Activités langagières : compréhension de l'oral et de l'écrit ; expression orale et écrite ; interaction orale et écrite et médiation.\nCompréhension : anticiper à partir du titre, de la source, de la date, des images ; skimming (lecture rapide pour l'idée générale) et scanning (recherche d'informations précises) ; s'appuyer sur les mots transparents, les mots accentués, les champs lexicaux ; repérer qui, quoi, où, quand, pourquoi ; inférer le point de vue, le ton (ironic, critical, enthusiastic) ; reconnaître passif, relatives et subordonnées dans les phrases longues.\nMédiation : transmettre à quelqu'un l'essentiel d'un document (en anglais ou en français), reformuler, simplifier, expliquer une référence culturelle, adapter son message au destinataire.\nÉcrit : essay (introduction with the issue, two or three paragraphs with topic sentences and examples, conclusion) ; article (catchy title, hook, paragraphs) ; formal letter (Dear Sir or Madam, … Yours faithfully) ; speech (address the audience, rhetorical questions, call to action). Relire : accords, temps, -s de la 3e personne, ordre des mots.\nOral en continu : annoncer le plan (First, I'll present… then…), utiliser des connecteurs, illustrer, conclure. Interaction : relancer (Can you elaborate ?), reformuler (What you mean is…), nuancer, gérer un désaccord poliment.\nAccentuation : chaque mot a une syllabe accentuée ('photograph, pho'tographer, photo'graphic) ; les mots grammaticaux sont réduits (schwa /ə/) ; l'anglais est une langue accentuelle : le rythme repose sur les syllabes accentuées.\nSons : /θ/ (think) et /ð/ (this) ; /h/ prononcé (house, happy) mais muet dans hour, honest ; voyelles courtes et longues (ship /ɪ/ vs sheep /iː/, full /ʊ/ vs fool /uː/) ; diphtongues /eɪ/ (day), /aɪ/ (my), /ɔɪ/ (boy), /əʊ/ (go), /aʊ/ (now), /ɪə/ (near), /eə/ (hair), /ʊə/ (tour) ; lettres muettes (knee, write, calm, talk).\nTerminaison -ed : /t/ après une consonne sourde (walked), /d/ après une sonore (played), /ɪd/ après t ou d (wanted, needed).\nSuffixe -ate : /eɪt/ dans les verbes (to graduate, to separate), /ət/ ou /ɪt/ dans les noms et adjectifs (a graduate, separate, chocolate).\nIntonation : descendante pour les affirmations et les questions ouvertes (wh-), montante pour les questions fermées (yes / no)."
+    }
+  ]
+}

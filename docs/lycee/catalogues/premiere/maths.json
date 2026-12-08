@@ -1,0 +1,454 @@
+{
+  "classe": "Première",
+  "matiere": "Maths",
+  "programme": "Programme d'enseignement de spécialité de mathématiques de la classe de première de la voie générale, arrêté du 26-2-2026 (JO du 27-3-2026), BO n° 14 du 2 avril 2026, NOR MENE2602917A ; en application à la rentrée scolaire 2026-2027 (remplace l'annexe de l'arrêté du 17 janvier 2019, BO spécial n° 1 du 22 janvier 2019). Parties transversales (vocabulaire ensembliste et logique, algorithmique et programmation, automatismes) travaillées toute l'année ; les automatismes ont leur propre parcours (maths-automatismes.json). Évalué à l'épreuve anticipée de mathématiques (fin de première, 2 h, coefficient 2).",
+  "modele": "claude-opus-5-5 (abonnement)",
+  "genereLe": "2026-12-05",
+  "relu": false,
+  "chapitres": [
+    {
+      "id": "ensembles-et-logique",
+      "titre": "Vocabulaire ensembliste et logique",
+      "ordre": 1,
+      "periode": "T1",
+      "notions": [
+        "Utiliser les symboles Ø, ∈, ⊂, ∩, ∪, { … }, la notation des intervalles, le complémentaire Ā (ou E \\ A) et Card(A)",
+        "Reconnaître un couple et décrire un produit cartésien de deux ensembles",
+        "Lire et écrire des propositions avec « et », « ou », et mobiliser un contre-exemple",
+        "Formuler une implication, sa réciproque, sa contraposée et une équivalence",
+        "Employer les expressions « condition nécessaire » et « condition suffisante »",
+        "Identifier le statut d'une égalité (identité, équation) et d'une lettre (variable, inconnue, paramètre)",
+        "Repérer les quantifications implicites et formuler la négation d'une proposition quantifiée",
+        "Conduire un raisonnement par disjonction des cas, par l'absurde ou par contraposée"
+      ],
+      "motsCles": [
+        "ensemble",
+        "produit cartésien",
+        "cardinal",
+        "implication",
+        "réciproque",
+        "contraposée",
+        "équivalence",
+        "condition nécessaire",
+        "condition suffisante",
+        "quantificateur",
+        "négation",
+        "paramètre"
+      ],
+      "reference": "Partie transversale du programme : elle se travaille dans tous les chapitres, pas dans un chapitre isolé.\nSymboles exigibles : Ø, ∈, ⊂, ∩, ∪, { … }, ensembles de nombres (ℕ, ℤ, ℚ, ℝ) et intervalles. Complémentaire de A dans E : Ā ou E \\ A. Card(A) : nombre d'éléments d'un ensemble fini.\nProduit cartésien A × B : ensemble des couples (a ; b) avec a ∈ A et b ∈ B. Card(A × B) = Card(A) × Card(B).\nImplication P ⇒ Q : « si P, alors Q ». Réciproque : Q ⇒ P. Contraposée : non Q ⇒ non P. Une implication et sa contraposée ont la même valeur de vérité ; la réciproque peut être fausse.\nSi P ⇒ Q est vraie, P est une condition suffisante pour Q et Q est une condition nécessaire pour P. Exemple : « n est multiple de 4 » est une condition suffisante, mais pas nécessaire, pour « n est pair » (6 est pair sans être multiple de 4).\nÉquivalence P ⇔ Q : condition nécessaire et suffisante, « P si et seulement si Q ».\nStatut d'une égalité : (a + b)² = a² + 2ab + b² est une identité (vraie pour tous a et b) ; x² = 4 est une équation (vraie seulement pour x = 2 ou x = −2).\nStatut d'une lettre : dans « la droite y = mx + 1 », x et y sont des variables, m est un paramètre ; dans « résoudre 3x + 1 = 7 », x est une inconnue.\nQuantification implicite : « si x > 2, alors x² > 4 » signifie « pour tout réel x, si x > 2, alors x² > 4 ». Les symboles ∀ et ∃ ne sont pas exigibles.\nNégation : la négation de « pour tout x, P(x) » est « il existe x tel que non P(x) » ; la négation de « il existe x tel que P(x) » est « pour tout x, non P(x) ». Un seul contre-exemple suffit à montrer qu'une proposition universelle est fausse.\nRaisonnement par contraposée : pour montrer « si n² est pair, alors n est pair », on montre « si n est impair, alors n² est impair » : n = 2k + 1 donne n² = 4k² + 4k + 1 = 2(2k² + 2k) + 1, impair.\nRaisonnement par l'absurde : supposer le contraire et aboutir à une contradiction. Disjonction des cas : traiter séparément tous les cas possibles (n pair, n impair)."
+    },
+    {
+      "id": "listes-en-python",
+      "titre": "Algorithmique : les listes en Python",
+      "ordre": 2,
+      "periode": "T1",
+      "notions": [
+        "Consolider variables, affectation, instructions conditionnelles, boucles et fonctions vues en seconde",
+        "Générer une liste en extension, par ajouts successifs ou en compréhension",
+        "Accéder à un élément par son indice, ajouter ou supprimer un élément",
+        "Parcourir une liste par ses indices ou itérer directement sur ses éléments",
+        "Utiliser une liste pour stocker les termes d'une suite, un tableau de valeurs ou une série statistique",
+        "Découper un problème en plusieurs fonctions (programmation modulaire)"
+      ],
+      "motsCles": [
+        "liste",
+        "indice",
+        "len",
+        "append",
+        "compréhension",
+        "extension",
+        "parcours",
+        "boucle for",
+        "boucle while",
+        "fonction",
+        "affectation",
+        "Python"
+      ],
+      "reference": "La liste est la seule notion nouvelle d'algorithmique en première. On se limite aux listes : les autres collections (tuples, dictionnaires) ne sont pas présentées.\nEn extension : L = [3, 5, 8]. Liste vide : L = []. Les indices commencent à 0 : L[0] vaut 3, L[2] vaut 8 ; L[-1] désigne le dernier élément. len(L) donne le nombre d'éléments (ici 3).\nModifier : L[1] = 7 remplace le 5 par 7. Ajouter à la fin : L.append(10). Supprimer : L.pop() retire le dernier élément, L.pop(i) celui d'indice i, L.remove(x) la première occurrence de x.\nPar ajouts successifs : L = [] puis for i in range(5): L.append(i**2) donne [0, 1, 4, 9, 16].\nEn compréhension : [i**2 for i in range(5)] donne la même liste. Avec une condition : [n for n in range(1, 21) if n % 3 == 0] donne [3, 6, 9, 12, 15, 18]. Le lien avec les ensembles : « les entiers de 1 à 20 qui sont multiples de 3 ».\nParcours par indices : for i in range(len(L)): … L[i] … ; itération sur les éléments : for x in L: …\nSomme et moyenne : s = 0 ; for x in L: s = s + x ; moyenne = s / len(L).\nTermes d'une suite : u = 2 ; termes = [u] ; for n in range(10): u = 3*u - 1 ; termes.append(u). La liste contient u₀ à u₁₀.\nEn langage naturel, l'affectation s'écrit avec ← (a ← a + 1).\nProgrammation modulaire : écrire de petites fonctions (def moyenne(L): …) puis les combiner (def ecart_type(L): utilise moyenne(L)).\nExemples d'algorithmes du programme liés aux listes : termes et sommes d'une suite, seuil, liste des pentes des sécantes, simulation d'échantillons, fréquence des lettres d'un texte."
+    },
+    {
+      "id": "suites-generalites",
+      "titre": "Suites numériques : modes de génération et variations",
+      "ordre": 3,
+      "periode": "T1",
+      "notions": [
+        "Définir une suite par une formule explicite uₙ = f(n) ou par une relation de récurrence uₙ₊₁ = f(uₙ)",
+        "Modéliser une situation (motif géométrique, dénombrement) par une suite",
+        "Calculer des termes d'une suite définie explicitement, par récurrence ou par un algorithme",
+        "Représenter graphiquement une suite par un nuage de points et passer d'un registre à l'autre",
+        "Étudier le sens de variation d'une suite",
+        "Conjecturer, dans des cas simples, la limite éventuelle d'une suite",
+        "Programmer le calcul de termes, de sommes et la recherche d'un seuil"
+      ],
+      "motsCles": [
+        "suite",
+        "terme",
+        "rang",
+        "formule explicite",
+        "relation de récurrence",
+        "croissante",
+        "décroissante",
+        "monotone",
+        "limite",
+        "seuil",
+        "Fibonacci",
+        "factorielle"
+      ],
+      "reference": "Une suite associe à chaque entier naturel n un réel noté u(n) ou uₙ (terme de rang n). La suite elle-même se note (uₙ) ou (u(n)).\nForme explicite : uₙ = n² + 1 donne u₀ = 1, u₃ = 10 ; on calcule directement n'importe quel terme.\nRécurrence : u₀ = 2 et uₙ₊₁ = 3uₙ − 1 donnent u₁ = 5, u₂ = 14, u₃ = 41 ; il faut les termes précédents.\nMotif géométrique : pour aligner n carrés côte à côte avec des allumettes, il en faut 3n + 1 (4, 7, 10, …).\nReprésentation graphique : points de coordonnées (n ; uₙ), non reliés.\nSens de variation : (uₙ) est croissante si uₙ₊₁ ⩾ uₙ pour tout n, décroissante si uₙ₊₁ ⩽ uₙ pour tout n. Méthode : étudier le signe de uₙ₊₁ − uₙ. Exemple : uₙ = n² + 1 donne uₙ₊₁ − uₙ = 2n + 1 > 0, la suite est strictement croissante.\nSi uₙ = f(n) et si f est monotone sur [0 ; +∞[, la suite a le même sens de variation. Si tous les termes sont strictement positifs, on peut comparer uₙ₊₁ / uₙ à 1.\nLimite (approche intuitive, sans définition formelle) : uₙ = 1/n (n ⩾ 1) se rapproche de 0 ; uₙ = n² devient aussi grand que l'on veut (limite +∞) ; uₙ = (−1)ⁿ n'a pas de limite.\nSeuil en Python : n = 0 ; u = 2 ; while u <= 1000: u = 3*u - 1 ; n = n + 1. À la sortie, n est le premier rang tel que uₙ > 1000 (ici n = 6, u₆ = 1 094).\nExemples d'algorithmes du programme : factorielle n! = 1 × 2 × … × n ; suite de Fibonacci (1, 1, 2, 3, 5, 8, … chaque terme est la somme des deux précédents) ; suite de Syracuse (si le terme n est pair, le suivant est n/2 ; sinon, c'est 3n + 1)."
+    },
+    {
+      "id": "suites-arithmetiques",
+      "titre": "Suites arithmétiques et croissance linéaire",
+      "ordre": 4,
+      "periode": "T1",
+      "notions": [
+        "Reconnaître une suite arithmétique : uₙ₊₁ = uₙ + r",
+        "Calculer le terme général uₙ = u₀ + nr et uₙ = uₚ + (n − p)r",
+        "Déterminer le sens de variation d'une suite arithmétique selon le signe de r",
+        "Modéliser une évolution à accroissements constants et faire le lien avec les fonctions affines",
+        "Calculer 1 + 2 + … + n et une somme de termes consécutifs",
+        "Conjecturer la limite d'une suite arithmétique"
+      ],
+      "motsCles": [
+        "suite arithmétique",
+        "raison",
+        "terme général",
+        "premier terme",
+        "accroissement constant",
+        "croissance linéaire",
+        "fonction affine",
+        "somme des termes",
+        "Gauss",
+        "seuil"
+      ],
+      "reference": "Définition : (uₙ) est arithmétique de raison r si, pour tout n, uₙ₊₁ = uₙ + r. On passe d'un terme au suivant en ajoutant toujours le même nombre.\nReconnaître : uₙ₊₁ − uₙ est constant (indépendant de n).\nTerme général (démonstration au programme) : uₙ = u₀ + nr ; plus généralement uₙ = uₚ + (n − p)r. Si le premier terme est u₁ : uₙ = u₁ + (n − 1)r.\nExemple : u₀ = 5 et r = 3 donnent u₁₀ = 5 + 10 × 3 = 35.\nSens de variation : r > 0 strictement croissante ; r < 0 strictement décroissante ; r = 0 constante.\nLien avec les fonctions affines : uₙ = u₀ + rn ; les points (n ; uₙ) sont alignés sur une droite de coefficient directeur r. C'est le modèle de croissance linéaire (même augmentation absolue à chaque étape ; exemple fictif : un salaire qui augmente de 200 € chaque année).\nSomme 1 + 2 + … + n = n(n + 1)/2 (démonstration au programme : écrire la somme dans les deux sens et additionner, 2S = n(n + 1)). Exemple : 1 + 2 + … + 100 = 5 050.\nSomme de termes consécutifs d'une suite arithmétique : nombre de termes × (premier terme + dernier terme)/2. Exemple : u₀ + … + u₁₀ avec u₀ = 5, r = 3 : 11 × (5 + 35)/2 = 220.\nLimite (intuitive) : r > 0 donne une limite +∞, r < 0 une limite −∞.\nSeuil : avec u₀ = 1 et r = 0,4, uₙ ⩾ 9 équivaut à 1 + 0,4n ⩾ 9, soit n ⩾ 20."
+    },
+    {
+      "id": "suites-geometriques",
+      "titre": "Suites géométriques et évolutions à taux constant",
+      "ordre": 5,
+      "periode": "T1",
+      "notions": [
+        "Reconnaître une suite géométrique : uₙ₊₁ = q × uₙ",
+        "Calculer le terme général uₙ = u₀ × qⁿ et uₙ = uₚ × qⁿ⁻ᵖ",
+        "Modéliser une évolution à taux constant t par une suite géométrique de raison 1 + t",
+        "Déterminer le sens de variation d'une suite géométrique de premier terme positif",
+        "Calculer 1 + q + … + qⁿ et une somme de termes consécutifs",
+        "Conjecturer la limite de qⁿ et résoudre un problème de seuil"
+      ],
+      "motsCles": [
+        "suite géométrique",
+        "raison",
+        "coefficient multiplicateur",
+        "taux d'évolution",
+        "intérêts composés",
+        "croissance exponentielle",
+        "décroissance",
+        "somme des termes",
+        "seuil",
+        "limite"
+      ],
+      "reference": "Définition : (uₙ) est géométrique de raison q si, pour tout n, uₙ₊₁ = q × uₙ. On passe d'un terme au suivant en multipliant toujours par le même nombre.\nReconnaître (termes non nuls) : le quotient uₙ₊₁ / uₙ est constant.\nTerme général (démonstration au programme) : uₙ = u₀ × qⁿ ; plus généralement uₙ = uₚ × qⁿ⁻ᵖ. Exemple : u₀ = 3 et q = 2 donnent u₅ = 3 × 2⁵ = 96.\nÉvolution à taux constant : une hausse de 5 % par an correspond à q = 1,05 ; une baisse de 8 % à q = 0,92. L'élève doit automatiser : taux fixe ⇒ suite géométrique.\nExemple fictif : capital de 2 000 € placé à 3 % par an à intérêts composés : Cₙ = 2 000 × 1,03ⁿ.\nSens de variation pour u₀ > 0 : q > 1 strictement croissante ; 0 < q < 1 strictement décroissante ; q = 1 constante. Si q < 0, les termes changent de signe : la suite n'est pas monotone.\nSomme (démonstration au programme) : pour q ≠ 1, 1 + q + … + qⁿ = (1 − qⁿ⁺¹)/(1 − q). On l'obtient en calculant S − qS = 1 − qⁿ⁺¹. Exemple : 1 + 2 + 4 + … + 2¹⁰ = 2¹¹ − 1 = 2 047.\nSomme de termes consécutifs : premier terme × (1 − q^(nombre de termes))/(1 − q).\nLimite (intuitive) : si 0 < q < 1, qⁿ se rapproche de 0 ; si q > 1, qⁿ devient aussi grand que l'on veut.\nLien avec la fonction exponentielle : il sera fait plus tard dans l'année, dans le chapitre Fonction exponentielle (évolution à temps discret / évolution à temps continu). Ne pas l'utiliser ici : l'exponentielle n'est pas encore vue.\nSeuil (exemple fictif) : avec une baisse de 10 % par an d'une valeur de 10 000 €, on cherche le premier n tel que 10 000 × 0,9ⁿ < 5 000 ; boucle while ou tableau de valeurs (0,9⁶ ≈ 0,53 ; 0,9⁷ ≈ 0,48, donc n = 7).\nApprofondissement possible (non obligatoire) : remboursement d'un emprunt par annuités constantes."
+    },
+    {
+      "id": "second-degre-formes-factorisee-et-canonique",
+      "titre": "Second degré : forme factorisée, racines et forme canonique",
+      "ordre": 6,
+      "periode": "T1",
+      "notions": [
+        "Reconnaître une fonction polynôme du second degré f(x) = ax² + bx + c avec a ≠ 0",
+        "Étudier le signe d'une fonction polynôme du second degré donnée sous forme factorisée",
+        "Déterminer les fonctions polynômes du second degré s'annulant en deux réels donnés",
+        "Utiliser la somme et le produit des racines pour factoriser",
+        "Factoriser directement : racine évidente, coefficient de x nul, identité remarquable",
+        "Obtenir la forme canonique dans des cas simples par complétion du carré",
+        "Lire sur la forme canonique l'extremum de la fonction (valeur β atteinte en α)"
+      ],
+      "motsCles": [
+        "second degré",
+        "trinôme",
+        "racine",
+        "forme factorisée",
+        "forme canonique",
+        "forme développée",
+        "somme des racines",
+        "produit des racines",
+        "complétion du carré",
+        "extremum",
+        "parabole"
+      ],
+      "reference": "Fonction polynôme du second degré : f(x) = ax² + bx + c avec a ≠ 0 (forme développée réduite). Sa courbe est une parabole.\nForme factorisée : f(x) = a(x − x₁)(x − x₂). Les racines sont x₁ et x₂ (solutions de f(x) = 0).\nSigne : f(x) est du signe de a à l'extérieur des racines et du signe opposé entre les racines. Exemple : f(x) = −2(x − 1)(x + 3) est négatif sur ]−∞ ; −3[ et ]1 ; +∞[, positif sur ]−3 ; 1[.\nLes fonctions du second degré qui s'annulent en x₁ et x₂ sont les fonctions x ↦ a(x − x₁)(x − x₂), a réel non nul quelconque.\nSomme et produit des racines : x₁ + x₂ = −b/a et x₁ × x₂ = c/a. Exemple : x² − 5x + 6 ; deux nombres de somme 5 et de produit 6 : 2 et 3, donc x² − 5x + 6 = (x − 2)(x − 3).\nRacine évidente : si a + b + c = 0, alors 1 est racine et l'autre racine vaut c/a. Exemple : 2x² + x − 3 a pour racines 1 et −3/2.\nCoefficient de x nul : x² − 9 = (x − 3)(x + 3) ; 4x² − 1 = (2x − 1)(2x + 1). Terme constant nul : 3x² − 6x = 3x(x − 2).\nForme canonique : f(x) = a(x − α)² + β. Le programme demande de savoir qu'elle existe et de la trouver dans des cas simples par complétion du carré. La détermination de l'axe de symétrie et du sommet d'une parabole est retirée du programme de 2026 : on peut dire que le point (α ; β) est le point le plus bas (ou le plus haut) de la courbe, sans en faire un attendu.\nComplétion du carré avec x² + 2kx = (x + k)² − k² : x² + 6x + 5 = (x + 3)² − 9 + 5 = (x + 3)² − 4. Minimum −4, atteint en x = −3. Le calcul de la forme canonique dans le cas général n'est pas un attendu du programme.\nVariations : si a > 0, f est décroissante puis croissante, de minimum β atteint en α ; si a < 0, croissante puis décroissante, de maximum β.\nLa courbe de x ↦ f(x − m) s'obtient à partir de celle de f par une translation horizontale de m (vers la droite si m > 0)."
+    },
+    {
+      "id": "second-degre-discriminant",
+      "titre": "Second degré : discriminant, équations et signe",
+      "ordre": 7,
+      "periode": "T1",
+      "notions": [
+        "Calculer le discriminant Δ = b² − 4ac",
+        "Résoudre une équation du second degré selon le signe de Δ",
+        "Factoriser un trinôme quand c'est possible",
+        "Dresser le tableau de signes d'un trinôme et résoudre une inéquation du second degré",
+        "Choisir la forme adaptée (développée, canonique, factorisée) pour résoudre un problème",
+        "Résoudre un problème d'optimisation ou d'origine géométrique se ramenant au second degré"
+      ],
+      "motsCles": [
+        "discriminant",
+        "équation du second degré",
+        "racines",
+        "solution double",
+        "factorisation",
+        "signe du trinôme",
+        "inéquation",
+        "tableau de signes",
+        "optimisation"
+      ],
+      "reference": "Pour f(x) = ax² + bx + c (a ≠ 0), le discriminant est Δ = b² − 4ac.\nΔ > 0 : deux racines x₁ = (−b − √Δ)/(2a) et x₂ = (−b + √Δ)/(2a) ; f(x) = a(x − x₁)(x − x₂).\nΔ = 0 : une racine double x₀ = −b/(2a) ; f(x) = a(x − x₀)².\nΔ < 0 : aucune racine réelle, pas de factorisation ; f(x) garde le signe de a sur ℝ.\nDémonstration au programme, à partir de la forme canonique : ax² + bx + c = a[(x + b/(2a))² − Δ/(4a²)].\nExemple : 2x² − x − 1 = 0. Δ = 1 + 8 = 9 ; x = (1 − 3)/4 = −1/2 ou x = (1 + 3)/4 = 1. Donc 2x² − x − 1 = 2(x − 1)(x + 1/2).\nSigne : du signe de a à l'extérieur des racines, du signe opposé entre elles ; si Δ ⩽ 0, du signe de a (et nul en x₀ si Δ = 0).\nInéquation : x² − x − 6 < 0. Racines −2 et 3, a = 1 > 0, donc le trinôme est négatif entre les racines : S = ]−2 ; 3[.\nStratégie : avant les formules, chercher une racine évidente, la somme et le produit, une identité remarquable ou un facteur commun.\nChoix de forme : développée pour f(0) = c ; canonique pour l'extremum ; factorisée pour les racines et le signe.\nProblème : un rectangle de périmètre 20 a pour aire x(10 − x) ; l'aire vaut 21 quand x² − 10x + 21 = 0, soit x = 3 ou x = 7.\nApprofondissements possibles (non obligatoires) : factoriser un polynôme du troisième degré dont on connaît une racine ; trouver deux nombres de somme s et de produit p comme racines de x² − sx + p."
+    },
+    {
+      "id": "nombre-derive-et-tangente",
+      "titre": "Dérivation : nombre dérivé et tangente",
+      "ordre": 8,
+      "periode": "T2",
+      "notions": [
+        "Calculer un taux de variation et l'interpréter comme la pente d'une sécante",
+        "Comprendre le nombre dérivé f'(a) comme limite du taux de variation quand h tend vers 0",
+        "Interpréter le nombre dérivé en contexte : pente, vitesse instantanée, coût marginal",
+        "Lire graphiquement un nombre dérivé comme coefficient directeur de la tangente",
+        "Déterminer l'équation de la tangente y = f(a) + f'(a)(x − a)",
+        "Calculer une valeur approchée de f(a + h) par l'approximation affine f(a) + f'(a)h"
+      ],
+      "motsCles": [
+        "taux de variation",
+        "sécante",
+        "nombre dérivé",
+        "tangente",
+        "coefficient directeur",
+        "pente",
+        "vitesse instantanée",
+        "coût marginal",
+        "approximation affine",
+        "dy/dx"
+      ],
+      "reference": "Taux de variation de f entre a et a + h (h ≠ 0) : [f(a + h) − f(a)]/h. C'est le coefficient directeur (la pente) de la sécante passant par les points d'abscisses a et a + h. Notation physique : Δy/Δx.\nNombre dérivé : si le taux de variation se rapproche d'un réel quand h tend vers 0, f est dérivable en a et ce réel est f'(a). Aucune définition formelle de la limite n'est exigée.\nExemple : f(x) = x² en a = 1 : [(1 + h)² − 1]/h = 2 + h, qui tend vers 2. Donc f'(1) = 2.\nExemple : f(x) = 1/x en a = 1 : [1/(1 + h) − 1]/h = −1/(1 + h), qui tend vers −1. Donc f'(1) = −1.\nTangente en a : droite passant par A(a ; f(a)) de coefficient directeur f'(a), « limite des sécantes ». Équation (démonstration au programme) : y = f(a) + f'(a)(x − a).\nExemple : f(x) = x² en a = 3 : f(3) = 9, f'(3) = 6, tangente y = 9 + 6(x − 3) = 6x − 9.\nLecture graphique : f'(a) est le coefficient directeur de la tangente, lu avec deux points de la tangente (Δy/Δx). Tangente horizontale ⇔ f'(a) = 0.\nApproximation affine : pour h proche de 0, f(a + h) ≈ f(a) + f'(a)h. Exemple : f(x) = √x, a = 1, f'(1) = 1/2, donc √1,02 ≈ 1 + 0,5 × 0,02 = 1,01.\nInterprétations : si d(t) est une distance parcourue, le taux de variation est une vitesse moyenne et d'(t) la vitesse instantanée ; en économie, le nombre dérivé du coût total est relié au coût marginal. On peut noter dy/dx = f'(x).\nExemple d'algorithme : liste des coefficients directeurs des sécantes pour un pas h donné."
+    },
+    {
+      "id": "fonction-derivee",
+      "titre": "Fonction dérivée et calcul de dérivées",
+      "ordre": 9,
+      "periode": "T2",
+      "notions": [
+        "Définir une fonction dérivable sur un intervalle et sa fonction dérivée",
+        "Connaître les dérivées des fonctions carré, cube, inverse, racine carrée et x ↦ xⁿ pour n ∈ ℤ",
+        "Dériver une somme, un produit par un réel, un produit, un inverse et un quotient",
+        "Calculer la dérivée d'une fonction dans des cas simples",
+        "Justifier que la racine carrée n'est pas dérivable en 0 et étudier la dérivabilité de la valeur absolue en 0"
+      ],
+      "motsCles": [
+        "fonction dérivée",
+        "dérivable",
+        "dérivée d'une somme",
+        "dérivée d'un produit",
+        "dérivée d'un quotient",
+        "dérivée de l'inverse",
+        "puissance",
+        "racine carrée",
+        "valeur absolue"
+      ],
+      "reference": "f est dérivable sur un intervalle I si elle est dérivable en tout réel de I. La fonction x ↦ f'(x) est la fonction dérivée f'.\nDérivées usuelles : constante k → 0 ; x → 1 ; x² → 2x ; x³ → 3x² ; 1/x → −1/x² (sur ]−∞ ; 0[ et sur ]0 ; +∞[) ; √x → 1/(2√x) (sur ]0 ; +∞[).\nPour n ∈ ℤ, la dérivée de x ↦ xⁿ est x ↦ nxⁿ⁻¹ (pour x ≠ 0 si n < 0). Exemple : 1/x² = x⁻² a pour dérivée −2x⁻³ = −2/x³.\nDémonstrations au programme pour le carré et l'inverse : [(x + h)² − x²]/h = 2x + h, qui tend vers 2x ; pour x ≠ 0 et h assez petit, [1/(x + h) − 1/x]/h = −1/(x(x + h)), qui tend vers −1/x².\nOpérations : (u + v)' = u' + v' ; (ku)' = ku' ; (uv)' = u'v + uv' (démonstration au programme) ; (1/v)' = −v'/v² ; (u/v)' = (u'v − uv')/v², là où v ne s'annule pas.\nExemple : f(x) = 3x³ − 5x + 2 donne f'(x) = 9x² − 5.\nExemple : f(x) = (x + 1)/(x − 2) sur ]2 ; +∞[ : f'(x) = [1 × (x − 2) − (x + 1) × 1]/(x − 2)² = −3/(x − 2)².\nExemple : f(x) = x√x sur ]0 ; +∞[ : f'(x) = √x + x/(2√x) = (3/2)√x.\nRacine carrée en 0 (démonstration au programme) : (√h − 0)/h = 1/√h devient aussi grand que l'on veut quand h tend vers 0 ; pas de nombre dérivé, la tangente est verticale.\nValeur absolue (seule la dérivabilité en 0 est au programme, la courbe n'est plus un contenu) : |x| = x si x ⩾ 0 et |x| = −x si x < 0. En 0, le taux de variation |h|/h vaut 1 si h > 0 et −1 si h < 0 : pas de limite, |x| n'est pas dérivable en 0.\nPar rapport au programme de 2019 : la formule générale de la dérivée de x ↦ g(ax + b) n'apparaît plus dans les contenus de première ; seul le cas t ↦ e^(at) figure (chapitre fonction exponentielle)."
+    },
+    {
+      "id": "variations-extremums-parite",
+      "titre": "Variations, extremums et parité",
+      "ordre": 10,
+      "periode": "T2",
+      "notions": [
+        "Relier le sens de variation d'une fonction dérivable au signe de sa dérivée",
+        "Étudier les variations d'une fonction et déterminer ses extremums",
+        "Résoudre un problème d'optimisation",
+        "Établir une inégalité et étudier la position relative de deux courbes à l'aide des variations",
+        "Étudier une fonction polynôme du second degré par la dérivation",
+        "Reconnaître une fonction paire ou impaire, algébriquement et graphiquement"
+      ],
+      "motsCles": [
+        "sens de variation",
+        "signe de la dérivée",
+        "tableau de variations",
+        "extremum",
+        "maximum",
+        "minimum",
+        "tangente horizontale",
+        "optimisation",
+        "position relative",
+        "fonction paire",
+        "fonction impaire",
+        "symétrie"
+      ],
+      "reference": "Théorème : f dérivable sur un intervalle I. Si f' ⩾ 0 sur I, f est croissante sur I ; si f' ⩽ 0, f est décroissante ; f est constante sur I si et seulement si f' = 0 sur I.\nSi f' ⩾ 0 sur I et ne s'annule qu'en des points isolés, f est strictement croissante sur I (exemple : x ↦ x³ sur ℝ).\nMéthode : calculer f'(x), l'écrire sous forme factorisée, dresser son tableau de signes, en déduire le tableau de variations, calculer les valeurs aux bornes et aux extremums.\nExemple : f(x) = x³ − 3x. f'(x) = 3x² − 3 = 3(x − 1)(x + 1). f est croissante sur ]−∞ ; −1], décroissante sur [−1 ; 1], croissante sur [1 ; +∞[ ; maximum local f(−1) = 2, minimum local f(1) = −2.\nSi f, dérivable sur l'intervalle ouvert I, admet un extremum local en a ∈ I, alors f'(a) = 0 et la tangente est horizontale. La réciproque est fausse : pour x ↦ x³, la dérivée s'annule en 0 sans extremum.\nSecond degré : f(x) = ax² + bx + c a pour dérivée 2ax + b, nulle en x = −b/(2a). Si a > 0, minimum en −b/(2a) ; si a < 0, maximum.\nOptimisation : rectangle de périmètre 20 et de côté x : A(x) = x(10 − x), A'(x) = 10 − 2x, maximum pour x = 5 (un carré), aire 25.\nInégalité, position relative : pour comparer C_f et C_g, étudier le signe de d(x) = f(x) − g(x). Si d(x) ⩾ 0, C_f est au-dessus de C_g. Exemple : x² − (2x − 1) = (x − 1)² ⩾ 0, la parabole est au-dessus de sa tangente en 1.\nParité (domaine symétrique par rapport à 0) : f est paire si f(−x) = f(x) ; sa courbe est symétrique par rapport à l'axe des ordonnées (x ↦ x², x ↦ |x|). f est impaire si f(−x) = −f(x) ; sa courbe est symétrique par rapport à l'origine (x ↦ x³, x ↦ 1/x).\nExemple d'algorithme : méthode de Newton xₙ₊₁ = xₙ − f(xₙ)/f'(xₙ), dans des cas favorables, pour approcher une solution de f(x) = 0."
+    },
+    {
+      "id": "fonction-exponentielle",
+      "titre": "Fonction exponentielle",
+      "ordre": 11,
+      "periode": "T2",
+      "notions": [
+        "Connaître la définition de l'exponentielle : f' = f et f(0) = 1",
+        "Utiliser les propriétés algébriques : exp(x + y) = exp(x) exp(y), exp(−x) = 1/exp(x)",
+        "Connaître le nombre e et la notation eˣ",
+        "Connaître le signe, le sens de variation et la courbe de la fonction exponentielle",
+        "Dériver t ↦ e^(at) et représenter t ↦ e^(kt) et t ↦ e^(−kt) pour k > 0",
+        "Modéliser une croissance ou une décroissance exponentielle et faire le lien avec les suites géométriques"
+      ],
+      "motsCles": [
+        "exponentielle",
+        "exp",
+        "nombre e",
+        "propriétés algébriques",
+        "strictement positive",
+        "strictement croissante",
+        "e^(at)",
+        "croissance exponentielle",
+        "décroissance exponentielle",
+        "demi-vie",
+        "méthode d'Euler"
+      ],
+      "reference": "Définition : la fonction exponentielle est l'unique fonction dérivable sur ℝ telle que exp' = exp et exp(0) = 1 (existence et unicité admises).\nPropriétés : exp(x + y) = exp(x) × exp(y) ; exp(x) × exp(−x) = 1, donc exp(−x) = 1/exp(x) ; exp(x − y) = exp(x)/exp(y) ; exp(nx) = (exp x)ⁿ pour n entier.\nNombre e = exp(1) ≈ 2,718. On note exp(x) = eˣ, et les règles ressemblent à celles des puissances : eᵃ × eᵇ = eᵃ⁺ᵇ, eᵃ/eᵇ = eᵃ⁻ᵇ, (eᵃ)ⁿ = eⁿᵃ, e⁰ = 1.\nExemple : (eˣ)² × e⁻³ˣ = e²ˣ⁻³ˣ = e⁻ˣ.\nSigne et variations : pour tout x, eˣ > 0 ; exp est strictement croissante sur ℝ (car exp' = exp > 0). Donc eᵃ = eᵇ ⇔ a = b et eᵃ < eᵇ ⇔ a < b. Exemple : e^(2x − 1) = 1 ⇔ 2x − 1 = 0 ⇔ x = 1/2.\nCourbe : passe par (0 ; 1), reste au-dessus de l'axe des abscisses, tangente en 0 d'équation y = x + 1.\nDérivée de t ↦ e^(at) : t ↦ a e^(at). Exemple : f(t) = 5e^(−0,2t) donne f'(t) = −e^(−0,2t) < 0, f est décroissante.\nPour k > 0 : t ↦ e^(kt) est croissante (croissance exponentielle), t ↦ e^(−kt) est décroissante (décroissance exponentielle) ; les deux courbes passent par (0 ; 1).\nLien avec les suites géométriques : pour tout réel a, uₙ = e^(na) = (eᵃ)ⁿ est géométrique de raison eᵃ. L'évolution à taux fixe en temps discret correspond à l'évolution exponentielle en temps continu.\nModélisations : décroissance radioactive N(t) = N₀e^(−λt), dilution, capital placé à taux fixe.\nExemples d'algorithmes : construction approchée de l'exponentielle par la méthode d'Euler ; approximation de e par la suite ((1 + 1/n)ⁿ).\nLe logarithme népérien n'est pas au programme de première."
+    },
+    {
+      "id": "trigonometrie",
+      "titre": "Trigonométrie : cercle trigonométrique et radian",
+      "ordre": 12,
+      "periode": "T2",
+      "notions": [
+        "Se repérer sur le cercle trigonométrique et utiliser le radian",
+        "Calculer une longueur d'arc et convertir degrés et radians",
+        "Associer un point du cercle à tout réel par enroulement de la droite des réels",
+        "Définir le cosinus et le sinus d'un réel et faire le lien avec le triangle rectangle",
+        "Connaître les valeurs remarquables et les retrouver",
+        "Déterminer par lecture du cercle les cosinus et sinus d'angles associés"
+      ],
+      "motsCles": [
+        "cercle trigonométrique",
+        "radian",
+        "longueur d'arc",
+        "enroulement",
+        "cosinus",
+        "sinus",
+        "valeurs remarquables",
+        "angles associés",
+        "sens direct",
+        "π"
+      ],
+      "reference": "Cercle trigonométrique : cercle de centre O et de rayon 1 dans un repère orthonormé, orienté dans le sens direct (inverse des aiguilles d'une montre).\nRadian : un angle de 1 rad intercepte un arc de longueur 1 sur ce cercle. π rad = 180°. 30° = π/6 ; 45° = π/4 ; 60° = π/3 ; 90° = π/2.\nLongueur d'un arc de rayon R et d'angle θ (en radians) : ℓ = Rθ.\nEnroulement : à tout réel x on associe un point M(x) du cercle. x et x + 2kπ (k entier) donnent le même point. Exemple : 13π/6 = 2π + π/6.\ncos x est l'abscisse de M(x), sin x son ordonnée. −1 ⩽ cos x ⩽ 1 ; −1 ⩽ sin x ⩽ 1 ; cos²x + sin²x = 1.\nPour 0 < x < π/2, cos x et sin x sont le cosinus et le sinus de l'angle aigu correspondant dans un triangle rectangle.\nValeurs remarquables (cos ; sin) : 0 → (1 ; 0) ; π/6 → (√3/2 ; 1/2) ; π/4 → (√2/2 ; √2/2) ; π/3 → (1/2 ; √3/2) ; π/2 → (0 ; 1) ; π → (−1 ; 0).\nDémonstration au programme pour π/4 (triangle rectangle isocèle d'hypoténuse 1) et π/3 (triangle équilatéral de côté 1).\nAngles associés, lus par symétrie : cos(−x) = cos x et sin(−x) = −sin x ; cos(π − x) = −cos x et sin(π − x) = sin x ; cos(π + x) = −cos x et sin(π + x) = −sin x.\nExemples : cos(2π/3) = −1/2 ; sin(5π/6) = 1/2 ; cos(−π/4) = √2/2 ; sin(7π/6) = −1/2.\nExemple d'algorithme : approximation de π par la méthode d'Archimède.\nPar rapport au programme de 2019 : l'étude des fonctions cosinus et sinus (courbes, parité, périodicité) ne figure plus dans le programme de première de 2026."
+    },
+    {
+      "id": "produit-scalaire",
+      "titre": "Produit scalaire",
+      "ordre": 13,
+      "periode": "T3",
+      "notions": [
+        "Calculer un produit scalaire par la projection orthogonale ou avec le cosinus",
+        "Calculer un produit scalaire avec les coordonnées dans une base orthonormée, ou avec les normes",
+        "Utiliser la symétrie et la bilinéarité, développer ‖u + v‖² et ‖u − v‖²",
+        "Caractériser l'orthogonalité de deux vecteurs par un produit scalaire nul",
+        "Appliquer la formule d'Al-Kashi pour calculer une longueur ou un angle",
+        "Transformer MA · MB et reconnaître le cercle de diamètre [AB]",
+        "Choisir la méthode de calcul adaptée pour résoudre un problème géométrique"
+      ],
+      "motsCles": [
+        "produit scalaire",
+        "projection orthogonale",
+        "projeté orthogonal",
+        "norme",
+        "cosinus",
+        "orthogonalité",
+        "bilinéarité",
+        "base orthonormée",
+        "Al-Kashi",
+        "cercle de diamètre"
+      ],
+      "reference": "Avec le cosinus : u · v = ‖u‖ × ‖v‖ × cos(u, v). Si l'un des vecteurs est nul, u · v = 0.\nNotation : u · v et AB · AC désignent des produits scalaires de vecteurs ; AB × AH est un produit de longueurs. Avec la projection : si H est le projeté orthogonal de C sur (AB), le produit scalaire des vecteurs AB et AC vaut AB × AH si les vecteurs AB et AH sont de même sens, −AB × AH s'ils sont de sens contraires.\nEn base orthonormée : u(x ; y) et v(x' ; y') donnent u · v = xx' + yy'. Norme : ‖u‖ = √(x² + y²) et u · u = ‖u‖².\nLes coordonnées de u dans une base orthonormée (i ; j) sont x = u · i et y = u · j.\nOrthogonalité : u et v sont orthogonaux ⇔ u · v = 0. Exemple : u(1 ; 2) et v(4 ; −2) : 4 − 4 = 0, ils sont orthogonaux.\nPropriétés : u · v = v · u ; u · (v + w) = u · v + u · w ; (ku) · v = k(u · v).\n‖u + v‖² = ‖u‖² + 2u · v + ‖v‖² et ‖u − v‖² = ‖u‖² − 2u · v + ‖v‖². D'où u · v = ½(‖u + v‖² − ‖u‖² − ‖v‖²).\nAngle : cos(u, v) = (u · v)/(‖u‖ × ‖v‖). Exemple : u(1 ; 0) et v(1 ; 1) : cos = 1/√2, angle π/4.\nFormule d'Al-Kashi (démonstration au programme) : dans un triangle ABC, BC² = AB² + AC² − 2 AB × AC × cos Â. Exemple : AB = 3, AC = 5, Â = 60° : BC² = 9 + 25 − 15 = 19, BC = √19.\nAvec I milieu de [AB] : MA · MB = MI² − AB²/4. L'ensemble des points M tels que MA · MB = 0 est le cercle de diamètre [AB] (démonstration au programme).\nApprofondissements possibles (non obligatoires) : loi des sinus, concourance des hauteurs, des médianes.\nPar rapport au programme de 2019 : le calcul dans l'espace n'est plus mentionné ; le programme de 2026 parle du plan."
+    },
+    {
+      "id": "geometrie-reperee",
+      "titre": "Géométrie repérée : vecteur normal, projeté et cercle",
+      "ordre": 14,
+      "periode": "T3",
+      "notions": [
+        "Reconnaître un vecteur normal à une droite d'équation ax + by + c = 0",
+        "Déterminer une équation cartésienne d'une droite connaissant un point et un vecteur normal",
+        "Déterminer les coordonnées du projeté orthogonal d'un point sur une droite",
+        "Déterminer et utiliser l'équation d'un cercle de centre et de rayon donnés",
+        "Reconnaître une équation de cercle et en déterminer le centre et le rayon",
+        "Utiliser un repère pour étudier une configuration"
+      ],
+      "motsCles": [
+        "repère orthonormé",
+        "vecteur normal",
+        "vecteur directeur",
+        "équation cartésienne",
+        "projeté orthogonal",
+        "distance",
+        "équation de cercle",
+        "centre",
+        "rayon"
+      ],
+      "reference": "Le plan est muni d'un repère orthonormé.\nLe vecteur n(a ; b) est normal à la droite d'équation ax + by + c = 0 (orthogonal à tout vecteur directeur). Rappel de seconde : (−b ; a) est un vecteur directeur.\nDroite passant par A(x_A ; y_A) de vecteur normal n(a ; b) : M(x ; y) est sur la droite ⇔ AM · n = 0 ⇔ a(x − x_A) + b(y − y_A) = 0. Exemple : A(1 ; 2), n(3 ; −1) : 3(x − 1) − (y − 2) = 0, soit 3x − y − 1 = 0.\nDeux droites sont perpendiculaires si et seulement si leurs vecteurs normaux (ou directeurs) sont orthogonaux.\nProjeté orthogonal H de M sur d : H est sur d et MH est colinéaire à un vecteur normal de d (ou orthogonal à un vecteur directeur). Exemple : d : x + y − 2 = 0, M(3 ; 3). H(3 + t ; 3 + t) avec 6 + 2t − 2 = 0, t = −2, H(1 ; 1). Distance de M à d : MH = √8 = 2√2.\nCercle de centre Ω(a ; b) et de rayon r : (x − a)² + (y − b)² = r².\nReconnaître un cercle : x² + y² − 4x + 6y − 3 = 0 s'écrit (x − 2)² − 4 + (y + 3)² − 9 − 3 = 0, soit (x − 2)² + (y + 3)² = 16 : centre (2 ; −3), rayon 4. Si le membre de droite est négatif, l'ensemble est vide ; s'il est nul, c'est un point.\nAppartenance : un point est sur le cercle si ses coordonnées vérifient l'équation.\nCercle de diamètre [AB] : ensemble des points M tels que MA · MB = 0.\nApprofondissements possibles (non obligatoires) : ensemble des points équidistants de l'axe des abscisses et d'un point ; intersection d'un cercle ou d'une parabole avec une droite parallèle à un axe.\nPar rapport au programme de 2019 : la parabole (axe de symétrie et sommet) est retirée de la géométrie repérée et n'est reprise nulle part ailleurs dans le programme de spécialité (elle reste seulement dans les approfondissements ci-dessus). L'élève peut la rencontrer comme courbe d'une fonction du second degré, sans que l'axe et le sommet soient un attendu."
+    },
+    {
+      "id": "probabilites-conditionnelles-et-independance",
+      "titre": "Probabilités conditionnelles, probabilités totales et indépendance",
+      "ordre": 15,
+      "periode": "T3",
+      "notions": [
+        "Calculer une probabilité conditionnelle à partir d'un tableau croisé ou d'un arbre pondéré (rappel de seconde, entretenu par les automatismes)",
+        "Distinguer P(A ∩ B), P_A(B) et P_B(A)",
+        "Utiliser une partition de l'univers et la formule des probabilités totales",
+        "Savoir utiliser ou justifier l'indépendance de deux évènements",
+        "Représenter la succession de deux épreuves indépendantes par un arbre ou un tableau",
+        "Pour n ⩽ 4, représenter par un arbre la répétition de n épreuves de Bernoulli indépendantes et identiques et calculer des probabilités"
+      ],
+      "motsCles": [
+        "probabilité conditionnelle",
+        "arbre pondéré",
+        "partition",
+        "probabilités totales",
+        "indépendance",
+        "incompatibles",
+        "épreuve de Bernoulli",
+        "succès",
+        "répétition",
+        "Monte-Carlo"
+      ],
+      "reference": "Rappels de seconde : P_A(B) = P(A ∩ B)/P(A) si P(A) ≠ 0 ; P(A ∩ B) = P(A) × P_A(B) ; sur un arbre, la somme des branches issues d'un nœud vaut 1 et la probabilité d'un chemin est le produit des probabilités de ses branches.\nPartition de l'univers (on dit aussi système complet d'évènements) : A₁, …, Aₙ forment une partition de l'univers s'ils sont deux à deux disjoints, non vides, et si leur réunion est l'univers. A et Ā forment toujours une partition.\nFormule des probabilités totales : P(B) = P(A ∩ B) + P(Ā ∩ B) = P(A) × P_A(B) + P(Ā) × P_Ā(B). Sur l'arbre, on additionne les chemins qui mènent à B.\nExemple : P(A) = 0,4 ; P_A(B) = 0,3 ; P_Ā(B) = 0,1. P(B) = 0,12 + 0,06 = 0,18. Puis P_B(A) = 0,12/0,18 = 2/3 : on « remonte » l'arbre.\nNe pas confondre : P(A ∩ B) (A et B), P_A(B) (B parmi A), P_B(A) (A parmi B).\nIndépendance : A et B sont indépendants si P(A ∩ B) = P(A) × P(B), ce qui revient, si P(B) ≠ 0, à P_B(A) = P(A). Savoir sur B ne change pas la probabilité de A.\nNe pas confondre indépendants et incompatibles (A ∩ B = Ø). Si A et B sont indépendants, A et B̄ le sont aussi.\nÉpreuves successives indépendantes : la probabilité d'une issue (a ; b) est le produit des probabilités. Exemple : deux dés, P(6 puis 6) = 1/36.\nÉpreuve de Bernoulli : deux issues, succès (probabilité p) et échec (probabilité 1 − p). Pour n ⩽ 4 répétitions indépendantes : P(k succès) = (nombre de chemins à k succès) × pᵏ × (1 − p)ⁿ⁻ᵏ.\nExemple : pièce avec P(pile) = 1/4, trois lancers. P(exactement un pile) = 3 × (1/4) × (3/4)² = 27/64 ; P(aucun pile) = (3/4)³ = 27/64 ; P(au moins un pile) = 1 − 27/64 = 37/64.\nExemple d'algorithme : méthode de Monte-Carlo (estimation de l'aire sous la parabole, de π).\nLa loi binomiale et les coefficients binomiaux ne figurent pas dans le programme de première de 2026."
+    },
+    {
+      "id": "variables-aleatoires",
+      "titre": "Variables aléatoires, espérance, variance et simulation",
+      "ordre": 16,
+      "periode": "T3",
+      "notions": [
+        "Modéliser une situation par une variable aléatoire réelle définie sur un univers fini",
+        "Utiliser les notations {X = a}, {X ⩽ a}, P(X = a), P(X ⩽ a)",
+        "Déterminer la loi de probabilité d'une variable aléatoire",
+        "Calculer une espérance, une variance, un écart type, utiliser la linéarité de l'espérance et la formule de König-Huygens",
+        "Utiliser l'espérance pour résoudre un problème (jeu équitable, mise)",
+        "Simuler une variable aléatoire et des échantillons avec Python ou un tableur, comparer la moyenne d'échantillon et l'espérance"
+      ],
+      "motsCles": [
+        "variable aléatoire",
+        "loi de probabilité",
+        "espérance",
+        "variance",
+        "écart type",
+        "linéarité",
+        "König-Huygens",
+        "jeu équitable",
+        "échantillon",
+        "simulation",
+        "moyenne"
+      ],
+      "reference": "Une variable aléatoire X associe un nombre réel à chaque issue d'une expérience aléatoire (univers fini). {X = a} est l'évènement « X prend la valeur a ».\nLoi de X : tableau des valeurs x₁, …, xₙ et des probabilités p₁, …, pₙ avec p₁ + … + pₙ = 1.\nEspérance : E(X) = x₁p₁ + … + xₙpₙ, moyenne des valeurs pondérées par leurs probabilités (valeur moyenne sur un grand nombre de répétitions).\nVariance : V(X) = p₁(x₁ − E(X))² + … + pₙ(xₙ − E(X))². Écart type : σ(X) = √V(X).\nFormule de König-Huygens : V(X) = E(X²) − E(X)².\nLinéarité de l'espérance : E(aX + b) = aE(X) + b et, pour deux variables X et Y définies sur le même univers, E(X + Y) = E(X) + E(Y).\nExemple : X prend les valeurs 0, 1, 2 avec les probabilités 1/4, 1/2, 1/4. E(X) = 1 ; E(X²) = 1/2 + 1 = 3/2 ; V(X) = 3/2 − 1 = 1/2.\nJeu (exemple fictif) : on mise 2 € et on lance un dé ; on reçoit 10 € si l'on obtient 6. Gain net G : 8 avec probabilité 1/6, −2 avec probabilité 5/6. E(G) = 8/6 − 10/6 = −1/3 € : jeu défavorable. Un jeu est équitable si l'espérance du gain est nulle.\nLien avec les statistiques : en tirant au hasard un individu d'une population, moyenne et écart type de la série deviennent espérance et écart type.\nSimulation : une fonction Python renvoie une valeur de X (avec random) ; une autre renvoie la moyenne d'un échantillon de taille n. Plus n est grand, plus cette moyenne est en général proche de E(X).\nExpérimentation au programme : simuler N échantillons de taille n d'une variable d'espérance μ et d'écart type σ, et calculer la proportion des cas où l'écart entre la moyenne m de l'échantillon et μ est inférieur ou égal à 2σ/√n.\nExemples d'algorithmes : fonction renvoyant l'espérance, la variance ou l'écart type d'une loi ; fréquence d'apparition des lettres d'un texte.\nPar rapport au programme de 2019 : la formule de König-Huygens et la linéarité de l'espérance deviennent des contenus (König-Huygens n'était qu'un approfondissement)."
+    }
+  ]
+}

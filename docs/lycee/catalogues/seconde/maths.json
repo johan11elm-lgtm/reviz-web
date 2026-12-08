@@ -1,0 +1,466 @@
+{
+  "classe": "Seconde",
+  "matiere": "Maths",
+  "programme": "Programme de mathématiques de la classe de seconde générale et technologique, arrêté du 26-2-2026 (JO du 27-3-2026), BO n° 14 du 2 avril 2026, NOR MENE2602914A ; en vigueur à la rentrée scolaire 2026 (remplace le programme de 2019, BO spécial n° 1 du 22 janvier 2019). Parties transversales (vocabulaire ensembliste et logique, algorithmique et programmation, automatismes) travaillées toute l'année.",
+  "modele": "claude-opus-5-5 (abonnement)",
+  "genereLe": "2026-12-04",
+  "relu": false,
+  "chapitres": [
+    {
+      "id": "ensembles-et-logique",
+      "titre": "Ensembles et raisonnement logique",
+      "ordre": 1,
+      "periode": "T1",
+      "notions": [
+        "Utiliser le vocabulaire et les symboles des ensembles : appartenance, inclusion, intersection, réunion, complémentaire",
+        "Dénombrer un ensemble fini avec la notation Card(A) et décrire un produit cartésien",
+        "Lire et écrire des propositions contenant « et », « ou », et formuler leur négation",
+        "Mobiliser un contre-exemple pour montrer qu'une proposition est fausse",
+        "Formuler une implication, sa réciproque, sa contraposée et une équivalence",
+        "Lire et écrire des propositions quantifiées « pour tout », « il existe »",
+        "Conduire un raisonnement par disjonction des cas ou par l'absurde"
+      ],
+      "motsCles": [
+        "ensemble",
+        "élément",
+        "appartenance",
+        "inclusion",
+        "intersection",
+        "réunion",
+        "complémentaire",
+        "cardinal",
+        "implication",
+        "réciproque",
+        "contraposée",
+        "contre-exemple"
+      ],
+      "reference": "Un ensemble est une collection d'objets appelés éléments. x ∈ A se lit « x appartient à A ». L'ensemble vide se note Ø.\nA ⊂ B (A est inclus dans B) signifie que tout élément de A est un élément de B. Exemple : ℕ ⊂ ℤ.\nIntersection A ∩ B : éléments qui sont dans A et dans B. Réunion A ∪ B : éléments qui sont dans A ou dans B (ou dans les deux).\nComplémentaire de A dans E : éléments de E qui ne sont pas dans A, noté Ā ou E \\ A.\nCard(A) est le nombre d'éléments d'un ensemble fini A. Card(A ∪ B) = Card(A) + Card(B) − Card(A ∩ B).\nProduit cartésien A × B : ensemble des couples (a, b) avec a ∈ A et b ∈ B. Si A = {1 ; 2} et B = {x ; y ; z}, Card(A × B) = 2 × 3 = 6.\nUne proposition est un énoncé qui est soit vrai, soit faux. « 7 est premier » est vraie ; « 2 + 2 = 5 » est fausse.\n« P et Q » est vraie si P et Q sont vraies toutes les deux. « P ou Q » est vraie si au moins l'une des deux est vraie (ou inclusif).\nNégation : non(P et Q) = non P ou non Q ; non(P ou Q) = non P et non Q. La négation de « x > 3 » est « x ⩽ 3 ».\nImplication « si P, alors Q » (P ⇒ Q). Réciproque : « si Q, alors P ». Contraposée : « si non Q, alors non P ».\nUne implication et sa contraposée ont toujours la même valeur de vérité ; la réciproque peut être fausse. Exemple : « si x = 3, alors x² = 9 » est vraie, sa réciproque est fausse (x = −3).\nÉquivalence P ⇔ Q : l'implication et sa réciproque sont vraies. On dit « P si et seulement si Q ».\nQuantificateurs : « pour tout réel x, x² ⩾ 0 » (universel) ; « il existe un entier n tel que n² = 49 » (existentiel). Les symboles ∀ et ∃ sont hors programme en seconde.\nLa négation de « pour tout x, P(x) » est « il existe x tel que non P(x) » : un seul contre-exemple suffit à la réfuter. Exemple : « tout nombre impair est premier » est faux car 9 = 3 × 3.\nDisjonction des cas : on examine séparément tous les cas possibles. Exemple : n(n + 1) est pair, car si n est pair n l'est, et si n est impair n + 1 est pair.\nRaisonnement par l'absurde : on suppose le contraire de ce qu'on veut démontrer et on aboutit à une contradiction (exemple : √2 est irrationnel)."
+    },
+    {
+      "id": "nombres-reels-et-intervalles",
+      "titre": "Nombres réels, intervalles et valeur absolue",
+      "ordre": 2,
+      "periode": "T1",
+      "notions": [
+        "Connaître les ensembles ℕ, ℤ, 𝔻, ℚ, ℝ et leurs inclusions",
+        "Reconnaître des nombres irrationnels comme √2 ou π et démontrer que √2 est irrationnel",
+        "Démontrer que 1/3 n'est pas un nombre décimal",
+        "Représenter un intervalle sur la droite numérique et utiliser les notations [a ; b], ]−∞ ; a], etc.",
+        "Interpréter |x − a| comme la distance entre x et a et résoudre |x − a| ⩽ r",
+        "Donner un encadrement décimal d'un réel à 10⁻ⁿ près",
+        "Arrondir un résultat avec un nombre de chiffres significatifs adapté"
+      ],
+      "motsCles": [
+        "nombre réel",
+        "nombre rationnel",
+        "nombre décimal",
+        "irrationnel",
+        "intervalle",
+        "droite numérique",
+        "valeur absolue",
+        "distance",
+        "encadrement",
+        "chiffres significatifs",
+        "arrondi"
+      ],
+      "reference": "ℕ : entiers naturels {0 ; 1 ; 2 ; …}. ℤ : entiers relatifs {… ; −2 ; −1 ; 0 ; 1 ; 2 ; …}.\n𝔻 : nombres décimaux, de la forme a/10ⁿ avec a ∈ ℤ et n ∈ ℕ. Exemple : 3,14 = 314/10².\nℚ : nombres rationnels, de la forme p/q avec p ∈ ℤ et q ∈ ℤ, q ≠ 0. Exemple : 1/3.\nℝ : nombres réels, abscisses des points d'une droite graduée. ℕ ⊂ ℤ ⊂ 𝔻 ⊂ ℚ ⊂ ℝ.\nUn réel non rationnel est irrationnel : √2, √3, π. Les calculatrices n'en donnent que des valeurs approchées.\n1/3 n'est pas décimal : si 1/3 = a/10ⁿ, alors 3a = 10ⁿ ; or la somme des chiffres de 10ⁿ vaut 1, donc 10ⁿ n'est pas divisible par 3. Contradiction.\n√2 est irrationnel (par l'absurde) : si √2 = p/q irréductible, alors p² = 2q², donc p² est pair, donc p est pair : p = 2k. Alors 4k² = 2q², q² = 2k², donc q est pair aussi : la fraction n'était pas irréductible.\nIntervalles : [a ; b] = ensemble des x tels que a ⩽ x ⩽ b (fermé) ; ]a ; b[ : a < x < b (ouvert) ; [a ; +∞[ : x ⩾ a ; ]−∞ ; a[ : x < a. Le crochet est toujours ouvert du côté de l'infini.\nExemple : x ∈ ]−2 ; 5] équivaut à −2 < x ⩽ 5 ; 5 appartient à l'intervalle, −2 non.\nValeur absolue : |a| = a si a ⩾ 0, |a| = −a si a < 0. |a| est la distance entre a et 0. |−7| = 7.\nLa distance entre deux réels a et b est |a − b| = |b − a|. Distance entre −3 et 5 : |5 − (−3)| = 8.\n|x − a| ⩽ r (r > 0) équivaut à x ∈ [a − r ; a + r] : intervalle de centre a et de rayon r. Exemple : |x − 2| ⩽ 0,5 ⇔ x ∈ [1,5 ; 2,5].\nEncadrement à 10⁻ⁿ près : 1,414 ⩽ √2 ⩽ 1,415 est un encadrement d'amplitude 10⁻³.\nAlgorithme de balayage : on part de 1 et on ajoute 0,1 tant que le carré reste inférieur à 2, puis on recommence avec 0,01, etc.\nChiffres significatifs : tous les chiffres à partir du premier non nul. 0,004 50 a 3 chiffres significatifs. Le résultat d'un calcul garde en général autant de chiffres significatifs que la donnée la moins précise."
+    },
+    {
+      "id": "multiples-diviseurs-arithmetique",
+      "titre": "Multiples, diviseurs et nombres pairs ou impairs",
+      "ordre": 3,
+      "periode": "T1",
+      "notions": [
+        "Utiliser les notations ℕ et ℤ",
+        "Définir multiple et diviseur : a est un multiple de b s'il existe un entier k tel que a = kb",
+        "Caractériser un nombre pair (2k) et un nombre impair (2k + 1)",
+        "Démontrer que la somme de deux multiples de a est un multiple de a",
+        "Démontrer que le carré d'un nombre impair est impair",
+        "Présenter une fraction sous forme irréductible",
+        "Modéliser et résoudre des problèmes de multiples et de diviseurs"
+      ],
+      "motsCles": [
+        "multiple",
+        "diviseur",
+        "entier naturel",
+        "entier relatif",
+        "nombre pair",
+        "nombre impair",
+        "nombre premier",
+        "fraction irréductible",
+        "décomposition",
+        "démonstration"
+      ],
+      "reference": "Soit a et b deux entiers relatifs. a est un multiple de b s'il existe un entier k tel que a = k × b. On dit aussi que b est un diviseur de a, ou que b divise a.\nExemple : −36 = (−4) × 9, donc −36 est un multiple de 9 et 9 divise −36. 0 est multiple de tout entier.\nUn entier n est pair s'il s'écrit n = 2k avec k entier ; il est impair s'il s'écrit n = 2k + 1.\nDémonstration : si m = ka et n = k'a sont deux multiples de a, alors m + n = (k + k')a avec k + k' entier, donc m + n est un multiple de a.\nDémonstration : si n = 2k + 1, alors n² = 4k² + 4k + 1 = 2(2k² + 2k) + 1, qui est impair.\nConséquence (par contraposée) : si n² est pair, alors n est pair. Ce résultat sert à démontrer que √2 est irrationnel.\nLa somme de deux nombres pairs est paire, la somme de deux impairs est paire, la somme d'un pair et d'un impair est impaire. Le produit de deux entiers est impair seulement si les deux sont impairs.\nUn nombre premier est un entier naturel qui a exactement deux diviseurs positifs : 1 et lui-même. 2, 3, 5, 7, 11, 13, 17, 19, 23, 29…\nTout entier supérieur ou égal à 2 se décompose en produit de facteurs premiers. Exemple : 360 = 2³ × 3² × 5.\nFraction irréductible : numérateur et dénominateur n'ont pas d'autre diviseur positif commun que 1. Méthode : décomposer et simplifier. 84/126 = (2² × 3 × 7)/(2 × 3² × 7) = 2/3.\nProblème type : la somme de trois entiers consécutifs n + (n + 1) + (n + 2) = 3(n + 1) est toujours un multiple de 3.\nAlgorithme : a est multiple de b (b ≠ 0) si le reste de la division de a par b est nul ; en Python, a % b == 0.\nPlus grand multiple de a inférieur ou égal à b (a > 0) : (b // a) * a en Python. Exemple : pour a = 7, b = 50, on obtient 49."
+    },
+    {
+      "id": "puissances-racines-et-calcul-algebrique",
+      "titre": "Puissances, racines carrées et calcul algébrique",
+      "ordre": 4,
+      "periode": "T1",
+      "notions": [
+        "Appliquer les règles de calcul sur les puissances d'exposant entier relatif",
+        "Appliquer les règles de calcul sur les racines carrées et utiliser √(a²) = |a|",
+        "Démontrer que √(ab) = √a × √b pour a et b positifs",
+        "Développer et factoriser avec les identités remarquables",
+        "Calculer avec des écritures fractionnaires et des expressions fractionnaires",
+        "Exprimer une variable en fonction des autres dans une formule",
+        "Choisir la forme la plus adaptée d'une expression (développée ou factorisée)"
+      ],
+      "motsCles": [
+        "puissance",
+        "exposant",
+        "racine carrée",
+        "valeur absolue",
+        "identité remarquable",
+        "développer",
+        "factoriser",
+        "fraction",
+        "expression algébrique",
+        "formule",
+        "isoler une variable"
+      ],
+      "reference": "Pour a ≠ 0 et n entier naturel non nul : aⁿ = a × a × … × a (n facteurs), a⁰ = 1, a⁻ⁿ = 1/aⁿ.\nRègles (a, b non nuls, m et n entiers relatifs) : aᵐ × aⁿ = aᵐ⁺ⁿ ; aᵐ/aⁿ = aᵐ⁻ⁿ ; (aᵐ)ⁿ = aᵐⁿ ; (ab)ⁿ = aⁿbⁿ ; (a/b)ⁿ = aⁿ/bⁿ.\nExemple : 2⁵ × 2⁻³ = 2² = 4 ; (10³)⁻² = 10⁻⁶. Attention : (−2)⁴ = 16 mais −2⁴ = −16.\nRacine carrée : pour a ⩾ 0, √a est le nombre positif dont le carré vaut a. Pour a ⩾ 0, (√a)² = a.\nPour tout réel a, √(a²) = |a|. Exemple : √((−5)²) = 5.\nPour a ⩾ 0 et b ⩾ 0 : √(ab) = √a × √b ; pour b > 0, √(a/b) = √a/√b.\nDémonstration : √a × √b est positif et (√a × √b)² = (√a)² × (√b)² = ab, donc c'est la racine carrée de ab.\nAttention : en général √(a + b) ≠ √a + √b. √(9 + 16) = 5 alors que √9 + √16 = 7.\nSimplification : √50 = √(25 × 2) = 5√2. Rendre rationnel un dénominateur : 1/√2 = √2/2.\nIdentités remarquables : (a + b)² = a² + 2ab + b² ; (a − b)² = a² − 2ab + b² ; (a + b)(a − b) = a² − b².\nFactoriser : 9x² − 25 = (3x − 5)(3x + 5) ; x² + 6x + 9 = (x + 3)² ; 4x² + 2x = 2x(2x + 1).\nFractions : a/b + c/d = (ad + bc)/(bd) ; (a/b) × (c/d) = (ac)/(bd) ; (a/b) ÷ (c/d) = (a/b) × (d/c) pour b, c, d non nuls.\nExpression fractionnaire : 1/x + 1/(x + 1) = (2x + 1)/(x(x + 1)) pour x ≠ 0 et x ≠ −1.\nIsoler une variable : U = RI donne I = U/R (R ≠ 0) ; d = vt donne t = d/v ; V = πr²h donne h = V/(πr²) ; S = πr² donne r = √(S/π) (r > 0).\nRelation du premier degré ax + by = c (b ≠ 0) : y = (c − ax)/b.\nChoix de la forme : la forme factorisée sert à résoudre A(x) = 0 ou étudier un signe ; la forme développée réduite sert à calculer une image ou comparer des expressions.\nApprofondissements possibles : (a + b + c)² = a² + b² + c² + 2ab + 2ac + 2bc ; (a + b)³ = a³ + 3a²b + 3ab² + b³."
+    },
+    {
+      "id": "inegalites-equations-inequations",
+      "titre": "Inégalités, équations et inéquations du premier degré",
+      "ordre": 5,
+      "periode": "T1",
+      "notions": [
+        "Additionner des inégalités et multiplier une inégalité par un réel positif ou négatif",
+        "Comparer deux nombres par leur différence ou, s'ils sont strictement positifs, par leur quotient",
+        "Résoudre une équation du premier degré du type ax + b = cx + d",
+        "Résoudre une inéquation du premier degré et écrire l'ensemble des solutions sous forme d'intervalle",
+        "Résoudre une équation du type x² = a",
+        "Modéliser un problème par une équation ou une inéquation"
+      ],
+      "motsCles": [
+        "inégalité",
+        "équation",
+        "inéquation",
+        "premier degré",
+        "ensemble des solutions",
+        "intervalle",
+        "comparaison",
+        "différence",
+        "quotient",
+        "modéliser",
+        "x² = a"
+      ],
+      "reference": "Ajouter ou soustraire un même nombre aux deux membres d'une inégalité conserve son sens : si a < b, alors a + c < b + c.\nSomme d'inégalités de même sens : si a < b et c < d, alors a + c < b + d. On ne peut pas soustraire des inégalités membre à membre.\nMultiplier par un réel strictement positif conserve le sens ; multiplier par un réel strictement négatif inverse le sens. Si a < b, alors −2a > −2b.\nCe résultat est lié au sens de variation des fonctions affines x ↦ kx : croissante si k > 0, décroissante si k < 0.\nComparer par différence : a ⩽ b équivaut à b − a ⩾ 0. Exemple : (n + 1)² − n² = 2n + 1 > 0 pour n ⩾ 0.\nComparer par quotient (a > 0, b > 0) : a/b > 1 équivaut à a > b. Interprétation : b − a est une variation additive, b/a une variation multiplicative.\nÉquation du premier degré ax + b = 0 avec a ≠ 0 : solution unique x = −b/a.\nExemple : 5x − 3 = 2x + 9 ⇔ 3x = 12 ⇔ x = 4. Ensemble des solutions S = {4}.\nSi a = 0 : 0x = −b n'a aucune solution si b ≠ 0 (S = Ø) ; tout réel est solution si b = 0 (S = ℝ).\nInéquation : −2x + 6 > 0 ⇔ −2x > −6 ⇔ x < 3 (on divise par −2 et on change le sens). S = ]−∞ ; 3[.\nExemple : 3x + 1 ⩽ 5x − 7 ⇔ −2x ⩽ −8 ⇔ x ⩾ 4. S = [4 ; +∞[.\nÉquation x² = a : si a > 0, deux solutions √a et −√a ; si a = 0, une solution 0 ; si a < 0, aucune solution réelle. x² = 49 ⇔ x = 7 ou x = −7.\nModéliser : choisir l'inconnue, traduire l'énoncé, résoudre, puis vérifier et interpréter la solution dans le contexte.\nExemple : forfait A à 20 € par mois plus 0,10 € par minute ; forfait B à 35 € illimité. A est moins cher si 20 + 0,1x < 35, soit x < 150 minutes.\nUne inéquation a souvent une infinité de solutions : on les donne sous forme d'intervalle ou de réunion d'intervalles."
+    },
+    {
+      "id": "generalites-sur-les-fonctions",
+      "titre": "Généralités sur les fonctions et résolutions graphiques",
+      "ordre": 6,
+      "periode": "T1",
+      "notions": [
+        "Définir une fonction sur un intervalle ou une réunion d'intervalles et déterminer son ensemble de définition",
+        "Calculer une image et déterminer des antécédents par lecture graphique ou par le calcul",
+        "Exploiter l'équation y = f(x) d'une courbe : appartenance d'un point, calcul de coordonnées",
+        "Résoudre graphiquement f(x) = k, f(x) < k, f(x) = g(x) et f(x) < g(x)",
+        "Modéliser une situation de dépendance entre deux grandeurs par une fonction",
+        "Utiliser une fonction définie sur ℕ pour modéliser un phénomène discret avec la notation u(n)"
+      ],
+      "motsCles": [
+        "fonction",
+        "image",
+        "antécédent",
+        "ensemble de définition",
+        "courbe représentative",
+        "équation de courbe",
+        "résolution graphique",
+        "variable",
+        "modélisation",
+        "tableau de valeurs"
+      ],
+      "reference": "Une fonction f définie sur un ensemble D associe à chaque réel x de D un unique réel noté f(x), appelé image de x. D est l'ensemble de définition.\nSi f(a) = b, on dit que a est un antécédent de b. Un nombre a une seule image, mais peut avoir zéro, un ou plusieurs antécédents.\nEnsemble de définition : on exclut les valeurs interdites. x ↦ 1/(x − 2) est définie sur ℝ \\ {2} = ]−∞ ; 2[ ∪ ]2 ; +∞[ ; x ↦ √x est définie sur [0 ; +∞[.\nUne fonction peut être donnée par une formule, un tableau de valeurs, une courbe ou un programme de calcul.\nCourbe représentative Cf : ensemble des points M(x ; y) tels que x ∈ D et y = f(x). On dit que y = f(x) est une équation de Cf.\nAppartenance : A(a ; b) ∈ Cf si et seulement si f(a) = b. Exemple : f(x) = x² − 3 ; f(2) = 1 donc A(2 ; 1) ∈ Cf, mais B(1 ; 1) ∉ Cf car f(1) = −2.\nLecture graphique : l'image de a se lit en ordonnée du point de Cf d'abscisse a ; les antécédents de k sont les abscisses des points d'intersection de Cf avec la droite d'équation y = k.\nSolutions de f(x) < k : abscisses des points de Cf situés strictement sous la droite y = k.\nSolutions de f(x) = g(x) : abscisses des points d'intersection de Cf et Cg. Solutions de f(x) < g(x) : abscisses des points où Cf est strictement au-dessous de Cg.\nUne résolution graphique donne des valeurs approchées ; on la confirme si possible par le calcul.\nModélisation : la variable du temps se note souvent t. Exemple : chute libre, d(t) = 4,9t² (d en mètres, t en secondes) ; d(2) = 19,6 m.\nPour un phénomène discret (nombre d'abonnés chaque année), on utilise une fonction définie sur ℕ notée u, avec u(n) l'image de l'entier n.\nOutils : la calculatrice, le tableur ou Python fournissent des tableaux de valeurs ; un logiciel de géométrie dynamique trace la courbe et permet des curseurs."
+    },
+    {
+      "id": "algorithmique-et-programmation",
+      "titre": "Algorithmique et programmation en Python",
+      "ordre": 7,
+      "periode": "T1",
+      "notions": [
+        "Choisir le type d'une variable : entier, flottant, booléen, chaîne de caractères",
+        "Écrire une affectation, une séquence d'instructions et une instruction conditionnelle",
+        "Programmer une boucle bornée (for) et une boucle non bornée (while)",
+        "Écrire et appeler une fonction à un ou plusieurs arguments",
+        "Écrire une fonction qui simule une expérience aléatoire et répéter son appel",
+        "Lire, comprendre, compléter ou modifier un programme plus complexe",
+        "Passer du langage naturel à Python et inversement"
+      ],
+      "motsCles": [
+        "algorithme",
+        "variable",
+        "affectation",
+        "type",
+        "instruction conditionnelle",
+        "boucle bornée",
+        "boucle non bornée",
+        "fonction",
+        "argument",
+        "return",
+        "random",
+        "Python"
+      ],
+      "reference": "Un algorithme est une suite finie d'instructions permettant de résoudre un problème. Le langage de programmation retenu au lycée est Python.\nTypes : entier (int) 7 ; flottant (float) 3.5 ; booléen (bool) True ou False ; chaîne de caractères (str) \"bonjour\". En Python, la virgule décimale s'écrit avec un point.\nAffectation : en langage naturel a ← 5 ; en Python a = 5. L'instruction a = a + 1 augmente la valeur de a de 1.\nOpérations : + − * / ; ** pour la puissance (2**3 vaut 8) ; // quotient entier ; % reste (17 // 5 vaut 3, 17 % 5 vaut 2).\nComparaisons : == (égal), != (différent), <, <=, >, >=. Connecteurs : and, or, not.\nInstruction conditionnelle : if condition: … elif autre_condition: … else: … Le bloc est délimité par l'indentation.\nBoucle bornée : for i in range(n): répète n fois, i prenant les valeurs 0, 1, …, n − 1. range(1, 6) donne 1, 2, 3, 4, 5.\nBoucle non bornée : while condition: répète tant que la condition est vraie. Exemple : première puissance de 2 dépassant 1000 : p = 1 ; n = 0 ; tant que p <= 1000 : p = 2*p ; n = n + 1. On obtient n = 10 (2¹⁰ = 1024).\nFonction : def f(x): return 3*x**2 - 1. Appel : f(2) renvoie 11. Une fonction peut avoir plusieurs arguments : def aire(L, l): return L*l.\nAléatoire : from random import random, randint. random() renvoie un flottant de [0 ; 1[ ; randint(1, 6) renvoie un entier entre 1 et 6 inclus (lancer de dé).\nSimulation : une fonction qui renvoie 1 si random() < 0.3 et 0 sinon simule une épreuve de probabilité de succès 0,3 ; en l'appelant n fois et en comptant les 1, on obtient une fréquence.\nExemple : fonction qui renvoie le nombre de 6 obtenus sur n lancers : compteur à 0, boucle for, test randint(1, 6) == 6, renvoi du compteur.\nLire une fonction qui calcule une moyenne ou un écart type : aucune connaissance sur les listes n'est exigée en seconde.\nBonnes pratiques : tester le programme sur des valeurs simples dont on connaît le résultat, vérifier les conditions d'arrêt des boucles while."
+    },
+    {
+      "id": "vecteurs-et-coordonnees",
+      "titre": "Vecteurs : opérations et coordonnées",
+      "ordre": 8,
+      "periode": "T2",
+      "notions": [
+        "Reconnaître des vecteurs égaux et représenter un vecteur à partir de différents représentants",
+        "Construire la somme de deux vecteurs et utiliser la relation de Chasles",
+        "Construire le produit d'un vecteur par un réel",
+        "Lire et calculer les coordonnées d'un vecteur, d'une somme et d'un produit par un réel",
+        "Calculer les coordonnées de AB, la norme d'un vecteur et la distance entre deux points dans un repère orthonormé",
+        "Utiliser la caractérisation vectorielle du milieu et calculer ses coordonnées"
+      ],
+      "motsCles": [
+        "vecteur",
+        "translation",
+        "représentant",
+        "vecteur nul",
+        "relation de Chasles",
+        "somme de vecteurs",
+        "produit par un réel",
+        "coordonnées",
+        "norme",
+        "base orthonormée",
+        "milieu",
+        "distance"
+      ],
+      "reference": "Le vecteur AB est associé à la translation qui envoie A sur B. Il est défini par une direction (celle de la droite (AB)), un sens (de A vers B) et une norme (la longueur AB), notée ‖AB‖.\nDeux vecteurs sont égaux s'ils ont même direction, même sens et même norme. AB = DC (vecteurs) équivaut à ABCD parallélogramme (éventuellement aplati).\nUn vecteur a une infinité de représentants. On le note aussi u. Le vecteur nul 0 correspond à AA. Le vecteur opposé de AB est BA = −AB.\nSomme : u + v se construit en mettant les représentants bout à bout ou, à partir d'une même origine, par la diagonale du parallélogramme.\nRelation de Chasles : AB + BC = AC pour tous points A, B, C.\nProduit par un réel k (u ≠ 0, k ≠ 0) : ku a la même direction que u, le même sens si k > 0, le sens contraire si k < 0, et pour norme |k| × ‖u‖.\nVocabulaire en physique : AB est le vecteur déplacement de A à B ; si O est l'origine, OM est le vecteur position de M.\nDans une base (i, j), tout vecteur s'écrit u = x i + y j : (x ; y) sont ses coordonnées. Une base est orthonormée si i et j sont orthogonaux et de norme 1.\nSi A(xA ; yA) et B(xB ; yB), alors AB a pour coordonnées (xB − xA ; yB − yA).\nSi u(x ; y) et v(x' ; y'), alors u + v (x + x' ; y + y') et ku (kx ; ky).\nDans une base orthonormée : ‖u‖ = √(x² + y²) et AB = √((xB − xA)² + (yB − yA)²).\nExemple : A(1 ; 2), B(4 ; 6) : AB (3 ; 4) et AB = √(9 + 16) = 5.\nMilieu : I est le milieu de [AB] si et seulement si AI = IB (vecteurs), ou AI = ½ AB. Coordonnées : I((xA + xB)/2 ; (yA + yB)/2).\nMéthode : pour montrer que ABCD est un parallélogramme, on calcule les coordonnées de AB et DC et on vérifie qu'elles sont égales, ou on montre que [AC] et [BD] ont le même milieu.\nTout vecteur du plan peut s'écrire comme combinaison au + bv de deux vecteurs non colinéaires u et v."
+    },
+    {
+      "id": "colinearite-et-determinant",
+      "titre": "Colinéarité, déterminant, alignement et parallélisme",
+      "ordre": 9,
+      "periode": "T2",
+      "notions": [
+        "Définir la colinéarité de deux vecteurs",
+        "Calculer le déterminant de deux vecteurs dans une base orthonormée",
+        "Démontrer que deux vecteurs non nuls sont colinéaires si et seulement si leur déterminant est nul",
+        "Caractériser la colinéarité par la proportionnalité des coordonnées",
+        "Démontrer que trois points sont alignés à l'aide de vecteurs colinéaires",
+        "Démontrer que deux droites sont parallèles à l'aide de vecteurs colinéaires",
+        "Résoudre des problèmes de géométrie par des méthodes vectorielles, repérées ou géométriques"
+      ],
+      "motsCles": [
+        "colinéarité",
+        "vecteurs colinéaires",
+        "déterminant",
+        "proportionnalité",
+        "alignement",
+        "parallélisme",
+        "coordonnées",
+        "critère",
+        "base orthonormée",
+        "démonstration"
+      ],
+      "reference": "Deux vecteurs u et v sont colinéaires s'il existe un réel k tel que v = ku (ou u = kv). Le vecteur nul est colinéaire à tout vecteur.\nDeux vecteurs non nuls sont colinéaires si et seulement s'ils ont la même direction.\nDéterminant de u(x ; y) et v(x' ; y') dans une base orthonormée : det(u, v) = xy' − x'y.\nPropriété : u et v sont colinéaires si et seulement si det(u, v) = 0.\nDémonstration (u et v non nuls) : si v = ku, alors x' = kx et y' = ky, donc xy' − x'y = kxy − kxy = 0. Réciproquement, si xy' − x'y = 0 et x ≠ 0, on pose k = x'/x : x' = kx et y' = x'y/x = ky, donc v = ku (cas x = 0 traité à part : alors y ≠ 0 et x' = 0).\nProportionnalité : u et v (non nuls) sont colinéaires si et seulement si leurs coordonnées sont proportionnelles.\nExemple : u(2 ; −3) et v(−6 ; 9) : det = 2 × 9 − (−6) × (−3) = 18 − 18 = 0, donc colinéaires (v = −3u).\nExemple : u(1 ; 4) et v(2 ; 7) : det = 1 × 7 − 2 × 4 = −1 ≠ 0, donc non colinéaires.\nAlignement : A, B, C sont alignés si et seulement si AB et AC sont colinéaires.\nExemple : A(1 ; 1), B(3 ; 5), C(4 ; 7) : AB(2 ; 4), AC(3 ; 6), det = 2 × 6 − 3 × 4 = 0, donc A, B, C sont alignés.\nParallélisme : (AB) et (CD) sont parallèles si et seulement si AB et CD sont colinéaires.\nMéthode générale : traduire la question (alignement, parallélisme) en colinéarité, calculer les coordonnées des vecteurs, calculer le déterminant, conclure.\nOn peut aussi raisonner sans repère, par la relation de Chasles : si AB = 2AC + … on exprime un vecteur comme multiple d'un autre.\nApprofondissements possibles : barycentre, concours des médianes au centre de gravité, aire d'un triangle ½ab sin C."
+    },
+    {
+      "id": "droites-du-plan",
+      "titre": "Équations de droites",
+      "ordre": 10,
+      "periode": "T2",
+      "notions": [
+        "Déterminer un vecteur directeur d'une droite",
+        "Établir et utiliser une équation cartésienne ax + by + c = 0 d'une droite",
+        "Déterminer l'équation réduite y = mx + p ou x = k d'une droite et interpréter la pente",
+        "Déterminer une équation de droite à partir de deux points, d'un point et d'un vecteur directeur ou d'un point et de la pente",
+        "Tracer une droite connaissant son équation",
+        "Déterminer si deux droites sont parallèles ou sécantes",
+        "Calculer les coordonnées du point d'intersection de deux droites sécantes"
+      ],
+      "motsCles": [
+        "droite",
+        "vecteur directeur",
+        "équation cartésienne",
+        "équation réduite",
+        "pente",
+        "coefficient directeur",
+        "ordonnée à l'origine",
+        "droites parallèles",
+        "droites sécantes",
+        "point d'intersection",
+        "système"
+      ],
+      "reference": "Un vecteur directeur d'une droite d est un vecteur non nul AB où A et B sont deux points distincts de d. Tout vecteur non nul colinéaire à AB dirige aussi d.\nM(x ; y) appartient à la droite passant par A et dirigée par u si et seulement si AM et u sont colinéaires, c'est-à-dire det(AM, u) = 0.\nConséquence : toute droite a une équation cartésienne de la forme ax + by + c = 0 avec (a ; b) ≠ (0 ; 0). Un vecteur directeur est u(−b ; a).\nExemple : droite passant par A(1 ; 2) dirigée par u(3 ; 1) : det(AM, u) = (x − 1) × 1 − 3(y − 2) = 0, soit x − 3y + 5 = 0.\nÉquation réduite : si la droite n'est pas parallèle à l'axe des ordonnées, elle a une unique équation y = mx + p ; sinon, elle a une équation x = k.\nm est la pente (coefficient directeur) et p l'ordonnée à l'origine. u(1 ; m) est un vecteur directeur. Une droite d'équation x = k est verticale.\nPente à partir de deux points (xA ≠ xB) : m = (yB − yA)/(xB − xA). Puis p = yA − m × xA.\nExemple : A(1 ; 3), B(3 ; 7) : m = (7 − 3)/(3 − 1) = 2 ; p = 3 − 2 × 1 = 1 ; équation y = 2x + 1.\nInterprétation : quand x augmente de 1, y augmente de m. Si m > 0 la droite « monte », si m < 0 elle « descend », si m = 0 elle est horizontale.\nTracer : y = −x + 4 passe par (0 ; 4) et (4 ; 0). Pour ax + by + c = 0, on place deux points dont on calcule les coordonnées.\nParallélisme : deux droites d'équations réduites y = mx + p et y = m'x + p' sont parallèles si et seulement si m = m'. Avec des équations cartésiennes : vecteurs directeurs colinéaires.\nDroites sécantes : le point d'intersection a pour coordonnées la solution du système formé par les deux équations.\nExemple : y = 2x + 1 et y = −x + 7 : 2x + 1 = −x + 7, x = 2, y = 5. Intersection (2 ; 5).\nApprofondissement possible : représenter des parties du plan définies par des inégalités, par exemple y > 2x + 1 (demi-plan au-dessus de la droite)."
+    },
+    {
+      "id": "variations-et-extremums",
+      "titre": "Variations et extremums d'une fonction",
+      "ordre": 11,
+      "periode": "T2",
+      "notions": [
+        "Définir une fonction croissante, décroissante ou monotone sur un intervalle",
+        "Dresser et lire un tableau de variations et le relier à la courbe",
+        "Déterminer graphiquement le maximum et le minimum d'une fonction sur un intervalle",
+        "Démontrer le sens de variation d'une fonction affine selon le signe de m",
+        "Interpréter m comme taux d'accroissement et p comme ordonnée à l'origine pour f(x) = mx + p",
+        "Résoudre des problèmes d'optimisation",
+        "Approcher un extremum par balayage ou dichotomie avec un algorithme"
+      ],
+      "motsCles": [
+        "croissante",
+        "décroissante",
+        "monotone",
+        "tableau de variations",
+        "maximum",
+        "minimum",
+        "extremum",
+        "fonction affine",
+        "taux d'accroissement",
+        "optimisation",
+        "dichotomie"
+      ],
+      "reference": "f est croissante sur un intervalle I si, pour tous a et b de I, a < b implique f(a) ⩽ f(b). Elle est strictement croissante si a < b implique f(a) < f(b).\nf est décroissante sur I si, pour tous a et b de I, a < b implique f(a) ⩾ f(b) : elle inverse l'ordre. Monotone signifie croissante sur tout I ou décroissante sur tout I.\nUne fonction croissante conserve l'ordre, une fonction décroissante l'inverse.\nLe tableau de variations résume les intervalles où f croît (flèche montante) et décroît (flèche descendante), avec les valeurs aux bornes.\nMaximum de f sur I : valeur M = f(a) telle que f(x) ⩽ M pour tout x de I ; atteint en a. Minimum : f(x) ⩾ m pour tout x de I. Extremum : maximum ou minimum.\nLecture : le maximum est l'ordonnée du point le plus haut de la courbe sur I.\nFonction affine f(x) = mx + p. Taux d'accroissement entre a et b (a ≠ b) : (f(b) − f(a))/(b − a) = m, constant.\nDémonstration : pour a < b, f(b) − f(a) = m(b − a). Comme b − a > 0, cette différence a le signe de m : f est strictement croissante si m > 0, strictement décroissante si m < 0, constante si m = 0.\np = f(0) est l'ordonnée à l'origine. Exemple : f(x) = −3x + 2 est décroissante sur ℝ et f(0) = 2.\nComparer des images : si f est croissante sur I et a < b dans I, alors f(a) ⩽ f(b) sans calcul.\nOptimisation : on exprime la grandeur à optimiser en fonction d'une variable, on étudie les variations et on lit l'extremum.\nExemple : rectangle de périmètre 20 cm, côté x ∈ ]0 ; 10[ : aire A(x) = x(10 − x). A est maximale pour x = 5 : aire 25 cm² (un carré).\nAlgorithme de balayage : on calcule f sur une grille de pas h et on retient la plus grande valeur ; la précision dépend de h.\nDichotomie (pour une fonction croissante puis décroissante) : on réduit l'intervalle de recherche de moitié à chaque étape en comparant des images.\nLes variations se conjecturent avec un logiciel ou la calculatrice, puis se démontrent quand c'est possible."
+    },
+    {
+      "id": "fonctions-de-reference",
+      "titre": "Fonctions de référence",
+      "ordre": 12,
+      "periode": "T2",
+      "notions": [
+        "Connaître la définition et la courbe des fonctions carré, inverse et valeur absolue",
+        "Démontrer les variations des fonctions carré et inverse",
+        "Connaître le signe et les variations des fonctions carré et valeur absolue",
+        "Comparer x et x² pour x ⩾ 0 à l'aide de la position relative de leurs courbes",
+        "Résoudre f(x) = k et f(x) < k pour les fonctions affines, carré, inverse, valeur absolue, racine carrée et cube",
+        "Comparer f(a) et f(b) numériquement ou graphiquement pour une fonction de référence"
+      ],
+      "motsCles": [
+        "fonction carré",
+        "parabole",
+        "fonction inverse",
+        "hyperbole",
+        "fonction valeur absolue",
+        "fonction racine carrée",
+        "fonction cube",
+        "fonction affine",
+        "symétrie",
+        "variations",
+        "image mentale"
+      ],
+      "reference": "Fonction carré : x ↦ x², définie sur ℝ. Courbe : parabole de sommet O, symétrique par rapport à l'axe des ordonnées. x² ⩾ 0 pour tout x.\nVariations : décroissante sur ]−∞ ; 0], croissante sur [0 ; +∞[. Minimum 0 atteint en 0.\nDémonstration sur [0 ; +∞[ : pour 0 ⩽ a < b, b² − a² = (b − a)(b + a) > 0, donc a² < b².\nx² = k : deux solutions ±√k si k > 0. x² < 9 ⇔ x ∈ ]−3 ; 3[ ; x² ⩾ 4 ⇔ x ∈ ]−∞ ; −2] ∪ [2 ; +∞[.\nFonction inverse : x ↦ 1/x, définie sur ℝ* = ]−∞ ; 0[ ∪ ]0 ; +∞[. Courbe : hyperbole symétrique par rapport à l'origine.\nVariations : décroissante sur ]−∞ ; 0[ et décroissante sur ]0 ; +∞[ (mais pas sur ℝ* : −1 < 1 et 1/(−1) < 1/1). 1/x a le signe de x.\nDémonstration sur ]0 ; +∞[ : pour 0 < a < b, 1/b − 1/a = (a − b)/(ab) < 0, donc 1/b < 1/a.\nFonction valeur absolue : x ↦ |x|, définie sur ℝ, toujours positive ; décroissante sur ]−∞ ; 0], croissante sur [0 ; +∞[. Courbe en forme de V, de sommet O.\nFonction racine carrée : x ↦ √x, définie et croissante sur [0 ; +∞[. √x = 3 ⇔ x = 9 ; √x < 2 ⇔ x ∈ [0 ; 4[.\nFonction cube : x ↦ x³, définie et croissante sur ℝ, de même signe que x. x³ = 8 ⇔ x = 2 ; x³ = −27 ⇔ x = −3.\nPosition relative pour x ⩾ 0 : x² − x = x(x − 1). Sur [0 ; 1], x² ⩽ x (la parabole est sous la droite y = x) ; sur [1 ; +∞[, x² ⩾ x. Exemple : 0,5² = 0,25 < 0,5.\nFonction affine x ↦ mx + p : droite ; si m ≠ 0, mx + p = k a pour unique solution (k − p)/m.\nComparer : 1,3² et 1,4² se comparent sans calcul car la fonction carré est croissante sur [0 ; +∞[ : 1,3² < 1,4². Pour −3 et −2 : (−3)² > (−2)² car elle est décroissante sur ]−∞ ; 0].\nIl faut connaître l'allure de chaque courbe (images mentales) pour résoudre graphiquement.\nPoint de vigilance : le programme demande définitions et courbes pour carré, inverse et valeur absolue, mais seulement des résolutions d'équations et d'inéquations pour racine carrée et cube."
+    },
+    {
+      "id": "signe-et-tableaux-de-signes",
+      "titre": "Signe d'une fonction, tableaux de signes et équations produit",
+      "ordre": 13,
+      "periode": "T2",
+      "notions": [
+        "Étudier le signe d'une fonction affine et le relier à son sens de variation et à sa droite",
+        "Connaître le signe des fonctions de référence",
+        "Résoudre une équation produit nul A(x)B(x) = 0",
+        "Dresser le tableau de signes d'un produit ou d'un quotient d'expressions affines",
+        "Résoudre une inéquation de la forme f(x) > 0 ou f(x) ⩽ 0 à l'aide d'un tableau de signes",
+        "Résoudre une équation quotient A(x)/B(x) = k en tenant compte des valeurs interdites"
+      ],
+      "motsCles": [
+        "signe",
+        "tableau de signes",
+        "fonction affine",
+        "équation produit nul",
+        "équation quotient",
+        "valeur interdite",
+        "inéquation",
+        "factorisation",
+        "racine",
+        "règle des signes"
+      ],
+      "reference": "Signe de mx + p (m ≠ 0) : s'annule en x0 = −p/m. Si m > 0 : négatif avant x0, positif après. Si m < 0 : positif avant x0, négatif après.\nLien graphique : la droite coupe l'axe des abscisses en x0 ; elle est au-dessus de l'axe là où la fonction est positive.\nExemple : −2x + 6 s'annule en 3, positif sur ]−∞ ; 3[, négatif sur ]3 ; +∞[.\nSignes des fonctions de référence : x² ⩾ 0 et |x| ⩾ 0 sur ℝ ; √x ⩾ 0 sur [0 ; +∞[ ; 1/x et x³ ont le signe de x.\nÉquation produit nul : un produit est nul si et seulement si l'un au moins de ses facteurs est nul. A(x)B(x) = 0 ⇔ A(x) = 0 ou B(x) = 0.\nExemple : (2x − 4)(x + 3) = 0 ⇔ x = 2 ou x = −3. S = {−3 ; 2}.\nMéthode : se ramener à « … = 0 », factoriser, appliquer la règle. x² = 5x ⇔ x² − 5x = 0 ⇔ x(x − 5) = 0 ⇔ x = 0 ou x = 5 (ne pas diviser par x).\nTableau de signes d'un produit : une ligne par facteur, les valeurs d'annulation rangées dans l'ordre, puis la ligne du produit selon la règle des signes.\nExemple : (x − 1)(3 − x). x − 1 s'annule en 1, 3 − x en 3. Le produit est négatif sur ]−∞ ; 1[, positif sur ]1 ; 3[, négatif sur ]3 ; +∞[. Donc (x − 1)(3 − x) > 0 ⇔ x ∈ ]1 ; 3[.\nQuotient A(x)/B(x) : même règle des signes, mais les valeurs qui annulent B sont interdites (double barre dans le tableau) et toujours exclues des solutions.\nExemple : (x + 2)/(x − 1) ⩾ 0 ⇔ x ∈ ]−∞ ; −2] ∪ ]1 ; +∞[.\nÉquation quotient : A(x)/B(x) = 0 ⇔ A(x) = 0 et B(x) ≠ 0. Pour A(x)/B(x) = k, on écrit A(x) = kB(x) avec B(x) ≠ 0, puis on vérifie que la solution n'est pas interdite.\nExemple : (2x + 1)/(x − 3) = 5, x ≠ 3 : 2x + 1 = 5x − 15, d'où x = 16/3, valeur autorisée.\nInéquation f(x) < g(x) : on étudie le signe de f(x) − g(x) après avoir factorisé."
+    },
+    {
+      "id": "information-chiffree-et-evolutions",
+      "titre": "Proportions, pourcentages et évolutions",
+      "ordre": 14,
+      "periode": "T3",
+      "notions": [
+        "Exploiter la relation entre effectif, proportion et pourcentage",
+        "Calculer une proportion de proportion (pourcentage de pourcentage)",
+        "Distinguer un pourcentage qui exprime une proportion d'un pourcentage qui exprime une évolution",
+        "Calculer une variation absolue, un coefficient multiplicateur et un taux d'évolution",
+        "Calculer le taux d'évolution global de plusieurs évolutions successives",
+        "Calculer un taux d'évolution réciproque"
+      ],
+      "motsCles": [
+        "proportion",
+        "pourcentage",
+        "effectif",
+        "population de référence",
+        "variation absolue",
+        "variation relative",
+        "taux d'évolution",
+        "coefficient multiplicateur",
+        "évolutions successives",
+        "évolution réciproque"
+      ],
+      "reference": "Proportion d'une sous-population A dans une population E : p = nA/nE, avec 0 ⩽ p ⩽ 1. Elle s'écrit sous forme décimale, fractionnaire ou en pourcentage : 0,35 = 35/100 = 35 %.\nnA = p × nE (partie connaissant le tout) et nE = nA/p (tout connaissant la partie). Exemple : 35 % de 1 200 élèves font 420 élèves.\nProportion de proportion : si A ⊂ B ⊂ E, la proportion de A dans E est le produit des proportions : pA/E = pA/B × pB/E.\nExemple : 60 % des élèves sont demi-pensionnaires et 25 % d'entre eux mangent végétarien : 0,6 × 0,25 = 0,15, soit 15 % des élèves.\nÉvolution d'une valeur V1 à une valeur V2 : variation absolue (additive) V2 − V1 ; coefficient multiplicateur (variation multiplicative) CM = V2/V1 ; taux d'évolution (variation relative) t = (V2 − V1)/V1.\nCM = 1 + t. Hausse de 5 % : multiplier par 1,05. Baisse de 5 % : multiplier par 0,95. Baisse de 30 % : CM = 0,7.\nExemple : un prix passe de 80 € à 92 € : variation absolue +12 €, CM = 92/80 = 1,15, taux +15 %.\nV2 = V1 × (1 + t) et V1 = V2/(1 + t). Exemple : après une hausse de 20 %, un article coûte 54 € ; avant, il coûtait 54/1,2 = 45 €.\nÉvolutions successives : le coefficient multiplicateur global est le produit des coefficients. CM = (1 + t1)(1 + t2).\nExemple : +20 % puis −20 % donne 1,2 × 0,8 = 0,96, soit une baisse globale de 4 % (et non 0 %). Les taux ne s'additionnent pas.\nÉvolution réciproque : celle qui ramène V2 à V1. Son coefficient est l'inverse : CM' = 1/CM.\nExemple : après une hausse de 25 % (CM = 1,25), il faut une baisse de 20 % pour revenir à la valeur initiale, car 1/1,25 = 0,8.\nVigilance : « 30 % des votants » est une proportion ; « les ventes ont augmenté de 30 % » est une évolution. Un pourcentage d'évolution peut dépasser 100 % (doublement : +100 %).\nPoints de pourcentage : un taux de chômage qui passe de 8 % à 10 % augmente de 2 points, soit une hausse relative de 25 %."
+    },
+    {
+      "id": "statistiques-a-une-variable",
+      "titre": "Statistiques à une variable",
+      "ordre": 15,
+      "periode": "T3",
+      "notions": [
+        "Calculer et interpréter moyenne, médiane, quartiles et étendue d'une série statistique",
+        "Utiliser la linéarité de la moyenne",
+        "Calculer et interpréter un écart type",
+        "Mesurer l'influence de l'ajout ou de la suppression d'une valeur sur la moyenne et la médiane",
+        "Pour une série regroupée en classes, calculer une moyenne pondérée et déterminer la classe médiane",
+        "Représenter une série continue par un histogramme et un polygone des fréquences cumulées",
+        "Comparer deux séries à l'aide des couples moyenne-écart type et médiane-écart interquartile"
+      ],
+      "motsCles": [
+        "série statistique",
+        "effectif",
+        "fréquence",
+        "moyenne",
+        "médiane",
+        "quartile",
+        "écart interquartile",
+        "écart type",
+        "dispersion",
+        "classe",
+        "histogramme",
+        "boîte à moustaches"
+      ],
+      "reference": "Moyenne d'une série de valeurs x1, …, xp d'effectifs n1, …, np et d'effectif total N : x̄ = (n1x1 + … + npxp)/N. Avec les fréquences fi = ni/N : x̄ = f1x1 + … + fpxp.\nLinéarité : si chaque valeur est transformée en axi + b, la moyenne devient a x̄ + b. Exemple : ajouter 2 points à toutes les notes ajoute 2 à la moyenne.\nMédiane : valeur qui partage la série ordonnée en deux groupes de même effectif. N impair : valeur de rang (N + 1)/2 ; N pair : moyenne des valeurs de rangs N/2 et N/2 + 1.\nQuartiles : Q1 est la plus petite valeur telle qu'au moins 25 % des valeurs lui soient inférieures ou égales ; Q3, la même chose avec 75 %. Écart interquartile Q3 − Q1. Étendue : max − min.\nÉcart type : σ = √[(n1(x1 − x̄)² + … + np(xp − x̄)²)/N]. Il mesure la dispersion autour de la moyenne, dans l'unité des valeurs. Plus σ est grand, plus la série est dispersée.\nExemple : notes 8, 10, 12 : x̄ = 10, σ = √((4 + 0 + 4)/3) = √(8/3) ≈ 1,63.\nInfluence d'une valeur : la moyenne est sensible aux valeurs extrêmes, la médiane beaucoup moins. Série 9, 10, 11 : moyenne et médiane 10. Ajout de 30 : moyenne 15, médiane 10,5.\nSérie regroupée en classes de même amplitude, par exemple [0 ; 10[, [10 ; 20[ : en supposant la répartition uniforme dans chaque classe, on remplace chaque classe par son centre pour calculer la moyenne.\nMoyenne pondérée : si chaque classe a une moyenne connue mi et un effectif ni, x̄ = (n1m1 + … + npmp)/N.\nClasse médiane : classe contenant la valeur de rang N/2, repérée par les effectifs cumulés croissants. Si la répartition y est uniforme, on estime la médiane par proportionnalité.\nHistogramme : rectangles accolés dont l'aire est proportionnelle à l'effectif de chaque classe. Polygone des fréquences cumulées : on relie les points (borne supérieure de classe ; fréquence cumulée).\nComparaison de deux séries : on utilise le couple (moyenne ; écart type) ou le couple (médiane ; écart interquartile), et les boîtes à moustaches (min, Q1, médiane, Q3, max).\nExemple : deux classes de moyenne 11 ; la classe A a σ = 1,5 et la classe B σ = 4 : les notes de B sont plus dispersées.\nCalculs pratiques : calculatrice en mode statistique, tableur (MOYENNE, MEDIANE, ECARTYPEP) ou Python."
+    },
+    {
+      "id": "tableaux-croises-et-probabilites-conditionnelles",
+      "titre": "Tableaux croisés et probabilités conditionnelles",
+      "ordre": 16,
+      "periode": "T3",
+      "notions": [
+        "Lire et compléter un tableau croisé d'effectifs de deux variables qualitatives",
+        "Calculer des fréquences marginales et des fréquences conditionnelles",
+        "Observer la loi des grands nombres par une simulation en Python ou au tableur",
+        "Calculer une probabilité conditionnelle P_A(B) à partir d'un tableau croisé ou d'un arbre",
+        "Construire et exploiter un arbre pondéré : multiplier les probabilités le long d'un chemin",
+        "Distinguer P_A(B) et P_B(A), notamment dans les situations de faux positifs"
+      ],
+      "motsCles": [
+        "variable qualitative",
+        "tableau croisé",
+        "fréquence marginale",
+        "fréquence conditionnelle",
+        "loi des grands nombres",
+        "probabilité conditionnelle",
+        "arbre pondéré",
+        "intersection",
+        "faux positif",
+        "sensibilité",
+        "spécificité"
+      ],
+      "reference": "Une variable qualitative prend des modalités non numériques : nominale (sexe, espèce) ou ordinale (niveau de satisfaction).\nTableau croisé : effectifs de la population selon deux variables. Exemple, 200 élèves : externes 50 dont 20 filles ; demi-pensionnaires 150 dont 90 filles. Total filles 110, garçons 90.\nFréquence marginale : effectif d'une modalité / effectif total. Filles : 110/200 = 0,55.\nFréquence conditionnelle : fréquence au sein d'une sous-population. Parmi les externes, proportion de filles : 20/50 = 0,4. Parmi les filles, proportion d'externes : 20/110 ≈ 0,18. Ce ne sont pas les mêmes.\nUne loi de probabilité est une hypothèse du modèle choisi, elle ne se démontre pas.\nLoi des grands nombres (version vulgarisée) : lorsque n est grand, sauf exception, la fréquence observée d'un événement sur n répétitions est proche de sa probabilité.\nRappels : 0 ⩽ P(A) ⩽ 1 ; P(Ā) = 1 − P(A) ; en cas d'équiprobabilité, P(A) = Card(A)/Card(Ω).\nProbabilité conditionnelle de B sachant A (P(A) ≠ 0) : P_A(B) = P(A ∩ B)/P(A). En tirant un individu au hasard : P_A(B) = Card(A ∩ B)/Card(A).\nConséquence : P(A ∩ B) = P(A) × P_A(B).\nArbre pondéré : les branches du premier niveau portent P(A) et P(Ā) ; celles du second niveau portent des probabilités conditionnelles P_A(B), P_A(B̄)… La somme des branches issues d'un même nœud vaut 1.\nLa probabilité d'un chemin est le produit des probabilités de ses branches. Exemple : P(A) = 0,3 et P_A(B) = 0,6 donnent P(A ∩ B) = 0,18.\nTest de dépistage : sensibilité = P_M(T) (probabilité d'un test positif chez un malade) ; spécificité = P_M̄(T̄). Faux positif : test positif chez une personne non malade.\nExemple sur 10 000 personnes : 1 % malades (100), sensibilité 99 %, spécificité 95 %. Positifs : 99 malades et 5 % de 9 900 = 495 non-malades. P_T(M) = 99/594 ≈ 0,17 alors que P_M(T) = 0,99.\nIl faut lire attentivement « parmi… » ou « sachant… » pour identifier la condition.\nHors attendus de seconde : calculer une probabilité à partir de ses probabilités conditionnelles sur une partition (formule des probabilités totales)."
+    }
+  ]
+}

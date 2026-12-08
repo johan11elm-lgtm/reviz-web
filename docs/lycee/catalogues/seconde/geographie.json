@@ -1,0 +1,300 @@
+{
+  "classe": "Seconde",
+  "matiere": "Géographie",
+  "programme": "Histoire-géographie, enseignement commun de seconde générale et technologique : géographie « Environnement, développement, mobilité : les défis d'un monde en transition » (arrêté du 17-1-2019, BO spécial n°1 du 22 janvier 2019, en vigueur depuis la rentrée 2019, sans modification pour la seconde à la rentrée 2026) ; 3 thèmes avec une question spécifique sur la France, plus un thème conclusif sur l'Afrique australe",
+  "modele": "claude-opus-5-5 (abonnement)",
+  "genereLe": "2026-12-04",
+  "relu": false,
+  "chapitres": [
+    {
+      "id": "societes-face-aux-risques",
+      "titre": "Les sociétés face aux risques",
+      "ordre": 1,
+      "periode": "T1",
+      "notions": [
+        "Définir risque, aléa, vulnérabilité et résilience",
+        "Distinguer risques naturels et risques technologiques à partir d'exemples localisés",
+        "Expliquer pourquoi les sociétés sont inégalement vulnérables face à un même aléa",
+        "Expliquer les effets du changement climatique sur les risques",
+        "Présenter les moyens de prévention, de prévision et de gestion des catastrophes",
+        "Mobiliser une étude de cas (Arctique, Amazonie, Alpes ou espace densément peuplé)"
+      ],
+      "motsCles": [
+        "risque",
+        "aléa",
+        "vulnérabilité",
+        "enjeux",
+        "résilience",
+        "catastrophe",
+        "prévention",
+        "risque technologique",
+        "changement climatique",
+        "milieu",
+        "environnement",
+        "GIEC"
+      ],
+      "reference": "Thème 1 : « Sociétés et environnements : des équilibres fragiles ». Notion transversale : la transition.\nRisque : probabilité qu'un aléa touche une société vulnérable. Formule usuelle : risque = aléa × vulnérabilité (enjeux exposés). Aléa : phénomène naturel ou technologique potentiellement dangereux (séisme, cyclone, crue, explosion). Vulnérabilité : fragilité d'une société face à l'aléa (densité, pauvreté, qualité des constructions, préparation). Résilience : capacité à se relever après une catastrophe.\nRisques naturels : séisme et tsunami du Tōhoku au Japon (11 mars 2011), environ 18 000 morts et disparus, et accident nucléaire de Fukushima (risque combiné) ; séisme d'Haïti (12 janvier 2010), plus de 200 000 morts selon les estimations ; ouragan Katrina à La Nouvelle-Orléans (2005), environ 1 800 morts.\nInégale vulnérabilité : à aléa comparable, les pays pauvres comptent plus de victimes, les pays riches plus de pertes économiques ; les plus pauvres vivent souvent dans les zones les plus exposées.\nRisques technologiques : liés aux activités humaines (industrie chimique, nucléaire, barrages). Exemples : AZF à Toulouse (21 septembre 2001, 31 morts) ; incendie de l'usine Lubrizol à Rouen (26 septembre 2019). Directive européenne Seveso (1982).\nChangement climatique : réchauffement d'environ 1,1 °C sur 2011-2020 par rapport à 1850-1900 (GIEC, 6e rapport, 2021-2023) ; 2024 est la première année civile au-dessus de +1,5 °C (Copernicus). Conséquences : multiplication des canicules, sécheresses, incendies, pluies extrêmes, montée du niveau des mers menaçant les littoraux et deltas densément peuplés (Bangladesh, delta du Nil).\nGestion : prévision (sismographes, météo), prévention (normes parasismiques, plans de prévention, interdiction de construire), alerte, éducation, secours, assurance ; cadre de Sendai de l'ONU (2015-2030).\nÉtudes de cas possibles du programme : le changement climatique et ses effets sur un espace densément peuplé ; l'Arctique, fragilité et attractivité (fonte de la banquise, nouvelles routes maritimes, convoitise pour les hydrocarbures, peuples autochtones, Conseil de l'Arctique créé en 1996) ; la forêt amazonienne (déforestation, incendies) ; les Alpes (avalanches, glissements de terrain, fonte des glaciers, tourisme).\nFondamentaux : connaître la répartition des grands foyers de peuplement (Asie de l'Est, Asie du Sud, Europe) et les grands milieux (polaires, tempérés, arides, tropicaux, montagnards)."
+    },
+    {
+      "id": "ressources-sous-pression",
+      "titre": "Des ressources majeures sous pression : tensions, gestion",
+      "ordre": 2,
+      "periode": "T1",
+      "notions": [
+        "Définir une ressource et distinguer ressources renouvelables et non renouvelables",
+        "Expliquer l'inégale répartition et l'inégal accès à l'eau ou à l'énergie",
+        "Montrer comment la pression sur les ressources provoque des tensions et des conflits d'usage",
+        "Présenter des modes de gestion durable d'une ressource",
+        "Expliquer les enjeux de la transition énergétique",
+        "Localiser quelques grands espaces de production et de tension"
+      ],
+      "motsCles": [
+        "ressource",
+        "ressource renouvelable",
+        "stress hydrique",
+        "eau douce",
+        "conflit d'usage",
+        "énergie fossile",
+        "transition énergétique",
+        "mix énergétique",
+        "approvisionnement",
+        "gestion durable",
+        "ZEE",
+        "métaux critiques"
+      ],
+      "reference": "Ressource : élément du milieu (eau, sol, minerai, énergie, poisson) qu'une société sait exploiter et juge utile ; elle dépend donc des techniques et des besoins. Renouvelable (eau, vent, soleil, biomasse, si exploitée à un rythme compatible avec son renouvellement) ou non renouvelable (pétrole, gaz, charbon, minerais).\nLe programme demande l'étude d'une ressource majeure : l'eau ou les ressources énergétiques.\nEau : environ 97,5 % de l'eau sur Terre est salée ; l'eau douce est surtout stockée dans les glaces et les nappes souterraines. L'agriculture représente environ 70 % des prélèvements mondiaux (FAO). Seuils : stress hydrique en dessous de 1 700 m³ d'eau renouvelable par habitant et par an, pénurie en dessous de 1 000 m³. Environ 2,2 milliards de personnes n'ont pas accès à un service d'eau potable géré en toute sécurité (OMS-UNICEF, données 2022).\nTensions sur l'eau : bassins partagés (Nil avec le grand barrage de la Renaissance en Éthiopie, mis en eau à partir de 2020 ; Tigre et Euphrate avec les barrages turcs) ; assèchement de la mer d'Aral ; conflits d'usage entre agriculture, villes, industrie et tourisme.\nÉnergie : les énergies fossiles fournissent encore environ 80 % de l'énergie primaire mondiale (AIE, années 2020). Producteurs majeurs : États-Unis (1er producteur de pétrole et de gaz), Arabie saoudite, Russie ; OPEP. Charbon : Chine, Inde. Dépendance des pays importateurs (Europe, Japon) ; guerre en Ukraine (2022) et crise du gaz en Europe.\nTransition énergétique : passage à des énergies bas carbone (renouvelables, nucléaire), efficacité et sobriété ; elle crée de nouvelles dépendances aux métaux (lithium, cobalt, cuivre, terres rares) : la Chine assure la majorité de l'extraction des terres rares et environ 90 % de leur raffinage (années 2020).\nMers et océans : zones économiques exclusives de 200 milles marins (convention de Montego Bay, 1982) ; environ un tiers des stocks de poissons surexploités (FAO, années 2020) ; hydrocarbures offshore.\nGestion : coopération internationale, tarification, économies d'eau (irrigation goutte-à-goutte), recyclage, dessalement (Golfe, Israël), transferts d'eau, quotas de pêche, aires marines protégées.\nCes questions s'appuient sur la vulnérabilité des sociétés et la fragilité des milieux continentaux et maritimes."
+    },
+    {
+      "id": "france-milieux-valorisation-protection",
+      "titre": "La France : des milieux métropolitains et ultramarins entre valorisation et protection",
+      "ordre": 3,
+      "periode": "T1",
+      "notions": [
+        "Décrire la diversité des milieux de la France métropolitaine et ultramarine",
+        "Expliquer comment ces milieux sont valorisés (ressources, tourisme, énergie)",
+        "Présenter les outils de protection des espaces (parcs nationaux, Natura 2000, Conservatoire du littoral)",
+        "Identifier les principaux risques en métropole et en outre-mer et leur gestion",
+        "Montrer l'articulation entre politiques nationales et européennes",
+        "Réaliser un croquis ou un schéma des milieux et de leurs enjeux"
+      ],
+      "motsCles": [
+        "milieu",
+        "outre-mer",
+        "biodiversité",
+        "parc national",
+        "Natura 2000",
+        "littoral",
+        "montagne",
+        "valorisation",
+        "protection",
+        "aménagement",
+        "plan de prévention des risques",
+        "espace maritime"
+      ],
+      "reference": "Question spécifique sur la France du thème 1.\nDiversité : montagnes (Alpes, avec le mont Blanc à environ 4 805 m, Pyrénées, Massif central), plaines, littoraux, forêts (environ un tiers du territoire métropolitain) ; outre-mer tropicaux (Antilles, Guyane avec la forêt amazonienne, La Réunion, Mayotte), Pacifique, terres australes.\nEspace maritime : environ 10 millions de km² de zones économiques exclusives, le deuxième domaine maritime mondial (après les États-Unis), grâce surtout aux outre-mer.\nBiodiversité : la grande majorité de la biodiversité française se trouve dans les outre-mer (récifs coralliens, forêts tropicales, espèces endémiques).\nValorisation : agriculture, forêt, tourisme (stations de ski, littoraux), énergie (hydroélectricité dans les Alpes, premiers parcs éoliens en mer, Saint-Nazaire en 2022), ressources minières (nickel en Nouvelle-Calédonie, or en Guyane avec un fort orpaillage illégal).\nProtection : 11 parcs nationaux (le premier, la Vanoise, en 1963 ; le parc amazonien de Guyane en 2007, le plus vaste ; le parc national de Forêts en 2019) ; parcs naturels régionaux ; Conservatoire du littoral (1975) ; loi Montagne (1985) et loi Littoral (1986) ; réseau européen Natura 2000 (directives Oiseaux de 1979 et Habitats de 1992) ; aires marines protégées.\nTensions : entre protection et développement (projet minier Montagne d'Or en Guyane abandonné en 2019 ; extension de stations de ski ; artificialisation des sols, objectif « zéro artificialisation nette » en 2050 fixé par la loi Climat et résilience de 2021).\nRisques : inondations, submersions (tempête Xynthia, février 2010, 47 morts en France), avalanches, incendies de forêt ; outre-mer : cyclones (Irma à Saint-Martin et Saint-Barthélemy en septembre 2017 ; Chido à Mayotte le 14 décembre 2024), volcans (éruption de la montagne Pelée en 1902 qui détruit Saint-Pierre, Piton de la Fournaise), séismes aux Antilles. Gestion par les plans de prévention des risques (loi Barnier de 1995).\nÉchelles d'action : État, collectivités, Union européenne (politique agricole commune, Natura 2000, fonds européens), associations.\nChangement climatique : recul des glaciers alpins, érosion du trait de côte, sécheresses (2022)."
+    },
+    {
+      "id": "trajectoires-demographiques",
+      "titre": "Des trajectoires démographiques différenciées : les défis du nombre et du vieillissement",
+      "ordre": 4,
+      "periode": "T2",
+      "notions": [
+        "Décrire l'évolution de la population mondiale et sa répartition",
+        "Expliquer le modèle de la transition démographique et ses limites",
+        "Comparer des trajectoires démographiques différentes selon les territoires",
+        "Expliquer les défis liés à une forte croissance démographique",
+        "Expliquer les défis du vieillissement de la population",
+        "Analyser des politiques démographiques à partir d'exemples"
+      ],
+      "motsCles": [
+        "population",
+        "transition démographique",
+        "natalité",
+        "mortalité",
+        "fécondité",
+        "indice synthétique de fécondité",
+        "accroissement naturel",
+        "vieillissement",
+        "dividende démographique",
+        "politique démographique",
+        "espérance de vie",
+        "pyramide des âges"
+      ],
+      "reference": "Thème 2 : « Territoires, populations et développement : quels défis ? ».\nPopulation mondiale : 8 milliards d'habitants atteints le 15 novembre 2022 (ONU) ; environ 8,2 milliards en 2024 ; selon les projections de l'ONU (2024), un maximum vers 10,3 milliards dans les années 2080.\nTransition démographique : passage d'un régime à forte natalité et forte mortalité à un régime à faible natalité et faible mortalité ; la mortalité baisse d'abord, d'où une forte croissance, puis la natalité baisse. Le modèle est européen ; les pays du Sud l'ont parcouru plus vite et selon des chemins variés.\nIndicateurs : taux de natalité et de mortalité (pour 1 000 habitants), indice synthétique de fécondité (nombre moyen d'enfants par femme, seuil de remplacement d'environ 2,1), espérance de vie à la naissance.\nTrajectoires différenciées (ordres de grandeur, années 2023-2024) : fécondité mondiale autour de 2,2 enfants par femme ; Afrique subsaharienne autour de 4,5 (Niger plus de 6) ; Corée du Sud sous 0,8, la plus basse du monde ; l'Inde dépasse la Chine en 2023 et devient le pays le plus peuplé (environ 1,4 milliard chacun).\nDéfis du nombre : nourrir, loger, scolariser, créer des emplois, urbanisation rapide. Dividende démographique : période où la part des actifs est forte, favorable à la croissance si les emplois existent.\nVieillissement : hausse de la part des 65 ans et plus (environ 10 % de la population mondiale en 2024) ; enjeux de financement des retraites et de la santé, dépendance, manque de main-d'œuvre, recours à l'immigration.\nJapon : population en baisse depuis la fin des années 2000, près de 30 % de 65 ans et plus (années 2020), robotisation, villages qui se vident.\nPolitiques démographiques : Chine, politique de l'enfant unique (1979-2015), puis deux enfants (2016) et trois (2021) ; politiques natalistes en Europe ; planification familiale en Inde.\nÉtudes de cas possibles du programme : développement et inégalités au Brésil ; les modalités du développement en Inde ; développement et inégalités en Russie ; les enjeux du vieillissement au Japon."
+    },
+    {
+      "id": "developpement-et-inegalites",
+      "titre": "Développement et inégalités",
+      "ordre": 5,
+      "periode": "T2",
+      "notions": [
+        "Distinguer croissance et développement",
+        "Mesurer le développement avec des indicateurs (PIB par habitant, IDH)",
+        "Décrire les inégalités de développement à l'échelle mondiale",
+        "Montrer les inégalités internes aux États et aux villes",
+        "Expliquer la diversité des trajectoires de développement (pays émergents)",
+        "Présenter les objectifs de développement durable de l'ONU"
+      ],
+      "motsCles": [
+        "développement",
+        "croissance",
+        "PIB par habitant",
+        "IDH",
+        "inégalité",
+        "pauvreté",
+        "pays émergent",
+        "PMA",
+        "développement durable",
+        "ODD",
+        "ségrégation",
+        "trajectoire de développement"
+      ],
+      "reference": "Croissance : augmentation de la production de richesses (mesurée par le PIB). Développement : amélioration durable des conditions de vie de l'ensemble d'une population (santé, éducation, revenus, libertés).\nIndicateurs : PIB par habitant (souvent en parité de pouvoir d'achat) ; indice de développement humain (IDH) créé en 1990 par le PNUD, inspiré des travaux d'Amartya Sen : combine santé (espérance de vie), éducation (durée de scolarisation) et niveau de vie (revenu national brut par habitant) ; valeur entre 0 et 1.\nClassement : en tête, des pays d'Europe du Nord et la Suisse ; en bas, des pays d'Afrique subsaharienne (Soudan du Sud, Somalie, Tchad...). Les pays les moins avancés (PMA) sont une catégorie de l'ONU.\nPauvreté : la Banque mondiale a relevé en 2025 le seuil d'extrême pauvreté à 3 dollars par jour (parité de pouvoir d'achat de 2021) ; selon ce seuil, plusieurs centaines de millions de personnes (environ 800 millions) vivent dans l'extrême pauvreté, majoritairement en Afrique subsaharienne.\nInégalités mondiales : les 10 % les plus riches perçoivent environ la moitié des revenus mondiaux (Rapport sur les inégalités mondiales, 2022). Coefficient de Gini : de 0 (égalité parfaite) à 1 (inégalité maximale).\nPays émergents : forte croissance et intégration dans la mondialisation (Chine, Inde, Brésil, Afrique du Sud, réunis dans les BRICS), mais fortes inégalités internes.\nBrésil : environ 203 millions d'habitants (recensement 2022) ; l'un des pays les plus inégalitaires (Gini supérieur à 0,5) ; contrastes entre le Sudeste (São Paulo) et le Nordeste ; favelas et condominios fermés ; programme Bolsa Família (2003).\nInde : croissance rapide, services informatiques (Bangalore), mais pauvreté rurale, inégalités de castes et de genre.\nInégalités intra-urbaines : quartiers fermés, bidonvilles, ségrégation socio-spatiale.\nObjectifs de développement durable (ODD) : 17 objectifs adoptés par l'ONU en 2015 pour 2030 (éliminer la pauvreté, faim zéro, éducation de qualité, égalité femmes-hommes, lutte contre le changement climatique...).\nIl n'existe pas un modèle unique de développement mais une pluralité de trajectoires, liées notamment à des choix politiques."
+    },
+    {
+      "id": "france-demographie-inegalites",
+      "titre": "La France : dynamiques démographiques, inégalités socio-économiques",
+      "ordre": 6,
+      "periode": "T2",
+      "notions": [
+        "Décrire l'évolution de la population française et ses composantes (solde naturel, solde migratoire)",
+        "Expliquer le vieillissement de la population et ses conséquences",
+        "Comparer les dynamiques démographiques de la métropole et des outre-mer",
+        "Décrire les inégalités socio-économiques entre les territoires",
+        "Présenter des politiques nationales et européennes de réduction des inégalités",
+        "Réaliser un croquis des dynamiques démographiques et des inégalités en France"
+      ],
+      "motsCles": [
+        "solde naturel",
+        "solde migratoire",
+        "fécondité",
+        "vieillissement",
+        "espérance de vie",
+        "outre-mer",
+        "pauvreté",
+        "revenu médian",
+        "métropolisation",
+        "quartier prioritaire",
+        "espace rural",
+        "politique de cohésion"
+      ],
+      "reference": "Question spécifique sur la France du thème 2.\nPopulation : environ 68,6 millions d'habitants au 1er janvier 2025 (INSEE), dont environ 2,2 millions dans les départements d'outre-mer.\nComposantes (INSEE, 2024) : environ 663 000 naissances et 640 000 décès, soit un solde naturel d'environ +17 000, le plus faible depuis la Seconde Guerre mondiale ; la croissance repose surtout sur le solde migratoire. Fécondité : 1,62 enfant par femme en 2024, en baisse depuis 2010 (2,0). La baisse se poursuit en 2025 (chiffre à actualiser avec le bilan démographique INSEE de janvier 2026).\nEspérance de vie à la naissance (2024) : environ 85,6 ans pour les femmes et 80,0 ans pour les hommes. Les 65 ans et plus représentent plus de 21 % de la population.\nRépartition : attractivité des métropoles, de l'Ouest et du Sud (littoraux, héliotropisme) ; déclin de certains espaces ruraux et anciens bassins industriels du Nord-Est ; « diagonale des faibles densités » de la Meuse aux Landes.\nOutre-mer contrastés : Mayotte et la Guyane ont une population jeune, une forte fécondité et une croissance rapide ; la Martinique et la Guadeloupe vieillissent et perdent des habitants (départ des jeunes).\nInégalités : taux de pauvreté monétaire (moins de 60 % du revenu médian) d'environ 15 % en 2023, le plus haut depuis 1996 selon l'INSEE ; fortes inégalités entre métropoles (Île-de-France riche mais très inégalitaire), périphéries, quartiers prioritaires de la politique de la ville et espaces ruraux en difficulté. Outre-mer nettement plus pauvres : à Mayotte, environ trois quarts des habitants vivent sous le seuil de pauvreté national (INSEE, 2018).\nPolitiques : politique de la ville et rénovation urbaine (ANRU, 2003), programmes Action cœur de ville (2018) et Petites villes de demain (2020), aides aux territoires ruraux, péréquation entre collectivités ; politique européenne de cohésion (FEDER, FSE+), les outre-mer étant des régions ultrapériphériques de l'Union européenne.\nProcessus à relier au monde : vieillissement et hausse de la richesse d'ensemble, mais évolution différenciée des inégalités."
+    },
+    {
+      "id": "migrations-internationales",
+      "titre": "Les migrations internationales",
+      "ordre": 7,
+      "periode": "T3",
+      "notions": [
+        "Définir migrant international, réfugié et déplacé",
+        "Décrire les principaux flux et pôles migratoires mondiaux",
+        "Expliquer la diversité des motifs de migration",
+        "Analyser les effets des migrations pour les pays de départ et d'arrivée",
+        "Présenter des politiques migratoires différentes selon les contextes",
+        "Mobiliser une étude de cas (Méditerranée, Dubaï, mobilités intra-européennes)"
+      ],
+      "motsCles": [
+        "migration",
+        "migrant international",
+        "réfugié",
+        "déplacé interne",
+        "flux migratoire",
+        "pays de départ",
+        "pays d'accueil",
+        "transferts de fonds",
+        "diaspora",
+        "politique migratoire",
+        "espace Schengen",
+        "route migratoire"
+      ],
+      "reference": "Thème 3 : « Des mobilités généralisées ».\nMigrant international : personne qui vit dans un pays autre que son pays de naissance depuis au moins un an (définition de l'ONU). Réfugié : personne qui a fui son pays par crainte de persécutions et bénéficie d'une protection (convention de Genève, 1951). Déplacé interne : personne forcée de fuir mais restée dans son pays.\nChiffres : environ 304 millions de migrants internationaux en 2024 (ONU-DAES), soit un peu moins de 4 % de la population mondiale ; plus de 120 millions de personnes déplacées de force dans le monde fin 2024 (HCR), dont plus de 40 millions de réfugiés.\nPôles d'accueil : États-Unis (premier pays d'accueil, environ 50 millions de migrants), Europe de l'Ouest, pays du Golfe, Russie. Les migrations Sud-Sud sont aussi nombreuses que les migrations Sud-Nord ; la majorité des réfugiés est accueillie par des pays voisins (Turquie, Iran, Colombie, Allemagne, Ouganda).\nMotifs : travail, études, regroupement familial, fuite des guerres et des persécutions, dégradations environnementales.\nEffets pour les pays de départ : transferts de fonds des migrants (environ 685 milliards de dollars vers les pays à revenu faible et intermédiaire en 2024 selon la Banque mondiale, l'Inde étant le premier bénéficiaire), mais fuite des cerveaux. Pour les pays d'arrivée : main-d'œuvre, compensation du vieillissement, débats politiques et tensions.\nPolitiques migratoires : sélectives (Canada, Australie), restrictives (murs et barrières), accords avec les pays de transit. Union européenne : espace Schengen (accords de 1985, application en 1995), agence Frontex (2004), pacte sur la migration et l'asile adopté en 2024, applicable à partir de juin 2026.\nMéditerranée (étude de cas) : bassin migratoire majeur ; routes de la Méditerranée centrale (Libye, Tunisie vers l'Italie), orientale et occidentale ; plus de 30 000 morts et disparus recensés depuis 2014 (OIM, projet Migrants disparus).\nDubaï (étude de cas) : les étrangers représentent près de 90 % de la population des Émirats arabes unis ; main-d'œuvre d'Asie du Sud (Inde, Pakistan, Bangladesh) dans la construction et les services, souvent avec peu de droits, et expatriés très qualifiés.\nMobilités d'études et de travail intra-européennes (étude de cas) : libre circulation des citoyens de l'Union, programme Erasmus (1987), travailleurs frontaliers (Luxembourg, Suisse)."
+    },
+    {
+      "id": "mobilites-touristiques",
+      "titre": "Les mobilités touristiques internationales",
+      "ordre": 8,
+      "periode": "T3",
+      "notions": [
+        "Définir le tourisme et mesurer son essor mondial",
+        "Identifier les grands foyers émetteurs et les principales destinations",
+        "Expliquer le rôle des transports et des acteurs dans la mise en tourisme des territoires",
+        "Montrer la diffusion du tourisme au-delà des foyers majeurs",
+        "Analyser les effets du tourisme : retombées économiques, surtourisme, environnement",
+        "Mobiliser une étude de cas (États-Unis, Dubaï)"
+      ],
+      "motsCles": [
+        "tourisme",
+        "touriste",
+        "mobilité",
+        "flux touristique",
+        "destination",
+        "foyer émetteur",
+        "mise en tourisme",
+        "station touristique",
+        "surtourisme",
+        "écotourisme",
+        "compagnie à bas coût",
+        "recettes touristiques"
+      ],
+      "reference": "Touriste : personne qui se déplace hors de son environnement habituel pour au moins une nuit et moins d'un an, pour les loisirs, les affaires ou d'autres motifs (définition de l'ONU Tourisme, ex-OMT).\nEssor : 25 millions d'arrivées de touristes internationaux en 1950 ; environ 1,46 milliard en 2019 ; effondrement en 2020 avec la pandémie de Covid-19 ; retour à environ 1,4 milliard en 2024, proche du niveau de 2019 (ONU Tourisme). Recettes du tourisme international de l'ordre de 1 600 milliards de dollars en 2024.\nFacteurs : hausse des revenus et des classes moyennes (notamment en Chine), congés payés, baisse du coût des transports (avion, compagnies à bas coût), internet et plateformes de réservation, ouverture des frontières.\nDestinations : la France reste la première destination mondiale (environ 100 millions d'arrivées internationales en 2024), suivie de l'Espagne ; les États-Unis sont le premier pays pour les recettes touristiques. Foyers émetteurs : Europe, Amérique du Nord, Asie de l'Est (Chine, premier pays par les dépenses avant la pandémie).\nLes flux restent très concentrés (Europe, Amérique du Nord, Asie-Pacifique) mais se diffusent vers de nouvelles destinations (Asie du Sud-Est, Afrique, Golfe).\nMise en tourisme : processus par lequel un lieu devient touristique grâce à des acteurs (États, collectivités, tour-opérateurs, chaînes hôtelières, compagnies aériennes et de croisières, plateformes comme Airbnb, habitants). Types d'espaces : littoraux, montagnes, villes, parcs naturels.\nEffets : emplois et recettes, mais dépendance économique, hausse des loyers, saturation et surtourisme (Venise, qui instaure en 2024 une contribution d'accès pour les visiteurs à la journée ; Barcelone), pollution, émissions de gaz à effet de serre des transports aériens. Écotourisme et tourisme durable comme réponses partielles.\nÉtats-Unis (étude de cas) : grandes métropoles (New York, Las Vegas, Orlando), parcs nationaux (Yellowstone, 1872, premier parc national du monde), littoraux (Floride, Californie, Hawaï).\nDubaï (étude de cas) : hub aérien (compagnie Emirates, aéroport international parmi les premiers du monde pour le trafic international), centres commerciaux, tours (Burj Khalifa, 828 m, 2010), îles artificielles ; environ 18,7 millions de visiteurs internationaux en 2024 (autorités de Dubaï)."
+    },
+    {
+      "id": "france-mobilites-transports",
+      "titre": "La France : mobilités, transports et enjeux d'aménagement",
+      "ordre": 9,
+      "periode": "T3",
+      "notions": [
+        "Décrire les différentes mobilités en France (quotidiennes, saisonnières, résidentielles)",
+        "Décrire l'organisation des réseaux de transport et des réseaux numériques",
+        "Expliquer la notion de distance-temps et la mise en concurrence des territoires",
+        "Montrer les inégalités socio-économiques et territoriales face à la mobilité",
+        "Présenter les enjeux de la continuité territoriale et de l'insertion européenne",
+        "Expliquer la transition vers des mobilités plus respectueuses de l'environnement"
+      ],
+      "motsCles": [
+        "mobilité quotidienne",
+        "migration pendulaire",
+        "périurbanisation",
+        "réseau de transport",
+        "LGV",
+        "distance-temps",
+        "enclavement",
+        "continuité territoriale",
+        "fracture numérique",
+        "aménagement du territoire",
+        "intermodalité",
+        "mobilité durable"
+      ],
+      "reference": "Question spécifique sur la France du thème 3.\nMobilités quotidiennes : trajets domicile-travail et domicile-études (migrations pendulaires), fortement liés à la périurbanisation ; environ trois actifs sur quatre utilisent la voiture pour aller travailler (INSEE, années 2020). Mobilités saisonnières (vacances, littoraux et montagne) ; mobilités résidentielles (héliotropisme, retour vers les villes moyennes).\nRéseaux : réseau routier dense dont environ 12 000 km d'autoroutes ; réseau ferré d'environ 27 000 km ; lignes à grande vitesse depuis 1981 (Paris-Lyon), environ 2 800 km aujourd'hui ; organisation en étoile centrée sur Paris, avec peu de liaisons transversales. Aéroports : Paris-Charles-de-Gaulle, premier aéroport français (environ 70 millions de passagers en 2024). Ports : HAROPA (Le Havre-Rouen-Paris, créé en 2021), Marseille-Fos.\nGrand Paris Express : environ 200 km de métro automatique et 68 gares, mise en service progressive annoncée entre 2026 et 2031 (calendrier à vérifier).\nDistance-temps : temps nécessaire pour relier deux lieux ; la grande vitesse rapproche les métropoles reliées et peut accentuer l'isolement des espaces non desservis ; mise en concurrence des territoires selon leur accessibilité.\nRéseaux numériques : plan France Très Haut Débit (2013) ; zones blanches et fracture numérique dans certains espaces ruraux et montagnards.\nInégalités : ménages modestes et périurbains dépendants de la voiture (mouvement des Gilets jaunes en 2018, déclenché par la hausse des taxes sur les carburants) ; espaces ruraux enclavés.\nContinuité territoriale : obligation de relier la Corse et les outre-mer au reste du territoire (aides au transport, dessertes aériennes et maritimes) ; enclavement de l'intérieur de la Guyane.\nInsertion européenne : réseau transeuropéen de transport (RTE-T), tunnel sous la Manche (1994), liaison Lyon-Turin en construction ; aéroports et ports en concurrence avec les grands hubs européens.\nTransition : les transports représentent environ un tiers des émissions de gaz à effet de serre de la France (années 2020), première source ; loi d'orientation des mobilités (24 décembre 2019) avec les zones à faibles émissions, plans vélo, transports en commun, covoiturage, ferroutage, véhicules électriques."
+    },
+    {
+      "id": "afrique-australe",
+      "titre": "L'Afrique australe : un espace en profonde mutation",
+      "ordre": 10,
+      "periode": "T3",
+      "notions": [
+        "Localiser l'Afrique australe et ses principaux États, milieux et ressources",
+        "Expliquer comment les milieux sont valorisés et ménagés",
+        "Analyser les transitions démographique, économique, urbaine et environnementale de la région",
+        "Expliquer les fortes inégalités et les logiques ségrégatives, notamment en Afrique du Sud",
+        "Décrire les flux migratoires complexes de la région",
+        "Montrer le rôle des mobilités touristiques dans la recomposition des territoires"
+      ],
+      "motsCles": [
+        "Afrique australe",
+        "Afrique du Sud",
+        "apartheid",
+        "ségrégation",
+        "pays émergent",
+        "ressources minières",
+        "SADC",
+        "township",
+        "migration",
+        "xénophobie",
+        "écotourisme",
+        "parc transfrontalier"
+      ],
+      "reference": "Thème 4 conclusif : il applique à une aire géographique les processus étudiés dans l'année (environnement, développement, mobilités).\nLocalisation : Afrique du Sud, Namibie, Botswana, Zimbabwe, Mozambique, Zambie, Malawi, Lesotho, Eswatini, souvent l'Angola ; Communauté de développement d'Afrique australe (SADC), créée en 1992.\nMilieux : déserts du Namib et du Kalahari, savanes, haut plateau (veld), Drakensberg, delta de l'Okavango (patrimoine mondial depuis 2014), chutes Victoria ; stress hydrique (Le Cap a frôlé la coupure d'eau, le « jour zéro », en 2018).\nRessources : platine (l'Afrique du Sud fournit environ 70 % de la production mondiale), or, diamants (Botswana, l'un des premiers producteurs mondiaux en valeur), cuivre de Zambie, charbon (qui produit l'essentiel de l'électricité sud-africaine ; délestages de la compagnie Eskom). Économies dépendantes des matières premières.\nAfrique du Sud : environ 63 millions d'habitants (2024) ; régime d'apartheid de 1948 à 1991 (ségrégation raciale légale) ; Nelson Mandela président de 1994 à 1999. Puissance émergente (membre des BRICS depuis 2010-2011), première économie industrialisée du continent avec la région du Gauteng (Johannesburg, Pretoria).\nInégalités : l'Afrique du Sud est l'un des pays les plus inégalitaires du monde (coefficient de Gini supérieur à 0,6) ; chômage supérieur à 30 % (années 2020) ; townships et quartiers informels face aux quartiers résidentiels fermés ; inégalités héritées de l'apartheid.\nTransitions : démographique avancée en Afrique du Sud (environ 2,3 enfants par femme), plus lente au Mozambique ou en Zambie (plus de 4) ; urbanisation rapide ; épidémie de VIH-sida (l'Afrique du Sud compte le plus grand nombre de personnes vivant avec le VIH au monde, environ 8 millions ; l'Eswatini a la prévalence la plus élevée).\nMobilités : l'Afrique du Sud est le premier pôle d'immigration du continent (migrants du Zimbabwe, du Mozambique, du Malawi, travailleurs des mines) ; violences xénophobes (2008, 2015, 2019) ; migrations de transit et d'exil.\nTourisme : safaris et écotourisme (parc Kruger, parc national depuis 1926), Le Cap, chutes Victoria ; aires de conservation transfrontalières (Kavango-Zambezi, créée en 2011, partagée par cinq pays) ; le tourisme crée de nouvelles inégalités territoriales."
+    }
+  ]
+}

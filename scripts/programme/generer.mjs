@@ -4,7 +4,9 @@
 //
 //   node scripts/programme/generer.mjs catalogue [--classe 3ème] [--matieres Maths,Français]
 //   node scripts/programme/generer.mjs contenu   [--classe 3ème] [--matieres …] [--concurrence 3] [--limite N] [--force]
+//   node scripts/programme/generer.mjs exercices [--classe 3ème] [--chapitres a,b] (bloc `exercices`)
 //   node scripts/programme/generer.mjs index     [--classe 3ème]
+//   Options : --modele opus|sonnet, --budget N ($, plafond), --chapitres a,b, --ant (connexion `ant auth login`)
 //   node scripts/programme/generer.mjs tout      (les trois, dans l'ordre)
 //
 // Phase « catalogue » : un appel par matière → src/data/programme/<classe>/<matiere>.json
@@ -25,15 +27,27 @@ import Anthropic from '@anthropic-ai/sdk'
 import { buildProgrammeSystemPrompt, buildChapterUserMessage } from '../../src/utils/aiPrompts.js'
 import { parseLessonJson } from '../../src/utils/lessonSchema.js'
 import { MATIERES_3E, classeSlug, matiereSlug, slugify } from '../../src/utils/programme.js'
+import { lireExercices } from '../../src/utils/exercicesChapitre.js'
 
 const here = path.dirname(fileURLToPath(import.meta.url))
 const ROOT = path.resolve(here, '../..')
-const MODEL = 'claude-opus-5-5'
-
 // ── Arguments ──
 const [phase = 'tout', ...rest] = process.argv.slice(2)
 const opt = (name, def) => { const i = rest.indexOf(`--${name}`); return i >= 0 ? rest[i + 1] : def }
 const flag = name => rest.includes(`--${name}`)
+
+// --modele opus|sonnet (Opus par défaut). Prix en $ par million de tokens (entrée, sortie).
+const MODELES = {
+  opus: { id: 'claude-opus-5-5', entree: 4, sortie: 20 },
+  sonnet: { id: 'claude-sonnet-5-5', entree: 2, sortie: 10 },
+}
+const MODELE = MODELES[opt('modele', 'opus')] ?? MODELES.opus
+const MODEL = MODELE.id
+// --budget N : plafond de dépense en $ pour ce lancement. Avant chaque appel, on réserve le pire
+// cas d'un appel (sortie pleine) : la dépense réelle ne peut pas dépasser le plafond.
+const BUDGET = Number(opt('budget', 0)) || 0
+// --chapitres id1,id2 : ne générer que ces chapitres (essai).
+const CHAPITRES = opt('chapitres', '').split(',').map(s => s.trim()).filter(Boolean)
 const CLASSE = opt('classe', '3ème')
 // Sans --matieres : celles dont un catalogue existe déjà pour la classe (sinon la liste de 3e).
 const MATIERES_OPT = opt('matieres', '')
@@ -59,17 +73,35 @@ function apiKey() {
     const m = env.match(/^ANTHROPIC_API_KEY=(.*)$/m)
     if (m) return m[1].trim().replace(/^["']|["']$/g, '')
   } catch { /* pas de .env.local */ }
-  throw new Error('ANTHROPIC_API_KEY introuvable (.env.local ou environnement)')
+  return null
 }
 // Client créé à la demande : la phase « index » ne demande pas de clé.
+// Sans clé (ou avec --ant), le client lit la connexion `ant auth login` de la Console.
+const nouveauClient = () => {
+  const cle = flag('ant') ? null : apiKey()
+  if (cle) return new Anthropic({ apiKey: cle })
+  delete process.env.ANTHROPIC_API_KEY
+  return new Anthropic()
+}
 let _client = null
-const client = { beta: { messages: { stream: (...a) => (_client ??= new Anthropic({ apiKey: apiKey() })).beta.messages.stream(...a) } }, messages: { stream: (...a) => (_client ??= new Anthropic({ apiKey: apiKey() })).messages.stream(...a) } }
+const client = { beta: { messages: { stream: (...a) => (_client ??= nouveauClient()).beta.messages.stream(...a) } }, messages: { stream: (...a) => (_client ??= nouveauClient()).messages.stream(...a) } }
 
 const log = (...a) => console.log(new Date().toISOString().slice(11, 19), ...a)
-const usage = { input: 0, output: 0, calls: 0 }
+const usage = { input: 0, output: 0, calls: 0, reserve: 0 }
+const cout = () => (usage.input * MODELE.entree + usage.output * MODELE.sortie) / 1e6
 
 // ── Appel modèle : JSON attendu en sortie, streaming pour les longues réponses ──
 async function callJson({ system, user, maxTokens = 20000, label }) {
+  // Réserve : l'entrée estimée (4 caractères par token) et la sortie pleine.
+  const pire = ((system.length + user.length) / 4 * MODELE.entree + maxTokens * MODELE.sortie) / 1e6
+  if (BUDGET && cout() + usage.reserve + pire > BUDGET) {
+    throw new Error(`BUDGET : ${label} non lancé (dépensé ${cout().toFixed(2)} $, plafond ${BUDGET} $)`)
+  }
+  usage.reserve += pire
+  try { return await appel({ system, user, maxTokens, label }) } finally { usage.reserve -= pire }
+}
+
+async function appel({ system, user, maxTokens, label }) {
   const params = {
     model: MODEL,
     max_tokens: maxTokens,
@@ -206,6 +238,7 @@ async function phaseContenu() {
   }
   const total = jobs.length
   jobs = jobs.filter(j => FORCE || !existsSync(path.join(PUBLIC_DIR, matiereSlug(j.matiere), `${j.id}.json`)))
+  if (CHAPITRES.length) jobs = jobs.filter(j => CHAPITRES.includes(j.id))
   if (LIMITE) jobs = jobs.slice(0, LIMITE)
   log(`Contenu ${CLASSE} : ${jobs.length} chapitre(s) à générer sur ${total} (concurrence ${CONCURRENCE})`)
   let done = 0
@@ -222,6 +255,55 @@ async function phaseContenu() {
     await fs.writeFile(path.join(dir, `${ch.id}.json`), JSON.stringify(data) + '\n')
     done += 1
     log(`  ✓ [${done}/${jobs.length}] ${ch.matiere} / ${ch.titre} (${data.flashcards.length} cartes, ${data.quiz.length} questions)`)
+    return ch.id
+  })
+}
+
+// ── Phase « exercices » : le bloc `exercices` de chaque chapitre déjà généré ──
+// Mêmes consignes que les brouillons écrits à la main (scripts/exercices/consignes-ecriture.md),
+// adaptées au lycée quand la classe en est. Le bloc est relu par lireExercices (le moteur de
+// l'app) : un élément mal formé est retiré avant d'être posé dans le fichier du chapitre.
+const CLES_EX = ['categories', 'causes', 'etiquettes', 'devinettes', 'calculs', 'etapes']
+function consignesExercices() {
+  let c = readFileSync(path.join(ROOT, 'scripts/exercices/consignes-ecriture.md'), 'utf8')
+  if (LEVEL.cycle !== 'lycee') return c
+  c = c.replace('(élèves de 11 à 15 ans, de la 6e à la 3e)', `(lycéens de ${CLASSE}, 15 à 18 ans)`)
+    .replace('vocabulaire du collège', 'vocabulaire du lycée')
+  return `${c}
+
+## Au lycée
+
+- Le niveau est celui du programme de ${CLASSE} : les cartes et les questions demandent d'avoir compris le cours, pas seulement d'en reconnaître les mots.
+- \`calculs\` : la réponse reste UN nombre décimal (le pavé n'accepte ni fraction, ni racine, ni intervalle, ni expression). Choisis des questions dont la réponse est décimale exacte (« Que vaut Δ pour 2x² − x − 1 ? » → 9), ou demande une valeur arrondie en le disant. Une solution comme −1/2 s'écrit −0.5 en JSON, et la question le permet (« donne la valeur décimale »). Si le chapitre ne s'y prête pas, \`[]\`.
+- \`etiquettes\` : en français, très utile pour les procédés d'écriture (figure de style, temps verbal, type de phrase, registre) dans une vraie citation du chapitre ; en SES ou en histoire-géographie, pour la nature d'un document ou d'une notion.
+- \`etapes\` : les méthodes du bac (introduction de dissertation, explication linéaire, étude de document, démonstration type) quand le chapitre les enseigne.
+- Une catégorie peut opposer des notions proches que les élèves confondent (« Analyse » / « Paraphrase » / « Simple relevé »), à condition que chaque carte n'aille que dans une seule.`
+}
+
+async function phaseExercices() {
+  const catalogues = await loadCatalogues()
+  let jobs = []
+  for (const cat of catalogues) {
+    for (const ch of cat.chapitres) {
+      const file = path.join(PUBLIC_DIR, matiereSlug(cat.matiere), `${ch.id}.json`)
+      if (existsSync(file)) jobs.push({ ...ch, matiere: cat.matiere, file })
+    }
+  }
+  if (CHAPITRES.length) jobs = jobs.filter(j => CHAPITRES.includes(j.id))
+  jobs = jobs.filter(j => FORCE || !JSON.parse(readFileSync(j.file, 'utf8')).exercices)
+  if (LIMITE) jobs = jobs.slice(0, LIMITE)
+  log(`Exercices ${CLASSE} : ${jobs.length} chapitre(s) (modèle ${MODEL})`)
+  const system = `${consignesExercices()}\n\nRéponds UNIQUEMENT par l'objet JSON du bloc, sans texte avant ni après, sans bloc markdown.`
+  await pool(jobs, CONCURRENCE, async ch => {
+    const chapitre = JSON.parse(await fs.readFile(ch.file, 'utf8'))
+    const { metadata, resume, flashcards, quiz, mindmap } = chapitre
+    const user = `Classe : ${CLASSE}. Matière : ${ch.matiere}. Chapitre : ${ch.titre}.\n\n<chapitre>\n${JSON.stringify({ metadata, resume, flashcards, quiz, mindmap })}\n</chapitre>`
+    const brut = extractJson(await callJson({ system, user, maxTokens: 16000, label: `exercices ${ch.matiere} / ${ch.titre}` }))
+    const lu = lireExercices(brut)
+    if (!lu) throw new Error('moins de 2 catégories utilisables')
+    chapitre.exercices = { version: 1, ...Object.fromEntries(CLES_EX.map(c => [c, lu[c] ?? []])) }
+    await fs.writeFile(ch.file, JSON.stringify(chapitre) + '\n')
+    log(`  ✓ ${ch.matiere} / ${ch.titre} : ${CLES_EX.map(c => `${c} ${lu[c].length}`).join(', ')}`)
     return ch.id
   })
 }
@@ -259,14 +341,13 @@ const started = Date.now()
 try {
   if (phase === 'catalogue' || phase === 'tout') await phaseCatalogue()
   if (phase === 'contenu' || phase === 'tout') await phaseContenu()
+  if (phase === 'exercices') await phaseExercices()
   if (phase === 'index' || phase === 'tout') await phaseIndex()
-  if (!['catalogue', 'contenu', 'index', 'tout'].includes(phase)) {
+  if (!['catalogue', 'contenu', 'exercices', 'index', 'tout'].includes(phase)) {
     console.error(`Phase inconnue : ${phase} (catalogue | contenu | index | tout)`)
     process.exit(2)
   }
 } finally {
   const min = ((Date.now() - started) / 60000).toFixed(1)
-  // Opus 5.5 : 4 $/M en entrée, 20 $/M en sortie
-  const cout = (usage.input * 4 + usage.output * 20) / 1e6
-  log(`Fin : ${usage.calls} appel(s), ${usage.input} tokens entrés, ${usage.output} sortis, ≈ ${cout.toFixed(2)} $, ${min} min`)
+  log(`Fin : ${usage.calls} appel(s) ${MODEL}, ${usage.input} tokens entrés, ${usage.output} sortis, ≈ ${cout().toFixed(2)} $, ${min} min`)
 }

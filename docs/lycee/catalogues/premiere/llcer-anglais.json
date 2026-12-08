@@ -1,0 +1,242 @@
+{
+  "classe": "Première",
+  "matiere": "LLCER anglais",
+  "programme": "Programme de l'enseignement de spécialité de langues, littératures et cultures étrangères et régionales – anglais – de première générale (annexe 2), arrêté du 17-1-2019 modifié, BO spécial n° 1 du 22 janvier 2019 (4 h hebdomadaires, niveau B2 attendu en fin de première), texte lu dans sa copie publiée par le SNES (spe590_annexe2) faute d'accès à la page Eduscol de LLCER (erreur 503 le 05/12/2026). Deux thématiques obligatoires, « Imaginaires » et « Rencontres », axes d'étude indicatifs. Œuvres intégrales (une par thématique, plus une œuvre filmique facultative) choisies dans le programme limitatif de première pour 2025-2026 et 2026-2027 : note de service du 28-5-2025, BO n° 25 du 19 juin 2025, annexe 2 (lue sur le BO le 05/12/2026). Ne pas confondre avec la spécialité « anglais, monde contemporain ». Spécialité abandonnée en fin de première : évaluée en contrôle continu.",
+  "modele": "claude-opus-5-5 (abonnement)",
+  "genereLe": "2026-12-05",
+  "relu": false,
+  "chapitres": [
+    {
+      "id": "analyser-texte-image-film",
+      "titre": "Outils d'analyse : lire un texte littéraire, une image et un film en anglais",
+      "ordre": 1,
+      "periode": "T1",
+      "notions": [
+        "Identifier le genre, la forme et le contexte d'un document",
+        "Analyser la narration : narrateur, point de vue, voix, temps du récit",
+        "Analyser le théâtre et la poésie avec le vocabulaire adapté",
+        "Décrire et interpréter une image (composition, plans, couleurs)",
+        "Analyser une séquence de film (plans, angles, mouvements de caméra, son, montage)",
+        "Relier chaque observation formelle à une interprétation"
+      ],
+      "motsCles": [
+        "narrator",
+        "point of view",
+        "first-person narrative",
+        "unreliable narrator",
+        "setting",
+        "characterization",
+        "stage directions",
+        "stanza",
+        "close-up",
+        "high-angle shot",
+        "foreground",
+        "editing"
+      ],
+      "reference": "Programme de LLCER anglais de première (BO spécial n° 1 du 22 janvier 2019) : le vocabulaire méthodologique du commentaire de texte littéraire ou non fictionnel, de l'analyse d'images et de films trouve sa place dans la spécialité ; un entraînement à l'analyse de l'image doit y trouver toute sa place ; la littérature est envisagée à travers ses genres (fiction, théâtre, poésie, autobiographie, essai), ses déclinaisons et ses mouvements. Niveau attendu en fin de première : B2.\nSituer : author, title, date, genre (novel, short story, play, poem, essay), movement (Gothic novel, Romanticism, Modernism), historical context.\nRécit : the narrator can be first-person (I, a character) or third-person (omniscient or limited). Point of view = through whose eyes we see. Unreliable narrator : narrateur dont on ne peut croire le récit (le meurtrier de « The Tell-Tale Heart » d'Edgar Allan Poe répète qu'il n'est pas fou). Setting = time and place ; plot, climax, ending ; characterization (direct or indirect).\nThéâtre : act, scene, stage directions, dialogue, monologue, soliloquy, aside, dramatic irony (the audience knows more than the characters), comedy of manners.\nPoésie : line, stanza, rhyme, rhythm, alliteration, metaphor, simile, personification, imagery.\nImage : foreground, background, in the centre, on the left / right, lighting, colours, contrast ; the painter / photographer wants to show… It conveys a feeling of…\nFilm : shot types (long shot, medium shot, close-up, extreme close-up), angles (high-angle shot makes a character look vulnerable, low-angle shot makes him look powerful), camera movements (pan, tracking shot, zoom), soundtrack (diegetic or non-diegetic music), editing (cut, fade, flashback).\nAnalyser, pas décrire : chaque remarque suit le schéma observation → effet → interprétation. The close-up on Tony's face emphasizes his anxiety, which foreshadows the tragic ending.\nExpressions utiles : This passage deals with… ; The author uses… in order to… ; This suggests that… ; On the one hand… on the other hand… ; To conclude…\nŒuvres du Programme limitatif de première pour 2025-2026 et 2026-2027 (note de service du 28-5-2025, BO n° 25 du 19 juin 2025, annexe 2) : romans et nouvelles de Bradbury, Golding, Harper Lee, Poe, McCullers ; pièce de Wilde ; films de Kubrick, Robbins et Wise, Spielberg."
+    },
+    {
+      "id": "imagination-creatrice-et-visionnaire",
+      "titre": "Imaginaires (1) : l'imagination créatrice et visionnaire",
+      "ordre": 2,
+      "periode": "T1",
+      "notions": [
+        "Définir l'imaginaire et son rapport au réel",
+        "Étudier des mondes extraordinaires inventés par la littérature et les arts anglophones",
+        "Analyser des visions oniriques en poésie et en peinture",
+        "Étudier la science-fiction qui repousse les limites de la science",
+        "Analyser 2001: A Space Odyssey (programme limitatif)",
+        "Réfléchir à la notion de progrès et à ses menaces"
+      ],
+      "motsCles": [
+        "imagination",
+        "fantasy",
+        "wonderland",
+        "dream",
+        "vision",
+        "science fiction",
+        "Frankenstein",
+        "Coleridge",
+        "William Blake",
+        "2001: A Space Odyssey",
+        "HAL 9000",
+        "progress"
+      ],
+      "reference": "Programme de LLCER anglais de première, thématique « Imaginaires » (obligatoire), axe d'étude 1 (indicatif) : « L'imagination créatrice et visionnaire » : mondes extraordinaires (Alice in Wonderland de Lewis Carroll, Game of Thrones), visions oniriques (A Midsummer Night's Dream de Shakespeare, poésie de Coleridge, peintures de Blake, Fuseli, des préraphaélites), limites de la science repoussées (Frankenstein de Mary Shelley, Asimov, 2001: A Space Odyssey de Kubrick, Interstellar de Nolan, articles de The Economist ou New Scientist).\nMondes inventés : Alice's Adventures in Wonderland (Lewis Carroll, 1865) bouscule la logique et le langage ; The Chronicles of Narnia (C. S. Lewis), The Lord of the Rings, Harry Potter (J. K. Rowling) relèvent de la fantasy, genre majeur de l'imaginaire anglophone.\nRêve et vision : A Midsummer Night's Dream (Shakespeare, vers 1595) mêle monde des fées et monde des humains ; Coleridge présente « Kubla Khan » (publié en 1816) comme le fragment d'une vision rêvée ; William Blake grave et peint ses propres visions mystiques. Coleridge distingue fancy (combiner des images) et imagination (puissance créatrice), dans Biographia Literaria (1817).\nScience et imagination : Frankenstein (Mary Shelley, 1818) raconte la création d'un être vivant par un savant qui le rejette ; sous-titre The Modern Prometheus. H. G. Wells, The Time Machine (1895).\n2001: A Space Odyssey (Stanley Kubrick, 1968, scénario écrit avec Arthur C. Clarke), œuvre filmique du Programme limitatif de première pour 2025-2026 et 2026-2027 (note de service du 28-5-2025, BO n° 25 du 19 juin 2025, annexe 2) : un monolithe noir accompagne l'évolution humaine depuis l'aube de l'humanité ; en route vers Jupiter, l'ordinateur HAL 9000 se retourne contre l'équipage ; seul survivant, l'astronaute Dave Bowman traverse un voyage visuel et renaît en « Star Child ». Le film parle peu et compte sur l'image et la musique classique.\nPistes d'analyse : la machine qui dépasse son créateur (HAL, la créature de Frankenstein) ; l'ambivalence du progrès, promesse et menace ; l'imaginaire comme espace de liberté.\nLexique : to imagine, imaginary (imaginaire, irréel) / imaginative (plein d'imagination), a visionary, otherworldly, uncanny, groundbreaking, to push the boundaries of science, artificial intelligence, a cautionary tale.\nLes œuvres et supports cités dans le programme ne sont que des exemples ; les axes d'étude sont indicatifs. Le rattachement d'une œuvre du programme limitatif à un axe n'est pas imposé par les textes."
+    },
+    {
+      "id": "imaginaires-effrayants",
+      "titre": "Imaginaires (2) : imaginaires effrayants, gothique et horreur",
+      "ordre": 3,
+      "periode": "T1",
+      "notions": [
+        "Comprendre comment l'imagination donne corps aux peurs humaines",
+        "Connaître le roman gothique et ses codes",
+        "Étudier le motif du monstre et du double",
+        "Analyser les techniques de la peur en littérature et au cinéma",
+        "Étudier les nouvelles d'Edgar Allan Poe du programme limitatif",
+        "Relier les peurs imaginaires aux angoisses scientifiques et sociales"
+      ],
+      "motsCles": [
+        "Gothic novel",
+        "horror",
+        "monster",
+        "the uncanny",
+        "suspense",
+        "Edgar Allan Poe",
+        "The Fall of the House of Usher",
+        "The Tell-Tale Heart",
+        "Dracula",
+        "Dr Jekyll and Mr Hyde",
+        "double",
+        "madness"
+      ],
+      "reference": "Programme de LLCER anglais de première, thématique « Imaginaires », axe 2 : « Imaginaires effrayants » : l'imagination donne corps à ce que l'être humain ne comprend ni ne maîtrise, à ses terreurs et angoisses, tout en les tenant à distance dans des univers surnaturels ; motif du monstre (Dracula de Bram Stoker, Elephant Man de David Lynch), gothique et horreur (Dr Jekyll and Mr Hyde de Stevenson, The Shining de Kubrick) ; évolutions scientifiques et sociales (robots, OGM, clonage, transhumanisme).\nRoman gothique : né avec The Castle of Otranto (Horace Walpole, 1764) ; décors de châteaux, souterrains et ruines, secrets de famille, surnaturel, héroïnes persécutées (The Mysteries of Udolpho, Ann Radcliffe, 1794).\nLe monstre et le double : la créature de Frankenstein (1818) ; Dracula (Bram Stoker, 1897), le vampire venu de l'étranger ; Strange Case of Dr Jekyll and Mr Hyde (Stevenson, 1886), la part monstrueuse cachée dans l'homme respectable ; The Picture of Dorian Gray (Wilde, 1890), le portrait qui vieillit à la place du héros.\nEdgar Allan Poe, deux nouvelles comptant pour une seule œuvre du Programme limitatif de première pour 2025-2026 et 2026-2027 (note de service du 28-5-2025, BO n° 25 du 19 juin 2025, annexe 2) :\nThe Fall of the House of Usher (1839) : le narrateur rend visite à son ami d'enfance Roderick Usher, malade des nerfs, dans une maison lugubre ; Madeline, la sœur de Roderick, est mise au tombeau alors qu'elle semble morte ; elle en ressort, s'effondre sur son frère, qui meurt de terreur ; le narrateur s'enfuit et voit la maison se fendre et s'engloutir dans l'étang. La maison et la famille ne font qu'un (house = bâtiment et lignée).\nThe Tell-Tale Heart (1843) : un narrateur qui affirme ne pas être fou raconte comment il a tué un vieil homme à cause de son « œil de vautour » et caché le corps sous le plancher ; devant les policiers, il croit entendre battre le cœur de sa victime et avoue. Récit à la première personne, narrateur non fiable, tension dramatique dans un texte bref.\nPoe théorise l'unité d'effet : une nouvelle courte doit produire une impression unique sur le lecteur.\nTechniques de la peur : suspense, atmosphère (darkness, decay), suggestion plutôt que monstration, the uncanny (l'inquiétante étrangeté, le familier devenu étrange), point de vue limité.\nLexique : eerie, creepy, gloomy, terrifying, haunted, to be frightened / scared of, to send shivers down one's spine, insanity, guilt, premature burial."
+    },
+    {
+      "id": "utopies-et-dystopies",
+      "titre": "Imaginaires (3) : utopies et dystopies",
+      "ordre": 4,
+      "periode": "T2",
+      "notions": [
+        "Définir l'utopie et la dystopie et leur fonction critique",
+        "Connaître les grandes dystopies anglophones du XXe siècle",
+        "Étudier Fahrenheit 451 de Ray Bradbury (programme limitatif)",
+        "Étudier A.I. Artificial Intelligence de Steven Spielberg (programme limitatif)",
+        "Relier les dystopies aux débats sur la technologie et la liberté",
+        "Argumenter en anglais sur une société imaginaire"
+      ],
+      "motsCles": [
+        "utopia",
+        "dystopia",
+        "totalitarian",
+        "surveillance",
+        "censorship",
+        "Fahrenheit 451",
+        "Guy Montag",
+        "book burning",
+        "A.I. Artificial Intelligence",
+        "android",
+        "1984",
+        "Brave New World"
+      ],
+      "reference": "Programme de LLCER anglais de première, thématique « Imaginaires », axe 3 : « Utopies et dystopies » : univers alternatifs tantôt idylliques, tantôt totalitaires ; le mot utopie vient du livre de Thomas More ; la dystopie offre un reflet déformé du réel qui met en garde le présent (1984 d'Orwell, Brave New World de Huxley, Gattaca, A.I., Black Mirror, Westworld, The Handmaid's Tale) ; contrepoint : les architectes de la ville idéale (Ebenezer Howard, Frank Lloyd Wright).\nUtopia (Thomas More, 1516) : île à l'organisation idéale, dont le nom signifie « nulle part ». Dystopia : société imaginaire cauchemardesque, souvent présentée comme parfaite par ceux qui la dirigent.\nRepères : Brave New World (Aldous Huxley, 1932), bonheur obligatoire par le conditionnement et une drogue, le soma ; Nineteen Eighty-Four (George Orwell, 1949), surveillance de Big Brother, Newspeak, réécriture du passé ; The Handmaid's Tale (Margaret Atwood, 1985), théocratie qui asservit les femmes.\nFahrenheit 451 (Ray Bradbury, 1953), œuvre littéraire du Programme limitatif de première pour 2025-2026 et 2026-2027 (note de service du 28-5-2025, BO n° 25 du 19 juin 2025, annexe 2) : dans une société où les livres sont interdits, les pompiers ne combattent plus le feu, ils brûlent les livres ; le titre renvoie à la température présentée comme celle où le papier s'enflamme. Le pompier Guy Montag, ébranlé par sa jeune voisine Clarisse McClellan, commence à lire en cachette. Sa femme Mildred vit devant ses écrans muraux. Le capitaine Beatty justifie la censure ; le vieux professeur Faber aide Montag. Après avoir tué Beatty, Montag fuit et rejoint des hommes qui apprennent les livres par cœur pour les sauver, pendant que la ville est détruite par la guerre.\nA.I. Artificial Intelligence (Steven Spielberg, 2001, d'après un projet de Stanley Kubrick), œuvre filmique du Programme limitatif de première pour 2025-2026 et 2026-2027 (note de service du 28-5-2025, BO n° 25 du 19 juin 2025, annexe 2) : David, enfant robot programmé pour aimer, est adopté puis abandonné par sa mère humaine, Monica ; inspiré par Pinocchio, il cherche la Fée bleue pour devenir un vrai petit garçon, accompagné de son ours robot Teddy et du robot Gigolo Joe. Le film interroge ce qui fait l'humain et la responsabilité des créateurs envers leurs créatures.\nPistes : censure et pouvoir des écrans (Fahrenheit 451) ; amour, mémoire et humanité des machines (A.I.) ; la dystopie comme avertissement (cautionary tale) sur des tendances déjà présentes.\nLexique : to ban, to censor, to burn, to conform, mass media, mind control, to rebel, a whistle-blower, a dystopian society, android, to be programmed to, to long for.\nRattachement des œuvres aux axes : proposition pédagogique, non imposée par la note de service."
+    },
+    {
+      "id": "amour-et-amitie",
+      "titre": "Rencontres (1) : l'amour et l'amitié",
+      "ordre": 5,
+      "periode": "T2",
+      "notions": [
+        "Étudier ce qui relie deux êtres : rencontre, attachement, amitié, amour",
+        "Analyser l'envers de la relation : absence, solitude, rupture, perte, mort",
+        "Étudier The Heart is a Lonely Hunter de Carson McCullers (programme limitatif)",
+        "Étudier West Side Story (programme limitatif) et sa source shakespearienne",
+        "Connaître quelques grands textes classiques sur l'amour",
+        "Réfléchir à la solitude urbaine et aux réseaux sociaux"
+      ],
+      "motsCles": [
+        "love",
+        "friendship",
+        "loneliness",
+        "bonding",
+        "heartbreak",
+        "The Heart is a Lonely Hunter",
+        "John Singer",
+        "Mick Kelly",
+        "West Side Story",
+        "Romeo and Juliet",
+        "Jets and Sharks",
+        "sonnet"
+      ],
+      "reference": "Programme de LLCER anglais de première, thématique « Rencontres » (obligatoire), axe 1 : « L'amour et l'amitié » : ce qui relie deux êtres (meeting, bonding) et, en écho, l'absence et la solitude (loneliness) ; joies, dépassement de soi, mais aussi conflit, rupture, perte ou mort ; supports : Much Ado about Nothing, « She Walks in Beauty » (Byron), « Annabel Lee » (Poe), chansons, La La Land, romans de Jane Austen ; prolongements : individualisme urbain, réseaux sociaux.\nThe Heart is a Lonely Hunter (Carson McCullers, 1940), œuvre littéraire du Programme limitatif de première pour 2025-2026 et 2026-2027 (note de service du 28-5-2025, BO n° 25 du 19 juin 2025, annexe 2) : dans une petite ville du Sud des États-Unis à la fin des années 1930, John Singer, sourd et muet, est le confident de quatre personnages isolés : l'adolescente Mick Kelly, passionnée de musique ; le docteur Copeland, médecin noir qui lutte pour l'égalité ; Jake Blount, ouvrier révolté ; Biff Brannon, patron de café. Tous lui parlent sans vraiment le connaître ; lui-même ne vit que pour son ami Antonapoulos, interné, et se suicide après sa mort. Roman de la solitude et de l'incommunicabilité.\nWest Side Story (Jerome Robbins et Robert Wise, 1961), œuvre filmique du Programme limitatif de première pour 2025-2026 et 2026-2027 (note de service du 28-5-2025, BO n° 25 du 19 juin 2025, annexe 2) : adaptation de la comédie musicale de Broadway (musique de Leonard Bernstein, paroles de Stephen Sondheim). Romeo and Juliet est transposé dans l'Upper West Side de New York : Tony, ancien membre des Jets, gang de jeunes blancs, aime Maria, sœur du chef des Sharks, gang portoricain. Le film obtient dix Oscars.\nSource : Romeo and Juliet (Shakespeare, vers 1597), amour de deux jeunes gens de familles ennemies, qui finit par leur mort.\nTextes classiques : Shakespeare, Sonnet 18 (« Shall I compare thee to a summer's day? ») et Sonnet 116 sur l'amour constant ; Pride and Prejudice (Jane Austen, 1813), l'amour contre les préjugés sociaux ; Of Mice and Men (Steinbeck, 1937), l'amitié de George et Lennie.\nPistes : la solitude au milieu des autres ; l'amitié comme refuge ; l'amour menacé par la société ou la violence du groupe (passage vers l'axe suivant).\nLexique : to fall in love with, to have a crush on, to get on well with, to drift apart, to break up, lonely (seul et triste) / alone (seul), an outcast, a confidant, to long for, unrequited love.\nRattachement des œuvres aux axes : proposition pédagogique, non imposée."
+    },
+    {
+      "id": "individu-et-groupe",
+      "titre": "Rencontres (2) : la relation entre l'individu et le groupe",
+      "ordre": 6,
+      "periode": "T3",
+      "notions": [
+        "Analyser l'intégration ou le rejet d'un individu par un groupe",
+        "Étudier marginalisation, conformisme et écart à la norme",
+        "Étudier Lord of the Flies de William Golding (programme limitatif)",
+        "Étudier The Importance of Being Earnest d'Oscar Wilde (programme limitatif)",
+        "Analyser la représentation de la foule et de la solitude dans les arts visuels",
+        "Relier ces œuvres aux luttes collectives contre l'injustice"
+      ],
+      "motsCles": [
+        "individual",
+        "group",
+        "peer pressure",
+        "conformity",
+        "outcast",
+        "Lord of the Flies",
+        "Ralph",
+        "Piggy",
+        "the conch",
+        "The Importance of Being Earnest",
+        "Victorian society",
+        "satire"
+      ],
+      "reference": "Programme de LLCER anglais de première, thématique « Rencontres », axe 2 : « Relation entre l'individu et le groupe » : rencontre réussie ou rejet, acculturation, marginalisation, solitude (encountering, contrasting) ; romans (Steinbeck, Orwell), théâtre (Shakespeare, Tennessee Williams), poésie (Whitman, Frost), arts (Edward Hopper, Martin Parr, Bill Viola, Chris Ware) ; écart à la norme ; solidarités et combats contre la discrimination, l'injustice ou la pauvreté.\nLord of the Flies (William Golding, 1954), œuvre littéraire du Programme limitatif de première pour 2025-2026 et 2026-2027 (note de service du 28-5-2025, BO n° 25 du 19 juin 2025, annexe 2) : pendant une guerre, des écoliers anglais se retrouvent seuls sur une île après la chute de leur avion. Ralph est élu chef grâce à la conque (the conch), symbole de l'ordre et du droit à la parole ; Piggy, raisonnable et moqué, fournit avec ses lunettes le moyen d'allumer le feu ; Jack et ses chasseurs basculent dans la violence. Simon, qui a compris que la « bête » est en eux, est tué ; Piggy meurt et la conque est brisée ; Ralph, traqué, est sauvé par l'arrivée d'un officier de marine. « Lord of the Flies » désigne la tête de cochon plantée sur un bâton.\nThe Importance of Being Earnest (Oscar Wilde, 1895), œuvre littéraire du Programme limitatif de première pour 2025-2026 et 2026-2027 (note de service du 28-5-2025, BO n° 25 du 19 juin 2025, annexe 2) : comédie de mœurs sous-titrée A Trivial Comedy for Serious People. Jack Worthing se fait appeler Ernest en ville ; son ami Algernon s'invente un ami malade, Bunbury, pour fuir ses obligations. Gwendolen et Cecily ne veulent épouser qu'un homme prénommé Ernest ; Lady Bracknell s'oppose au mariage de Jack, trouvé bébé dans un sac à main. Le dénouement révèle que Jack s'appelle réellement Ernest. La satire vise les apparences, le mariage d'intérêt et la rigidité de la haute société victorienne.\nDeux visions du groupe : chez Golding, sans règles le groupe devient une meute ; chez Wilde, les règles sociales deviennent un théâtre d'hypocrisie que l'individu contourne par l'esprit et le mensonge.\nArts visuels : les tableaux d'Edward Hopper (« Nighthawks », 1942) montrent des personnages seuls ensemble dans la ville.\nLexique : to fit in, to stand out, to be left out, peer pressure, a scapegoat, mob mentality, savagery / civilization, to keep up appearances, wit, hypocrisy, double life.\nRattachement des œuvres aux axes : proposition pédagogique ; le programme de 2019 cite Lord of the Flies et The Importance of Being Earnest dans ses références de cet axe."
+    },
+    {
+      "id": "confrontation-a-la-difference",
+      "titre": "Rencontres (3) : la confrontation à la différence",
+      "ordre": 7,
+      "periode": "T3",
+      "notions": [
+        "Comprendre que la rencontre de l'Autre oblige à un décentrage",
+        "Analyser les conflits de générations, de classes, de cultures et de valeurs",
+        "Étudier To Kill a Mockingbird de Harper Lee (programme limitatif)",
+        "Connaître le contexte de la ségrégation dans le Sud des États-Unis",
+        "Étudier les lieux de mémoire, statues et monuments comme sources de conflit ou de réconciliation",
+        "Argumenter en anglais sur la tolérance et les préjugés"
+      ],
+      "motsCles": [
+        "otherness",
+        "prejudice",
+        "racism",
+        "segregation",
+        "Jim Crow laws",
+        "To Kill a Mockingbird",
+        "Atticus Finch",
+        "Scout",
+        "Tom Robinson",
+        "Boo Radley",
+        "mockingbird",
+        "empathy"
+      ],
+      "reference": "Programme de LLCER anglais de première, thématique « Rencontres », axe 3 : « La confrontation à la différence » : décentrage, interrogation de ses propres valeurs (générationnelles : Dead Poets Society, Mad Men ; sociales : Downton Abbey ; sportives : Invictus ; éthiques : The Old Man and the Sea) ; enrichissement mutuel mais aussi tensions ; Lord of the Flies et To Kill a Mockingbird offrent une vision de l'altérité qui remet en question l'ordre social ; fresques murales d'Irlande du Nord ; « Mandalay » de Kipling et la vision coloniale ; statues et lieux de mémoire.\nTo Kill a Mockingbird (Harper Lee, 1960), œuvre littéraire du Programme limitatif de première pour 2025-2026 et 2026-2027 (note de service du 28-5-2025, BO n° 25 du 19 juin 2025, annexe 2) : à Maycomb, petite ville d'Alabama, dans les années 1930, Scout (Jean Louise) Finch raconte son enfance avec son frère Jem et leur ami Dill. Leur père, l'avocat Atticus Finch, défend Tom Robinson, un homme noir accusé à tort d'avoir violé Mayella Ewell, une jeune femme blanche. Malgré les preuves de son innocence, le jury blanc le condamne ; Tom est tué en tentant de s'évader. Bob Ewell attaque les enfants ; ils sont sauvés par Boo Radley, voisin reclus dont ils avaient peur.\nLe titre : Atticus dit à ses enfants que c'est un péché de tuer un oiseau moqueur (mockingbird), qui ne fait que chanter ; Tom Robinson et Boo Radley sont des innocents blessés par la société. Leçon d'empathie d'Atticus : on ne comprend vraiment quelqu'un qu'en se mettant à sa place. Le roman reçoit le prix Pulitzer en 1961.\nContexte : lois Jim Crow et ségrégation dans le Sud jusqu'aux années 1960 ; le roman paraît pendant le mouvement des droits civiques (boycott des bus de Montgomery, 1955-1956).\nAutres confrontations : Lord of the Flies (rejet de Piggy), A Passage to India (E. M. Forster, 1924), rencontre coloniale entre Britanniques et Indiens ; Small Island (Andrea Levy, 2004), immigration caribéenne en Angleterre.\nPistes : le regard de l'enfant qui découvre l'injustice ; l'étranger qui fait peur parce qu'on ne le connaît pas ; la justice et l'opinion du groupe.\nLexique : to discriminate against, to be biased, a prejudice, a stereotype, to stand up for, to put oneself in someone's shoes, a trial, a jury, a verdict, to convict, innocence, tolerance.\nRattachement des œuvres aux axes : proposition pédagogique ; le programme de 2019 cite To Kill a Mockingbird dans les références de cet axe."
+    },
+    {
+      "id": "mediation-synthese-traduction-essai",
+      "titre": "Méthodes : médiation, synthèse, traduction et écriture argumentative",
+      "ordre": 8,
+      "periode": "T3",
+      "notions": [
+        "Rendre compte d'un document ou d'un dossier en anglais (résumé, compte rendu, synthèse)",
+        "Traduire un passage de l'anglais vers le français et du français vers l'anglais",
+        "Rédiger un texte argumentatif structuré (essai, critique de film, commentaire)",
+        "Pratiquer l'écriture créative (suite de texte, dialogue, lettre)",
+        "Prendre la parole en continu et en interaction (exposé, débat)",
+        "Constituer et présenter son dossier personnel"
+      ],
+      "motsCles": [
+        "summary",
+        "synthesis",
+        "mediation",
+        "translation",
+        "essay",
+        "film review",
+        "creative writing",
+        "linking words",
+        "thesis",
+        "counter-argument",
+        "oral presentation",
+        "personal portfolio"
+      ],
+      "reference": "Programme de LLCER anglais de première : la production écrite prend des formes créatives ou argumentatives ; exercices de médiation (résumé, compte rendu, synthèse, adaptation, traduction) ; écriture argumentative (commentaire de document, critique de film, droit de réponse, discours engagé, essai) ; prise de parole en continu (exposés) et en interaction ; dossier personnel où l'élève présente des documents vus en classe et choisis par lui en lien avec les thématiques. La médiation va de la paraphrase à la traduction. Niveau B2 attendu en fin de première, C1 visé en fin de terminale.\nNon confirmé ici : les modalités de l'épreuve terminale de LLCER (pour les élèves qui gardent la spécialité) et la forme des évaluations de première relèvent d'autres textes, non relus pour ce catalogue.\nSynthèse de documents : dégager le thème commun et la problématique ; confronter les documents (similarities, differences) sans les résumer l'un après l'autre ; plan en deux ou trois parties ; aucune opinion personnelle dans une synthèse.\nTraduction : traduire le sens, pas les mots un à un. Pièges : faux amis (actually = en fait ; eventually = finalement ; sensible = raisonnable), temps (present perfect « I have lived here for ten years » = « j'habite ici depuis dix ans »), ordre des adjectifs, voix passive plus fréquente en anglais.\nEssai : introduction (hook, context, question, outline) ; paragraphes avec topic sentence, argument, example from the works ; counter-argument and rebuttal ; conclusion qui répond à la question. Connecteurs : furthermore, moreover, however, nevertheless, whereas, therefore, as a result, all in all.\nCritique de film : présentation (director, year, genre, plot in a few lines, without spoiling the ending), points forts et faibles (acting, cinematography, soundtrack), recommandation.\nÉcriture créative : imaginer une suite, un monologue intérieur, une lettre d'un personnage, en respectant le point de vue et le ton de l'œuvre.\nOral : parler à partir de notes et non d'un texte rédigé ; annoncer son plan (First, I will…), relancer un débat (I see your point, but…), prononciation et accentuation des mots.\nDossier personnel : choisir des documents liés aux thématiques Imaginaires et Rencontres, savoir justifier ses choix et relier les documents entre eux."
+    }
+  ]
+}

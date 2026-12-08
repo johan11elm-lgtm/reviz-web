@@ -1,0 +1,677 @@
+{
+  "classe": "Terminale",
+  "matiere": "Philosophie",
+  "programme": "Programme de l'enseignement commun de philosophie de terminale générale, arrêté du 19-7-2019, BO spécial n° 8 du 25 juillet 2019 (4 h hebdomadaires), indiqué comme programme en vigueur sur la page Eduscol « Programmes et ressources en philosophie - voie GT » (mise à jour de septembre 2026, consultée le 05/12/2026) : 3 perspectives (l'existence humaine et la culture ; la morale et la politique ; la connaissance), 17 notions, une liste de 84 auteurs en trois périodes, 31 repères ; étude suivie d'une œuvre obligatoire. Épreuve terminale redéfinie par la note de service du 11-9-2026 (NOR MENE2622661N, BO spécial n° 4 du 17 septembre 2026), applicable à partir de la session 2027 : écrit de 4 h, coefficient 8, le lundi 14 juin 2027 de 8 h à 12 h (BO spécial n° 2 du 25 août 2026).",
+  "modele": "claude-opus-5-5 (abonnement)",
+  "genereLe": "2026-12-05",
+  "relu": false,
+  "chapitres": [
+    {
+      "id": "epreuve-philo-2027-gerer-4h",
+      "titre": "L'épreuve de philosophie du 14 juin 2027 : le format et la gestion des 4 heures",
+      "ordre": 1,
+      "periode": "T1",
+      "notions": [
+        "Connaître le format de l'écrit : 4 h, coefficient 8, trois sujets au choix (deux dissertations, une explication de texte)",
+        "Choisir son sujet en quelques minutes avec des critères clairs",
+        "Répartir les 4 heures entre brouillon, introduction, développement, conclusion et relecture",
+        "Savoir ce que la note de service de 2026 change : maîtrise de la langue et échelle de notation",
+        "Connaître ce que le jury valorise et ce qui fait chuter une copie sous 10",
+        "Connaître l'oral de contrôle (second groupe) : explication d'un extrait de l'œuvre suivie"
+      ],
+      "motsCles": [
+        "bac de philo",
+        "14 juin 2027",
+        "coefficient 8",
+        "4 heures",
+        "trois sujets",
+        "dissertation",
+        "explication de texte",
+        "brouillon",
+        "relecture",
+        "maîtrise de la langue",
+        "échelle descriptive",
+        "oral de contrôle"
+      ],
+      "reference": "Texte de référence : note de service du 11-9-2026 (NOR MENE2622661N, BO spécial n° 4 du 17 septembre 2026), « Épreuve terminale de philosophie du baccalauréat général », en vigueur à partir de la session 2027. Elle abroge la note de service n° 2020-023 du 11-2-2020 (NOR MENE2001789N). Lue en entier sur education.gouv.fr le 05/12/2026, avec son annexe (échelle descriptive).\nDate : lundi 14 juin 2027, de 8 h à 12 h (heure de Paris), première des épreuves finales de terminale (note de service du calendrier 2027, BO spécial n° 2 du 25 août 2026, et son annexe III). Coefficient 8 sur 100 (Eduscol, « Les épreuves terminales du baccalauréat général », septembre 2026 ; arrêté du 16 juillet 2018 modifié).\nFormat (inchangé par rapport à 2020) : trois sujets au choix. Deux sujets de dissertation, chacun « une question simple », « dans toute la mesure du possible » sous la forme d'une question directe, portant sur une ou plusieurs notions « aisément repérables ». Un texte d'un auteur de la liste du programme, à expliquer ; il est suivi du nom de l'auteur, du titre de l'ouvrage et de la date. Le candidat n'est tenu de connaître ni la doctrine de l'auteur ni son œuvre. Évaluation globale, de 0 à 20, sur toute l'échelle des notes.\nCe qui change pour la session 2027 (comparaison faite avec la note de 2020) : (1) un paragraphe « Maîtrise de la langue » : la notation prend en compte l'orthographe, la syntaxe, l'organisation de la réflexion, la structuration de la pensée et la précision du vocabulaire ; (2) une échelle descriptive en annexe, par tranches (0-5, 6-9, pas moins de 10, de 12, de 14, de 16) ; (3) « Une copie défaillante sur l'ensemble des aspects relatifs à la maîtrise de la langue ne peut avoir la moyenne. » La durée, le coefficient et les trois sujets ne changent pas. La même note de service du BO spécial n° 4 sur la maîtrise de la langue à tous les examens (NOR MENE2623195N) n'a pas été lue en détail.\nCe que dit l'échelle descriptive : 6 à 9 pour une copie hors sujet, une juxtaposition d'exemples anecdotiques, une accumulation de lieux communs, une récitation de cours « sans traitement du sujet », une paraphrase du texte, ou une copie « qui aurait pu être rédigée au début de l'année, sans aucun cours de philosophie ». Au moins 10 dès qu'il y a un réel effort de problématisation, de définition des notions et d'examen de réponses possibles, avec une langue correcte. Au moins 12 avec des références et des exemples pertinents. Au moins 14 avec un raisonnement progressif et justifié. Au moins 16 avec une bonne problématisation, une maîtrise des concepts et une culture précise.\nGestion du temps (conseil de méthode, pas texte officiel) : environ 10 minutes pour lire les trois sujets et choisir ; 1 h 15 à 1 h 30 de brouillon (analyse des termes, problème, plan, exemples, introduction rédigée) ; 2 h de rédaction ; 15 minutes de relecture, pour l'orthographe surtout depuis 2027. Ne pas rédiger tout le devoir au brouillon. Choisir le sujet sur lequel on a un problème et des exemples, pas celui qui « parle » le plus.\nOral de contrôle (second groupe) : 20 minutes de préparation, 20 minutes d'épreuve. Explication d'un extrait de 20 à 25 lignes, choisi par l'examinateur dans l'œuvre étudiée en étude suivie (exposé de 10 minutes au plus, puis entretien de 10 minutes au plus). L'élève apporte l'œuvre et une note visée par le chef d'établissement (titre, auteur, édition, passages étudiés). Sans liste, l'examinateur propose deux ou trois œuvres d'auteurs du programme."
+    },
+    {
+      "id": "methode-dissertation",
+      "titre": "Méthode : la dissertation de philosophie",
+      "ordre": 2,
+      "periode": "T1",
+      "notions": [
+        "Analyser les termes du sujet : sens courant, réalité désignée, difficulté",
+        "Passer de la question au problème : pourquoi la question se pose-t-elle ?",
+        "Rédiger une introduction : accroche, définitions, problème, annonce du plan",
+        "Construire un développement progressif où chaque partie répond aux limites de la précédente",
+        "Utiliser des exemples analysés et des références d'auteurs au service du sujet",
+        "Conclure en répondant clairement à la question posée"
+      ],
+      "motsCles": [
+        "dissertation",
+        "problématique",
+        "problématisation",
+        "analyse du sujet",
+        "définition",
+        "présupposé",
+        "plan progressif",
+        "thèse",
+        "objection",
+        "transition",
+        "exemple",
+        "conclusion"
+      ],
+      "reference": "Définition officielle (programme de 2019, partie « Exercices ») : la dissertation est « l'étude méthodique et progressive d'un problème que l'analyse d'une question permet de construire ». L'élève y développe une réflexion « étayée par des analyses conceptuelles, des références et des exemples pertinents » et « une pensée propre ».\nRessource Eduscol « Les exercices en classe de philosophie » (mai 2020) : aucun mode de composition n'est imposé, il n'existe pas de « rhétorique contrainte ». La compréhension du sujet demande une triple élucidation : nominale (sens courant des termes), réelle (les réalités désignées) et problématique (la difficulté qui justifie la question). Le professeur doit éviter les « procédures rhétoriques vides ».\nAttendus de l'échelle descriptive 2027 : problématisation, argumentation cohérente et progressive, analyse de concepts et d'exemples « précisément étudiés », culture philosophique au service du sujet, « capacité de la réflexion à entrer en dialogue avec elle-même », maîtrise de la langue.\nMéthode courante enseignée en classe (pas un texte officiel) : 1) souligner chaque mot du sujet, y compris les petits mots (« peut-on », « faut-il », « tout », « seulement ») ; 2) chercher les présupposés et la réponse spontanée ; 3) trouver ce qui rend cette réponse insuffisante : le problème naît de la tension entre deux réponses également défendables ; 4) bâtir deux ou trois parties qui avancent, la suivante répondant à la limite de la précédente (le plan « oui / non / synthèse » mécanique est déconseillé) ; 5) une idée par paragraphe : affirmation, justification, exemple analysé, mini-conclusion ; 6) transitions qui disent pourquoi on passe à la partie suivante.\nIntroduction : amorce (situation concrète ou paradoxe, pas de « De tout temps les hommes »), définitions provisoires, formulation du problème sous forme d'alternative ou de question, annonce du parcours. Conclusion : bilan du parcours et réponse nette au sujet.\nLes repères du programme (en fait/en droit, légal/légitime, croire/savoir…) servent à faire des distinctions dans la copie.\nLes sujets donnés ici sont des exemples de formulation construits pour l'entraînement, pas des sujets d'annales. Exemples : « Peut-on être libre sans le savoir ? », « Le travail nous rend-il humains ? »."
+    },
+    {
+      "id": "conscience",
+      "titre": "La conscience",
+      "ordre": 3,
+      "periode": "T1",
+      "notions": [
+        "Distinguer conscience immédiate (spontanée) et conscience réfléchie",
+        "Comprendre le cogito de Descartes et la certitude de soi",
+        "Comprendre que toute conscience est conscience de quelque chose (Husserl)",
+        "Réfléchir à la conscience comme fondement de l'identité personnelle (Locke) et de la dignité (Pascal)",
+        "Distinguer conscience psychologique et conscience morale",
+        "Examiner les limites de la connaissance de soi par soi"
+      ],
+      "motsCles": [
+        "conscience",
+        "réflexion",
+        "cogito",
+        "sujet",
+        "identité personnelle",
+        "intentionnalité",
+        "conscience de soi",
+        "conscience morale",
+        "roseau pensant",
+        "Descartes",
+        "Locke",
+        "Husserl"
+      ],
+      "reference": "Programme de philosophie de terminale générale (arrêté du 19-7-2019, BO spécial n° 8 du 25 juillet 2019), toujours le programme en vigueur selon la page Eduscol « Programmes et ressources en philosophie - voie GT » (mise à jour de septembre 2026, consultée le 05/12/2026). Notion n° 3 de la liste alphabétique des dix-sept notions. Le programme précise que les notions « n'indiquent pas des parcours qui seraient déterminés à l'avance, pas davantage un ordre correspondant aux chapitres successifs d'un cours » : l'ordre et le découpage en chapitres sont un choix de Réviz pour la révision, pas celui du programme.\nSens : du latin conscientia, « savoir avec ». Conscience psychologique : savoir que l'on perçoit, pense, agit. Conscience morale : capacité de juger le bien et le mal de ses propres actes.\nDescartes, Discours de la méthode (1637, IVe partie) : après avoir douté de tout, il découvre une vérité indubitable, « je pense, donc je suis ». Dans les Méditations métaphysiques (1641, Méditation seconde), il se définit comme « une chose qui pense ». La conscience serait la première certitude et un accès direct à soi.\nPascal, Pensées : « L'homme n'est qu'un roseau, le plus faible de la nature ; mais c'est un roseau pensant. » La conscience fait la grandeur de l'homme, y compris la conscience de sa misère.\nLocke, Essai sur l'entendement humain (1690, livre II, chap. 27) : l'identité personnelle tient à la conscience, qui relie le présent au passé par la mémoire. C'est la condition de la responsabilité.\nHusserl, Méditations cartésiennes (1929-1931) : « toute conscience est conscience de quelque chose » (intentionnalité). La conscience est tournée vers le monde, pas enfermée en elle-même. Sartre en tire que la conscience n'est pas une chose.\nKant, Anthropologie (1798) : pouvoir dire « je » élève l'homme au-dessus des autres vivants et en fait une personne.\nLimites : Leibniz et ses « petites perceptions » (Nouveaux essais, préface), Freud et l'inconscient (chapitre suivant), Nietzsche et Marx qui voient dans la conscience un produit (des instincts, des conditions sociales). Lien avec les notions d'inconscient, de liberté, de devoir, de vérité.\nRepères utiles : médiat/immédiat, objectif/subjectif/intersubjectif, intuitif/discursif."
+    },
+    {
+      "id": "inconscient",
+      "titre": "L'inconscient",
+      "ordre": 4,
+      "periode": "T1",
+      "notions": [
+        "Distinguer l'inconscient au sens large (ce qui échappe à la conscience) et l'inconscient psychique de Freud",
+        "Connaître les petites perceptions de Leibniz",
+        "Comprendre l'hypothèse freudienne : refoulement, rêves, lapsus, actes manqués",
+        "Connaître les trois instances freudiennes : ça, moi, surmoi",
+        "Examiner les objections : Alain, Sartre et la mauvaise foi, la question de la scientificité (Popper)",
+        "Se demander si l'inconscient supprime la responsabilité"
+      ],
+      "motsCles": [
+        "inconscient",
+        "Freud",
+        "refoulement",
+        "pulsion",
+        "ça",
+        "moi",
+        "surmoi",
+        "lapsus",
+        "acte manqué",
+        "petites perceptions",
+        "mauvaise foi",
+        "psychanalyse"
+      ],
+      "reference": "Programme de philosophie de terminale générale (arrêté du 19-7-2019, BO spécial n° 8 du 25 juillet 2019), toujours le programme en vigueur selon la page Eduscol « Programmes et ressources en philosophie - voie GT » (mise à jour de septembre 2026, consultée le 05/12/2026). Notion n° 6. Le programme précise que les notions « n'indiquent pas des parcours qui seraient déterminés à l'avance, pas davantage un ordre correspondant aux chapitres successifs d'un cours » : l'ordre et le découpage en chapitres sont un choix de Réviz pour la révision, pas celui du programme.\nLeibniz, Nouveaux essais sur l'entendement humain (rédigés vers 1704, publiés en 1765), préface : nous avons à chaque instant une infinité de « petites perceptions » dont nous ne nous apercevons pas, comme le bruit de chaque vague dans le bruit de la mer.\nFreud : l'inconscient est une hypothèse « nécessaire et légitime » pour expliquer les lacunes de la conscience (texte « L'inconscient », 1915, dans Métapsychologie). Les rêves, les lapsus et les actes manqués (Psychopathologie de la vie quotidienne, 1901) sont des manifestations de désirs refoulés. L'interprétation des rêves (1900) fait du rêve la « voie royale » vers l'inconscient. Dans « Une difficulté de la psychanalyse » (1917), Freud présente la psychanalyse comme une blessure narcissique pour l'humanité, après Copernic et Darwin : le moi « n'est pas maître dans sa propre maison ».\nDeuxième topique (Le moi et le ça, 1923) : le ça (pulsions), le surmoi (interdits intériorisés), le moi qui négocie entre le ça, le surmoi et la réalité.\nObjections : Alain (Éléments de philosophie, 1916) voit dans l'inconscient un « autre moi » commode qui sert d'excuse. Sartre, L'Être et le néant (1943) : la « mauvaise foi » est un mensonge à soi-même ; pour refouler, il faut savoir ce qu'on refoule, donc la conscience reste responsable. Popper (Conjectures et réfutations, 1963) juge la psychanalyse irréfutable, donc non scientifique au sens de son critère.\nEnjeux : l'inconscient limite-t-il la liberté et la responsabilité ? Peut-on le connaître (la cure, l'interprétation) ? Lien avec la conscience, la liberté, la vérité, la science.\nRepères utiles : expliquer/comprendre, en fait/en droit, origine/fondement, hypothèse/conséquence/conclusion."
+    },
+    {
+      "id": "liberte",
+      "titre": "La liberté",
+      "ordre": 5,
+      "periode": "T1",
+      "notions": [
+        "Distinguer liberté au sens courant (faire ce qu'on veut), libre arbitre et autonomie",
+        "Comprendre le déterminisme et l'illusion de la liberté selon Spinoza",
+        "Comprendre la liberté comme obéissance à la loi qu'on s'est prescrite (Rousseau, Kant)",
+        "Comprendre la thèse de Sartre : l'homme est condamné à être libre",
+        "Distinguer liberté naturelle, liberté civile et liberté politique",
+        "Réfléchir au lien entre liberté et responsabilité"
+      ],
+      "motsCles": [
+        "liberté",
+        "libre arbitre",
+        "déterminisme",
+        "autonomie",
+        "hétéronomie",
+        "nécessité",
+        "contrainte",
+        "responsabilité",
+        "Spinoza",
+        "Rousseau",
+        "Sartre",
+        "Descartes"
+      ],
+      "reference": "Programme de philosophie de terminale générale (arrêté du 19-7-2019, BO spécial n° 8 du 25 juillet 2019), toujours le programme en vigueur selon la page Eduscol « Programmes et ressources en philosophie - voie GT » (mise à jour de septembre 2026, consultée le 05/12/2026). Notion n° 9. Le programme précise que les notions « n'indiquent pas des parcours qui seraient déterminés à l'avance, pas davantage un ordre correspondant aux chapitres successifs d'un cours » : l'ordre et le découpage en chapitres sont un choix de Réviz pour la révision, pas celui du programme.\nLibre arbitre : pouvoir de choisir entre plusieurs possibles sans y être déterminé. Descartes, Méditations (IV) : la volonté est infinie, et c'est par elle que l'homme ressemble le plus à Dieu ; la « liberté d'indifférence » est le plus bas degré de la liberté.\nSpinoza, lettre à Schuller (Lettre 58, 1674) : une pierre lancée qui deviendrait consciente se croirait libre ; les hommes se croient libres parce qu'ils sont conscients de leurs désirs mais ignorent les causes qui les déterminent. Pour Spinoza, être libre, c'est agir par la seule nécessité de sa nature, en comprenant les causes (Éthique, 1677).\nRousseau, Du contrat social (1762, I, 8) : « l'obéissance à la loi qu'on s'est prescrite est liberté ». Passage de la liberté naturelle à la liberté civile et à la liberté morale.\nKant, Fondements de la métaphysique des mœurs (1785) : l'autonomie de la volonté consiste à se donner à soi-même sa loi par la raison ; l'hétéronomie, c'est être déterminé par ses penchants ou une autorité extérieure.\nSartre, L'existentialisme est un humanisme (1946) : « l'existence précède l'essence » ; l'homme n'est rien d'autre que ce qu'il se fait ; il est « condamné à être libre » et responsable de ce qu'il fait.\nLiberté politique : Montesquieu, De l'esprit des lois (1748, XI, 3) : la liberté est le droit de faire tout ce que les lois permettent. Mill, De la liberté (1859) : l'individu est souverain sur lui-même tant qu'il ne nuit pas à autrui.\nLiens : conscience, inconscient, devoir, État, justice, travail. Repères utiles : contingent/nécessaire, obligation/contrainte, en fait/en droit, possible/impossible."
+    },
+    {
+      "id": "devoir",
+      "titre": "Le devoir",
+      "ordre": 6,
+      "periode": "T1",
+      "notions": [
+        "Distinguer devoir moral, obligation juridique et contrainte",
+        "Comprendre l'impératif catégorique de Kant et la différence entre agir conformément au devoir et par devoir",
+        "Distinguer morale de l'intention (déontologie) et morale des conséquences (utilitarisme de Bentham et Mill)",
+        "Comprendre la conscience morale comme guide selon Rousseau",
+        "Examiner les critiques : Nietzsche, la généalogie de la morale ; les conflits de devoirs",
+        "Réfléchir au lien entre devoir, liberté et bonheur"
+      ],
+      "motsCles": [
+        "devoir",
+        "obligation",
+        "impératif catégorique",
+        "impératif hypothétique",
+        "bonne volonté",
+        "intention",
+        "utilitarisme",
+        "conséquences",
+        "conscience morale",
+        "Kant",
+        "Mill",
+        "Nietzsche"
+      ],
+      "reference": "Programme de philosophie de terminale générale (arrêté du 19-7-2019, BO spécial n° 8 du 25 juillet 2019), toujours le programme en vigueur selon la page Eduscol « Programmes et ressources en philosophie - voie GT » (mise à jour de septembre 2026, consultée le 05/12/2026). Notion n° 4. Le programme précise que les notions « n'indiquent pas des parcours qui seraient déterminés à l'avance, pas davantage un ordre correspondant aux chapitres successifs d'un cours » : l'ordre et le découpage en chapitres sont un choix de Réviz pour la révision, pas celui du programme.\nLe devoir est ce qu'on doit faire, une obligation que l'on reconnaît. Repère obligation/contrainte : la contrainte s'impose par la force, l'obligation s'adresse à la liberté et à la reconnaissance du sujet.\nKant, Fondements de la métaphysique des mœurs (1785) : seule une bonne volonté est bonne sans restriction. Agir conformément au devoir (le marchand honnête par intérêt) n'est pas agir par devoir. L'impératif catégorique : « Agis uniquement d'après la maxime qui fait que tu peux vouloir en même temps qu'elle devienne une loi universelle. » Autre formule : traiter l'humanité, en soi et en autrui, toujours comme une fin et jamais simplement comme un moyen. Distinction entre impératif hypothétique (si tu veux X, fais Y) et catégorique (inconditionné).\nUtilitarisme : Bentham, Introduction aux principes de la morale et de la législation (1789) ; Mill, L'utilitarisme (1861) : une action est bonne si elle produit le plus grand bonheur du plus grand nombre. La morale se juge aux conséquences.\nRousseau, Émile (1762, livre IV, « Profession de foi du vicaire savoyard ») : « Conscience ! conscience ! instinct divin… » La conscience morale est un sentiment intérieur du bien.\nNietzsche, La Généalogie de la morale (1887) : les valeurs morales ont une histoire ; la morale du devoir serait née du ressentiment des faibles. Weber, Le savant et le politique (1919) : éthique de conviction et éthique de responsabilité.\nLiens : liberté, bonheur, justice, État, religion, raison. Repères utiles : obligation/contrainte, légal/légitime, en fait/en droit, principe/cause/fin, universel/particulier."
+    },
+    {
+      "id": "bonheur",
+      "titre": "Le bonheur",
+      "ordre": 7,
+      "periode": "T1",
+      "notions": [
+        "Distinguer bonheur, plaisir, joie et satisfaction",
+        "Connaître l'eudémonisme antique : le bonheur comme fin suprême (Aristote)",
+        "Comprendre l'épicurisme et le stoïcisme comme deux voies vers la sérénité",
+        "Comprendre la critique de Kant : le bonheur, idéal de l'imagination",
+        "Examiner le pessimisme de Schopenhauer et le divertissement chez Pascal",
+        "Se demander si le bonheur relève de la politique ou de la vie privée"
+      ],
+      "motsCles": [
+        "bonheur",
+        "plaisir",
+        "désir",
+        "ataraxie",
+        "eudémonisme",
+        "vertu",
+        "épicurisme",
+        "stoïcisme",
+        "divertissement",
+        "Aristote",
+        "Épicure",
+        "Kant"
+      ],
+      "reference": "Programme de philosophie de terminale générale (arrêté du 19-7-2019, BO spécial n° 8 du 25 juillet 2019), toujours le programme en vigueur selon la page Eduscol « Programmes et ressources en philosophie - voie GT » (mise à jour de septembre 2026, consultée le 05/12/2026). Notion n° 2. Le programme précise que les notions « n'indiquent pas des parcours qui seraient déterminés à l'avance, pas davantage un ordre correspondant aux chapitres successifs d'un cours » : l'ordre et le découpage en chapitres sont un choix de Réviz pour la révision, pas celui du programme.\nAristote, Éthique à Nicomaque (livre I) : tous les hommes visent le bonheur (eudaimonia), fin ultime voulue pour elle-même ; il réside dans l'activité de l'âme conforme à la vertu, sur toute une vie (« une hirondelle ne fait pas le printemps »).\nÉpicure, Lettre à Ménécée : le plaisir est le commencement et la fin de la vie heureuse, mais il s'agit d'absence de douleur dans le corps (aponie) et de trouble dans l'âme (ataraxie). Classement des désirs : naturels et nécessaires, naturels et non nécessaires, ni naturels ni nécessaires. Le « quadruple remède » (tetrapharmakon) vient de la tradition épicurienne.\nStoïciens : Épictète, Manuel (I) : distinguer ce qui dépend de nous et ce qui n'en dépend pas ; le bonheur tient à la maîtrise de ses jugements. Sénèque, De la vie heureuse ; Marc Aurèle, Pensées.\nKant, Fondements de la métaphysique des mœurs (1785, IIe section) : le bonheur est « un idéal non de la raison mais de l'imagination », personne ne peut dire de façon déterminée ce qu'il veut. La morale ne vise pas à nous rendre heureux mais dignes d'être heureux (Critique de la raison pratique, 1788).\nPascal, Pensées : le divertissement nous détourne de penser à notre condition ; « tout le malheur des hommes vient d'une seule chose, qui est de ne savoir pas demeurer en repos dans une chambre ». Schopenhauer, Le Monde comme volonté et comme représentation (1818) : la vie oscille comme un pendule entre la souffrance et l'ennui.\nPolitique : Saint-Just (« le bonheur est une idée neuve en Europe », 1794) ; Tocqueville, De la démocratie en Amérique (1840), sur le pouvoir « tutélaire » qui voudrait faire le bonheur des citoyens à leur place.\nLiens : désir (hors liste), devoir, liberté, travail, religion. Repères utiles : idéal/réel, essentiel/accidentel, médiat/immédiat, public/privé."
+    },
+    {
+      "id": "reperes-raisonner-connaitre",
+      "titre": "Les repères (1) : raisonner et connaître",
+      "ordre": 8,
+      "periode": "T1",
+      "notions": [
+        "Savoir ce qu'est un repère dans le programme : une distinction conceptuelle à utiliser, pas un cours séparé",
+        "Distinguer croire/savoir et vrai/probable/certain",
+        "Distinguer exemple/preuve, hypothèse/conséquence/conclusion et analyse/synthèse",
+        "Distinguer universel/général/particulier/singulier et genre/espèce/individu",
+        "Distinguer expliquer/comprendre, intuitif/discursif et médiat/immédiat",
+        "Distinguer abstrait/concret, absolu/relatif, formel/matériel, objectif/subjectif/intersubjectif, concept/image/métaphore, ressemblance/analogie"
+      ],
+      "motsCles": [
+        "repères",
+        "croire",
+        "savoir",
+        "preuve",
+        "hypothèse",
+        "universel",
+        "particulier",
+        "intuitif",
+        "discursif",
+        "objectif",
+        "subjectif",
+        "analogie"
+      ],
+      "reference": "Programme de 2019, partie « Repères » : le programme liste 31 repères « par ordre alphabétique ». Ils « prennent la forme de distinctions lexicales et conceptuelles » et « ne font en aucun cas l'objet d'un enseignement séparé ni ne constituent des parties de cours ». Ce chapitre est un outil de révision propre à Réviz ; le regroupement en deux chapitres est un choix de Réviz.\nLes 16 repères de ce chapitre et leur sens courant en philosophie :\nAbsolu/relatif : qui ne dépend de rien d'autre / qui n'existe ou ne vaut que par rapport à autre chose. Abstrait/concret : séparé par la pensée / donné dans l'expérience. Analyse/synthèse : décomposer un tout en éléments / recomposer des éléments en un tout. Concept/image/métaphore : idée générale définie / représentation sensible / transfert de sens fondé sur une ressemblance. Croire/savoir : tenir pour vrai sans preuve suffisante / tenir pour vrai avec des raisons objectivement suffisantes. Exemple/preuve : cas qui illustre / démonstration qui établit (un exemple ne prouve pas une thèse générale, un contre-exemple suffit à la réfuter). Expliquer/comprendre : rendre compte par des causes (sciences de la nature) / saisir le sens (sciences humaines ; distinction de Dilthey, reprise par Weber). Formel/matériel : qui concerne la forme (validité d'un raisonnement) / le contenu. Genre/espèce/individu : classe large / sous-classe / être singulier (Aristote). Hypothèse/conséquence/conclusion : proposition admise à titre provisoire / ce qui en découle / proposition établie au terme du raisonnement. Intuitif/discursif : saisi immédiatement / atteint par étapes de raisonnement. Médiat/immédiat : par un intermédiaire / sans intermédiaire. Objectif/subjectif/intersubjectif : qui vaut pour l'objet / qui dépend du sujet / qui est partagé et validé entre sujets. Ressemblance/analogie : identité partielle de qualités / identité de rapports (A est à B ce que C est à D). Universel/général/particulier/singulier : vaut pour tous sans exception / vaut pour la plupart / vaut pour certains / vaut pour un seul. Vrai/probable/certain : conforme au réel / vraisemblable / dont l'esprit ne peut douter (la certitude est un état de l'esprit, la vérité une propriété du jugement).\nUsage en copie : introduire une distinction au moment où le sujet l'exige (« Est-ce une preuve ou seulement un exemple ? »). Ces définitions sont des sens courants, à affiner avec le cours : le programme précise qu'il ne faut pas les réduire « à des définitions figées »."
+    },
+    {
+      "id": "methode-explication-de-texte",
+      "titre": "Méthode : l'explication de texte",
+      "ordre": 9,
+      "periode": "T2",
+      "notions": [
+        "Lire le texte plusieurs fois et dégager le thème, la thèse et le problème",
+        "Repérer la structure argumentative : les moments du texte et leurs articulations",
+        "Expliquer pas à pas : définir les termes, éclairer les exemples, justifier les liens logiques",
+        "Éviter la paraphrase et le hors-texte",
+        "Évaluer l'intérêt et les limites de la thèse sans réciter le cours",
+        "Rédiger l'introduction et la conclusion d'une explication"
+      ],
+      "motsCles": [
+        "explication de texte",
+        "thèse",
+        "thème",
+        "problème",
+        "structure",
+        "mouvement du texte",
+        "connecteurs logiques",
+        "paraphrase",
+        "contresens",
+        "enjeu",
+        "intérêt philosophique",
+        "citation"
+      ],
+      "reference": "Définition officielle (programme de 2019) : l'explication de texte « s'attache à dégager les enjeux philosophiques et la démarche propre d'un passage extrait de l'œuvre d'un des auteurs du programme ». L'élève « explicite le problème posé ainsi que le rôle et le sens des propositions » et « dégage l'organisation raisonnée » du texte.\nNote de service 2027 (BO spécial n° 4 du 17-9-2026) : le texte est d'un auteur de la liste du programme et se rapporte explicitement à une ou plusieurs notions. Le candidat n'est pas tenu de connaître la doctrine de l'auteur ; il doit rendre compte d'une compréhension précise du texte et du problème dont il est l'expression ou la solution.\nRessource Eduscol « Les exercices en classe de philosophie » (mai 2020) : le texte n'est pas « un prétexte pour une réflexion thématique » ; l'explication ne sépare pas forme et fond et s'ordonne au mouvement propre du texte. Elle détermine les réalités dont parle le texte, son idée principale, son organisation, ses perspectives de questionnement et ses implications. En voie générale, la composition est libre (les questions guidées n'existent qu'en voie technologique).\nÉchelle descriptive 2027 : entre 6 et 9, « paraphrase plate ou simple répétition du texte » ; au moins 10 sans « contresens majeur sur le propos et la démarche de l'auteur » ; au moins 12 avec une attention au détail et à la structure logique ; au moins 16 si tout le texte est examiné « avec amplitude et justesse ».\nMéthode courante (pas un texte officiel) : au brouillon, numéroter les phrases, entourer les connecteurs (mais, donc, car, en effet), repérer le ou les adversaires implicites ; formuler la thèse en une phrase et le problème sous forme de question. Introduction : thème, problème, thèse, enjeu, annonce des moments du texte. Développement : suivre l'ordre du texte, expliquer chaque phrase importante (pourquoi l'auteur dit cela, comment, avec quels présupposés), analyser les exemples. Un moment d'évaluation critique est possible, intégré ou final, à condition de partir du texte. Conclusion : rappel de la thèse et de son intérêt.\nAttention : l'explication n'est pas un résumé, ni une dissertation sur la notion, ni une biographie de l'auteur."
+    },
+    {
+      "id": "etat",
+      "titre": "L'État",
+      "ordre": 10,
+      "periode": "T2",
+      "notions": [
+        "Définir l'État et le distinguer de la société, de la nation et du gouvernement",
+        "Comprendre les théories du contrat social : Hobbes, Locke, Rousseau",
+        "Connaître la définition de Weber : le monopole de la violence physique légitime",
+        "Comprendre la séparation des pouvoirs (Montesquieu) et l'État de droit",
+        "Connaître les critiques de l'État : Marx et Engels, l'anarchisme, Tocqueville sur le despotisme doux",
+        "Se demander si l'État est la condition ou la menace de la liberté"
+      ],
+      "motsCles": [
+        "État",
+        "contrat social",
+        "état de nature",
+        "souveraineté",
+        "volonté générale",
+        "pouvoir",
+        "violence légitime",
+        "séparation des pouvoirs",
+        "État de droit",
+        "Hobbes",
+        "Rousseau",
+        "Weber"
+      ],
+      "reference": "Programme de philosophie de terminale générale (arrêté du 19-7-2019, BO spécial n° 8 du 25 juillet 2019), toujours le programme en vigueur selon la page Eduscol « Programmes et ressources en philosophie - voie GT » (mise à jour de septembre 2026, consultée le 05/12/2026). Notion n° 5. Le programme précise que les notions « n'indiquent pas des parcours qui seraient déterminés à l'avance, pas davantage un ordre correspondant aux chapitres successifs d'un cours » : l'ordre et le découpage en chapitres sont un choix de Réviz pour la révision, pas celui du programme.\nAristote, Les Politiques (livre I) : « l'homme est par nature un animal politique » ; la cité existe par nature et vise le bien vivre.\nHobbes, Léviathan (1651) : à l'état de nature règne « la guerre de chacun contre chacun » ; la vie y serait solitaire, pauvre, brutale et brève (formule du chapitre XIII, dont la traduction varie selon les éditions). Les hommes transfèrent leur droit à un souverain absolu pour obtenir la sécurité.\nLocke, Second traité du gouvernement civil (1690) : les hommes ont des droits naturels (vie, liberté, biens) ; l'État est institué pour les protéger ; un gouvernement qui les viole peut être renversé (droit de résistance).\nRousseau, Du contrat social (1762) : chacun s'unit à tous en n'obéissant qu'à lui-même ; la souveraineté appartient au peuple et s'exprime par la volonté générale, qui vise l'intérêt commun ; elle est inaliénable.\nMontesquieu, De l'esprit des lois (1748, XI, 4) : « il faut que, par la disposition des choses, le pouvoir arrête le pouvoir » (séparation des pouvoirs législatif, exécutif, judiciaire).\nWeber, Le savant et le politique (conférence de 1919) : l'État est la communauté humaine qui revendique avec succès le monopole de la violence physique légitime sur un territoire donné.\nCritiques : Marx et Engels, Manifeste du parti communiste (1848) : l'État moderne est un instrument de la classe dominante ; Engels annonce son dépérissement. Tocqueville, De la démocratie en Amérique (1840) : le risque d'un pouvoir « immense et tutélaire » qui maintient les citoyens dans l'enfance. Arendt, Les Origines du totalitarisme (1951).\nLiens : justice, liberté, devoir, travail. Repères utiles : légal/légitime, public/privé, en fait/en droit, origine/fondement, obligation/contrainte."
+    },
+    {
+      "id": "justice",
+      "titre": "La justice",
+      "ordre": 11,
+      "periode": "T2",
+      "notions": [
+        "Distinguer la justice comme vertu, comme institution et comme idéal",
+        "Distinguer le légal et le légitime, le droit positif et le droit naturel",
+        "Connaître la justice commutative et la justice distributive (Aristote)",
+        "Comprendre l'équité, correctif de la loi",
+        "Connaître la théorie de la justice de Rawls : voile d'ignorance et principe de différence",
+        "Examiner la thèse selon laquelle la justice serait l'intérêt du plus fort (Thrasymaque, Calliclès)"
+      ],
+      "motsCles": [
+        "justice",
+        "droit",
+        "loi",
+        "légal",
+        "légitime",
+        "droit naturel",
+        "droit positif",
+        "égalité",
+        "équité",
+        "voile d'ignorance",
+        "Aristote",
+        "Rawls"
+      ],
+      "reference": "Programme de philosophie de terminale générale (arrêté du 19-7-2019, BO spécial n° 8 du 25 juillet 2019), toujours le programme en vigueur selon la page Eduscol « Programmes et ressources en philosophie - voie GT » (mise à jour de septembre 2026, consultée le 05/12/2026). Notion n° 7. Le programme précise que les notions « n'indiquent pas des parcours qui seraient déterminés à l'avance, pas davantage un ordre correspondant aux chapitres successifs d'un cours » : l'ordre et le découpage en chapitres sont un choix de Réviz pour la révision, pas celui du programme.\nPlaton, La République (livres I et II) : Thrasymaque soutient que le juste est l'intérêt du plus fort ; le mythe de l'anneau de Gygès demande si l'on resterait juste en étant invisible. Pour Platon, la justice est l'harmonie de l'âme et de la cité, chaque partie faisant ce qui lui revient. Gorgias : Calliclès oppose la loi de la nature (domination du plus fort) aux lois faites par les faibles.\nAristote, Éthique à Nicomaque (livre V) : justice commutative (égalité arithmétique dans les échanges) et justice distributive (répartition proportionnelle au mérite, égalité géométrique). L'équité corrige la loi là où sa généralité la rend injuste dans un cas particulier.\nPascal, Pensées : « Ne pouvant faire que ce qui est juste fût fort, on a fait que ce qui est fort fût juste. » Et : « Plaisante justice qu'une rivière borne ! »\nDroit naturel et droit positif : le droit positif est le droit en vigueur dans un État ; le droit naturel serait un droit universel fondé dans la nature ou la raison (Locke, Déclaration des droits de l'homme et du citoyen de 1789). Rousseau critique le « droit du plus fort » (Du contrat social, I, 3) : la force ne fait pas le droit.\nRawls, Théorie de la justice (1971) : des individus placés sous un « voile d'ignorance » (sans connaître leur place dans la société) choisiraient deux principes : les plus grandes libertés de base égales pour tous ; des inégalités acceptables seulement si elles profitent aux plus défavorisés (principe de différence) et sont attachées à des positions ouvertes à tous.\nLiens : État, devoir, liberté, travail. Repères utiles : légal/légitime, en fait/en droit, identité/égalité/différence, universel/particulier, public/privé."
+    },
+    {
+      "id": "travail",
+      "titre": "Le travail",
+      "ordre": 12,
+      "periode": "T2",
+      "notions": [
+        "Définir le travail comme transformation de la nature et distinguer travail, emploi et activité",
+        "Comprendre le travail comme peine et contrainte (étymologie, mythe, Antiquité)",
+        "Comprendre le travail comme formation de soi : Hegel et la dialectique du maître et de l'esclave",
+        "Comprendre la critique de Marx : l'aliénation du travailleur",
+        "Distinguer travail, œuvre et action selon Arendt",
+        "Réfléchir à la division du travail (Smith) et à la place du travail dans une vie réussie"
+      ],
+      "motsCles": [
+        "travail",
+        "nature",
+        "besoin",
+        "aliénation",
+        "division du travail",
+        "salariat",
+        "œuvre",
+        "action",
+        "loisir",
+        "Hegel",
+        "Marx",
+        "Arendt"
+      ],
+      "reference": "Programme de philosophie de terminale générale (arrêté du 19-7-2019, BO spécial n° 8 du 25 juillet 2019), toujours le programme en vigueur selon la page Eduscol « Programmes et ressources en philosophie - voie GT » (mise à jour de septembre 2026, consultée le 05/12/2026). Notion n° 16. Le programme précise que les notions « n'indiquent pas des parcours qui seraient déterminés à l'avance, pas davantage un ordre correspondant aux chapitres successifs d'un cours » : l'ordre et le découpage en chapitres sont un choix de Réviz pour la révision, pas celui du programme.\nÉtymologie souvent avancée : le latin populaire tripalium, un instrument de contrainte ; elle est discutée par les linguistes, à présenter comme une tradition plutôt qu'un fait établi. Dans la Genèse, le travail est une peine (« tu mangeras ton pain à la sueur de ton front »). Chez Aristote, le loisir (scholè) est la condition de la vie libre.\nMarx, Le Capital (1867, livre I, chap. 7) : le travail est un acte qui se passe entre l'homme et la nature ; en agissant sur la nature extérieure, l'homme modifie sa propre nature. Exemple de l'architecte et de l'abeille : le pire architecte a construit la cellule dans sa tête avant de la construire dans la ruche.\nHegel, Phénoménologie de l'esprit (1807) : dans la dialectique du maître et de l'esclave, l'esclave, par le travail, se forme et prend conscience de lui-même, tandis que le maître dépend de lui.\nMarx, Manuscrits de 1844 : le travail salarié est aliéné ; le travailleur est dépossédé du produit, de son activité, de son essence humaine et des autres hommes ; il ne se sent lui-même qu'en dehors du travail.\nSmith, Recherches sur la nature et les causes de la richesse des nations (1776) : l'exemple de la manufacture d'épingles montre que la division du travail multiplie la productivité ; Smith note aussi qu'elle peut abrutir l'ouvrier.\nArendt, Condition de l'homme moderne (1958) : le travail (cycle de la vie biologique, consommation), l'œuvre (fabrication d'objets durables), l'action (vie politique, parole). Elle s'inquiète d'une « société de travailleurs sans travail ». Simone Weil, La Condition ouvrière (publiée en 1951) : l'expérience de l'usine. Nietzsche, Aurore (1881) : le travail comme « meilleure des polices ».\nLiens : technique, nature, liberté, bonheur, justice. Repères utiles : obligation/contrainte, théorie/pratique, principe/cause/fin."
+    },
+    {
+      "id": "technique",
+      "titre": "La technique",
+      "ordre": 13,
+      "periode": "T2",
+      "notions": [
+        "Définir la technique et la distinguer de l'art, de la science et de l'outil",
+        "Comprendre le mythe de Prométhée : la technique comme réponse à la faiblesse naturelle de l'homme",
+        "Comprendre le projet de Descartes : se rendre comme maîtres et possesseurs de la nature",
+        "Examiner la critique de Heidegger : la technique moderne comme arraisonnement",
+        "Comprendre le principe responsabilité de Jonas",
+        "Connaître la pensée de Simondon sur l'objet technique"
+      ],
+      "motsCles": [
+        "technique",
+        "outil",
+        "machine",
+        "Prométhée",
+        "maîtrise de la nature",
+        "progrès",
+        "arraisonnement",
+        "responsabilité",
+        "objet technique",
+        "Descartes",
+        "Heidegger",
+        "Jonas"
+      ],
+      "reference": "Programme de philosophie de terminale générale (arrêté du 19-7-2019, BO spécial n° 8 du 25 juillet 2019), toujours le programme en vigueur selon la page Eduscol « Programmes et ressources en philosophie - voie GT » (mise à jour de septembre 2026, consultée le 05/12/2026). Notion n° 14. Le programme précise que les notions « n'indiquent pas des parcours qui seraient déterminés à l'avance, pas davantage un ordre correspondant aux chapitres successifs d'un cours » : l'ordre et le découpage en chapitres sont un choix de Réviz pour la révision, pas celui du programme.\nPlaton, Protagoras : le mythe de Prométhée. Épiméthée distribue toutes les qualités aux animaux et oublie l'homme, « nu, sans chaussures, sans couverture, sans armes » ; Prométhée vole le feu et le savoir technique. Zeus donne ensuite la pudeur et la justice, l'art politique.\nAristote, Les Parties des animaux (IV, 10) : l'homme n'a pas des mains parce qu'il est le plus intelligent, il est le plus intelligent des animaux parce qu'il a des mains ; la main est un outil qui vaut beaucoup d'outils (thèse d'Anaxagore contestée).\nBergson, L'Évolution créatrice (1907) : l'homme est homo faber avant d'être homo sapiens ; l'intelligence est la faculté de fabriquer des objets artificiels, en particulier des outils à faire des outils.\nDescartes, Discours de la méthode (1637, VIe partie) : une philosophie pratique pourrait nous rendre « comme maîtres et possesseurs de la nature ». Bacon, Novum Organum (1620) : on ne commande à la nature qu'en lui obéissant.\nHeidegger, « La question de la technique » (1953, dans Essais et conférences) : la technique moderne n'est pas un simple moyen ; elle « arraisonne » la nature et la traite comme un fonds disponible.\nJonas, Le Principe responsabilité (1979) : la puissance technique impose une éthique tournée vers l'avenir : « Agis de façon que les effets de ton action soient compatibles avec la permanence d'une vie authentiquement humaine sur terre. » Heuristique de la peur.\nSimondon, Du mode d'existence des objets techniques (1958) : l'objet technique a une genèse propre (concrétisation) ; l'opposition entre culture et technique repose sur une méconnaissance des machines. Ressource Eduscol consacrée à Simondon.\nLiens : travail, nature, science, art, liberté. Repères utiles : principe/cause/fin, théorie/pratique, en acte/en puissance, origine/fondement."
+    },
+    {
+      "id": "art",
+      "titre": "L'art",
+      "ordre": 14,
+      "periode": "T2",
+      "notions": [
+        "Distinguer l'art, l'artisanat et la technique",
+        "Comprendre la critique platonicienne de l'art comme imitation",
+        "Comprendre le jugement de goût chez Kant : beau, agréable, universalité sans concept",
+        "Comprendre le génie et l'originalité de l'œuvre",
+        "Se demander si l'art révèle la réalité (Bergson) ou nous en console",
+        "Réfléchir à l'œuvre à l'époque de sa reproductibilité technique (Benjamin)"
+      ],
+      "motsCles": [
+        "art",
+        "œuvre",
+        "beau",
+        "goût",
+        "imitation",
+        "mimèsis",
+        "génie",
+        "artiste",
+        "artisan",
+        "Kant",
+        "Bergson",
+        "Benjamin"
+      ],
+      "reference": "Programme de philosophie de terminale générale (arrêté du 19-7-2019, BO spécial n° 8 du 25 juillet 2019), toujours le programme en vigueur selon la page Eduscol « Programmes et ressources en philosophie - voie GT » (mise à jour de septembre 2026, consultée le 05/12/2026). Notion n° 1. Le programme précise que les notions « n'indiquent pas des parcours qui seraient déterminés à l'avance, pas davantage un ordre correspondant aux chapitres successifs d'un cours » : l'ordre et le découpage en chapitres sont un choix de Réviz pour la révision, pas celui du programme.\nPlaton, La République (livre X) : le peintre imite le lit du menuisier, qui imite lui-même l'Idée du lit ; l'art est une imitation d'imitation, éloignée de trois degrés de la vérité. Aristote, Poétique : l'imitation est naturelle à l'homme, source de connaissance et de plaisir ; la tragédie produit la catharsis.\nKant, Critique de la faculté de juger (1790) : « est beau ce qui plaît universellement sans concept ». L'agréable est ce qui plaît aux sens (affaire de goût personnel) ; le beau prétend à l'universalité ; la satisfaction est désintéressée. « Le génie est le talent qui donne à l'art ses règles » ; l'œuvre est originale et exemplaire.\nHegel, Cours d'esthétique (publiés en 1835) : le beau artistique est supérieur au beau naturel, parce qu'il est né de l'esprit. L'art est une manifestation sensible de l'esprit.\nBergson, Le Rire (1900) et La pensée et le mouvant (1934) : nous ne voyons pas les choses mêmes, nous lisons des étiquettes collées sur elles ; l'artiste, plus détaché, nous fait voir ce que nous ne percevions pas.\nBenjamin, « L'œuvre d'art à l'époque de sa reproductibilité technique » (1935-1936) : la reproduction technique fait perdre à l'œuvre son « aura », son unicité liée à l'ici et maintenant. Ressource Eduscol consacrée à Benjamin.\nRessources Eduscol : « L'art » fait partie des thèmes des Rencontres philosophiques de Langres. Liens : technique, travail, vérité, nature, langage. Repères utiles : universel/général/particulier/singulier, objectif/subjectif/intersubjectif, idéal/réel, concept/image/métaphore."
+    },
+    {
+      "id": "langage",
+      "titre": "Le langage",
+      "ordre": 15,
+      "periode": "T2",
+      "notions": [
+        "Distinguer langage, langue et parole",
+        "Comprendre ce qui distingue le langage humain de la communication animale (Descartes, Aristote)",
+        "Se demander si la pensée précède le langage ou se forme en lui (Hegel)",
+        "Comprendre le reproche fait aux mots de trahir la singularité (Bergson)",
+        "Comprendre que dire, c'est aussi faire (énoncés performatifs)",
+        "Réfléchir au pouvoir de la parole : persuader ou convaincre"
+      ],
+      "motsCles": [
+        "langage",
+        "langue",
+        "parole",
+        "signe",
+        "communication",
+        "pensée",
+        "mot",
+        "concept",
+        "performatif",
+        "rhétorique",
+        "Descartes",
+        "Hegel"
+      ],
+      "reference": "Programme de philosophie de terminale générale (arrêté du 19-7-2019, BO spécial n° 8 du 25 juillet 2019), toujours le programme en vigueur selon la page Eduscol « Programmes et ressources en philosophie - voie GT » (mise à jour de septembre 2026, consultée le 05/12/2026). Notion n° 8. Le programme précise que les notions « n'indiquent pas des parcours qui seraient déterminés à l'avance, pas davantage un ordre correspondant aux chapitres successifs d'un cours » : l'ordre et le découpage en chapitres sont un choix de Réviz pour la révision, pas celui du programme.\nAristote, Les Politiques (I, 2) : la voix (phônè) exprime le plaisir et la douleur, que les animaux partagent ; le langage (logos) permet de manifester l'utile et le nuisible, le juste et l'injuste, ce qui fonde la cité.\nDescartes, lettre au marquis de Newcastle (23 novembre 1646) et Discours de la méthode (Ve partie) : les animaux ne parlent pas au sens propre ; les pies et les perroquets profèrent des mots sans montrer qu'ils pensent ce qu'ils disent. Le langage est le signe de la pensée.\nHegel, Encyclopédie des sciences philosophiques (§ 462, remarque) : « c'est dans les mots que nous pensons » ; vouloir penser sans mots est une tentative insensée ; l'ineffable est la pensée obscure.\nBergson, Le Rire (1900) et Essai sur les données immédiates de la conscience (1889) : le mot, général et utilitaire, recouvre la nuance singulière de nos états d'âme.\nAustin, Quand dire, c'est faire (1962) : les énoncés performatifs (« je promets », « je vous déclare mari et femme ») accomplissent l'acte qu'ils énoncent. Austin ne figure pas dans la liste des auteurs du programme : référence d'appoint, à citer comme telle. De même pour Saussure (signifiant/signifié, arbitraire du signe) et Benveniste (critique de la notion de langage des abeilles).\nPlaton, Gorgias : la rhétorique, pouvoir de persuader sans savoir, opposée à la philosophie qui cherche le vrai. Repère persuader/convaincre : persuader agit sur les passions, convaincre s'adresse à la raison par des preuves.\nLiens : conscience, vérité, raison, art, État. Repères utiles : persuader/convaincre, concept/image/métaphore, abstrait/concret, universel/singulier."
+    },
+    {
+      "id": "reperes-agir-juger-exister",
+      "titre": "Les repères (2) : agir, juger, exister",
+      "ordre": 16,
+      "periode": "T2",
+      "notions": [
+        "Distinguer en fait/en droit et légal/légitime",
+        "Distinguer obligation/contrainte et persuader/convaincre",
+        "Distinguer origine/fondement et principe/cause/fin",
+        "Distinguer contingent/nécessaire, possible/impossible et en acte/en puissance",
+        "Distinguer essentiel/accidentel, idéal/réel et identité/égalité/différence",
+        "Distinguer public/privé, théorie/pratique et transcendant/immanent"
+      ],
+      "motsCles": [
+        "repères",
+        "en fait",
+        "en droit",
+        "légal",
+        "légitime",
+        "contrainte",
+        "obligation",
+        "fondement",
+        "contingent",
+        "nécessaire",
+        "transcendant",
+        "immanent"
+      ],
+      "reference": "Programme de 2019, partie « Repères » : 31 distinctions listées par ordre alphabétique, à mobiliser dans l'étude des notions et des œuvres, sans enseignement séparé. Le programme interdit de les réduire « à des définitions figées ». Regroupement en deux chapitres : choix de Réviz.\nLes 15 repères de ce chapitre et leur sens courant en philosophie :\nEn acte/en puissance (Aristote) : réalisé effectivement / à l'état de possibilité (le gland est un chêne en puissance). Contingent/nécessaire : qui pourrait ne pas être ou être autrement / qui ne peut pas ne pas être. Essentiel/accidentel : qui appartient à la définition d'une chose / qui peut lui arriver sans la changer dans son être. En fait/en droit : ce qui est / ce qui doit être ou est légitimement fondé. Idéal/réel : modèle de perfection pensé / ce qui existe effectivement. Identité/égalité/différence : être le même / avoir la même valeur ou les mêmes droits sans être identiques / ne pas être le même (on peut être différents et égaux). Impossible/possible : qui ne peut pas être (contradictoire ou exclu par les faits) / qui peut être. Légal/légitime : conforme à la loi en vigueur / conforme à ce qui est juste ou fondé en raison. Obligation/contrainte : devoir reconnu par une volonté libre / force qui s'impose de l'extérieur (Rousseau : « céder à la force est un acte de nécessité, non de volonté »). Origine/fondement : point de départ historique ou causal / ce qui justifie en droit. Persuader/convaincre : emporter l'adhésion par les sentiments / par des raisons. Principe/cause/fin : ce qui est premier dans un ordre (fondement d'un raisonnement ou d'une action) / ce qui produit un effet / ce en vue de quoi une chose est faite. Public/privé : ce qui concerne la communauté et relève de tous / ce qui relève de l'individu. Théorie/pratique : connaissance / action (Kant : « Sur l'expression courante : il se peut que ce soit juste en théorie, mais en pratique cela ne vaut point », 1793). Transcendant/immanent : qui est au-delà, extérieur et supérieur / qui est intérieur à la chose même.\nUsage en copie : ces distinctions servent à éviter les confusions (une loi légale peut être illégitime ; l'origine d'une morale ne dit rien de son fondement). Définitions de sens courant, à affiner avec le cours."
+    },
+    {
+      "id": "nature",
+      "titre": "La nature",
+      "ordre": 17,
+      "periode": "T3",
+      "notions": [
+        "Distinguer les sens du mot nature : l'ensemble des choses, l'essence d'un être, ce qui n'est pas produit par l'homme",
+        "Distinguer nature et art (technique), nature et culture",
+        "Comprendre l'état de nature comme fiction théorique (Hobbes, Rousseau)",
+        "Se demander s'il existe une nature humaine (Sartre, Merleau-Ponty, Lévi-Strauss)",
+        "Comprendre la nature comme modèle moral (stoïciens) ou comme objet à maîtriser (Descartes)",
+        "Réfléchir à notre responsabilité envers la nature"
+      ],
+      "motsCles": [
+        "nature",
+        "culture",
+        "nature humaine",
+        "état de nature",
+        "artifice",
+        "inné",
+        "acquis",
+        "prohibition de l'inceste",
+        "physis",
+        "Aristote",
+        "Rousseau",
+        "Lévi-Strauss"
+      ],
+      "reference": "Programme de philosophie de terminale générale (arrêté du 19-7-2019, BO spécial n° 8 du 25 juillet 2019), toujours le programme en vigueur selon la page Eduscol « Programmes et ressources en philosophie - voie GT » (mise à jour de septembre 2026, consultée le 05/12/2026). Notion n° 10. Le programme précise que les notions « n'indiquent pas des parcours qui seraient déterminés à l'avance, pas davantage un ordre correspondant aux chapitres successifs d'un cours » : l'ordre et le découpage en chapitres sont un choix de Réviz pour la révision, pas celui du programme.\nAristote, Physique (livre II) : un être naturel a en lui-même le principe de son mouvement et de son repos ; l'objet fabriqué reçoit le sien de l'artisan. « La nature ne fait rien en vain » (Les Politiques, I).\nStoïciens : vivre conformément à la nature, c'est-à-dire à la raison qui ordonne le monde (Marc Aurèle, Épictète, Sénèque).\nRousseau, Discours sur l'origine et les fondements de l'inégalité parmi les hommes (1755) : l'état de nature est une hypothèse pour juger l'état présent ; l'homme y est caractérisé par la perfectibilité et la liberté.\nLévi-Strauss, Les Structures élémentaires de la parenté (1949) : l'universel relève de la nature, la règle relève de la culture ; la prohibition de l'inceste, à la fois universelle et règle, marque le passage de la nature à la culture.\nMerleau-Ponty, Phénoménologie de la perception (1945) : « Il est impossible de superposer chez l'homme une première couche de comportements que l'on appellerait naturels et un monde culturel ou spirituel fabriqué. Tout est fabriqué et tout est naturel chez l'homme. » Sartre, L'existentialisme est un humanisme (1946) : il n'y a pas de nature humaine, mais une condition humaine.\nDescartes (Discours, VIe partie) : la maîtrise technique de la nature ; Jonas (1979) : responsabilité envers la nature et les générations futures. Spinoza, Éthique : « Deus sive natura ».\nRessources Eduscol : « La nature » fait partie des thèmes des Rencontres de Langres ; ressource sur Zhuangzi (nature et artifice). Liens : technique, art, travail, liberté, science. Repères utiles : essentiel/accidentel, origine/fondement, en fait/en droit, universel/particulier."
+    },
+    {
+      "id": "religion",
+      "titre": "La religion",
+      "ordre": 18,
+      "periode": "T3",
+      "notions": [
+        "Définir la religion (relier, recueillir) et distinguer croyance, foi, rite et Église",
+        "Connaître la définition sociologique de Durkheim : le sacré et le profane",
+        "Comprendre le rapport entre foi et raison (Pascal, Kant, Averroès, Thomas d'Aquin)",
+        "Connaître les critiques de la religion : Feuerbach, Marx, Freud, Nietzsche",
+        "Distinguer tolérance et laïcité",
+        "Se demander si la religion relève du savoir, de la croyance ou de l'expérience"
+      ],
+      "motsCles": [
+        "religion",
+        "sacré",
+        "profane",
+        "foi",
+        "croyance",
+        "raison",
+        "dogme",
+        "rite",
+        "Église",
+        "laïcité",
+        "Durkheim",
+        "Pascal"
+      ],
+      "reference": "Programme de philosophie de terminale générale (arrêté du 19-7-2019, BO spécial n° 8 du 25 juillet 2019), toujours le programme en vigueur selon la page Eduscol « Programmes et ressources en philosophie - voie GT » (mise à jour de septembre 2026, consultée le 05/12/2026). Notion n° 12. Le programme précise que les notions « n'indiquent pas des parcours qui seraient déterminés à l'avance, pas davantage un ordre correspondant aux chapitres successifs d'un cours » : l'ordre et le découpage en chapitres sont un choix de Réviz pour la révision, pas celui du programme.\nÉtymologies discutées : religare (relier, chez Lactance) ou relegere (recueillir, relire avec soin, chez Cicéron).\nDurkheim, Les Formes élémentaires de la vie religieuse (1912) : une religion est un système solidaire de croyances et de pratiques relatives à des choses sacrées, c'est-à-dire séparées, interdites, qui unissent en une même communauté morale, appelée Église, tous ceux qui y adhèrent.\nFoi et raison : Pascal, Pensées : « Le cœur a ses raisons que la raison ne connaît point » ; le pari. Thomas d'Aquin et Averroès : la foi et la raison ne peuvent se contredire. Kant, Critique de la raison pure (1781, préface de la 2e édition, 1787) : « J'ai donc dû abolir le savoir afin d'obtenir de la place pour la croyance. » La religion dans les limites de la simple raison (1793).\nCritiques : Feuerbach, L'Essence du christianisme (1841) : l'homme projette en Dieu ses propres qualités. Marx, Contribution à la critique de la philosophie du droit de Hegel (introduction, 1844) : la religion est « le soupir de la créature opprimée » et « l'opium du peuple ». Freud, L'Avenir d'une illusion (1927) : la religion est une illusion née du désir de protection. Nietzsche, Le Gai Savoir (1882, § 125) : « Dieu est mort ».\nSpinoza, Traité théologico-politique (1670) : la liberté de philosopher doit être accordée. Locke, Lettre sur la tolérance (1689). Ressource Eduscol « Philosophie et valeurs de la République » pour la laïcité. Ressource Eduscol consacrée à Maïmonide.\nLiens : vérité, raison, science, État, devoir, bonheur. Repères utiles : croire/savoir, transcendant/immanent, public/privé, origine/fondement."
+    },
+    {
+      "id": "raison",
+      "titre": "La raison",
+      "ordre": 19,
+      "periode": "T3",
+      "notions": [
+        "Distinguer les sens de la raison : faculté de penser, de juger, de bien agir ; cause (avoir ses raisons)",
+        "Comprendre la raison comme ce qui est commun à tous les hommes (Descartes, le bon sens)",
+        "Connaître le principe de raison suffisante (Leibniz)",
+        "Comprendre les limites de la raison : Kant, Hume, Pascal",
+        "Distinguer raison théorique et raison pratique",
+        "Examiner le rapport entre raison et passions"
+      ],
+      "motsCles": [
+        "raison",
+        "bon sens",
+        "rationnel",
+        "raisonnable",
+        "principe de raison suffisante",
+        "entendement",
+        "passions",
+        "Lumières",
+        "dogmatisme",
+        "Descartes",
+        "Leibniz",
+        "Kant"
+      ],
+      "reference": "Programme de philosophie de terminale générale (arrêté du 19-7-2019, BO spécial n° 8 du 25 juillet 2019), toujours le programme en vigueur selon la page Eduscol « Programmes et ressources en philosophie - voie GT » (mise à jour de septembre 2026, consultée le 05/12/2026). Notion n° 11. Le programme donne la raison comme exemple de notion qui peut être abordée aussi bien dans une réflexion sur la connaissance que dans une perspective pratique. Le programme précise que les notions « n'indiquent pas des parcours qui seraient déterminés à l'avance, pas davantage un ordre correspondant aux chapitres successifs d'un cours » : l'ordre et le découpage en chapitres sont un choix de Réviz pour la révision, pas celui du programme.\nDescartes, Discours de la méthode (1637, Ire partie) : « Le bon sens est la chose du monde la mieux partagée » ; la diversité des opinions vient de ce que nous ne conduisons pas nos pensées par les mêmes voies. D'où la méthode (quatre règles, IIe partie).\nLeibniz, Monadologie (1714, § 31-32) : deux grands principes : le principe de contradiction et le principe de raison suffisante (rien n'arrive sans qu'il y ait une raison pour qu'il en soit ainsi plutôt qu'autrement).\nHume, Traité de la nature humaine (1739-1740, II, III, 3) : « la raison est et ne doit être que l'esclave des passions » ; elle ne peut à elle seule motiver une action. Enquête sur l'entendement humain (1748) : la causalité vient de l'habitude, non de la raison.\nKant, Critique de la raison pure (1781) : la raison veut connaître au-delà de l'expérience (Dieu, l'âme, le monde comme totalité) et tombe dans des contradictions (antinomies) ; il faut en tracer les limites. Qu'est-ce que les Lumières ? (1784) : « Sapere aude ! Aie le courage de te servir de ton propre entendement. » Raison pratique : la raison commande la loi morale.\nPascal, Pensées : « Deux excès : exclure la raison, n'admettre que la raison. » Spinoza, Éthique : la raison permet de comprendre les passions et de s'en libérer en partie.\nLiens : vérité, science, langage, devoir, religion, liberté. Repères utiles : intuitif/discursif, principe/cause/fin, croire/savoir, universel/particulier, théorie/pratique."
+    },
+    {
+      "id": "science",
+      "titre": "La science",
+      "ordre": 20,
+      "periode": "T3",
+      "notions": [
+        "Distinguer science, opinion et technique",
+        "Comprendre la méthode expérimentale : observation, hypothèse, expérience",
+        "Comprendre le problème de l'induction (Hume) et le critère de réfutabilité de Popper",
+        "Comprendre la notion d'obstacle épistémologique (Bachelard)",
+        "Distinguer sciences de la nature et sciences humaines : expliquer ou comprendre",
+        "Se demander si la science peut tout connaître et si elle dit le vrai"
+      ],
+      "motsCles": [
+        "science",
+        "opinion",
+        "méthode expérimentale",
+        "hypothèse",
+        "induction",
+        "déduction",
+        "réfutabilité",
+        "falsifiabilité",
+        "obstacle épistémologique",
+        "théorie",
+        "Bachelard",
+        "Popper"
+      ],
+      "reference": "Programme de philosophie de terminale générale (arrêté du 19-7-2019, BO spécial n° 8 du 25 juillet 2019), toujours le programme en vigueur selon la page Eduscol « Programmes et ressources en philosophie - voie GT » (mise à jour de septembre 2026, consultée le 05/12/2026). Notion n° 13. Le programme précise que les notions « n'indiquent pas des parcours qui seraient déterminés à l'avance, pas davantage un ordre correspondant aux chapitres successifs d'un cours » : l'ordre et le découpage en chapitres sont un choix de Réviz pour la révision, pas celui du programme.\nPlaton, La République (VI-VII) : opinion (doxa) et science (épistémè) ; l'allégorie de la caverne. Bachelard, La Formation de l'esprit scientifique (1938) : « L'opinion pense mal ; elle ne pense pas » ; la science se construit contre l'opinion, en surmontant des obstacles épistémologiques. « Rien ne va de soi. Rien n'est donné. Tout est construit. »\nGalilée, L'Essayeur (1623) : le livre de la nature est écrit en langue mathématique (Galilée n'est pas dans la liste des auteurs du programme). Descartes : la science comme système déductif à partir de principes certains.\nHume, Enquête sur l'entendement humain (1748) : rien ne garantit logiquement que l'avenir ressemblera au passé ; l'induction repose sur l'habitude. Russell, Problèmes de philosophie (1912) : le poulet nourri chaque jour par le fermier, qui finit par lui tordre le cou (la « dinde inductiviste » est une version de vulgarisation, pas le texte de Russell).\nPopper, Logique de la découverte scientifique (1934) et Conjectures et réfutations (1963) : une théorie est scientifique si elle est réfutable (falsifiable) par l'expérience ; aucune théorie n'est définitivement vérifiée, elle est corroborée. Il donne comme contre-exemples la psychanalyse et le marxisme.\nClaude Bernard, Introduction à l'étude de la médecine expérimentale (1865) : observation, hypothèse, expérimentation (Claude Bernard n'est pas dans la liste des auteurs du programme). Comte, Cours de philosophie positive (1830-1842) : loi des trois états.\nExpliquer/comprendre : Dilthey (hors liste) et Weber (Essais sur la théorie de la science) distinguent l'explication causale des sciences de la nature et la compréhension du sens dans les sciences humaines. Durkheim, Les Règles de la méthode sociologique (1895) : traiter les faits sociaux comme des choses.\nLiens : vérité, raison, technique, nature, religion. Repères utiles : croire/savoir, hypothèse/conséquence/conclusion, exemple/preuve, expliquer/comprendre, vrai/probable/certain."
+    },
+    {
+      "id": "verite",
+      "titre": "La vérité",
+      "ordre": 21,
+      "periode": "T3",
+      "notions": [
+        "Distinguer vérité, réalité, certitude et exactitude",
+        "Connaître les critères de la vérité : correspondance, évidence, cohérence, utilité",
+        "Distinguer vérités de raison et vérités de fait (Leibniz)",
+        "Comprendre le doute méthodique et le scepticisme",
+        "Examiner la thèse du relativisme et le perspectivisme de Nietzsche",
+        "Se demander si l'on doit toujours dire la vérité (Kant, Constant)"
+      ],
+      "motsCles": [
+        "vérité",
+        "réalité",
+        "certitude",
+        "évidence",
+        "doute",
+        "scepticisme",
+        "relativisme",
+        "opinion",
+        "mensonge",
+        "Descartes",
+        "Leibniz",
+        "Nietzsche"
+      ],
+      "reference": "Programme de philosophie de terminale générale (arrêté du 19-7-2019, BO spécial n° 8 du 25 juillet 2019), toujours le programme en vigueur selon la page Eduscol « Programmes et ressources en philosophie - voie GT » (mise à jour de septembre 2026, consultée le 05/12/2026). Notion n° 17. Le programme précise que les notions « n'indiquent pas des parcours qui seraient déterminés à l'avance, pas davantage un ordre correspondant aux chapitres successifs d'un cours » : l'ordre et le découpage en chapitres sont un choix de Réviz pour la révision, pas celui du programme.\nDéfinition classique (tradition scolastique, Thomas d'Aquin) : la vérité est l'adéquation de la chose et de l'intellect. La vérité est une propriété du jugement, non des choses : une chose est réelle ou non, un jugement est vrai ou faux.\nDescartes, Discours de la méthode (IIe partie, première règle) : ne recevoir pour vrai que ce qui est évident, clair et distinct. Le doute méthodique (Méditations, I) se distingue du doute sceptique : il vise une certitude.\nScepticisme : Sextus Empiricus, Esquisses pyrrhoniennes : suspendre son jugement (épochè) pour atteindre la tranquillité. Montaigne, Essais (II, 12) : « Que sais-je ? ». Protagoras, cité par Platon dans le Théétète : « l'homme est la mesure de toutes choses » ; Platon réfute ce relativisme.\nLeibniz, Monadologie (§ 33) : les vérités de raison sont nécessaires et leur contraire est impossible ; les vérités de fait sont contingentes et leur contraire est possible.\nWilliam James, Le Pragmatisme (1907) : une idée vraie est une idée qui « marche », que l'on peut valider et vérifier. Nietzsche, « Vérité et mensonge au sens extra-moral » (1873) : les vérités sont des illusions dont on a oublié qu'elles en sont, des métaphores usées.\nDire la vérité : Kant, « Sur un prétendu droit de mentir par humanité » (1797), répond à Benjamin Constant (hors liste) : mentir est toujours un tort, même à un assassin qui demande où est notre ami. Arendt, « Vérité et politique » (1967, repris dans La Crise de la culture).\nLiens : science, raison, langage, conscience, art, religion. Repères utiles : vrai/probable/certain, croire/savoir, objectif/subjectif/intersubjectif, absolu/relatif, persuader/convaincre."
+    },
+    {
+      "id": "temps",
+      "titre": "Le temps",
+      "ordre": 22,
+      "periode": "T3",
+      "notions": [
+        "Distinguer le temps objectif (mesurable) et le temps vécu (durée)",
+        "Comprendre le paradoxe du temps selon Augustin : passé, présent, avenir",
+        "Comprendre la durée chez Bergson et la critique du temps spatialisé",
+        "Réfléchir à la conscience de la mort et à la finitude",
+        "Réfléchir à l'usage du temps : vivre le présent (stoïciens, Épicure) ou se projeter",
+        "Distinguer temps, histoire et mémoire"
+      ],
+      "motsCles": [
+        "temps",
+        "durée",
+        "instant",
+        "présent",
+        "passé",
+        "avenir",
+        "mémoire",
+        "attente",
+        "finitude",
+        "Augustin",
+        "Bergson",
+        "Pascal"
+      ],
+      "reference": "Programme de philosophie de terminale générale (arrêté du 19-7-2019, BO spécial n° 8 du 25 juillet 2019), toujours le programme en vigueur selon la page Eduscol « Programmes et ressources en philosophie - voie GT » (mise à jour de septembre 2026, consultée le 05/12/2026). Notion n° 15. Le programme précise que les notions « n'indiquent pas des parcours qui seraient déterminés à l'avance, pas davantage un ordre correspondant aux chapitres successifs d'un cours » : l'ordre et le découpage en chapitres sont un choix de Réviz pour la révision, pas celui du programme.\nAristote, Physique (IV, 11) : le temps est le nombre du mouvement selon l'avant et l'après.\nAugustin, Confessions (livre XI) : « Qu'est-ce donc que le temps ? Si personne ne me le demande, je le sais ; si je veux l'expliquer à qui me le demande, je ne le sais plus. » Le passé n'est plus, l'avenir n'est pas encore, le présent ne fait que passer. Il n'existe qu'un présent du passé (la mémoire), un présent du présent (l'attention) et un présent de l'avenir (l'attente) : le temps est une « distension de l'âme ».\nKant, Critique de la raison pure (1781, Esthétique transcendantale) : le temps est une forme a priori de la sensibilité, non une réalité extérieure.\nBergson, Essai sur les données immédiates de la conscience (1889) : la durée vécue est qualitative et continue ; le temps des horloges est un temps spatialisé, découpé en instants homogènes. L'exemple du morceau de sucre qui fond dans un verre d'eau (L'Évolution créatrice, 1907) : il faut attendre qu'il fonde.\nPascal, Pensées : « Nous ne vivons jamais, mais nous espérons de vivre » ; nous nous égarons dans des temps qui ne sont pas nôtres. Sénèque, De la brièveté de la vie : la vie n'est pas courte, nous la perdons. Épicure et Lucrèce : « La mort n'est rien pour nous » (Lettre à Ménécée). Heidegger, Être et temps (1927) : l'être-pour-la-mort.\nRessources Eduscol : « Le temps » fait partie des thèmes des Rencontres de Langres ; ressource sur Paul Ricœur (Temps et récit, mémoire, histoire). Liens : conscience, bonheur, liberté, vérité, religion. Repères utiles : médiat/immédiat, objectif/subjectif, en acte/en puissance, contingent/nécessaire."
+    },
+    {
+      "id": "auteurs-du-programme",
+      "titre": "Les auteurs du programme : trois périodes et l'œuvre étudiée en classe",
+      "ordre": 23,
+      "periode": "T3",
+      "notions": [
+        "Connaître les trois périodes de la liste : Antiquité et Moyen Âge, période moderne, période contemporaine",
+        "Situer les principaux auteurs dans le temps et associer chacun à une ou deux idées clés",
+        "Savoir que le texte de l'explication est toujours d'un auteur de la liste",
+        "Comprendre l'étude suivie d'une œuvre, obligatoire en terminale générale",
+        "Savoir que cette œuvre sert à l'oral de contrôle",
+        "Citer un auteur avec exactitude (nom, œuvre, date) sans réciter de doctrine"
+      ],
+      "motsCles": [
+        "auteurs",
+        "Antiquité",
+        "Moyen Âge",
+        "période moderne",
+        "période contemporaine",
+        "œuvre suivie",
+        "Platon",
+        "Aristote",
+        "Descartes",
+        "Kant",
+        "Sartre",
+        "Arendt"
+      ],
+      "reference": "Programme de 2019, partie « Auteurs » : la liste compte 84 noms en trois périodes. Elle « n'interdit pas au professeur […] de faire appel à d'autres auteurs », mais l'œuvre étudiée en étude suivie doit être choisie chez un auteur de la liste. En terminale générale, l'étude suivie d'une œuvre est obligatoire ; elle ne signifie pas nécessairement son étude intégrale.\nAntiquité et Moyen Âge (20) : les présocratiques ; Platon ; Aristote ; Zhuangzi ; Épicure ; Cicéron ; Lucrèce ; Sénèque ; Épictète ; Marc Aurèle ; Nāgārjuna ; Sextus Empiricus ; Plotin ; Augustin ; Avicenne ; Anselme ; Averroès ; Maïmonide ; Thomas d'Aquin ; Guillaume d'Occam.\nPériode moderne (20) : Machiavel ; Montaigne ; F. Bacon ; Hobbes ; Descartes ; Pascal ; Locke ; Spinoza ; Malebranche ; Leibniz ; Vico ; Berkeley ; Montesquieu ; Hume ; Rousseau ; Diderot ; Condillac ; A. Smith ; Kant ; Bentham.\nPériode contemporaine (44) : Hegel (le PDF officiel écrit « G.W.H. Hegel », pour Georg Wilhelm Friedrich) ; Schopenhauer ; Comte ; Cournot ; Feuerbach ; Tocqueville ; J. S. Mill ; Kierkegaard ; Marx ; Engels ; W. James ; Nietzsche ; Freud ; Durkheim ; Bergson ; Husserl ; M. Weber ; Alain ; Mauss ; Russell ; Jaspers ; Bachelard ; Heidegger ; Wittgenstein ; W. Benjamin ; Popper ; Jankélévitch ; Jonas ; Aron ; Sartre ; Arendt ; Levinas ; S. de Beauvoir ; Lévi-Strauss ; Merleau-Ponty ; S. Weil ; J. Hersch ; Ricœur ; Anscombe ; I. Murdoch ; Rawls ; Simondon ; Foucault ; Putnam.\nNote de service 2027 : le texte de l'explication est d'un auteur de la liste, suivi du nom, du titre et de la date ; le candidat n'est pas tenu de connaître la doctrine de l'auteur. Oral de contrôle : explication d'un extrait de 20 à 25 lignes de l'œuvre étudiée en classe ; l'élève apporte l'œuvre et une note visée par le chef d'établissement.\nRessources Eduscol consacrées à des auteurs du programme : Simone de Beauvoir, Walter Benjamin, Hans Jonas, Maïmonide, Paul Ricœur, John Rawls, Gilbert Simondon, Adam Smith, Zhuangzi.\nConseil de révision (pas texte officiel) : se constituer une fiche par auteur souvent cité (Platon, Aristote, Épicure, Descartes, Pascal, Spinoza, Rousseau, Kant, Hegel, Marx, Nietzsche, Freud, Bergson, Sartre, Arendt) avec deux ou trois thèses, une œuvre et une date, et les notions concernées."
+    }
+  ]
+}

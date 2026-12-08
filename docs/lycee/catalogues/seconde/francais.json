@@ -1,0 +1,472 @@
+{
+  "classe": "Seconde",
+  "matiere": "Français",
+  "programme": "Programme de français de seconde générale et technologique (arrêté du 17-1-2019, BO spécial n° 1 du 22 janvier 2019), inchangé à la rentrée 2026 ; épreuves anticipées de français redéfinies par la note de service du 11-9-2026 (BO spécial n° 4 du 17 septembre 2026), applicable à la session 2028 ; terminologie : Grammaire du français, terminologie grammaticale (2020)",
+  "modele": "claude-opus-5-5 (abonnement)",
+  "genereLe": "2026-12-04",
+  "relu": false,
+  "chapitres": [
+    {
+      "id": "accords-groupe-nominal-sujet-verbe",
+      "titre": "Les accords dans le groupe nominal et entre le sujet et le verbe",
+      "ordre": 1,
+      "periode": "T1",
+      "notions": [
+        "Identifier les classes de mots (nom, déterminant, adjectif, pronom, verbe) et les fonctions dans la phrase simple",
+        "Appliquer les règles d'accord dans le groupe nominal, y compris les cas particuliers (couleurs, numéraux, tout, demi)",
+        "Accorder le verbe avec son sujet, même inversé, éloigné ou repris par le pronom relatif qui",
+        "Accorder le verbe avec des sujets coordonnés ou un sujet collectif",
+        "Accorder le participe passé employé avec être et avec avoir",
+        "Relire et corriger sa copie en contrôlant méthodiquement les chaînes d'accord"
+      ],
+      "motsCles": [
+        "accord",
+        "groupe nominal",
+        "sujet",
+        "épithète",
+        "attribut",
+        "participe passé",
+        "COD antéposé",
+        "sujet inversé",
+        "collectif",
+        "chaîne d'accord",
+        "classe de mots",
+        "fonction"
+      ],
+      "reference": "Programme de seconde (BO spécial n° 1 du 22 janvier 2019) : premier point de grammaire de la classe de seconde ; il reprend de façon synthétique les accords vus depuis le cycle 2 et consolide les classes de mots et les fonctions dans la phrase simple.\nFonctions à maîtriser : sujet, COD, COI, attribut, complément circonstanciel ; dans le groupe nominal : épithète, complément du nom, apposition.\nGroupe nominal : le déterminant et l'adjectif s'accordent en genre et en nombre avec le nom noyau (des rues étroites). Un adjectif qui qualifie plusieurs noms se met au pluriel, au masculin si l'un des noms est masculin (un manteau et une écharpe noirs).\nCouleurs : l'adjectif de couleur simple s'accorde (des robes vertes) ; le nom employé comme couleur reste invariable (des yeux marron, des rubans orange), sauf rose, mauve, fauve, pourpre, écarlate, incarnat qui s'accordent ; l'adjectif composé reste invariable (des chemises bleu clair).\nNuméraux : vingt et cent prennent un s quand ils sont multipliés et non suivis d'un autre nombre (quatre-vingts, trois cents, mais quatre-vingt-deux, trois cent un) ; mille est invariable. Les rectifications orthographiques de 1990 autorisent les traits d'union entre tous les numéraux (trois-cent-un).\nDemi : invariable devant le nom avec trait d'union (une demi-heure), accord en genre seulement après le nom (deux heures et demie). Tout est adverbe et invariable devant un adjectif (ils sont tout émus), mais varie devant un adjectif féminin commençant par une consonne ou un h aspiré (elles sont toutes honteuses).\nSujet-verbe : le verbe s'accorde avec le sujet même inversé (Où vont ces enfants ?) ou éloigné (Les lettres que m'envoyait chaque semaine ma grand-mère arrivaient). Avec qui, le verbe s'accorde avec l'antécédent (C'est moi qui suis venu ; C'est toi qui as raison).\nSujets coordonnés : pluriel ; la 1re personne l'emporte sur la 2e, la 2e sur la 3e (Toi et moi partirons ; Ton frère et toi viendrez). Collectif suivi d'un complément (une foule de gens) : accord avec le collectif ou avec le complément selon le sens. La plupart, beaucoup de, peu de + nom pluriel : verbe au pluriel.\nParticipe passé : avec être, il s'accorde avec le sujet (Elles sont parties) ; avec avoir, il s'accorde avec le COD seulement si celui-ci est placé avant le verbe (Les lettres que j'ai écrites ; mais J'ai écrit des lettres) ; jamais d'accord avec en (Des pommes, j'en ai mangé).\nMéthode de relecture : repérer chaque verbe conjugué, poser la question « qui est-ce qui ? » pour trouver le sujet, remonter les chaînes d'accord du groupe nominal, vérifier les participes passés et les homophones grammaticaux (a/à, et/est, ces/ses/c'est, leur/leurs)."
+    },
+    {
+      "id": "poesie-moyen-age-renaissance",
+      "titre": "La poésie du Moyen Âge à la Renaissance",
+      "ordre": 2,
+      "periode": "T1",
+      "notions": [
+        "Situer les grandes étapes de la poésie médiévale : troubadours, trouvères et fin'amor",
+        "Reconnaître les formes fixes médiévales (ballade, rondeau) et leurs procédés",
+        "Expliquer ce que l'humanisme et l'imprimerie changent pour la poésie",
+        "Présenter la Pléiade et son projet de défense de la langue française",
+        "Analyser un sonnet de Ronsard, Du Bellay ou Louise Labé (thèmes, forme, chute)",
+        "Identifier les grands thèmes lyriques : amour, fuite du temps, carpe diem, exil"
+      ],
+      "motsCles": [
+        "troubadour",
+        "fin'amor",
+        "ballade",
+        "rondeau",
+        "Villon",
+        "humanisme",
+        "Pléiade",
+        "Ronsard",
+        "Du Bellay",
+        "Louise Labé",
+        "sonnet",
+        "carpe diem"
+      ],
+      "reference": "Objet d'étude de seconde : « La poésie du Moyen Âge au XVIIIe siècle » ; corpus : un parcours de textes autour d'un thème ou d'une forme poétique + la lecture cursive d'au moins un recueil ou d'une section de recueil.\nTroubadours (XIIe siècle, langue d'oc, sud de la France ; Guillaume IX d'Aquitaine est considéré comme le premier) et trouvères (langue d'oïl, nord) : poésie chantée. Fin'amor (amour courtois) : le poète sert une dame idéalisée, souvent mariée et inaccessible ; l'amour est une épreuve qui ennoblit.\nRutebeuf (XIIIe siècle) : poésie personnelle de la misère, « La Complainte Rutebeuf ». Christine de Pizan (vers 1364-vers 1430) : Cent ballades ; souvent présentée comme la première femme de lettres à vivre de sa plume. Charles d'Orléans (1394-1465) : rondeaux (« Le temps a laissé son manteau »).\nFrançois Villon (né en 1431, disparu après 1463) : Le Testament (1461-1462), « Ballade des pendus » (ou « Épitaphe Villon ») ; thèmes de la mort, de la pauvreté, du repentir.\nBallade : trois strophes et un envoi (souvent adressé au « Prince »), terminés par le même refrain. Rondeau : poème court sur deux rimes avec reprise du premier vers ou de son début.\nHumanisme (XVe-XVIe siècles) : retour aux textes antiques grecs et latins, confiance dans l'homme et le savoir ; l'imprimerie de Gutenberg (vers 1450-1455) diffuse les textes. Clément Marot (1496-1544), L'Adolescence clémentine (1532), contribue à acclimater le sonnet italien.\nÉcole lyonnaise : Maurice Scève, Délie (1544) ; Louise Labé, Œuvres (1555), 24 sonnets amoureux (« Je vis, je meurs : je me brûle et me noie », fondé sur l'antithèse).\nLa Pléiade : groupe autour de Ronsard et Du Bellay (avec Baïf, Belleau, Jodelle, Pontus de Tyard, Dorat). Manifeste : Du Bellay, Défense et illustration de la langue française (1549) : enrichir le français et imiter les Anciens et les Italiens (Pétrarque) pour égaler leur poésie.\nPierre de Ronsard (1524-1585) : Les Amours (1552), Odes, « Mignonne, allons voir si la rose » (ode à Cassandre), Sonnets pour Hélène (1578, « Quand vous serez bien vieille »). Joachim du Bellay (1522-1560) : L'Olive (1549), Les Regrets (1558, « Heureux qui, comme Ulysse, a fait un beau voyage »), Les Antiquités de Rome (1558).\nCarpe diem (« cueille le jour », Horace) : invitation à profiter de la jeunesse avant la vieillesse et la mort ; souvent associé à la métaphore de la rose.\nSonnet : forme venue d'Italie (Pétrarque), 14 vers (deux quatrains, deux tercets), souvent en décasyllabes puis en alexandrins ; le dernier vers forme une chute (pointe)."
+    },
+    {
+      "id": "poesie-baroque-classicisme-lumieres",
+      "titre": "La poésie aux XVIIe et XVIIIe siècles : baroque, classicisme, Lumières",
+      "ordre": 3,
+      "periode": "T1",
+      "notions": [
+        "Caractériser l'esthétique baroque (instabilité, métamorphose, mort) et la reconnaître dans un poème",
+        "Définir l'idéal classique (clarté, raison, mesure, imitation des Anciens, plaire et instruire)",
+        "Analyser une fable de La Fontaine comme apologue (récit et morale)",
+        "Situer la querelle des Anciens et des Modernes",
+        "Repérer les usages de la poésie au XVIIIe siècle (poésie philosophique, poésie de Chénier)",
+        "Construire un parcours chronologique de textes poétiques du Moyen Âge au XVIIIe siècle"
+      ],
+      "motsCles": [
+        "baroque",
+        "préciosité",
+        "classicisme",
+        "Malherbe",
+        "Boileau",
+        "La Fontaine",
+        "fable",
+        "apologue",
+        "Anciens et Modernes",
+        "Lumières",
+        "Chénier",
+        "Sponde"
+      ],
+      "reference": "Baroque (fin du XVIe-premier tiers du XVIIe siècle) : vision d'un monde instable et changeant ; thèmes de la métamorphose, de l'eau, du reflet, de la fuite du temps, de la mort ; goût de l'antithèse, de l'hyperbole, de la métaphore surprenante. Auteurs : Jean de Sponde (Sonnets de la mort, 1588), Agrippa d'Aubigné (Les Tragiques, 1616, poème épique sur les guerres de Religion), Théophile de Viau, Saint-Amant.\nPréciosité (XVIIe siècle) : culture des salons (Mme de Rambouillet), raffinement du langage, périphrases, analyse des sentiments ; Vincent Voiture. Molière s'en moque dans Les Précieuses ridicules (1659).\nMalherbe (1555-1628) impose une langue claire et régulière ; Boileau, dans L'Art poétique (1674), écrit « Enfin Malherbe vint ». Classicisme (vers 1660-1685) : raison, clarté, mesure, vraisemblance, bienséance, imitation des Anciens ; but : plaire et instruire.\nJean de La Fontaine (1621-1695), Fables : premier recueil (livres I-VI) en 1668, deuxième recueil (livres VII-XI) en 1678-1679, livre XII en 1694 ; sources : Ésope, Phèdre, Pilpay. La fable est un apologue : un court récit (le « corps ») au service d'une morale (l'« âme ») ; vers variés (vers mêlés), dialogues, satire de la cour et de la société.\nQuerelle des Anciens et des Modernes : relancée en 1687 par Charles Perrault (poème Le Siècle de Louis le Grand), qui juge les auteurs modernes égaux ou supérieurs aux Anciens ; Boileau et La Fontaine défendent les Anciens.\nXVIIIe siècle : siècle de la prose philosophique, la poésie reste pratiquée. Voltaire, « Poème sur le désastre de Lisbonne » (1756), réflexion sur le mal après le séisme de 1755. André Chénier (1762-1794), guillotiné sous la Terreur : « La Jeune Captive », Iambes ; il annonce le lyrisme romantique.\nLumières : confiance dans la raison, critique de l'intolérance et de l'arbitraire ; la poésie peut devenir argumentative (poème philosophique, épître, satire).\nConstruire un parcours : choisir un thème (la fuite du temps, l'amour, la nature, la mort) ou une forme (sonnet, fable), ranger les textes dans l'ordre chronologique, dégager continuités et ruptures entre Moyen Âge, Renaissance, baroque, classicisme et Lumières.\nExemple de continuité : le thème de la fuite du temps passe du carpe diem de Ronsard à l'angoisse de la mort chez Sponde, puis à la réflexion morale chez La Fontaine (« La Mort et le Mourant »)."
+    },
+    {
+      "id": "versification-figures-de-style",
+      "titre": "Outils d'analyse du poème : versification et figures de style",
+      "ordre": 4,
+      "periode": "T1",
+      "notions": [
+        "Compter les syllabes d'un vers en appliquant les règles du e muet, de la diérèse et de la synérèse",
+        "Identifier les principaux mètres (alexandrin, décasyllabe, octosyllabe) et le rôle de la césure",
+        "Caractériser les rimes (disposition, qualité, genre) et les strophes",
+        "Reconnaître les formes fixes, en particulier le sonnet",
+        "Repérer les effets de rythme : enjambement, rejet, contre-rejet",
+        "Nommer et interpréter les figures de style et les jeux sonores"
+      ],
+      "motsCles": [
+        "syllabe",
+        "e muet",
+        "diérèse",
+        "alexandrin",
+        "césure",
+        "rime",
+        "strophe",
+        "sonnet",
+        "enjambement",
+        "métaphore",
+        "allitération",
+        "registre"
+      ],
+      "reference": "Compter les syllabes : le e muet (caduc) se prononce devant une consonne, s'élide devant une voyelle ou un h muet, ne compte jamais en fin de vers. Diérèse : prononcer en deux syllabes deux voyelles voisines (li-on), souvent pour mettre un mot en relief ; synérèse : les prononcer en une seule.\nMètres : alexandrin (12 syllabes, deux hémistiches séparés par la césure après la 6e syllabe), décasyllabe (10, césure souvent 4/6), octosyllabe (8). Vers pair ou impair (Verlaine préférera l'impair).\nRimes : suivies ou plates (AABB), croisées (ABAB), embrassées (ABBA). Qualité : pauvre (un son commun), suffisante (deux), riche (trois et plus). Genre : féminine (terminée par un e muet), masculine (autres) ; la poésie classique les alterne.\nStrophes : distique (2 vers), tercet (3), quatrain (4), quintil (5), sizain (6), huitain (8), dizain (10).\nSonnet : 14 vers, deux quatrains et deux tercets ; schéma français fréquent ABBA ABBA CCD EED (ou CCD EDE) ; le dernier vers forme une chute ou pointe.\nRythme : enjambement (la phrase déborde sur le vers suivant), rejet (élément court rejeté au début du vers suivant), contre-rejet (élément court placé en fin de vers et rattaché au vers suivant). Ces décalages mettent des mots en relief.\nFigures d'analogie : comparaison (avec outil : comme, tel), métaphore (sans outil), métaphore filée, personnification, allégorie (idée abstraite représentée de façon concrète).\nFigures de substitution : métonymie (boire un verre), synecdoque (une voile pour un bateau), périphrase (l'astre du jour), euphémisme, litote (« Va, je ne te hais point », Corneille, Le Cid).\nFigures d'opposition et d'insistance : antithèse, oxymore (« obscure clarté », Corneille), chiasme (structure ABBA), anaphore, gradation, hyperbole, apostrophe, parallélisme.\nJeux sonores : allitération (répétition de consonnes), assonance (répétition de voyelles), harmonie imitative.\nRegistres : lyrique (expression des sentiments), élégiaque (plainte), épique, satirique, pathétique, tragique, comique.\nMéthode : toujours relier le repérage à l'interprétation (« l'enjambement met en valeur… », « l'antithèse traduit… ») ; un procédé nommé sans effet de sens n'apporte rien."
+    },
+    {
+      "id": "explication-lineaire-oral",
+      "titre": "L'explication linéaire et l'oral : lire, expliquer, répondre à la question de grammaire",
+      "ordre": 5,
+      "periode": "T1",
+      "notions": [
+        "Préparer une lecture à voix haute juste et expressive d'un texte",
+        "Construire une introduction d'explication : situer, présenter, lire, problématiser, annoncer les mouvements",
+        "Expliquer un texte de façon linéaire en citant, analysant et interprétant",
+        "Répondre à une question de grammaire portant sur l'analyse syntaxique d'une phrase",
+        "Présenter une œuvre lue et défendre son choix dans un entretien",
+        "Connaître le format de l'épreuve orale anticipée de français (session 2028)"
+      ],
+      "motsCles": [
+        "explication linéaire",
+        "lecture expressive",
+        "projet de lecture",
+        "mouvements",
+        "citation",
+        "interprétation",
+        "question de grammaire",
+        "entretien",
+        "récapitulatif",
+        "oral anticipé"
+      ],
+      "reference": "Le programme de seconde (2019) fait de l'explication de texte un exercice recommandé pour la poésie, le roman et le théâtre ; la méthode est laissée au choix du professeur. La seconde est une « première approche » des exercices des épreuves anticipées.\nFormat de l'oral (note de service du 11 septembre 2026, BO spécial n° 4 du 17 septembre 2026, applicable à la session 2028, donc aux élèves de première en 2026-2027 ; les élèves entrés en seconde en 2026 passeront la session 2029) : préparation 30 minutes, épreuve 20 minutes, coefficient 5. Première partie (12 minutes, sur 12 points) : lecture à voix haute (2 points), explication linéaire d'un passage d'une vingtaine de lignes (8 points), question de grammaire (2 points). Seconde partie (8 minutes, sur 8 points) : présentation de l'œuvre choisie par l'élève et entretien.\nLe récapitulatif (établi par le professeur de première) liste les textes : en voie générale, au moins 4 textes par objet d'étude ; en voie technologique, au moins 3.\nIntroduction : situer le texte (auteur, œuvre, date, mouvement, place dans l'œuvre), présenter brièvement son contenu, lire, formuler un projet de lecture (problématique), annoncer les mouvements du texte.\nDéveloppement linéaire : suivre le texte mouvement par mouvement ; pour chaque passage, citer précisément, nommer le procédé, interpréter son effet en lien avec la problématique. Éviter la paraphrase (redire le texte avec d'autres mots).\nConclusion : répondre au projet de lecture, faire un bilan, proposer une ouverture pertinente (autre texte, autre œuvre, autre art).\nLecture expressive : respecter la ponctuation, les liaisons, le rythme du vers (e muets, diérèses), varier le ton selon les personnages et les émotions.\nQuestion de grammaire : selon la note de 2026, elle « vise l'analyse syntaxique d'une courte phrase ou d'une partie de phrase » du passage ; exemples : délimiter et nommer les propositions, identifier la nature et la fonction d'une subordonnée, analyser une relative, une négation, une interrogation, la valeur d'un temps.\nSeconde partie : présenter brièvement l'œuvre choisie (étudiée en classe ou lue en lecture cursive), justifier son choix, puis dialoguer en nuançant et en s'appuyant sur des exemples précis.\nEntraînement en seconde : lectures expressives, mémorisation de poèmes, exposés sur un auteur ou un mouvement, explications orales courtes."
+    },
+    {
+      "id": "verbe-temps-modes-concordance",
+      "titre": "Le verbe : valeurs temporelles, aspectuelles et modales ; concordance des temps",
+      "ordre": 6,
+      "periode": "T1",
+      "notions": [
+        "Identifier une forme verbale : mode, temps, personne, voix",
+        "Distinguer les valeurs du présent, de l'imparfait et du passé simple dans un récit",
+        "Analyser l'aspect (accompli/inaccompli, global/sécant)",
+        "Expliquer les valeurs modales du conditionnel et du subjonctif",
+        "Appliquer la concordance des temps dans la subordonnée",
+        "Interpréter le rôle des temps dans la structuration d'un récit ou la modalisation d'un propos"
+      ],
+      "motsCles": [
+        "mode",
+        "temps",
+        "aspect",
+        "accompli",
+        "présent de narration",
+        "imparfait",
+        "passé simple",
+        "conditionnel",
+        "subjonctif",
+        "concordance des temps",
+        "modalisation",
+        "voix passive"
+      ],
+      "reference": "Programme de seconde : au lycée, les élèves doivent savoir identifier une forme verbale ; on insiste sur la concordance, le rôle des temps dans la structuration des récits et dans la modalisation du propos.\nModes : indicatif, subjonctif, impératif (modes personnels) ; infinitif, participe, gérondif (modes non personnels). Dans la terminologie grammaticale officielle (Grammaire du français, 2020), le conditionnel est rangé parmi les temps de l'indicatif.\nTemps simples et composés : chaque temps simple a un temps composé correspondant (auxiliaire avoir ou être + participe passé) qui marque l'accompli ou l'antériorité (il marche / il a marché ; il marchait / il avait marché).\nAspect : accompli/inaccompli ; global (passé simple : l'action est vue en entier, de l'extérieur) / sécant (imparfait : l'action est vue en cours, sans limites). Le passé simple porte le premier plan du récit (actions successives), l'imparfait le second plan (description, arrière-plan, habitude).\nValeurs du présent : d'énonciation (au moment où l'on parle), de vérité générale, d'habitude, de narration (présent historique qui rend le récit vivant), futur ou passé proches.\nPlus-que-parfait : antériorité par rapport à un repère passé. Futur antérieur : action achevée avant un repère futur. Futur dans le passé : conditionnel présent (Il disait qu'il viendrait).\nConditionnel, valeurs modales : hypothèse (Si j'avais le temps, je lirais), atténuation et politesse (Je voudrais…), information non confirmée (Le ministre aurait démissionné), imaginaire (On serait des pirates).\nSubjonctif : action envisagée et non affirmée ; après les verbes de volonté, de souhait, de sentiment, de doute (Je veux qu'il vienne) et certaines conjonctions (bien que, pour que, avant que).\nConcordance des temps : principale au présent ou au futur → temps de la subordonnée libre ; principale au passé → la subordonnée passe à l'imparfait (simultanéité), au plus-que-parfait (antériorité), au conditionnel (postériorité). Dans la langue littéraire classique : subjonctif imparfait (Je voulais qu'il vînt).\nVoix active et passive : être + participe passé, le complément d'agent introduit par par ou de ; la voix passive permet d'effacer ou de mettre en relief l'agent.\nModalisation : marques du degré de certitude ou du jugement de l'énonciateur (conditionnel, verbes comme sembler, adverbes comme peut-être, sans doute) ; essentielle dans l'argumentation et la presse."
+    },
+    {
+      "id": "lexique-formation-relations",
+      "titre": "Le lexique : formation des mots et relations de sens",
+      "ordre": 7,
+      "periode": "T2",
+      "notions": [
+        "Analyser la formation d'un mot : radical, préfixe, suffixe, composition",
+        "Reconnaître les emprunts et les modes de création de mots nouveaux",
+        "Utiliser l'étymologie pour comprendre un mot rare",
+        "Distinguer synonymie, antonymie, hyperonymie, paronymie, homonymie et polysémie",
+        "Différencier sens propre et sens figuré, dénotation et connotation",
+        "Choisir le mot juste et le registre adapté dans ses écrits"
+      ],
+      "motsCles": [
+        "dérivation",
+        "composition",
+        "emprunt",
+        "néologisme",
+        "étymologie",
+        "doublet",
+        "polysémie",
+        "paronyme",
+        "hyperonyme",
+        "connotation",
+        "champ lexical",
+        "registre de langue"
+      ],
+      "reference": "Programme (seconde et première) : des activités régulières renforcent les ressources du lexique ; on peut rappeler les modes de néologie (dérivation, composition, emprunt) et les relations lexicales (synonymie, antonymie, hyperonymie), mais l'exploration doit surtout se faire au fil des textes.\nDérivation : ajout d'un préfixe (in-, dé-, re-) ou d'un suffixe (-ment, -able, -ité) à un radical (in-croy-able). Dérivation impropre (conversion) : changement de classe sans changement de forme (le rire, le dîner).\nComposition : populaire (porte-monnaie, pomme de terre) ou savante, à partir de racines grecques ou latines (thermomètre, biologie, démocratie).\nEmprunt : mots venus d'autres langues : arabe (algèbre, chiffre), italien au XVIe siècle (balcon, sonnet, soldat), anglais (week-end, parking). Néologisme : mot nouveau ; troncation (métro pour métropolitain, apocope ; bus pour autobus, aphérèse) ; siglaison (SNCF) ; mot-valise (courriel = courrier + électronique, proposé au Québec).\nÉtymologie : histoire d'un mot. Doublets : deux mots issus du même mot latin, l'un par évolution populaire, l'autre par emprunt savant (frêle/fragile, de fragilis ; hôtel/hôpital, de hospitale).\nRelations de sens : synonymie (mots de sens proche, rarement identiques), antonymie (sens contraires), hyperonymie/hyponymie (fleur est l'hyperonyme de rose), paronymie (mots de forme proche et de sens différent : conjecture/conjoncture, éminent/imminent), homonymie (même forme, sens sans lien : avocat), polysémie (un mot, plusieurs sens liés : feuille).\nSens propre et sens figuré ; dénotation (sens objectif du dictionnaire) et connotation (valeurs associées : « rouge » connote la passion, le danger, la révolution).\nChamp lexical : ensemble de mots d'un texte se rapportant à une même idée. Champ sémantique : ensemble des sens d'un même mot.\nRegistres (niveaux) de langue : familier, courant, soutenu ; le choix du registre doit être adapté à la situation de communication.\nRepères : le Dictionnaire de l'Académie française a connu sa première édition en 1694 ; la 9e édition a été achevée en 2024. Le Trésor de la langue française informatisé (TLFi) est une ressource gratuite de référence.\nApplication : dans un commentaire, analyser un champ lexical ou une connotation ; dans une dissertation, éviter les répétitions par des synonymes précis et des reprises pronominales."
+    },
+    {
+      "id": "roman-recit-xviiie-xixe",
+      "titre": "Le roman et le récit aux XVIIIe et XIXe siècles",
+      "ordre": 8,
+      "periode": "T2",
+      "notions": [
+        "Situer les formes romanesques du XVIIIe siècle : roman-mémoires, roman épistolaire, conte philosophique",
+        "Caractériser le romantisme, le réalisme et le naturalisme dans le roman",
+        "Présenter les grands romanciers du XIXe siècle et leurs projets (Balzac, Stendhal, Flaubert, Zola)",
+        "Distinguer roman, nouvelle et conte ; reconnaître le fantastique",
+        "Relier une œuvre à son contexte historique, social et éditorial (roman-feuilleton)",
+        "Lire et analyser une œuvre intégrale en l'inscrivant dans l'histoire du genre"
+      ],
+      "motsCles": [
+        "roman épistolaire",
+        "conte philosophique",
+        "romantisme",
+        "réalisme",
+        "naturalisme",
+        "Balzac",
+        "Stendhal",
+        "Flaubert",
+        "Zola",
+        "Maupassant",
+        "nouvelle",
+        "roman-feuilleton"
+      ],
+      "reference": "Objet d'étude de seconde : « Le roman et le récit du XVIIIe au XXIe siècle » ; corpus : deux œuvres intégrales de forme et de siècle différents (un roman et un autre récit : recueil de nouvelles, récit de voyage, récit biographique, journal…) + la lecture cursive d'au moins un roman ou récit d'une autre période.\nXVIIIe siècle : roman-mémoires (Prévost, Manon Lescaut, 1731 ; Marivaux, La Vie de Marianne, 1731-1742) ; roman épistolaire (Montesquieu, Lettres persanes, 1721 ; Rousseau, Julie ou la Nouvelle Héloïse, 1761 ; Laclos, Les Liaisons dangereuses, 1782) ; conte philosophique (Voltaire, Zadig, 1747 ; Candide, 1759) ; Diderot, Jacques le Fataliste (rédigé entre 1765 et 1784, publié en 1796) ; Bernardin de Saint-Pierre, Paul et Virginie (1788).\nRomantisme (première moitié du XIXe siècle) : primauté du moi, mal du siècle, histoire, nature ; Chateaubriand, René (1802) ; Victor Hugo, Notre-Dame de Paris (1831), Les Misérables (1862) ; Alexandre Dumas, Les Trois Mousquetaires (1844) ; George Sand, La Mare au diable (1846).\nRéalisme : représenter fidèlement la société contemporaine, tous milieux confondus. Stendhal, Le Rouge et le Noir (1830 ; le roman y est comparé à « un miroir qu'on promène le long d'un chemin ») ; Balzac, La Comédie humaine (avant-propos de 1842), Le Père Goriot (1835), Eugénie Grandet (1833) ; Flaubert, Madame Bovary (1857, procès pour atteinte à la morale, acquitté), L'Éducation sentimentale (1869).\nNaturalisme : appliquer au roman la méthode des sciences (hérédité, milieu) ; Zola, Le Roman expérimental (1880), cycle des Rougon-Macquart (20 romans, 1871-1893) dont L'Assommoir (1877) et Germinal (1885) ; Maupassant, « Boule de suif » (1880, dans Les Soirées de Médan), Une vie (1883), Bel-Ami (1885).\nRoman-feuilleton : roman publié par épisodes dans la presse à partir des années 1830-1840 (Eugène Sue, Les Mystères de Paris, 1842-1843) ; il élargit le public du roman.\nNouvelle : récit bref, peu de personnages, action resserrée, chute fréquente (Mérimée, Maupassant). Conte : récit merveilleux ou moral situé hors du temps réel.\nFantastique : irruption d'un phénomène inexplicable dans un cadre réaliste, qui crée une hésitation entre explication rationnelle et surnaturelle (définition de Tzvetan Todorov, 1970) ; Maupassant, Le Horla (version de 1887).\nHéros : le héros romantique (exalté, en marge), le jeune ambitieux balzacien (Rastignac), l'anti-héros médiocre (Frédéric Moreau chez Flaubert)."
+    },
+    {
+      "id": "roman-recit-xxe-xxie",
+      "titre": "Le roman et le récit aux XXe et XXIe siècles",
+      "ordre": 9,
+      "periode": "T2",
+      "notions": [
+        "Repérer les grandes transformations du roman au XXe siècle (crise du personnage, nouveau roman)",
+        "Présenter quelques œuvres majeures du XXe siècle et leur contexte (guerres, engagement, absurde)",
+        "Distinguer les formes du récit : récit de voyage, biographie, autobiographie, autofiction, journal, témoignage",
+        "Découvrir des romancières et romanciers francophones",
+        "Comparer deux récits de siècles différents (mise en perspective diachronique)",
+        "Rendre compte d'une lecture cursive de façon personnelle et argumentée"
+      ],
+      "motsCles": [
+        "Proust",
+        "Céline",
+        "Camus",
+        "nouveau roman",
+        "Duras",
+        "Ernaux",
+        "autofiction",
+        "récit de voyage",
+        "biographie",
+        "francophonie",
+        "témoignage",
+        "prix Goncourt"
+      ],
+      "reference": "Début du XXe siècle : Marcel Proust, À la recherche du temps perdu (7 volumes, 1913-1927) : mémoire involontaire (la madeleine), temps et écriture ; André Gide, Les Faux-Monnayeurs (1925), roman qui réfléchit sur lui-même.\nEntre-deux-guerres et Seconde Guerre mondiale : Louis-Ferdinand Céline, Voyage au bout de la nuit (1932), langue parlée et vision noire de la guerre ; André Malraux, La Condition humaine (1933, prix Goncourt) ; Jean-Paul Sartre, La Nausée (1938) ; Albert Camus, L'Étranger (1942) et La Peste (1947) : l'absurde et la révolte.\nNouveau roman (années 1950-1960) : remise en cause du personnage et de l'intrigue traditionnels ; Nathalie Sarraute, L'Ère du soupçon (1956) ; Alain Robbe-Grillet, Pour un nouveau roman (1963) ; Michel Butor, La Modification (1957, roman écrit à la 2e personne).\nAutres repères : Marguerite Yourcenar, Mémoires d'Hadrien (1951) ; Georges Perec, La Vie mode d'emploi (1978) ; Marguerite Duras, L'Amant (1984, Goncourt) ; Patrick Modiano (prix Nobel 2014) ; Annie Ernaux (prix Nobel 2022), La Place (1983), Les Années (2008).\nLittératures francophones : Kateb Yacine, Nedjma (1956, Algérie) ; Ahmadou Kourouma, Les Soleils des indépendances (1968, Côte d'Ivoire) ; Maryse Condé, Moi, Tituba sorcière… (1986, Guadeloupe) ; Patrick Chamoiseau, Texaco (Goncourt 1992, Martinique) ; Dany Laferrière, L'Énigme du retour (Médicis 2009, Haïti/Québec) ; Mohamed Mbougar Sarr, La plus secrète mémoire des hommes (Goncourt 2021, Sénégal).\nFormes du récit non romanesque : récit de voyage (Nicolas Bouvier, L'Usage du monde, 1963) ; biographie (Emmanuel Carrère, Limonov, 2011) ; autobiographie (pacte autobiographique, Philippe Lejeune, 1975) ; autofiction (terme de Serge Doubrovsky, Fils, 1977) ; journal ; témoignage (Robert Antelme, L'Espèce humaine, 1947).\nTendances contemporaines : récits de filiation, enquêtes sur le réel, récits écrits à partir d'archives, mélange des genres, place croissante des autrices.\nMise en perspective : comparer par exemple le narrateur omniscient balzacien et le narrateur limité de L'Étranger, ou le personnage « type » du XIXe siècle et le personnage incertain du nouveau roman.\nMéthode de lecture cursive : noter l'intrigue, les personnages, un passage marquant, un avis justifié ; ces notes préparent la seconde partie de l'oral de première (présentation d'une œuvre choisie)."
+    },
+    {
+      "id": "outils-analyse-recit",
+      "titre": "Outils d'analyse du récit : narration, temps, personnages, discours",
+      "ordre": 10,
+      "periode": "T2",
+      "notions": [
+        "Distinguer auteur et narrateur, narrateur interne et externe",
+        "Identifier le point de vue (focalisation zéro, interne, externe) et son effet",
+        "Analyser l'ordre et le rythme du récit (analepse, prolepse, ellipse, sommaire, scène, pause)",
+        "Analyser la construction d'un personnage et le système des personnages",
+        "Reconnaître les formes du discours rapporté, dont le discours indirect libre",
+        "Interpréter les fonctions d'une description et d'un incipit"
+      ],
+      "motsCles": [
+        "narrateur",
+        "focalisation",
+        "point de vue",
+        "analepse",
+        "prolepse",
+        "ellipse",
+        "rythme du récit",
+        "incipit",
+        "discours indirect libre",
+        "personnage",
+        "schéma actanciel",
+        "description"
+      ],
+      "reference": "Auteur : personne réelle qui écrit ; narrateur : instance qui raconte dans le texte. Narrateur personnage (interne, homodiégétique, souvent à la 1re personne) ou extérieur à l'histoire (hétérodiégétique, 3e personne) ; vocabulaire de Gérard Genette, Figures III (1972).\nFocalisation : zéro (narrateur omniscient, qui sait tout, entre dans toutes les pensées ; fréquente chez Balzac), interne (on voit à travers un personnage ; fréquente chez Flaubert), externe (on voit de l'extérieur, comme une caméra, sans accès aux pensées).\nOrdre du récit : ordre chronologique, analepse (retour en arrière), prolepse (anticipation), début in medias res (au milieu de l'action).\nRythme (vitesse) : scène (temps du récit ≈ temps de l'histoire, dialogues), sommaire (résumé de longues périodes), ellipse (période passée sous silence), pause (description ou commentaire qui suspend l'action). Fréquence : récit singulatif ou itératif (une fois pour des faits répétés, souvent à l'imparfait).\nIncipit : début du roman ; il informe (qui, où, quand), suscite l'intérêt et noue un pacte de lecture. Excipit : fin du roman (fermée ou ouverte).\nStructure : schéma narratif (situation initiale, élément perturbateur, péripéties, dénouement, situation finale) ; schéma actanciel (A. J. Greimas, 1966) : sujet, objet, destinateur, destinataire, adjuvants, opposants.\nPersonnage : nom, portrait physique et moral, actions, paroles, évolution ; personnage type, héros, anti-héros ; personnage plat ou complexe.\nDiscours rapporté : direct (guillemets, tirets, temps et personnes du locuteur), indirect (subordonnée introduite par un verbe de parole, transposition des temps et des personnes), indirect libre (paroles ou pensées intégrées au récit sans verbe introducteur, avec les temps du récit mais les exclamations du personnage ; procédé fréquent chez Flaubert et Zola), discours narrativisé (paroles résumées).\nDescription : fonctions réaliste ou mimétique (donner l'illusion du réel ; Roland Barthes parle d'« effet de réel », 1968), explicative, symbolique (le décor reflète le personnage), narrative (elle prépare l'action).\nMéthode : dans un commentaire de texte narratif, relier systématiquement le procédé (focalisation interne, imparfait itératif, discours indirect libre) à l'effet produit (identification, ironie, monotonie, émotion)."
+    },
+    {
+      "id": "phrase-complexe-relations-logiques",
+      "titre": "Les relations au sein de la phrase complexe et l'expression des relations logiques",
+      "ordre": 11,
+      "periode": "T2",
+      "notions": [
+        "Délimiter les propositions d'une phrase complexe",
+        "Distinguer juxtaposition, coordination et subordination",
+        "Identifier la nature des subordonnées : relative, complétive, circonstancielle, infinitive, participiale",
+        "Analyser le sens des rapports entre propositions (cause, conséquence, but, condition, opposition, concession)",
+        "Choisir le mode correct après les conjonctions de subordination",
+        "Varier l'expression d'une relation logique (subordonnée, connecteur, groupe prépositionnel)"
+      ],
+      "motsCles": [
+        "proposition",
+        "phrase complexe",
+        "juxtaposition",
+        "coordination",
+        "subordination",
+        "conjonction",
+        "complétive",
+        "circonstancielle",
+        "cause",
+        "concession",
+        "connecteur logique",
+        "analyse syntaxique"
+      ],
+      "reference": "Programme de seconde : l'analyse syntaxique de la phrase complexe, abordée au cycle 4, est consolidée ; l'étude des rapports entre propositions s'enrichit d'une étude sémantique pour interpréter les textes. Expression écrite et orale : condition ; cause, conséquence, but ; comparaison ; opposition et concession.\nProposition : ensemble organisé autour d'un verbe conjugué. Phrase simple : une proposition ; phrase complexe : plusieurs propositions. Méthode : repérer les verbes conjugués, délimiter les propositions, repérer les mots qui les relient.\nJuxtaposition : propositions reliées par une ponctuation (virgule, point-virgule, deux-points) ; le lien logique reste implicite (Il pleuvait : nous sommes restés). Coordination : conjonctions mais, ou, et, donc, or, ni, car, et adverbes de liaison (puis, cependant, pourtant, en effet). Parataxe (juxtaposition, coordination) et hypotaxe (subordination).\nSubordination : la subordonnée dépend d'une principale. Relative (introduite par un pronom relatif, complète un antécédent) ; conjonctive complétive (que, souvent COD : Je crois qu'il viendra) ; interrogative indirecte (Je me demande s'il viendra) ; circonstancielle (temps, cause, conséquence, but, condition, concession, comparaison) ; infinitive (J'entends les oiseaux chanter) ; participiale (Le soir venu, ils partirent).\nCause : parce que, puisque (cause connue), comme, étant donné que + indicatif ; aussi à cause de, grâce à, en raison de + nom ; car, en effet.\nConséquence : si bien que, de sorte que, si… que, tellement… que + indicatif ; donc, c'est pourquoi, par conséquent.\nBut : pour que, afin que, de peur que + subjonctif ; pour, afin de + infinitif.\nCondition et hypothèse : si + indicatif (Si tu viens, je serai content ; S'il venait, je serais content ; S'il était venu, j'aurais été content) ; à condition que + subjonctif ; au cas où + conditionnel.\nConcession : bien que, quoique + subjonctif ; même si + indicatif ; malgré + nom ; pourtant, cependant, néanmoins. Opposition : alors que, tandis que + indicatif ; au contraire, en revanche.\nComparaison : comme, ainsi que, de même que, plus… que.\nQuestion de grammaire à l'oral : délimiter les propositions, donner la nature et la fonction de chaque subordonnée, expliquer le rapport logique et son effet dans le texte."
+    },
+    {
+      "id": "subordonnees-relatives",
+      "titre": "La syntaxe des propositions subordonnées relatives",
+      "ordre": 12,
+      "periode": "T2",
+      "notions": [
+        "Repérer une subordonnée relative, son pronom relatif et son antécédent",
+        "Identifier la fonction du pronom relatif dans la relative",
+        "Employer correctement dont, où, lequel et ses composés (auquel, duquel)",
+        "Distinguer relative déterminative et relative explicative",
+        "Reconnaître une relative substantive (sans antécédent)",
+        "Distinguer une relative d'une subordonnée conjonctive introduite par que"
+      ],
+      "motsCles": [
+        "pronom relatif",
+        "antécédent",
+        "dont",
+        "lequel",
+        "auquel",
+        "duquel",
+        "relative déterminative",
+        "relative explicative",
+        "relative substantive",
+        "complétive",
+        "que conjonction",
+        "expansion du nom"
+      ],
+      "reference": "Programme de seconde : on travaille en priorité la structure des relatives, notamment celles introduites par dont, auquel, duquel, et ce qui les distingue des subordonnées conjonctives.\nLa relative est introduite par un pronom relatif qui reprend un antécédent (nom ou pronom) et a une fonction dans la relative. Pronoms simples : qui, que, quoi, dont, où ; composés : lequel, laquelle, lesquels, lesquelles, et formes contractées auquel, auxquels, duquel, desquels.\nFonctions du pronom relatif : qui sujet (l'homme qui parle) ; que COD ou attribut (le livre que je lis) ; dont complément introduit par de : COI (le film dont je parle : parler de), complément du nom (l'auteur dont j'aime les romans : les romans de l'auteur), complément de l'adjectif (le résultat dont il est fier) ; où complément de lieu ou de temps (la ville où je vis ; le jour où il est parti).\nAprès une préposition : à qui (pour une personne), auquel/à laquelle (à + lequel), sur lequel, avec qui. Quand de fait partie d'une locution prépositionnelle, on emploie duquel et non dont : la maison au fond de laquelle se trouve un jardin ; le fleuve au bord duquel nous marchons.\nErreurs fréquentes : « le livre que j'ai besoin » au lieu de « le livre dont j'ai besoin » (avoir besoin de) ; « c'est de cela dont je parle » (pléonasme : on écrit c'est de cela que je parle ou c'est cela dont je parle).\nRelative adjective (avec antécédent), fonction : expansion du nom (complément de l'antécédent). Déterminative (restrictive) : indispensable au sens, sans virgule (Les élèves qui ont fini peuvent sortir : seulement ceux-là). Explicative (appositive) : entre virgules, supprimable, apporte une information supplémentaire (Les élèves, qui ont fini, peuvent sortir : tous).\nRelative substantive (sans antécédent) : elle fonctionne comme un groupe nominal (Qui vivra verra : sujet ; Aimez qui vous aime : COD).\nRelative ou complétive ? Que relatif a un antécédent et une fonction dans la subordonnée (L'idée que tu défends : que = COD de défends). Que conjonction n'a aucune fonction (Je pense que tu as raison ; L'idée que tu viennes me plaît : complétive complément du nom).\nMode : indicatif le plus souvent ; subjonctif pour une réalité seulement envisagée (Je cherche un livre qui soit facile) ; conditionnel pour une éventualité.\nEffets stylistiques : accumulation de relatives pour caractériser, relatives explicatives qui glissent un commentaire du narrateur."
+    },
+    {
+      "id": "litterature-idees-presse",
+      "titre": "La littérature d'idées et la presse du XIXe au XXIe siècle",
+      "ordre": 13,
+      "periode": "T3",
+      "notions": [
+        "Situer les grandes étapes de l'histoire de la presse en France",
+        "Identifier la thèse, les arguments et les exemples d'un texte argumentatif",
+        "Distinguer convaincre et persuader ; reconnaître les types de raisonnement",
+        "Reconnaître les genres de la littérature d'idées et de la presse (essai, pamphlet, éditorial, tribune, discours)",
+        "Analyser l'engagement d'un écrivain dans un débat de son temps",
+        "Exercer son esprit critique face aux médias et à l'information"
+      ],
+      "motsCles": [
+        "thèse",
+        "argument",
+        "convaincre",
+        "persuader",
+        "essai",
+        "éditorial",
+        "tribune",
+        "pamphlet",
+        "Zola",
+        "Hugo",
+        "loi de 1881",
+        "esprit critique"
+      ],
+      "reference": "Objet d'étude de seconde : « La littérature d'idées et la presse du XIXe au XXIe siècle » ; corpus : un groupement de textes autour d'un débat d'idées (questions éthiques, sociales ou esthétiques) intégrant la presse et les médias + la lecture cursive d'articles, de discours ou d'essais. Exercices recommandés : contraction de texte, essai, débat, discours.\nRepères de presse : La Gazette de Théophraste Renaudot (1631) ; Le Journal de Paris (1777), premier quotidien français ; La Presse d'Émile de Girardin (1836) : journal bon marché financé par la publicité, roman-feuilleton ; Le Petit Journal (1863), vendu un sou ; loi du 29 juillet 1881 sur la liberté de la presse.\nÉcrivains engagés : Victor Hugo, Le Dernier Jour d'un condamné (1829) et discours contre la peine de mort et sur la misère (Assemblée, 1849) ; Émile Zola, « J'accuse…! », lettre ouverte au président de la République publiée dans L'Aurore le 13 janvier 1898 (affaire Dreyfus) ; Albert Londres, grand reporter (Au bagne, 1923).\nXXe-XXIe siècles : Albert Camus, éditorial de Combat du 8 août 1945 sur la bombe d'Hiroshima ; Jean-Paul Sartre, Qu'est-ce que la littérature ? (1948), l'engagement ; Simone de Beauvoir, Le Deuxième Sexe (1949) ; Aimé Césaire, Discours sur le colonialisme (1950) ; discours de Simone Veil sur l'IVG (26 novembre 1974) ; discours de Robert Badinter pour l'abolition de la peine de mort (17 septembre 1981).\nArgumentation : thèse (position défendue), thèse adverse, arguments (raisons), exemples (faits qui illustrent). Convaincre : s'adresser à la raison ; persuader : toucher les sentiments ; délibérer : peser le pour et le contre.\nRhétorique (Aristote) : logos (raisonnement), ethos (image de l'orateur), pathos (émotions) ; genres de discours : délibératif (assemblée), judiciaire (tribunal, plaidoirie), épidictique (éloge ou blâme).\nRaisonnements : déductif (du général au particulier), inductif (du particulier au général), par analogie, concessif (reconnaître un point adverse pour mieux le réfuter), par l'absurde.\nGenres : essai, pamphlet, lettre ouverte, discours, éditorial (position du journal), tribune (point de vue d'une personnalité extérieure), chronique, reportage, fait divers, caricature ; apologue (fable, conte philosophique).\nRegistres : polémique, satirique, ironique (dire le contraire de ce qu'on pense pour le dénoncer), didactique, pathétique.\nÉducation aux médias : identifier la source, distinguer information et opinion, recouper, repérer la désinformation et les « fake news »."
+    },
+    {
+      "id": "methodes-commentaire-dissertation-contraction",
+      "titre": "Préparer les écrits du bac : commentaire, dissertation, contraction de texte et essai",
+      "ordre": 14,
+      "periode": "T3",
+      "notions": [
+        "Construire une problématique à partir d'un texte ou d'un sujet",
+        "Rédiger un commentaire organisé en parties argumentées appuyées sur des citations analysées",
+        "Analyser un sujet de dissertation et bâtir un plan dialectique ou thématique",
+        "Réaliser une contraction de texte au quart en respectant l'énonciation et le mouvement du texte",
+        "Rédiger un essai argumenté nourri d'exemples tirés des œuvres",
+        "Connaître le format de l'épreuve écrite anticipée de français (session 2028)"
+      ],
+      "motsCles": [
+        "commentaire",
+        "dissertation",
+        "contraction de texte",
+        "essai",
+        "problématique",
+        "plan",
+        "introduction",
+        "conclusion",
+        "citation",
+        "paragraphe argumentatif",
+        "épreuve anticipée",
+        "maîtrise de la langue"
+      ],
+      "reference": "Programme de seconde : la classe propose une initiation progressive aux exercices des épreuves anticipées ; les évaluations prennent la forme du commentaire de texte, de la dissertation, de la contraction de texte suivie d'un essai.\nÉpreuve écrite anticipée (note de service du 11 septembre 2026, BO spécial n° 4 du 17 septembre 2026, session 2028 et suivantes) : 4 heures, coefficient 5. Voie générale : commentaire OU dissertation (choix entre trois sujets, chacun lié à une œuvre au programme et à son parcours). Voie technologique : commentaire (sujet guidé, hors littérature d'idées) OU contraction de texte suivie d'un essai (10 + 10 points).\nMaîtrise de la langue : orthographe, syntaxe, lexique, organisation de la réflexion sont évalués selon des échelles descriptives ; une copie défaillante sur l'ensemble de ces aspects ne peut pas avoir la moyenne.\nŒuvres au programme de première : liste nationale publiée chaque année au Bulletin officiel (une œuvre et un parcours par objet d'étude) ; en seconde, les œuvres sont librement choisies par le professeur.\nCommentaire : introduction (amorce, présentation du texte, problématique, annonce du plan), développement en deux ou trois parties avec sous-parties, chaque idée appuyée sur des citations courtes et des procédés interprétés, conclusion (bilan, ouverture). Le texte n'est pas extrait d'une œuvre au programme.\nDissertation : analyser les termes du sujet, reformuler la question, formuler une problématique ; plan dialectique (oui / mais / dépassement) ou thématique ; arguments illustrés d'exemples précis tirés de l'œuvre, du parcours et de ses lectures.\nContraction de texte (voie technologique) : texte d'environ 750 mots relevant de la littérature d'idées moderne et contemporaine, réduit au quart (environ 190 mots) avec une marge de plus ou moins 10 % ; respecter l'énonciation (garder le « je » de l'auteur), la thèse, l'ordre et le mouvement du texte, sans citation ni commentaire personnel ; indiquer le nombre de mots.\nEssai (voie technologique) : réponse argumentée à une question liée au thème du texte et à l'œuvre de littérature d'idées (XVIe-XVIIIe siècle) étudiée en première ; s'appuyer sur l'œuvre, les textes étudiés et sa culture.\nParagraphe argumentatif : idée directrice, explication, exemple ou citation analysée, conclusion partielle ; transitions entre les parties.\nGestion du temps (4 h) : environ 1 h 30 de travail au brouillon (analyse, plan détaillé, introduction rédigée), 2 h de rédaction, 15 à 20 minutes de relecture pour la langue."
+    },
+    {
+      "id": "theatre-classique-xviie",
+      "titre": "Le théâtre du XVIIe siècle : tragédie et comédie classiques",
+      "ordre": 15,
+      "periode": "T3",
+      "notions": [
+        "Expliquer les règles du théâtre classique (trois unités, vraisemblance, bienséance)",
+        "Distinguer tragédie, comédie et tragi-comédie",
+        "Présenter Corneille, Racine et Molière et leurs pièces majeures",
+        "Identifier les formes du comique et les fonctions de la comédie",
+        "Analyser la structure d'une pièce (exposition, nœud, péripéties, dénouement)",
+        "Utiliser le vocabulaire du texte théâtral (réplique, tirade, monologue, stichomythie, aparté, didascalie)"
+      ],
+      "motsCles": [
+        "tragédie",
+        "comédie",
+        "règle des trois unités",
+        "bienséance",
+        "vraisemblance",
+        "catharsis",
+        "Corneille",
+        "Racine",
+        "Molière",
+        "double énonciation",
+        "tirade",
+        "dénouement"
+      ],
+      "reference": "Objet d'étude de seconde : « Le théâtre du XVIIe au XXIe siècle » ; corpus : deux pièces de genre et de siècle différents + la lecture cursive d'au moins une pièce d'une autre période ; l'étude prend en compte la représentation et la mise en scène.\nRègles classiques, fixées au XVIIe siècle à partir de la Poétique d'Aristote : unité de temps (24 heures), de lieu, d'action ; vraisemblance ; bienséance (pas de violence ni de mort montrées sur scène). Boileau, L'Art poétique (1674) : « Qu'en un lieu, qu'en un jour, un seul fait accompli / Tienne jusqu'à la fin le théâtre rempli. »\nTragédie : personnages nobles, sujet souvent antique, passions destructrices, fatalité, dénouement malheureux ; 5 actes en alexandrins ; but : susciter terreur et pitié et provoquer la catharsis (purgation des passions, Aristote).\nPierre Corneille (1606-1684) : L'Illusion comique (1636), Le Cid (1637, tragi-comédie, querelle du Cid), Horace (1640), Cinna (1641) ; héros déchirés entre devoir et passion (dilemme cornélien).\nJean Racine (1639-1699) : Andromaque (1667), Britannicus (1669), Bérénice (1670), Phèdre (1677) ; passion amoureuse fatale, langue épurée.\nMolière (Jean-Baptiste Poquelin, 1622-1673) : L'École des femmes (1662), Tartuffe (1664, interdit, version autorisée en 1669), Dom Juan (1665), Le Misanthrope (1666), L'Avare (1668), Le Bourgeois gentilhomme (1670, comédie-ballet avec Lully), Les Fourberies de Scapin (1671), Le Malade imaginaire (1673). La comédie corrige les mœurs en faisant rire (formule latine castigat ridendo mores).\nFormes du comique : de mots, de gestes, de situation (quiproquo), de caractère, de mœurs. Types : le valet rusé, le barbon, le jeune premier.\nComédie-Française : fondée en 1680 sur ordre de Louis XIV, par la réunion de la troupe de Molière et de celle de l'Hôtel de Bourgogne.\nStructure : exposition (présenter les personnages et la situation, souvent dans les premières scènes), nœud, péripéties, coup de théâtre, dénouement.\nTexte théâtral : double énonciation (les personnages se parlent, mais l'auteur s'adresse au public) ; répliques, tirade (longue réplique), monologue (personnage seul), stichomythie (échange rapide de vers ou répliques courtes), aparté (paroles entendues du seul public) ; didascalies (indications scéniques)."
+    },
+    {
+      "id": "theatre-xviiie-xxie-mise-en-scene",
+      "titre": "Le théâtre du XVIIIe au XXIe siècle et la mise en scène",
+      "ordre": 16,
+      "periode": "T3",
+      "notions": [
+        "Situer les évolutions du théâtre : comédie des Lumières, drame romantique, théâtre de l'absurde, théâtre contemporain",
+        "Présenter Marivaux, Beaumarchais, Hugo, Musset, Ionesco et Beckett",
+        "Expliquer comment un auteur remet en cause les règles classiques (préface de Cromwell)",
+        "Analyser les choix d'une mise en scène (espace, décor, costumes, lumière, jeu)",
+        "Comparer deux mises en scène d'une même scène",
+        "Rédiger une note d'intention de mise en scène"
+      ],
+      "motsCles": [
+        "marivaudage",
+        "Beaumarchais",
+        "drame romantique",
+        "préface de Cromwell",
+        "Hernani",
+        "théâtre de l'absurde",
+        "Ionesco",
+        "Beckett",
+        "mise en scène",
+        "note d'intention",
+        "Avignon",
+        "didascalie"
+      ],
+      "reference": "XVIIIe siècle : Marivaux (1688-1763), L'Île des esclaves (1725), Le Jeu de l'amour et du hasard (1730) : jeu des masques et analyse subtile du sentiment amoureux (« marivaudage »). Beaumarchais (1732-1799), Le Barbier de Séville (1775), Le Mariage de Figaro (1784) : critique des privilèges, long monologue de Figaro (acte V, scène 3). Diderot théorise le drame bourgeois (Le Fils naturel, 1757).\nDrame romantique : Victor Hugo, préface de Cromwell (1827) : refus des unités de temps et de lieu, mélange du sublime et du grotesque ; Hernani (création le 25 février 1830, « bataille d'Hernani ») ; Ruy Blas (1838). Alfred de Musset, Lorenzaccio et On ne badine pas avec l'amour (1834).\nFin XIXe-début XXe : Alfred Jarry, Ubu roi (1896), farce provocatrice ; Georges Feydeau, vaudeville ; Paul Claudel.\nRéécritures de mythes antiques : Jean Giraudoux, La guerre de Troie n'aura pas lieu (1935) ; Jean Anouilh, Antigone (1944) ; Jean-Paul Sartre, Huis clos (1944, « l'enfer, c'est les autres »).\nThéâtre de l'absurde (années 1950) : langage qui tourne à vide, personnages sans repères, intrigue réduite ; Eugène Ionesco, La Cantatrice chauve (1950), Rhinocéros (1959) ; Samuel Beckett, En attendant Godot (créé en 1953) ; Jean Genet, Les Bonnes (1947).\nThéâtre contemporain : Bernard-Marie Koltès, Dans la solitude des champs de coton (1986) ; Jean-Luc Lagarce, Juste la fin du monde (écrit en 1990) ; Yasmina Reza, « Art » (1994) ; Wajdi Mouawad, Incendies (2003) ; Joël Pommerat, réécritures de contes.\nMise en scène : le metteur en scène interprète le texte par l'espace scénique (côté cour à droite, côté jardin à gauche vus de la salle), le décor, les costumes, les accessoires, la lumière, le son, la direction d'acteurs. Repères : Jean Vilar fonde le Festival d'Avignon (1947) ; Ariane Mnouchkine fonde le Théâtre du Soleil (1964) ; Antonin Artaud, Le Théâtre et son double (1938) ; Bertolt Brecht et la distanciation.\nComparer deux mises en scène : décrire précisément (captations, photographies), puis interpréter (quelle lecture de la pièce chaque choix propose-t-il ?).\nNote d'intention : présenter son interprétation de la scène, puis justifier les choix d'espace, de costumes, de lumière et de jeu par des citations du texte et des didascalies.\nPour l'oral : savoir situer une scène dans la pièce, expliquer ses enjeux dramatiques et la lire de façon expressive (rythme, enchaînement des répliques)."
+    }
+  ]
+}

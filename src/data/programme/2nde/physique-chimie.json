@@ -1,0 +1,474 @@
+{
+  "classe": "2nde",
+  "matiere": "Physique-Chimie",
+  "programme": "Programme de physique-chimie de seconde générale et technologique, arrêté du 17-1-2019 (JO du 20-1-2019), BO spécial n° 1 du 22 janvier 2019, en vigueur depuis la rentrée 2019 et toujours en vigueur à la rentrée 2026 (aucune révision publiée au 4 décembre 2026).",
+  "modele": "claude-opus-5-5 (abonnement)",
+  "genereLe": "2026-12-04",
+  "relu": false,
+  "chapitres": [
+    {
+      "id": "mesure-et-incertitudes",
+      "titre": "Mesure et incertitudes",
+      "ordre": 1,
+      "periode": "T1",
+      "notions": [
+        "Exploiter une série de mesures indépendantes : histogramme, moyenne et écart-type",
+        "Discuter de l'influence de l'instrument de mesure et du protocole",
+        "Évaluer qualitativement la dispersion d'une série de mesures",
+        "Expliquer la signification d'une incertitude-type et l'évaluer par une approche statistique",
+        "Écrire le résultat d'une mesure avec un nombre adapté de chiffres significatifs",
+        "Comparer qualitativement un résultat à une valeur de référence"
+      ],
+      "motsCles": [
+        "mesure",
+        "variabilité",
+        "série de mesures",
+        "histogramme",
+        "moyenne",
+        "écart-type",
+        "dispersion",
+        "incertitude-type",
+        "chiffres significatifs",
+        "valeur de référence",
+        "unité"
+      ],
+      "reference": "Quand on répète plusieurs fois la mesure d'une même grandeur dans les mêmes conditions, on n'obtient pas toujours la même valeur : c'est la variabilité de la mesure.\nCauses : l'instrument (précision, graduation), l'opérateur (lecture, réflexes), le protocole et les conditions de l'expérience.\nUne série de n mesures indépendantes se représente par un histogramme (valeurs en abscisse, nombre d'occurrences en ordonnée), réalisable au tableur.\nLa meilleure estimation de la grandeur est la moyenne des mesures : x̄ = (x1 + x2 + … + xn)/n.\nL'écart-type s caractérise la dispersion des valeurs autour de la moyenne ; il se calcule avec la calculatrice ou le tableur. Plus s est petit, plus les mesures sont resserrées.\nL'incertitude-type u(x) estime l'étendue des valeurs que l'on peut raisonnablement attribuer à la grandeur. Par une approche statistique sur n mesures, on utilise u(x̄) = s/√n (expression fournie en seconde).\nExemple : 10 mesures de la période d'un pendule donnent x̄ = 1,423 s et s = 0,030 s ; u = 0,030/√10 ≈ 0,0095 s, arrondie à 0,01 s.\nÉcriture du résultat : x = x̄ avec u(x) et l'unité, par exemple T = 1,42 s avec u(T) = 0,01 s. On garde en général un ou deux chiffres significatifs pour l'incertitude-type, et la valeur est arrondie au même rang.\nChiffres significatifs : tous les chiffres à partir du premier non nul. 0,050 m en compte deux. 1,20 × 10³ g en compte trois.\nUn résultat calculé ne doit pas avoir plus de chiffres significatifs que la donnée la moins précise.\nComparaison à une valeur de référence xref : si l'écart |x̄ − xref| est petit devant u (de l'ordre de quelques u au plus), le résultat est jugé compatible ; sinon, on cherche une source d'erreur.\nLe choix de l'instrument modifie l'incertitude : une éprouvette graduée est moins précise qu'une pipette jaugée, un chronomètre manuel moins qu'un capteur.\nLes unités du Système international : mètre (m), kilogramme (kg), seconde (s), ampère (A), kelvin (K), mole (mol), candela (cd)."
+    },
+    {
+      "id": "corps-purs-et-melanges",
+      "titre": "Corps purs, mélanges et identification des espèces chimiques",
+      "ordre": 2,
+      "periode": "T1",
+      "notions": [
+        "Citer des exemples de corps purs et de mélanges homogènes et hétérogènes",
+        "Identifier une espèce chimique par ses températures de changement d'état, sa masse volumique ou un test chimique",
+        "Citer les tests de l'eau, du dihydrogène, du dioxygène et du dioxyde de carbone",
+        "Distinguer un corps pur d'un mélange à partir de données expérimentales",
+        "Citer la composition approchée de l'air et l'ordre de grandeur de sa masse volumique",
+        "Établir la composition massique ou volumique d'un mélange à partir de mesures",
+        "Réaliser et interpréter une chromatographie sur couche mince"
+      ],
+      "motsCles": [
+        "espèce chimique",
+        "corps pur",
+        "mélange homogène",
+        "mélange hétérogène",
+        "température de fusion",
+        "température d'ébullition",
+        "masse volumique",
+        "test chimique",
+        "chromatographie",
+        "composition de l'air",
+        "pourcentage massique"
+      ],
+      "reference": "Une espèce chimique est un ensemble d'entités identiques (molécules, atomes ou ions). Un corps pur ne contient qu'une seule espèce chimique ; un mélange en contient plusieurs.\nMélange homogène : on ne distingue pas ses constituants à l'œil nu (eau salée, air). Mélange hétérogène : on distingue au moins deux phases (eau et huile, jus d'orange avec pulpe).\nUn corps pur change d'état à température constante (palier) ; un mélange en général non. L'eau pure fond à 0 °C et bout à 100 °C sous pression atmosphérique normale.\nMasse volumique : ρ = m/V. Unités : kg·m⁻³ ou g·mL⁻¹ (1 g·mL⁻¹ = 1 g·cm⁻³ = 1 000 kg·m⁻³). Eau liquide : ρ ≈ 1,0 g·mL⁻¹ = 1,0 × 10³ kg·m⁻³.\nExemple : un échantillon de 27,0 g occupe 10,0 mL : ρ = 2,70 g·mL⁻¹, valeur de l'aluminium.\nComparaison : l'huile (≈ 0,92 g·mL⁻¹) flotte sur l'eau ; le fer (7,87 g·mL⁻¹) coule.\nTests chimiques : l'eau fait virer au bleu le sulfate de cuivre anhydre (blanc) ; le dihydrogène produit une légère détonation à l'approche d'une flamme ; le dioxygène ravive une bûchette incandescente ; le dioxyde de carbone trouble l'eau de chaux.\nChromatographie sur couche mince (CCM) : on dépose les échantillons sur une plaque, l'éluant monte par capillarité et entraîne les espèces à des hauteurs différentes. Deux taches à la même hauteur correspondent à la même espèce ; plusieurs taches pour un dépôt signalent un mélange.\nComposition de l'air sec (en volume) : environ 78 % de diazote N₂, 21 % de dioxygène O₂ et 1 % d'autres gaz (argon, dioxyde de carbone…). Masse volumique de l'air : environ 1,2 g·L⁻¹ (1,2 kg·m⁻³) à 20 °C.\nComposition massique : pourcentage massique d'une espèce = m(espèce)/m(mélange) × 100. Exemple : 5,0 g de sel dans 100,0 g d'eau salée : 5,0 %.\nComposition volumique : pourcentage volumique = V(espèce)/V(mélange) × 100 (pour les gaz par exemple).\nDémarche d'identification : mesurer une grandeur (température de changement d'état, ρ) et la comparer à des valeurs de référence données dans un tableau."
+    },
+    {
+      "id": "solutions-aqueuses",
+      "titre": "Solutions aqueuses : concentration, dissolution et dilution",
+      "ordre": 3,
+      "periode": "T1",
+      "notions": [
+        "Identifier le soluté et le solvant d'une solution",
+        "Distinguer la masse volumique d'une solution et la concentration en masse d'un soluté",
+        "Calculer une concentration en masse et connaître la notion de concentration maximale (solubilité)",
+        "Déterminer la concentration d'une solution préparée par dissolution ou par dilution",
+        "Choisir la verrerie adaptée pour préparer une solution",
+        "Déterminer une concentration à l'aide d'une gamme d'étalonnage"
+      ],
+      "motsCles": [
+        "solution aqueuse",
+        "solvant",
+        "soluté",
+        "concentration en masse",
+        "solubilité",
+        "solution saturée",
+        "dissolution",
+        "dilution",
+        "facteur de dilution",
+        "fiole jaugée",
+        "pipette jaugée",
+        "étalonnage"
+      ],
+      "reference": "Une solution est un mélange homogène obtenu en dissolvant un soluté (solide, liquide ou gaz) dans un solvant. Si le solvant est l'eau, la solution est dite aqueuse.\nConcentration en masse d'un soluté : Cm = m(soluté)/V(solution), en g·L⁻¹. Attention : V est le volume de la solution, pas celui du solvant.\nExemple : 5,0 g de glucose dans une fiole jaugée de 250,0 mL : Cm = 5,0/0,2500 = 20 g·L⁻¹.\nÀ ne pas confondre : la masse volumique ρ = m(solution)/V(solution) concerne toute la solution ; la concentration en masse ne concerne que le soluté.\nConcentration maximale (solubilité) : au-delà, le soluté ne se dissout plus, la solution est saturée. Sel dans l'eau à 20 °C : environ 360 g·L⁻¹ d'eau.\nDissolution : peser le soluté, l'introduire dans une fiole jaugée, ajouter de l'eau aux trois quarts, agiter, compléter jusqu'au trait de jauge, homogénéiser.\nDilution : on prélève un volume Vm de solution mère avec une pipette jaugée et on complète avec de l'eau dans une fiole jaugée de volume Vf.\nConservation de la masse de soluté lors d'une dilution : Cm × Vm = Cf × Vf.\nFacteur de dilution : F = Cm/Cf = Vf/Vm (F > 1). Exemple : diluer 10 fois une solution à 50 g·L⁻¹ : prélever 10,0 mL et compléter à 100,0 mL ; on obtient 5,0 g·L⁻¹.\nVerrerie : la fiole jaugée et la pipette jaugée sont précises ; le bécher et l'éprouvette graduée ne servent pas à mesurer précisément un volume.\nDosage par étalonnage : on prépare des solutions de concentrations connues (gamme), on mesure une grandeur qui dépend de la concentration (teinte, masse volumique), puis on situe la solution inconnue dans la gamme.\nAvec une courbe d'étalonnage ρ = f(Cm) affine, on lit la concentration correspondant à la masse volumique mesurée.\nGrandeur quotient : de Cm = m/V on tire m = Cm × V et V = m/Cm."
+    },
+    {
+      "id": "atome-et-noyau",
+      "titre": "L'atome et son noyau",
+      "ordre": 4,
+      "periode": "T1",
+      "notions": [
+        "Citer l'ordre de grandeur de la taille d'un atome",
+        "Comparer la taille et la masse d'un atome et de son noyau",
+        "Établir l'écriture conventionnelle d'un noyau à partir de sa composition et inversement",
+        "Connaître la masse et la charge du proton, du neutron et de l'électron",
+        "Définir un élément chimique et identifier des isotopes",
+        "Utiliser les puissances de 10 et l'écriture scientifique"
+      ],
+      "motsCles": [
+        "atome",
+        "noyau",
+        "proton",
+        "neutron",
+        "électron",
+        "nucléon",
+        "numéro atomique",
+        "nombre de masse",
+        "élément chimique",
+        "isotope",
+        "charge élémentaire",
+        "neutralité"
+      ],
+      "reference": "Un atome est constitué d'un noyau (protons et neutrons, appelés nucléons) et d'électrons en mouvement autour du noyau.\nÉcriture conventionnelle du noyau : ᴬ_Z X. Z est le numéro atomique (nombre de protons), A le nombre de masse (nombre de nucléons). Nombre de neutrons N = A − Z.\nExemple : ²³_11 Na contient 11 protons, 23 − 11 = 12 neutrons ; l'atome neutre a 11 électrons.\nCharge élémentaire e = 1,6 × 10⁻¹⁹ C. Proton : charge +e. Électron : charge −e. Neutron : charge nulle.\nMasses : proton mp ≈ 1,673 × 10⁻²⁷ kg ; neutron mn ≈ 1,675 × 10⁻²⁷ kg ; électron me ≈ 9,11 × 10⁻³¹ kg, soit environ 1 840 fois moins qu'un nucléon.\nLa masse de l'atome est concentrée dans son noyau : m(atome) ≈ A × mnucléon ≈ A × 1,67 × 10⁻²⁷ kg.\nExemple : atome de carbone 12 : m ≈ 12 × 1,67 × 10⁻²⁷ ≈ 2,0 × 10⁻²⁶ kg.\nUn atome est électriquement neutre : il contient autant d'électrons que de protons (Z).\nTailles : atome de l'ordre de 10⁻¹⁰ m (0,1 nm) ; noyau de l'ordre de 10⁻¹⁵ m. Le rapport est de l'ordre de 10⁵ : la matière est essentiellement faite de vide (structure lacunaire).\nImage : si le noyau avait la taille d'une bille de 1 cm, l'atome aurait un diamètre d'environ 1 km.\nÉlément chimique : ensemble des entités (atomes ou ions) ayant le même numéro atomique Z. Il est conservé lors des transformations chimiques.\nIsotopes : atomes ayant le même Z mais des nombres de neutrons différents. Exemples : ¹²_6 C, ¹³_6 C, ¹⁴_6 C ; ³⁵_17 Cl et ³⁷_17 Cl.\nComparer deux grandeurs : on calcule leur quotient. m(atome)/m(électrons) très grand ; taille(atome)/taille(noyau) ≈ 10⁵."
+    },
+    {
+      "id": "cortege-electronique-et-tableau-periodique",
+      "titre": "Cortège électronique et tableau périodique",
+      "ordre": 5,
+      "periode": "T1",
+      "notions": [
+        "Écrire la configuration électronique d'un atome à l'état fondamental (Z ⩽ 18) avec les sous-couches 1s, 2s, 2p, 3s, 3p",
+        "Déterminer les électrons de valence d'un atome",
+        "Situer un élément dans le tableau périodique à partir de sa configuration électronique, et inversement",
+        "Identifier les blocs s et p du tableau périodique",
+        "Associer une famille chimique à des propriétés communes",
+        "Identifier la famille des gaz nobles"
+      ],
+      "motsCles": [
+        "cortège électronique",
+        "configuration électronique",
+        "couche",
+        "sous-couche",
+        "état fondamental",
+        "électrons de valence",
+        "tableau périodique",
+        "période",
+        "colonne",
+        "bloc s",
+        "bloc p",
+        "famille chimique"
+      ],
+      "reference": "Les électrons se répartissent en couches (n = 1, 2, 3…) subdivisées en sous-couches s et p. Une sous-couche s contient au plus 2 électrons, une sous-couche p au plus 6.\nOrdre de remplissage à l'état fondamental (Z ⩽ 18) : 1s, 2s, 2p, 3s, 3p.\nExemples : H (Z = 1) : 1s¹ ; C (Z = 6) : 1s² 2s² 2p² ; O (Z = 8) : 1s² 2s² 2p⁴ ; Na (Z = 11) : 1s² 2s² 2p⁶ 3s¹ ; Cl (Z = 17) : 1s² 2s² 2p⁶ 3s² 3p⁵ ; Ar (Z = 18) : 1s² 2s² 2p⁶ 3s² 3p⁶.\nÉlectrons de valence : électrons de la couche la plus externe (de plus grand n). C : 4 électrons de valence (2s² 2p²) ; Cl : 7 (3s² 3p⁵).\nTableau périodique : les éléments sont rangés par Z croissant. Une ligne (période) correspond à la couche externe : n = 1 pour la 1re ligne, n = 2 pour la 2e, n = 3 pour la 3e.\nLes éléments d'une même colonne ont le même nombre d'électrons de valence (sauf l'hélium) et la même structure de couche externe.\nBloc s : colonnes 1 et 2 (dernière sous-couche remplie de type s) ; l'hélium est placé avec les gaz nobles. Bloc p : colonnes 13 à 18 (dernière sous-couche de type p).\nExemple : 1s² 2s² 2p⁶ 3s² 3p³ correspond à la 3e période, colonne 15 : c'est le phosphore (Z = 15).\nFamille chimique : éléments d'une même colonne, aux propriétés chimiques voisines.\nAlcalins (colonne 1, sauf H) : Li, Na, K, très réactifs, forment des ions +1. Halogènes (colonne 17) : F, Cl, Br, I, forment des ions −1.\nGaz nobles (colonne 18) : He, Ne, Ar. Couche externe saturée (1s² pour He, ns² np⁶ pour les autres) : ils sont très stables et peu réactifs.\nHistorique : Mendeleïev (1869) classe les éléments par masse croissante en regroupant ceux de propriétés semblables ; le classement actuel se fait par Z."
+    },
+    {
+      "id": "ions-molecules-et-schemas-de-lewis",
+      "titre": "Ions, molécules et schémas de Lewis",
+      "ordre": 6,
+      "periode": "T1",
+      "notions": [
+        "Relier la stabilité chimique à la configuration électronique de valence d'un gaz noble",
+        "Déterminer la charge des ions monoatomiques courants à partir du tableau périodique",
+        "Nommer et écrire les formules des ions H⁺, Na⁺, K⁺, Ca²⁺, Mg²⁺, Cl⁻, F⁻",
+        "Exploiter l'électroneutralité pour écrire la formule d'un composé ionique",
+        "Décrire et exploiter le schéma de Lewis d'une molécule (doublets liants et non liants)",
+        "Associer qualitativement l'énergie d'une liaison à l'énergie nécessaire pour la rompre",
+        "Qualifier une entité de molécule, d'atome, d'anion ou de cation à partir de sa formule"
+      ],
+      "motsCles": [
+        "ion",
+        "cation",
+        "anion",
+        "gaz noble",
+        "règle du duet",
+        "règle de l'octet",
+        "molécule",
+        "liaison covalente",
+        "schéma de Lewis",
+        "doublet liant",
+        "doublet non liant",
+        "énergie de liaison"
+      ],
+      "reference": "Les gaz nobles sont stables car leur couche externe est saturée (2 électrons pour l'hélium, 8 pour les autres). Les autres atomes tendent à acquérir cette configuration (règles du duet et de l'octet).\nIon monoatomique : atome ayant perdu (cation, charge positive) ou gagné (anion, charge négative) un ou plusieurs électrons.\nNa (1s² 2s² 2p⁶ 3s¹) perd 1 électron et devient Na⁺, de configuration 1s² 2s² 2p⁶ comme le néon.\nCl (… 3s² 3p⁵) gagne 1 électron et devient Cl⁻, de configuration comme l'argon.\nCharges prévisibles : colonne 1 → +1 (H⁺, Na⁺, K⁺) ; colonne 2 → +2 (Mg²⁺, Ca²⁺) ; colonne 17 → −1 (F⁻, Cl⁻) ; colonne 16 → −2 (O²⁻).\nNoms : ion hydrogène H⁺, sodium Na⁺, potassium K⁺, calcium Ca²⁺, magnésium Mg²⁺, chlorure Cl⁻, fluorure F⁻.\nÉlectroneutralité : un composé ionique solide ou une solution contient autant de charges positives que négatives. Chlorure de sodium NaCl ; chlorure de calcium CaCl₂ (un Ca²⁺ pour deux Cl⁻) ; fluorure de magnésium MgF₂.\nMolécule : assemblage électriquement neutre d'atomes liés par des liaisons covalentes. Une liaison covalente est la mise en commun de deux électrons (un doublet liant).\nSchéma de Lewis : on représente les doublets liants par des traits entre atomes et les doublets non liants par des traits autour d'un atome. En seconde, les schémas de Lewis sont fournis et interprétés.\nNombre de liaisons usuel : H 1, O 2, N 3, C 4. Eau H₂O : O lié à 2 H, avec 2 doublets non liants. Ammoniac NH₃ : 1 doublet non liant sur N. Méthane CH₄ : 4 liaisons, aucun doublet non liant. Dioxyde de carbone O=C=O : deux doubles liaisons.\nVérification : chaque H est entouré de 2 électrons (duet), chaque C, N, O de 8 (octet).\nÉnergie de liaison : énergie qu'il faut fournir pour rompre une liaison. Plus elle est grande, plus la liaison est solide. Une double liaison est plus difficile à rompre qu'une simple liaison entre les mêmes atomes.\nVocabulaire : O₂ et H₂O sont des molécules, Fe un atome, Na⁺ un cation, Cl⁻ un anion."
+    },
+    {
+      "id": "compter-les-entites-la-mole",
+      "titre": "Compter les entités : la mole et la quantité de matière",
+      "ordre": 7,
+      "periode": "T1",
+      "notions": [
+        "Définir une espèce chimique comme une collection d'un très grand nombre d'entités identiques",
+        "Déterminer la masse d'une entité à partir de sa formule brute et de la masse des atomes",
+        "Calculer le nombre d'entités dans un échantillon de masse donnée",
+        "Connaître la définition de la mole et la valeur de la constante d'Avogadro",
+        "Calculer une quantité de matière en mol à partir d'un nombre d'entités ou d'une masse",
+        "Effectuer des calculs avec des puissances de 10 et l'écriture scientifique"
+      ],
+      "motsCles": [
+        "entité",
+        "mole",
+        "quantité de matière",
+        "constante d'Avogadro",
+        "nombre d'entités",
+        "masse d'une entité",
+        "formule brute",
+        "échantillon",
+        "écriture scientifique",
+        "changement d'échelle"
+      ],
+      "reference": "Un échantillon macroscopique contient un nombre gigantesque d'entités : une goutte d'eau contient environ 10²¹ molécules. On les compte par paquets : les moles.\nDéfinition : une mole contient exactement 6,022 140 76 × 10²³ entités élémentaires. Constante d'Avogadro : NA = 6,022 140 76 × 10²³ mol⁻¹ (souvent arrondie à 6,02 × 10²³ mol⁻¹).\nQuantité de matière : n = N/NA, avec N le nombre d'entités (sans unité) et n en mol.\nMasse d'une entité : somme des masses des atomes qui la composent (la masse des électrons gagnés ou perdus est négligeable).\nDonnées usuelles : m(H) ≈ 1,67 × 10⁻²⁷ kg ; m(C) ≈ 1,99 × 10⁻²⁶ kg ; m(O) ≈ 2,66 × 10⁻²⁶ kg.\nExemple : m(H₂O) = 2 × 1,67 × 10⁻²⁷ + 2,66 × 10⁻²⁶ ≈ 2,99 × 10⁻²⁶ kg.\nNombre d'entités dans un échantillon de masse m : N = m(échantillon)/m(entité), les deux masses dans la même unité.\nExemple : 18 g d'eau = 1,8 × 10⁻² kg. N = 1,8 × 10⁻²/2,99 × 10⁻²⁶ ≈ 6,0 × 10²³ molécules, soit n ≈ 1,0 mol.\nExemple : 1,0 g de carbone : N = 1,0 × 10⁻³/1,99 × 10⁻²⁶ ≈ 5,0 × 10²² atomes, n ≈ 0,084 mol.\nMéthode : convertir les masses en kg, calculer N, puis n = N/NA ; vérifier l'ordre de grandeur (une mole d'une espèce usuelle pèse de quelques grammes à quelques centaines de grammes).\nInversement, N = n × NA. Exemple : 0,50 mol de dioxyde de carbone contient N = 0,50 × 6,02 × 10²³ ≈ 3,0 × 10²³ molécules.\nOrdre de grandeur : une mole d'eau a une masse d'environ 18 g, soit à peu près 18 mL d'eau liquide, le contenu d'une grosse cuillère.\nLa mole fait le lien entre l'échelle microscopique (entités) et l'échelle macroscopique (masses mesurables).\nLa notion de masse molaire (M = m/n, en g·mol⁻¹) est introduite en classe de première."
+    },
+    {
+      "id": "transformations-physiques",
+      "titre": "Transformations physiques et énergie de changement d'état",
+      "ordre": 8,
+      "periode": "T2",
+      "notions": [
+        "Citer des exemples de changements d'état dans la vie courante et dans l'environnement",
+        "Écrire l'équation symbolique d'un changement d'état",
+        "Distinguer fusion et dissolution",
+        "Identifier le sens du transfert thermique et qualifier un changement d'état d'endothermique ou d'exothermique",
+        "Exploiter la relation Q = m × L entre énergie transférée et énergie massique de changement d'état",
+        "Décrire un changement d'état à l'échelle microscopique"
+      ],
+      "motsCles": [
+        "changement d'état",
+        "fusion",
+        "solidification",
+        "vaporisation",
+        "liquéfaction",
+        "sublimation",
+        "condensation",
+        "endothermique",
+        "exothermique",
+        "énergie massique",
+        "transfert thermique",
+        "dissolution"
+      ],
+      "reference": "Les trois états physiques : solide (entités ordonnées, liées), liquide (entités désordonnées, proches), gazeux (entités désordonnées, éloignées). Un changement d'état ne modifie pas les entités, seulement leur organisation.\nNoms : fusion (solide → liquide), solidification (liquide → solide), vaporisation (liquide → gaz), liquéfaction (gaz → liquide), sublimation (solide → gaz), condensation (gaz → solide).\nÉcriture symbolique : H₂O(s) → H₂O(ℓ) pour la fusion de la glace ; CO₂(s) → CO₂(g) pour la sublimation de la carboglace.\nFusion et dissolution sont différentes : la glace qui fond change d'état (une seule espèce) ; le sucre qui se dissout dans l'eau forme un mélange.\nEndothermique : le système reçoit de l'énergie du milieu extérieur (fusion, vaporisation, sublimation). Exothermique : le système cède de l'énergie (solidification, liquéfaction, condensation).\nApplications : la transpiration rafraîchit car l'évaporation de la sueur prend de l'énergie au corps ; les poches de froid ou de chaud, la climatisation et les réfrigérateurs exploitent ces transferts.\nÉnergie transférée lors d'un changement d'état d'une masse m : Q = m × L, avec L l'énergie massique de changement d'état (J·kg⁻¹), m en kg, Q en J.\nValeurs pour l'eau : énergie massique de fusion Lfus ≈ 3,34 × 10⁵ J·kg⁻¹ ; de vaporisation Lvap ≈ 2,26 × 10⁶ J·kg⁻¹.\nExemple : faire fondre 200 g de glace à 0 °C demande Q = 0,200 × 3,34 × 10⁵ ≈ 6,7 × 10⁴ J. La solidification de la même eau libère la même énergie.\nL'énergie échangée est proportionnelle à la masse de l'espèce qui change d'état.\nPendant le changement d'état d'un corps pur, la température reste constante (palier) même si l'on continue à chauffer.\nDans l'environnement : cycle de l'eau (évaporation, condensation en nuages, précipitations), formation du givre (condensation de la vapeur d'eau en glace)."
+    },
+    {
+      "id": "transformations-chimiques",
+      "titre": "Transformations chimiques : équation, réactif limitant et synthèse",
+      "ordre": 9,
+      "periode": "T2",
+      "notions": [
+        "Modéliser une transformation par une réaction chimique et établir l'équation ajustée",
+        "Identifier une espèce spectatrice",
+        "Déterminer le réactif limitant à partir des quantités de matière initiales et de l'équation",
+        "Écrire les équations de la combustion du carbone et du méthane, de l'action d'un acide sur un métal, sur le calcaire et sur l'hydroxyde de sodium",
+        "Caractériser une transformation chimique endothermique ou exothermique",
+        "Établir qu'une espèce synthétisée au laboratoire peut être identique à une espèce naturelle",
+        "Schématiser un montage à reflux et une chromatographie sur couche mince"
+      ],
+      "motsCles": [
+        "transformation chimique",
+        "réactif",
+        "produit",
+        "équation de réaction",
+        "ajuster",
+        "coefficient stœchiométrique",
+        "espèce spectatrice",
+        "réactif limitant",
+        "stœchiométrie",
+        "exothermique",
+        "synthèse",
+        "chauffage à reflux"
+      ],
+      "reference": "Transformation chimique : des espèces (réactifs) disparaissent et de nouvelles espèces (produits) se forment. On la modélise par une réaction, écrite sous forme d'une équation.\nUne équation est ajustée si elle respecte la conservation des éléments (même nombre d'atomes de chaque sorte de part et d'autre) et des charges électriques. On utilise des coefficients stœchiométriques.\nCombustion du carbone : C + O₂ → CO₂. Combustion complète du méthane : CH₄ + 2 O₂ → CO₂ + 2 H₂O.\nAction d'un acide sur un métal (fer) : Fe + 2 H⁺ → Fe²⁺ + H₂ (dégagement de dihydrogène).\nAction d'un acide sur le calcaire : CaCO₃ + 2 H⁺ → Ca²⁺ + CO₂ + H₂O (effervescence, détartrage).\nAcide chlorhydrique (H⁺ + Cl⁻) et hydroxyde de sodium (Na⁺ + HO⁻) : H⁺ + HO⁻ → H₂O. Na⁺ et Cl⁻ ne réagissent pas : ce sont des espèces spectatrices, absentes de l'équation.\nStœchiométrie : les coefficients indiquent les proportions dans lesquelles les réactifs réagissent. Dans le mélange stœchiométrique, tous les réactifs sont entièrement consommés.\nRéactif limitant : réactif entièrement consommé en premier lors d'une transformation totale ; il arrête la transformation. L'autre réactif est en excès.\nMéthode : pour une équation a A + b B → …, comparer n(A)/a et n(B)/b ; le plus petit rapport désigne le réactif limitant.\nExemple : 2,0 mol de CH₄ et 3,0 mol de O₂ : 2,0/1 = 2,0 et 3,0/2 = 1,5 ; le dioxygène est limitant.\nExpérimentalement, on identifie le réactif limitant en cherchant quel réactif a disparu dans l'état final (test).\nUne transformation chimique peut être exothermique (combustions : la température augmente) ou endothermique (la température diminue). L'énergie échangée est proportionnelle à la quantité de réactif limitant.\nSynthèse : une espèce fabriquée au laboratoire (arôme de banane, vanilline…) est identique à l'espèce naturelle si elle a les mêmes caractéristiques (CCM, température de fusion).\nChauffage à reflux : il accélère la transformation par la chaleur sans perte de matière, les vapeurs étant liquéfiées par le réfrigérant et retombant dans le ballon."
+    },
+    {
+      "id": "transformations-nucleaires",
+      "titre": "Transformations nucléaires",
+      "ordre": 10,
+      "periode": "T2",
+      "notions": [
+        "Identifier des isotopes",
+        "Écrire l'équation d'une réaction nucléaire en respectant les lois de conservation",
+        "Relier l'énergie libérée dans le Soleil à des réactions de fusion nucléaire",
+        "Relier l'énergie produite dans une centrale nucléaire à des réactions de fission",
+        "Identifier la nature physique, chimique ou nucléaire d'une transformation"
+      ],
+      "motsCles": [
+        "transformation nucléaire",
+        "noyau",
+        "isotope",
+        "fusion nucléaire",
+        "fission nucléaire",
+        "conservation du nombre de masse",
+        "conservation du numéro atomique",
+        "neutron",
+        "uranium",
+        "Soleil",
+        "centrale nucléaire"
+      ],
+      "reference": "Une transformation nucléaire modifie les noyaux : de nouveaux éléments apparaissent. Une transformation chimique conserve les éléments (seuls les électrons de valence sont en jeu) ; une transformation physique conserve les espèces.\nIsotopes : noyaux de même numéro atomique Z mais de nombres de masse A différents. Exemples : ¹H, ²H (deutérium), ³H (tritium) ; ²³⁵U et ²³⁸U (Z = 92).\nÉcriture : ᴬ_Z X. Particules usuelles : neutron ¹_0 n, proton ¹_1 p, électron ⁰_−1 e, noyau d'hélium ⁴_2 He.\nLois de conservation : dans une équation de réaction nucléaire, la somme des nombres de masse A et la somme des numéros atomiques Z se conservent.\nFission : un noyau lourd, percuté par un neutron, se brise en deux noyaux plus légers en libérant des neutrons et de l'énergie. Exemple : ²³⁵_92 U + ¹_0 n → ¹⁴⁰_54 Xe + ⁹⁴_38 Sr + 2 ¹_0 n (A : 236 = 236 ; Z : 92 = 92).\nDans une centrale nucléaire, la fission de l'uranium 235 chauffe de l'eau ; la vapeur fait tourner une turbine couplée à un alternateur.\nFusion : deux noyaux légers s'unissent pour former un noyau plus lourd. Exemple : ²_1 H + ³_1 H → ⁴_2 He + ¹_0 n (A : 5 = 5 ; Z : 2 = 2).\nLe Soleil tire son énergie de la fusion de noyaux d'hydrogène en hélium dans son cœur (température de l'ordre de 15 millions de kelvins).\nOrdres de grandeur : l'énergie libérée par une transformation nucléaire est environ un million de fois plus grande, pour une même masse, que celle d'une combustion.\nIdentifier la nature d'une transformation : si les éléments changent (Z modifié), elle est nucléaire ; si les espèces changent mais les éléments se conservent, elle est chimique ; si seule l'organisation ou l'état change, elle est physique.\nExemples : H₂O(ℓ) → H₂O(g) est physique ; CH₄ + 2 O₂ → CO₂ + 2 H₂O est chimique ; la fission de l'uranium est nucléaire.\nEnjeux : production d'électricité peu émettrice de CO₂, mais déchets radioactifs à gérer ; la fusion contrôlée est encore à l'étude (projet ITER)."
+    },
+    {
+      "id": "decrire-un-mouvement",
+      "titre": "Décrire un mouvement",
+      "ordre": 11,
+      "periode": "T2",
+      "notions": [
+        "Choisir un référentiel et expliquer la relativité du mouvement",
+        "Décrire le mouvement d'un système par celui d'un point et caractériser sa trajectoire",
+        "Définir le vecteur déplacement et le vecteur vitesse moyenne d'un point",
+        "Approcher et représenter le vecteur vitesse à partir de positions successives",
+        "Caractériser un mouvement rectiligne uniforme ou non uniforme",
+        "Exploiter une chronophotographie ou une vidéo d'un mouvement",
+        "Représenter des positions successives et des vecteurs vitesse avec un programme Python"
+      ],
+      "motsCles": [
+        "système",
+        "référentiel",
+        "relativité du mouvement",
+        "trajectoire",
+        "position",
+        "vecteur déplacement",
+        "vecteur vitesse",
+        "vitesse moyenne",
+        "mouvement rectiligne",
+        "mouvement uniforme",
+        "chronophotographie"
+      ],
+      "reference": "Le système est l'objet dont on étudie le mouvement. On le modélise souvent par un point (son centre), ce qui fait perdre des informations (rotation sur lui-même, forme).\nRéférentiel : objet de référence par rapport auquel on décrit le mouvement, muni d'un repère d'espace et d'une horloge. Référentiels usuels : terrestre (le sol), géocentrique (centre de la Terre), héliocentrique (centre du Soleil).\nRelativité du mouvement : la description dépend du référentiel. Un passager assis est immobile par rapport au train, mais en mouvement par rapport au quai.\nTrajectoire : ensemble des positions successives occupées par le point. Elle peut être rectiligne (droite), circulaire ou curviligne.\nVecteur déplacement entre deux positions M et M' : MM'.\nVitesse moyenne : v = d/Δt (m·s⁻¹). Conversion : 1 m·s⁻¹ = 3,6 km·h⁻¹. Exemple : 90 km·h⁻¹ = 25 m·s⁻¹.\nVecteur vitesse moyenne entre M et M' : v = MM'/Δt. Il a la direction et le sens de MM' et pour norme MM'/Δt.\nVecteur vitesse en un point Mi (approché) : vi ≈ MiMi+1/Δt, où Δt est la durée, petite, entre deux positions successives. Il est tangent à la trajectoire et orienté dans le sens du mouvement.\nReprésentation : on choisit une échelle (par exemple 1 cm pour 0,5 m·s⁻¹) et on trace le vecteur à partir du point Mi.\nMouvement rectiligne uniforme : trajectoire droite et vitesse de valeur constante ; le vecteur vitesse est constant. Sur une chronophotographie, les points sont alignés et régulièrement espacés.\nMouvement rectiligne accéléré : écarts croissants entre les points ; ralenti : écarts décroissants. Dans un mouvement circulaire uniforme, la valeur de la vitesse est constante mais sa direction change.\nExemple : sur une chronophotographie à Δt = 0,04 s, deux positions séparées de 2,0 cm (échelle réelle) donnent v ≈ 0,020/0,04 = 0,50 m·s⁻¹.\nPython : on stocke les abscisses et ordonnées des positions dans des listes, on calcule les coordonnées des vecteurs vitesse (x[i+1] − x[i])/dt et on les trace avec matplotlib (plot, quiver)."
+    },
+    {
+      "id": "forces-et-principe-d-inertie",
+      "titre": "Forces, interactions et principe d'inertie",
+      "ordre": 12,
+      "periode": "T2",
+      "notions": [
+        "Modéliser une action mécanique par une force représentée par un vecteur",
+        "Distinguer actions de contact et actions à distance",
+        "Exploiter le principe des actions réciproques (troisième loi de Newton)",
+        "Utiliser l'expression vectorielle de la force d'interaction gravitationnelle et du poids",
+        "Représenter qualitativement la force exercée par un support ou par un fil",
+        "Exploiter le principe d'inertie et sa contraposée",
+        "Relier la variation du vecteur vitesse à une somme de forces non nulle, notamment en chute libre"
+      ],
+      "motsCles": [
+        "action mécanique",
+        "force",
+        "newton",
+        "action de contact",
+        "action à distance",
+        "actions réciproques",
+        "interaction gravitationnelle",
+        "poids",
+        "réaction du support",
+        "tension du fil",
+        "principe d'inertie",
+        "chute libre"
+      ],
+      "reference": "Une action mécanique exercée par un objet A sur un système B se modélise par une force F(A/B), représentée par un vecteur : point d'application, direction, sens et norme (en newtons, N).\nActions de contact (support, fil, frottements) et actions à distance (gravitation, actions électriques et magnétiques).\nPrincipe des actions réciproques : F(A/B) = −F(B/A). Les deux forces ont même direction, même norme, des sens opposés, et s'exercent sur deux systèmes différents.\nInteraction gravitationnelle entre deux corps à répartition sphérique de masses mA et mB, de centres distants de d : F = G × mA × mB/d², avec G = 6,67 × 10⁻¹¹ N·m²·kg⁻². La force est attractive, dirigée selon la droite qui joint les centres.\nForme vectorielle : F(A/B) = −G × mA × mB/d² × u(A→B), où u(A→B) est un vecteur unitaire orienté de A vers B.\nPoids : force exercée par une planète sur un objet à sa surface, assimilée à la force gravitationnelle. P = m × g, vertical, vers le bas (le centre de la planète). Sur Terre, g ≈ 9,8 N·kg⁻¹ ; sur la Lune, g ≈ 1,6 N·kg⁻¹.\nExemple : une personne de 60 kg a un poids de 60 × 9,8 ≈ 5,9 × 10² N sur Terre, environ 96 N sur la Lune ; sa masse reste 60 kg.\nRéaction d'un support : en l'absence de frottement, perpendiculaire au support et dirigée vers le système. Tension d'un fil : dirigée selon le fil, du système vers le point d'attache.\nPrincipe d'inertie : dans un référentiel terrestre (considéré galiléen), si les forces qui s'exercent sur un système se compensent (somme nulle) ou s'il n'en subit aucune, alors il est immobile ou en mouvement rectiligne uniforme, et réciproquement.\nContraposée : si le vecteur vitesse varie (en valeur ou en direction), alors les forces ne se compensent pas.\nExemple : un livre posé sur une table est immobile, donc son poids et la réaction de la table se compensent : R = P.\nLa variation du vecteur vitesse entre deux instants voisins, Δv, a la même direction et le même sens que la somme des forces.\nChute libre : le système n'est soumis qu'à son poids. Pour une chute verticale, avec ou sans vitesse initiale, la vitesse varie (Δv vertical vers le bas) : la vitesse augmente à la descente et diminue à la montée."
+    },
+    {
+      "id": "emission-et-perception-du-son",
+      "titre": "Émission, propagation et perception d'un son",
+      "ordre": 13,
+      "periode": "T3",
+      "notions": [
+        "Décrire l'émission d'un son par la vibration d'un objet et le rôle de la caisse de résonance",
+        "Expliquer le rôle du milieu matériel dans la propagation d'un son",
+        "Citer une valeur approchée de la vitesse du son dans l'air et mesurer la vitesse d'un signal sonore",
+        "Déterminer la période et la fréquence d'un signal sonore périodique à partir de sa représentation temporelle",
+        "Citer les domaines de fréquences des infrasons, des sons audibles et des ultrasons",
+        "Relier hauteur et fréquence, timbre et forme du signal, intensité et niveau d'intensité sonore",
+        "Exploiter une échelle de niveau d'intensité sonore et citer les dangers de l'exposition sonore"
+      ],
+      "motsCles": [
+        "signal sonore",
+        "vibration",
+        "caisse de résonance",
+        "propagation",
+        "milieu matériel",
+        "vitesse du son",
+        "période",
+        "fréquence",
+        "hauteur",
+        "timbre",
+        "niveau d'intensité sonore",
+        "décibel"
+      ],
+      "reference": "Un son est produit par la vibration d'un objet (corde, membrane, cordes vocales). La caisse de résonance amplifie le son en mettant en vibration une plus grande surface d'air.\nLe son se propage de proche en proche par la vibration des entités d'un milieu matériel (air, eau, solide). Il ne se propage pas dans le vide.\nVitesse du son : environ 340 m·s⁻¹ dans l'air (343 m·s⁻¹ à 20 °C), environ 1 500 m·s⁻¹ dans l'eau, plusieurs milliers de m·s⁻¹ dans les solides. Elle est très inférieure à celle de la lumière (3,00 × 10⁸ m·s⁻¹).\nMesure : v = d/Δt. Exemple : un éclair à 1,7 km est entendu environ 1,7 × 10³/340 = 5 s après avoir été vu.\nSignal périodique : motif qui se répète identique à lui-même. La période T (en s) est la durée d'un motif ; la fréquence f (en hertz, Hz) est le nombre de motifs par seconde : f = 1/T.\nExemple : 5 périodes occupent 10 ms à l'oscilloscope, donc T = 2,0 ms et f = 1/(2,0 × 10⁻³) = 500 Hz. Le la du diapason vaut 440 Hz.\nDomaines : infrasons (f < 20 Hz), sons audibles par l'humain (20 Hz à 20 kHz), ultrasons (f > 20 kHz).\nHauteur : plus la fréquence est grande, plus le son est aigu ; plus elle est petite, plus il est grave.\nTimbre : dépend de la forme du signal ; deux instruments jouant la même note (même fréquence) ont des timbres différents.\nL'intensité sonore (W·m⁻²) est liée à l'amplitude de la vibration. Le niveau d'intensité sonore L, en décibels (dB), traduit la sensation et se mesure au sonomètre ; l'échelle des décibels n'est pas linéaire.\nRepères : 0 dB seuil d'audibilité ; 30 dB chuchotement ; 60 dB conversation ; 85 dB seuil de risque pour une exposition prolongée ; 100 à 110 dB concert ; 120 dB seuil de douleur.\nDangers : une exposition prolongée ou intense provoque fatigue auditive, acouphènes et surdité irréversible. Protection : limiter durée et volume, s'éloigner des enceintes, porter des bouchons.\nMesures possibles avec un microphone, une interface, un smartphone ou un microcontrôleur qui produit un son de fréquence choisie."
+    },
+    {
+      "id": "lumiere-spectres-et-refraction",
+      "titre": "Lumière : spectres, réflexion et réfraction",
+      "ordre": 14,
+      "periode": "T3",
+      "notions": [
+        "Citer la vitesse de la lumière dans le vide ou dans l'air et la comparer à d'autres vitesses",
+        "Caractériser un rayonnement monochromatique par sa longueur d'onde",
+        "Caractériser le spectre d'un corps chaud et exploiter un spectre de raies",
+        "Exploiter les lois de Snell-Descartes pour la réflexion et la réfraction",
+        "Déterminer l'indice de réfraction d'un milieu à partir d'une série de mesures",
+        "Décrire et expliquer qualitativement la dispersion de la lumière blanche par un prisme"
+      ],
+      "motsCles": [
+        "lumière",
+        "vitesse de la lumière",
+        "longueur d'onde",
+        "lumière monochromatique",
+        "spectre continu",
+        "spectre de raies",
+        "réflexion",
+        "réfraction",
+        "indice de réfraction",
+        "lois de Snell-Descartes",
+        "dispersion",
+        "prisme"
+      ],
+      "reference": "La lumière se propage en ligne droite dans un milieu transparent et homogène, et aussi dans le vide. Vitesse dans le vide (et quasiment dans l'air) : c = 3,00 × 10⁸ m·s⁻¹, environ un million de fois celle du son dans l'air.\nUn rayonnement monochromatique est caractérisé par sa longueur d'onde λ dans le vide ou l'air, en nanomètres (1 nm = 10⁻⁹ m).\nLumière visible : λ d'environ 400 nm (violet) à 800 nm (rouge). En deçà : ultraviolets ; au-delà : infrarouges. La lumière blanche est polychromatique.\nUn corps chaud (filament, braise, étoile) émet un spectre continu d'origine thermique. Plus sa température est élevée, plus le spectre s'enrichit vers le bleu et le violet : la couleur passe du rouge au blanc.\nUn gaz à basse pression excité (lampe à vapeur de sodium, de mercure) émet un spectre de raies : quelques radiations de longueurs d'onde précises, caractéristiques de l'élément. On s'en sert pour identifier des éléments, y compris dans les étoiles.\nRéflexion : le rayon réfléchi est dans le plan d'incidence, et l'angle de réflexion égale l'angle d'incidence (r = i), angles mesurés par rapport à la normale.\nRéfraction : changement de direction de la lumière quand elle traverse la surface entre deux milieux transparents. Le rayon réfracté est dans le plan d'incidence et n₁ × sin i₁ = n₂ × sin i₂.\nIndice de réfraction : n = c/v, où v est la vitesse de la lumière dans le milieu ; n ⩾ 1, sans unité. Air : 1,00 ; eau : 1,33 ; verre : environ 1,5.\nExemple : rayon passant de l'air (n₁ = 1,00) au verre (n₂ = 1,50) avec i₁ = 30° : sin i₂ = 1,00 × 0,50/1,50 ≈ 0,333, d'où i₂ ≈ 19,5°. Le rayon se rapproche de la normale en entrant dans un milieu plus réfringent.\nDétermination expérimentale : on mesure plusieurs couples (i₁ ; i₂), on trace sin i₁ en fonction de sin i₂ : on obtient une droite passant par l'origine dont le coefficient directeur vaut n₂/n₁.\nDispersion : l'indice du verre dépend légèrement de la longueur d'onde ; chaque radiation est donc déviée différemment par un prisme, qui décompose la lumière blanche en un spectre (le violet est le plus dévié). Un réseau disperse aussi la lumière.\nPhénomène naturel : l'arc-en-ciel résulte de la réfraction et de la dispersion de la lumière solaire dans les gouttes d'eau."
+    },
+    {
+      "id": "lentilles-et-oeil",
+      "titre": "Lentilles minces convergentes et modèle de l'œil",
+      "ordre": 15,
+      "periode": "T3",
+      "notions": [
+        "Caractériser les foyers et la distance focale d'une lentille mince convergente",
+        "Construire graphiquement l'image réelle d'un objet plan réel par une lentille convergente",
+        "Déterminer la position, la taille et le sens de l'image",
+        "Définir et déterminer géométriquement un grandissement",
+        "Modéliser l'œil par le modèle de l'œil réduit",
+        "Utiliser le théorème de Thalès dans une construction optique"
+      ],
+      "motsCles": [
+        "lentille convergente",
+        "centre optique",
+        "axe optique",
+        "foyer objet",
+        "foyer image",
+        "distance focale",
+        "image réelle",
+        "grandissement",
+        "œil réduit",
+        "cristallin",
+        "rétine",
+        "accommodation"
+      ],
+      "reference": "Une lentille convergente (à bords minces) fait converger un faisceau de rayons parallèles. On la modélise par une lentille mince de centre optique O et d'axe optique perpendiculaire à la lentille passant par O.\nFoyer image F' : point où convergent les rayons arrivant parallèlement à l'axe optique. Foyer objet F : symétrique de F' par rapport à O. Distance focale f' = OF', en mètres.\nTrois rayons particuliers : un rayon passant par O n'est pas dévié ; un rayon arrivant parallèlement à l'axe ressort en passant par F' ; un rayon passant par F ressort parallèlement à l'axe.\nConstruction de l'image A'B' d'un objet AB (A sur l'axe) : on trace deux des trois rayons issus de B ; leur intersection donne B', puis A' est le projeté de B' sur l'axe.\nUn objet situé avant F (plus loin de la lentille que la distance focale) donne une image réelle, renversée, observable sur un écran placé après la lentille.\nExemple : f' = 10 cm, objet à 30 cm de la lentille : l'image se forme à 15 cm derrière la lentille, renversée et deux fois plus petite.\nGrandissement : rapport de la taille de l'image à celle de l'objet, γ = A'B'/AB. Par le théorème de Thalès dans les triangles OAB et OA'B', il vaut aussi OA'/OA (en longueurs). Dans l'exemple, 15/30 = 0,5.\nUne image renversée est signalée par un grandissement algébrique négatif (formalisme approfondi en première).\nUn objet situé très loin donne une image dans le plan focal image, au voisinage de F'.\nŒil réduit : l'iris (diaphragme) règle la quantité de lumière ; le cristallin et la cornée forment une lentille convergente ; la rétine est l'écran où se forme l'image, réelle et renversée.\nAccommodation : pour voir nettement des objets à différentes distances, le cristallin se déforme et modifie sa distance focale, la distance lentille-rétine restant fixe (environ 17 mm dans le modèle).\nApplications : appareil photographique (objectif, capteur), vidéoprojecteur, loupe."
+    },
+    {
+      "id": "signaux-electriques-et-capteurs",
+      "titre": "Circuits électriques, loi d'Ohm et capteurs",
+      "ordre": 16,
+      "periode": "T3",
+      "notions": [
+        "Mesurer une tension et une intensité avec un multimètre",
+        "Exploiter la loi des nœuds et la loi des mailles dans un circuit à deux mailles au plus",
+        "Utiliser la loi d'Ohm",
+        "Représenter et exploiter la caractéristique tension-courant d'un dipôle et déterminer un point de fonctionnement",
+        "Citer des capteurs de la vie quotidienne",
+        "Mesurer une grandeur physique avec un capteur résistif et une courbe d'étalonnage",
+        "Utiliser un dispositif avec microcontrôleur et capteur"
+      ],
+      "motsCles": [
+        "intensité",
+        "tension",
+        "ampère",
+        "loi des nœuds",
+        "loi des mailles",
+        "loi d'Ohm",
+        "résistance",
+        "caractéristique",
+        "point de fonctionnement",
+        "capteur",
+        "thermistance",
+        "étalonnage"
+      ],
+      "reference": "L'intensité I du courant se mesure en ampères (A) avec un ampèremètre branché en série. La tension U se mesure en volts (V) avec un voltmètre branché en dérivation.\nLoi des nœuds : en un nœud, la somme des intensités des courants qui arrivent est égale à la somme des intensités de ceux qui en partent. Exemple : I = I₁ + I₂ ; si I = 0,50 A et I₁ = 0,20 A, alors I₂ = 0,30 A.\nLoi des mailles : dans une maille, la somme algébrique des tensions est nulle, en les comptant positivement ou négativement selon leur sens. Conséquences : dans un circuit série, la tension du générateur est la somme des tensions des récepteurs ; des dipôles en dérivation ont la même tension.\nCaractéristique d'un dipôle : courbe U = f(I) ou I = g(U), obtenue en mesurant plusieurs couples (I ; U).\nLoi d'Ohm : pour un conducteur ohmique, U = R × I, avec U en V, I en A, R en ohms (Ω). Sa caractéristique est une droite passant par l'origine, de coefficient directeur R.\nExemple : R = 220 Ω parcourue par I = 25 mA : U = 220 × 0,025 = 5,5 V.\nPoint de fonctionnement : quand deux dipôles sont associés (par exemple un générateur et un récepteur), le couple (I ; U) effectif est l'intersection de leurs caractéristiques.\nCapteur : dispositif qui convertit une grandeur physique (température, lumière, pression, distance…) en une grandeur électrique mesurable. Exemples : thermomètre électronique, détecteur de luminosité d'un téléphone, capteur de recul d'une voiture.\nCapteur résistif : sa résistance dépend de la grandeur mesurée. Thermistance CTN : sa résistance diminue quand la température augmente. Photorésistance : sa résistance diminue quand l'éclairement augmente.\nÉtalonnage : on mesure la résistance du capteur pour des valeurs connues de la grandeur, on trace la courbe d'étalonnage R = f(grandeur), puis on l'utilise pour déduire une valeur inconnue à partir d'une résistance mesurée.\nMicrocontrôleur (Arduino, micro:bit…) : il lit la tension délivrée par un capteur, la convertit et peut afficher ou exploiter la mesure par un programme.\nPython : représenter le nuage de points (I ; U) et modéliser la caractéristique par une droite pour obtenir R.\nSécurité : ne jamais court-circuiter un générateur, choisir le bon calibre, brancher l'ampèremètre en série."
+    }
+  ]
+}

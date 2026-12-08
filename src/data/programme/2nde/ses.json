@@ -1,0 +1,184 @@
+{
+  "classe": "2nde",
+  "matiere": "SES",
+  "programme": "Sciences économiques et sociales, enseignement commun de seconde générale et technologique (arrêté du 17-1-2019, JO du 20-1-2019, NOR MENE1901638A, BO spécial n°1 du 22 janvier 2019), en vigueur depuis la rentrée 2019 et sans modification à la rentrée 2026 ; 6 questionnements (introduction, science économique, sociologie et science politique, regards croisés) et objectifs sur les données quantitatives",
+  "modele": "claude-opus-5-5 (abonnement)",
+  "genereLe": "2026-12-04",
+  "relu": false,
+  "chapitres": [
+    {
+      "id": "raisonnement-sciences-sociales",
+      "titre": "Comment les économistes, les sociologues et les politistes raisonnent-ils et travaillent-ils ?",
+      "ordre": 1,
+      "periode": "T1",
+      "notions": [
+        "Identifier la question de base de l'économie, de la sociologie et de la science politique",
+        "Expliquer ce qu'est un modèle et pourquoi il simplifie la réalité",
+        "Distinguer enquête quantitative et enquête qualitative",
+        "Distinguer corrélation et causalité à partir d'exemples",
+        "Mettre en évidence un lien de causalité en contrôlant une variable cachée",
+        "Calculer et lire une proportion, un pourcentage de répartition et un taux de variation"
+      ],
+      "motsCles": [
+        "science économique",
+        "sociologie",
+        "science politique",
+        "rareté",
+        "allocation des ressources",
+        "modèle",
+        "hypothèse",
+        "enquête",
+        "échantillon",
+        "corrélation",
+        "causalité",
+        "variable"
+      ],
+      "reference": "Introduction du programme de SES de seconde (enseignement commun, 1 h 30 par semaine).\nÉconomie : étudie la production, la répartition et la consommation des richesses. Question de base : « Qu'est-ce qu'une allocation efficace des ressources rares ? ». Les ressources (temps, argent, matières premières) sont limitées et les besoins illimités : il faut choisir. Coût d'opportunité : ce à quoi on renonce en faisant un choix.\nSociologie : étudie les relations sociales et les groupes. Questions : « Comment fait-on société ? Comment explique-t-on les comportements sociaux ? ». Émile Durkheim (Les Règles de la méthode sociologique, 1895 ; Le Suicide, 1897) montre que des faits apparemment individuels ont des causes sociales ; Max Weber cherche à comprendre le sens que les individus donnent à leurs actions.\nScience politique : question de base : « Comment se conquiert et s'exerce le pouvoir politique ? » (élections, partis, institutions, mobilisations).\nDémarche scientifique : question, hypothèse, recueil de données (enquête ou modèle), confrontation aux faits, conclusion.\nModèle : représentation simplifiée de la réalité qui retient quelques variables pour expliquer un phénomène (exemple : le modèle de l'offre et de la demande). Un modèle n'est pas une description idéale de ce qui devrait être.\nEnquêtes : quantitatives (questionnaire auprès d'un échantillon représentatif construit par tirage au hasard ou par la méthode des quotas, statistiques de l'INSEE créé en 1946) ; qualitatives (entretiens, observation, éventuellement participante). Données et sources doivent toujours être identifiées.\nCorrélation : deux variables évoluent ensemble (positivement ou négativement). Causalité : la variation de l'une provoque celle de l'autre. Une corrélation n'est pas une preuve de causalité : les ventes de glaces et les noyades augmentent ensemble, mais la cause commune est la chaleur (variable cachée). Pour établir une causalité, on compare des groupes identiques sauf sur un point, on contrôle les autres variables, on cherche un mécanisme explicatif.\nOutils quantitatifs du programme : proportion et pourcentage de répartition (partie / tout × 100) ; taux de variation ((valeur d'arrivée - valeur de départ) / valeur de départ × 100) ; coefficient multiplicateur (valeur d'arrivée / valeur de départ) ; indice simple (base 100) ; moyenne simple et pondérée ; médiane ; tableau à double entrée ; diagrammes de répartition et séries chronologiques ; valeur nominale et valeur réelle.\nExemple : un prix passe de 50 à 60 euros : taux de variation = (60 - 50) / 50 × 100 = +20 % ; coefficient multiplicateur = 1,2 ; indice = 120 (base 100 au départ)."
+    },
+    {
+      "id": "creation-mesure-richesses",
+      "titre": "Comment crée-t-on des richesses et comment les mesure-t-on ?",
+      "ordre": 2,
+      "periode": "T1",
+      "notions": [
+        "Illustrer la diversité des producteurs (entreprises, administrations, économie sociale et solidaire)",
+        "Distinguer production marchande et production non marchande",
+        "Expliquer que la production combine travail, capital, technologie et ressources naturelles",
+        "Calculer et distinguer chiffre d'affaires, valeur ajoutée et bénéfice",
+        "Expliquer que le PIB est la somme des valeurs ajoutées et que la croissance est sa variation",
+        "Identifier les limites du PIB : inégalités de revenus et limites écologiques de la croissance"
+      ],
+      "motsCles": [
+        "production",
+        "production marchande",
+        "production non marchande",
+        "entreprise",
+        "administration publique",
+        "économie sociale et solidaire",
+        "facteurs de production",
+        "chiffre d'affaires",
+        "valeur ajoutée",
+        "bénéfice",
+        "PIB",
+        "croissance économique"
+      ],
+      "reference": "Production : activité socialement organisée qui crée des biens et des services à partir de facteurs de production.\nProducteurs : entreprises (production marchande, vendue sur un marché à un prix couvrant au moins les coûts, but lucratif) ; administrations publiques (État, collectivités, hôpitaux publics : production non marchande, gratuite ou quasi gratuite, financée surtout par les prélèvements obligatoires) ; économie sociale et solidaire (associations, coopératives, mutuelles, fondations ; loi du 31 juillet 2014 ; environ 10 % de l'emploi salarié en France). Production marchande : vendue à un prix économiquement significatif. Production non marchande : fournie gratuitement ou à un prix inférieur à la moitié de son coût.\nFacteurs de production : travail (activité humaine rémunérée), capital (capital fixe : machines, bâtiments, logiciels, utilisés plusieurs fois ; consommations intermédiaires : biens et services détruits ou transformés dans la production), technologie (savoirs et techniques, progrès technique), ressources naturelles (terre, eau, énergie, minerais).\nIndicateurs de l'entreprise : chiffre d'affaires = prix de vente × quantités vendues ; valeur ajoutée = chiffre d'affaires (production) - consommations intermédiaires ; bénéfice = recettes - ensemble des coûts (salaires, consommations intermédiaires, impôts, amortissement...).\nExemple : une boulangerie vend pour 300 000 euros de pain et achète 120 000 euros de farine, énergie, emballages : valeur ajoutée = 180 000 euros, qui sert à payer salaires, impôts, investissements et bénéfice.\nPIB (produit intérieur brut) : somme des valeurs ajoutées produites sur le territoire national en un an (plus les impôts sur les produits, moins les subventions). PIB de la France : environ 2 900 milliards d'euros en 2024 (INSEE).\nCroissance économique : augmentation du PIB, mesurée par son taux de variation en volume (à prix constants, en retirant l'effet de la hausse des prix). France : environ +1,1 % en 2024 ; environ 5 % par an en moyenne pendant les Trente Glorieuses (1945-1975).\nTendances longues : croissance très faible avant le XIXe siècle ; depuis la révolution industrielle, le PIB par habitant mondial a été multiplié par plus de 10 (travaux d'Angus Maddison) ; décollage tardif mais rapide de pays d'Asie (Chine depuis les années 1980).\nLimites : le PIB est un indicateur global ; le PIB par habitant est une moyenne qui ne rend pas compte des inégalités de revenus. Il ignore le travail domestique et bénévole et ne mesure pas le bien-être ; d'autres indicateurs existent (IDH).\nLimites écologiques de la croissance : épuisement des ressources non renouvelables, émissions de gaz à effet de serre et changement climatique, perte de biodiversité, pollutions ; rapport Meadows pour le Club de Rome, Les Limites à la croissance (1972) ; « jour du dépassement » calculé par le Global Footprint Network."
+    },
+    {
+      "id": "formation-des-prix",
+      "titre": "Comment se forment les prix sur un marché ?",
+      "ordre": 3,
+      "periode": "T2",
+      "notions": [
+        "Définir un marché et l'illustrer par des exemples",
+        "Expliquer pourquoi la demande décroît avec le prix et l'offre croît avec le prix",
+        "Construire un graphique avec des courbes d'offre et de demande",
+        "Identifier le prix d'équilibre et la quantité d'équilibre",
+        "Expliquer comment le prix s'ajuste en cas d'excès d'offre ou de demande",
+        "Analyser les effets d'une taxe ou d'une subvention sur l'équilibre"
+      ],
+      "motsCles": [
+        "marché",
+        "offre",
+        "demande",
+        "prix",
+        "courbe d'offre",
+        "courbe de demande",
+        "équilibre",
+        "prix d'équilibre",
+        "quantité d'équilibre",
+        "excès d'offre",
+        "taxe",
+        "subvention"
+      ],
+      "reference": "Marché : lieu réel ou virtuel de rencontre entre une offre et une demande d'un bien ou d'un service, où se fixe un prix. Exemples : marché de fruits et légumes, marché des smartphones, ventes aux enchères, marché des billets de concert, marché de l'immobilier, marché du travail.\nDemande : quantité d'un bien que les acheteurs souhaitent acheter à chaque prix. Dans un modèle simple, la demande décroît avec le prix (quand le prix monte, on achète moins, ou certains acheteurs renoncent) : la courbe de demande est décroissante.\nOffre : quantité que les vendeurs souhaitent vendre à chaque prix. L'offre croît avec le prix (un prix plus élevé rend la production plus rentable et attire de nouveaux producteurs) : la courbe d'offre est croissante.\nGraphique : prix en ordonnée, quantités en abscisse. L'équilibre se situe à l'intersection des deux courbes : prix d'équilibre et quantité d'équilibre, pour lesquels quantité offerte = quantité demandée.\nAjustement : si le prix est au-dessus de l'équilibre, l'offre dépasse la demande (excès d'offre, invendus) et le prix baisse ; s'il est en dessous, la demande dépasse l'offre (excès de demande, pénurie, files d'attente) et le prix monte. Le prix joue un rôle de signal.\nChangement d'un autre facteur que le prix (revenus, goûts, coûts de production, météo) : la courbe entière se déplace. Exemple : une mauvaise récolte déplace l'offre vers la gauche, le prix d'équilibre monte et la quantité baisse.\nTaxe : elle augmente le coût pour les producteurs, déplace la courbe d'offre vers le haut (vers la gauche) ; le prix payé par les acheteurs augmente et la quantité échangée diminue. Exemple : taxes sur le tabac, taxe sur les boissons sucrées en France (2012).\nSubvention : elle réduit le coût pour les producteurs (ou le prix pour les acheteurs), déplace l'offre vers la droite ; le prix baisse et la quantité échangée augmente. Exemple : aides publiques à l'achat de vélos ou de véhicules électriques (bonus écologique).\nL'État utilise taxes et subventions pour modifier les comportements (santé publique, environnement) ou soutenir un secteur.\nCe modèle est une simplification : il suppose de nombreux acheteurs et vendeurs, un produit identique et une information disponible pour tous."
+    },
+    {
+      "id": "socialisation",
+      "titre": "Comment devenons-nous des acteurs sociaux ?",
+      "ordre": 4,
+      "periode": "T2",
+      "notions": [
+        "Définir la socialisation comme un processus continu",
+        "Distinguer normes, valeurs, rôles et statuts",
+        "Identifier la pluralité des instances de socialisation",
+        "Expliquer le rôle spécifique de la famille, de l'école, des médias et des pairs",
+        "Illustrer les différences de socialisation selon le milieu social",
+        "Illustrer les différences de socialisation selon le genre"
+      ],
+      "motsCles": [
+        "socialisation",
+        "norme",
+        "valeur",
+        "rôle",
+        "statut",
+        "instance de socialisation",
+        "famille",
+        "école",
+        "pairs",
+        "médias",
+        "socialisation différenciée",
+        "genre"
+      ],
+      "reference": "Socialisation : processus par lequel les individus apprennent et intériorisent les normes et les valeurs de la société et des groupes auxquels ils appartiennent, et construisent leur identité. C'est un processus qui dure toute la vie.\nValeurs : idéaux qui orientent les actions (liberté, égalité, réussite, respect). Normes : règles de conduite, formelles (lois, règlement) ou informelles (politesse, codes vestimentaires), qui traduisent ces valeurs. Statut : position sociale ; rôle : comportements attendus de la personne qui occupe ce statut.\nSocialisation primaire (enfance, surtout famille et école) et socialisation secondaire (à l'âge adulte : travail, couple, engagement), distinction de Peter Berger et Thomas Luckmann (1966).\nMécanismes : inculcation explicite (consignes, règles), imitation, imprégnation (on intègre sans s'en rendre compte), interaction, sanctions positives (récompenses) et négatives (punitions, moqueries).\nInstances : famille (langage, habitudes, goûts, premières valeurs) ; école (savoirs, règles collectives, discipline, évaluation ; Durkheim définit l'éducation comme une « socialisation méthodique de la jeune génération ») ; groupe des pairs (amis du même âge : goûts musicaux, vêtements, langage, culture adolescente, avec une socialisation plus horizontale) ; médias, dont les réseaux sociaux (modèles, normes de beauté, informations, influenceurs).\nCes instances peuvent être cohérentes ou se contredire (valeurs de l'école contre normes du groupe de pairs).\nDifférences selon le milieu social : pratiques culturelles (lecture, musées, sport), langage, rapport à l'école et à l'avenir varient selon la profession et le diplôme des parents ; Pierre Bourdieu parle d'habitus (dispositions durables acquises dans son milieu) ; Bernard Lahire (L'Homme pluriel, 1998) montre que chacun est socialisé par plusieurs groupes et peut avoir des dispositions variées.\nDifférences selon le genre : dès la naissance, filles et garçons reçoivent des jouets, couleurs, activités et encouragements différents ; cela se retrouve dans les loisirs, les sports et l'orientation scolaire (les filles restent minoritaires dans les formations d'ingénieurs et du numérique, majoritaires dans les formations sanitaires et sociales).\nSocialisation anticipatrice (Robert Merton) : adopter à l'avance les normes d'un groupe que l'on souhaite rejoindre."
+    },
+    {
+      "id": "vie-politique",
+      "titre": "Comment s'organise la vie politique ?",
+      "ordre": 5,
+      "periode": "T3",
+      "notions": [
+        "Identifier les spécificités du pouvoir politique",
+        "Présenter le rôle et la composition des principales institutions de la Ve République",
+        "Expliquer le principe de séparation des pouvoirs",
+        "Comparer les effets des modes de scrutin majoritaire et proportionnel",
+        "Expliquer le rôle des partis politiques, de la société civile organisée et des médias",
+        "Analyser des résultats électoraux et des taux d'abstention"
+      ],
+      "motsCles": [
+        "pouvoir politique",
+        "État",
+        "légitimité",
+        "Ve République",
+        "séparation des pouvoirs",
+        "Président de la République",
+        "Gouvernement",
+        "Parlement",
+        "scrutin majoritaire",
+        "scrutin proportionnel",
+        "parti politique",
+        "société civile"
+      ],
+      "reference": "Pouvoir politique : capacité de prendre des décisions qui s'imposent à tous les membres d'une société. Spécificités : il s'exerce sur un territoire, il est souverain, il dispose selon Max Weber du « monopole de la violence physique légitime » (police, justice, armée), il repose sur une légitimité (traditionnelle, charismatique ou légale-rationnelle) ; en démocratie, sur l'élection.\nConstitution de la Ve République : adoptée par référendum le 28 septembre 1958, promulguée le 4 octobre 1958.\nPrésident de la République : élu au suffrage universel direct depuis la réforme de 1962 ; quinquennat depuis le référendum de 2000 (appliqué en 2002) ; deux mandats consécutifs au maximum (2008). Il nomme le Premier ministre, préside le Conseil des ministres, peut dissoudre l'Assemblée nationale, chef des armées.\nGouvernement : Premier ministre et ministres ; il « détermine et conduit la politique de la nation » (art. 20) et est responsable devant l'Assemblée nationale (motion de censure).\nParlement bicaméral : Assemblée nationale (577 députés élus pour 5 ans au scrutin uninominal majoritaire à deux tours) ; Sénat (348 sénateurs élus pour 6 ans au suffrage universel indirect, renouvelés par moitié tous les 3 ans). Il vote la loi et contrôle le Gouvernement.\nConseil constitutionnel (9 membres nommés) : contrôle la conformité des lois à la Constitution. Autorité judiciaire indépendante.\nSéparation des pouvoirs (Montesquieu, De l'esprit des lois, 1748) : exécutif (applique les lois), législatif (vote les lois), judiciaire (juge) ; pour éviter l'abus de pouvoir.\nModes de scrutin : majoritaire (le candidat ou la liste arrivé en tête l'emporte) : il favorise des majorités stables et la bipolarisation, mais sous-représente les petits partis. Proportionnel (sièges répartis selon les voix) : représentation plus fidèle des opinions mais fragmentation et nécessité de coalitions. En France, élections européennes à la proportionnelle sur liste nationale (seuil de 5 %, 81 sièges depuis 2024).\nExemple : après la dissolution du 9 juin 2024, les élections législatives donnent une Assemblée sans majorité absolue, partagée en trois grands blocs.\nActeurs : partis politiques (sélectionner des candidats, proposer des programmes, mobiliser les électeurs) ; société civile organisée (syndicats, associations, ONG, groupes d'intérêt) ; médias (informer, mettre des sujets à l'agenda, débats).\nParticipation : abstention de 26,3 % au premier tour de l'élection présidentielle de 2022 ; participation d'environ 67 % au premier tour des législatives de 2024, en forte hausse. Loi sur la parité (6 juin 2000)."
+    },
+    {
+      "id": "diplome-emploi-salaire",
+      "titre": "Quelles relations entre le diplôme, l'emploi et le salaire ?",
+      "ordre": 6,
+      "periode": "T3",
+      "notions": [
+        "Expliquer que la poursuite d'études est un investissement en capital humain",
+        "Apprécier la rentabilité des études en termes de salaire, d'accès à l'emploi et de capabilités",
+        "Expliquer que le manque de qualification est une cause du chômage",
+        "Montrer que le salaire dépend du niveau de formation",
+        "Expliquer qu'à diplôme égal le salaire varie selon l'expérience, l'entreprise et le genre",
+        "Montrer que l'accès aux formations diplômantes est socialement différencié"
+      ],
+      "motsCles": [
+        "diplôme",
+        "qualification",
+        "capital humain",
+        "investissement",
+        "coût d'opportunité",
+        "capabilités",
+        "emploi",
+        "chômage",
+        "taux de chômage",
+        "salaire",
+        "inégalités salariales",
+        "origine sociale"
+      ],
+      "reference": "Regards croisés économie et sociologie.\nCapital humain : ensemble des connaissances, compétences et expériences d'une personne, qui augmente sa productivité (Theodore Schultz, Gary Becker, 1964). Poursuivre ses études est un investissement : coûts (frais de scolarité, logement, et coût d'opportunité : le salaire auquel on renonce pendant les études) contre gains futurs (salaire plus élevé, meilleur accès à l'emploi).\nCapabilités (Amartya Sen) : libertés réelles dont dispose une personne pour choisir la vie qu'elle souhaite ; le diplôme élargit les possibilités (métier choisi, épanouissement), pas seulement le revenu.\nChômage : selon le Bureau international du travail (BIT), un chômeur est une personne en âge de travailler, sans emploi, disponible sous 15 jours et qui recherche activement un emploi. Taux de chômage = chômeurs / population active × 100. En France, environ 7,5 % de la population active en 2024-2025 (INSEE).\nDiplôme et chômage : le manque de qualification est une cause du chômage ; le taux de chômage des personnes sans diplôme ou avec le seul brevet est environ trois fois plus élevé que celui des diplômés du supérieur (INSEE, années 2020) ; l'écart est plus fort encore au début de la vie active (enquêtes Génération du Céreq).\nDiplôme et salaire : le salaire augmente en moyenne avec le niveau de diplôme ; un cadre gagne en moyenne nettement plus qu'un employé ou un ouvrier. Salaire net moyen dans le secteur privé : environ 2 700 euros par mois en équivalent temps plein en 2023 (INSEE) ; le salaire médian est inférieur au salaire moyen car quelques très hauts salaires tirent la moyenne vers le haut.\nÀ diplôme égal, le salaire varie selon : l'expérience (ancienneté), le type et la taille de l'entreprise, le secteur, la région, le genre. Les femmes gagnent en moyenne environ 14 % de moins que les hommes à temps de travail égal (INSEE, 2023) ; l'écart s'explique en partie par les métiers et postes occupés, et une partie reste inexpliquée (discriminations possibles).\nAccès inégal aux diplômes : les chances d'obtenir un diplôme du supérieur dépendent fortement de l'origine sociale ; les enfants de cadres sont environ deux fois plus souvent diplômés du supérieur que les enfants d'ouvriers (ordre de grandeur, enquêtes INSEE et DEPP). Explications : inégal capital culturel (Bourdieu et Passeron, Les Héritiers, 1964), calculs coûts-avantages différents selon le milieu (Raymond Boudon), choix d'orientation.\nInflation des diplômes : la hausse du nombre de diplômés peut réduire la valeur relative d'un diplôme (risque de déclassement).\nOutils : médiane, moyenne, tableau à double entrée (taux de chômage selon le diplôme et l'âge)."
+    }
+  ]
+}

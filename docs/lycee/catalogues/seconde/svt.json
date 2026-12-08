@@ -1,0 +1,466 @@
+{
+  "classe": "Seconde",
+  "matiere": "SVT",
+  "programme": "Seconde générale et technologique – SVT, enseignement commun 1 h 30 (arrêté du 17 janvier 2019, BO spécial n°1 du 22 janvier 2019, en vigueur depuis la rentrée 2019)",
+  "modele": "claude-opus-5-5 (abonnement)",
+  "genereLe": "2026-12-04",
+  "relu": false,
+  "chapitres": [
+    {
+      "id": "organisme-pluricellulaire-cellules-specialisees",
+      "titre": "L'organisme pluricellulaire, un ensemble de cellules spécialisées",
+      "ordre": 1,
+      "periode": "T1",
+      "notions": [
+        "Distinguer organisme unicellulaire et organisme pluricellulaire",
+        "Ordonner les échelles du vivant (molécule, organite, cellule, tissu, organe, organisme) avec leur ordre de grandeur",
+        "Décrire l'organisation d'une cellule animale et d'une cellule végétale (membrane, cytoplasme, noyau, organites, paroi)",
+        "Définir un tissu et expliquer le rôle de la matrice extracellulaire dans l'adhérence des cellules",
+        "Relier la forme et l'équipement d'une cellule spécialisée à sa fonction",
+        "Exploiter une observation au microscope optique ou une image de microscopie électronique"
+      ],
+      "motsCles": [
+        "unicellulaire",
+        "pluricellulaire",
+        "cellule",
+        "organite",
+        "tissu",
+        "organe",
+        "matrice extracellulaire",
+        "paroi",
+        "spécialisation cellulaire",
+        "microscope électronique",
+        "échelles du vivant"
+      ],
+      "reference": "Chez un organisme unicellulaire (bactérie, levure, paramécie), une seule cellule assure toutes les fonctions : nutrition, reproduction, relation avec le milieu.\nChez un organisme pluricellulaire, les cellules sont spécialisées : des cellules semblables, associées, forment un tissu ; plusieurs tissus forment un organe qui assure une fonction (ex. le cœur, la feuille).\nÉchelles et ordres de grandeur : molécule (nanomètre, nm = 10^-9 m ; diamètre de l'ADN : 2 nm) ; organite (de 1 à quelques micromètres, µm = 10^-6 m) ; cellule (10 à 100 µm) ; tissu (millimètre) ; organe (centimètre à décimètre) ; organisme.\nLe corps humain compte environ 30 000 milliards de cellules, réparties en plus de 200 types cellulaires.\nToute cellule est limitée par une membrane plasmique et contient un cytoplasme. Les cellules animales et végétales possèdent un noyau (cellules eucaryotes) et des organites : mitochondries, réticulum, appareil de Golgi.\nLa cellule végétale possède en plus une paroi rigide (cellulose), une grande vacuole et, dans les parties vertes, des chloroplastes.\nLes cellules d'un tissu animal sont reliées par une matrice extracellulaire, ensemble de molécules qui assurent surtout l'adhérence cellulaire ; chez les végétaux, ce rôle est tenu par la paroi.\nUne cellule spécialisée a une forme et un équipement adaptés à sa fonction : le globule rouge sans noyau transporte le dioxygène grâce à l'hémoglobine ; la cellule musculaire, riche en mitochondries, se contracte ; le neurone transmet un message nerveux ; la cellule chlorophyllienne de la feuille réalise la photosynthèse.\nUn même organisme peut associer des cellules autotrophes (cellules chlorophylliennes) et des cellules hétérotrophes (cellules des racines).\nLe microscope optique grossit jusqu'à environ 1 000 fois ; le microscope électronique (jusqu'à plus de 100 000 fois) révèle l'ultrastructure des organites.\nMéthode : pour calculer une taille réelle, diviser la taille mesurée sur l'image par le grossissement, ou utiliser l'échelle fournie."
+    },
+    {
+      "id": "adn-information-genetique",
+      "titre": "L'ADN, support de l'information génétique",
+      "ordre": 2,
+      "periode": "T1",
+      "notions": [
+        "Savoir que toutes les cellules d'un organisme sont issues d'une cellule unique (cellule-œuf) et possèdent la même information génétique",
+        "Décrire la structure de l'ADN : double hélice formée de deux brins de nucléotides",
+        "Appliquer la règle de complémentarité des bases (A-T, C-G)",
+        "Définir un gène comme une séquence de nucléotides portant une information",
+        "Expliquer qu'une cellule spécialisée n'exprime qu'une partie de ses gènes",
+        "Comparer des séquences d'ADN avec un logiciel"
+      ],
+      "motsCles": [
+        "ADN",
+        "double hélice",
+        "nucléotide",
+        "adénine",
+        "thymine",
+        "cytosine",
+        "guanine",
+        "complémentarité",
+        "gène",
+        "séquence",
+        "expression génétique",
+        "cellule-œuf"
+      ],
+      "reference": "Toutes les cellules d'un organisme proviennent, par divisions successives, d'une cellule unique : la cellule-œuf issue de la fécondation. Elles possèdent donc initialement la même information génétique.\nCette information est portée par l'ADN (acide désoxyribonucléique), molécule présente dans le noyau des cellules eucaryotes et dans le cytoplasme des bactéries.\nL'ADN est formé de deux brins enroulés l'un autour de l'autre en double hélice (modèle de Watson et Crick, 1953, établi notamment grâce aux clichés de diffraction de Rosalind Franklin).\nChaque brin est un enchaînement de nucléotides. Un nucléotide = un groupement phosphate + un sucre (le désoxyribose) + une base azotée.\nIl existe quatre bases : adénine (A), thymine (T), cytosine (C) et guanine (G).\nLes deux brins sont complémentaires : A est toujours face à T, et C face à G. Connaître la séquence d'un brin permet de déduire celle de l'autre (ex. brin ATTGC → brin complémentaire TAACG).\nL'information génétique réside dans l'ordre des nucléotides, appelé séquence. Un gène est une portion d'ADN dont la séquence porte une information (le plus souvent pour fabriquer une protéine).\nLe génome humain compte environ 3,2 milliards de paires de nucléotides et environ 20 000 gènes codant des protéines.\nLa molécule d'ADN est universelle : même structure chez tous les êtres vivants, ce qui témoigne de leur parenté et permet de transférer un gène d'une espèce à une autre (transgenèse).\nToutes les cellules ont les mêmes gènes, mais une cellule spécialisée n'en exprime qu'une partie : le gène de l'hémoglobine s'exprime dans les précurseurs des globules rouges, pas dans les neurones. C'est l'expression différente des gènes qui explique la spécialisation cellulaire.\nUne modification de la séquence (mutation) peut créer une nouvelle version d'un gène : un allèle.\nMéthode : avec un logiciel de comparaison de séquences, compter les nucléotides différents entre deux séquences et calculer un pourcentage de différence."
+    },
+    {
+      "id": "metabolisme-cellules",
+      "titre": "Le métabolisme des cellules",
+      "ordre": 3,
+      "periode": "T1",
+      "notions": [
+        "Définir le métabolisme et une voie métabolique",
+        "Distinguer cellules autotrophes et hétérotrophes",
+        "Écrire le bilan de la photosynthèse et le localiser dans le chloroplaste",
+        "Écrire le bilan de la respiration et de la fermentation et comparer leur rendement",
+        "Expliquer le rôle des enzymes, catalyseurs biologiques spécifiques",
+        "Schématiser les flux de matière et d'énergie entre une cellule, l'organisme et le milieu"
+      ],
+      "motsCles": [
+        "métabolisme",
+        "voie métabolique",
+        "autotrophe",
+        "hétérotrophe",
+        "photosynthèse",
+        "chloroplaste",
+        "respiration",
+        "mitochondrie",
+        "fermentation",
+        "enzyme",
+        "substrat",
+        "ATP"
+      ],
+      "reference": "Le métabolisme est l'ensemble des transformations biochimiques qui se déroulent dans une cellule et lui permettent de produire sa matière et de disposer d'énergie.\nUne voie métabolique est une succession de réactions qui transforment une molécule (substrat) en une autre (produit). Les voies sont reliées entre elles par des molécules intermédiaires.\nChaque réaction est catalysée par une enzyme : une protéine qui accélère une réaction sans être consommée et qui est spécifique d'un substrat. Le métabolisme d'une cellule dépend donc de son équipement en enzymes et en organites.\nUne cellule autotrophe fabrique sa matière organique à partir de matière minérale seulement (CO2, eau, sels minéraux) : c'est le cas des cellules chlorophylliennes.\nUne cellule hétérotrophe a besoin de matière organique prélevée dans son milieu : cellules animales, champignons, cellules non chlorophylliennes des plantes (racines).\nPhotosynthèse, dans le chloroplaste, à la lumière : 6 CO2 + 6 H2O → C6H12O6 (glucose) + 6 O2. L'énergie lumineuse est convertie en énergie chimique stockée dans la matière organique. Le glucose est ensuite transformé en amidon (réserve) ou en saccharose (transport par la sève élaborée).\nRespiration, dans le cytoplasme puis la mitochondrie, en présence de dioxygène : C6H12O6 + 6 O2 → 6 CO2 + 6 H2O. Elle libère l'énergie du glucose sous forme d'ATP, molécule utilisable par la cellule (environ 36 ATP par glucose).\nFermentation, sans dioxygène, dans le cytoplasme : oxydation incomplète du glucose, rendement faible (2 ATP par glucose). Fermentation alcoolique (levure) : glucose → 2 éthanol + 2 CO2. Fermentation lactique (muscle en effort intense, bactéries du yaourt) : glucose → 2 acide lactique.\nPrésentes dans toutes les cellules eucaryotes, les mitochondries respirent aussi dans les cellules végétales, jour et nuit.\nLes êtres vivants échangent ainsi matière et énergie avec leur milieu : les autotrophes produisent la matière organique dont dépendent les hétérotrophes.\nMéthode (ExAO) : à la lumière, une suspension d'algues chlorophylliennes consomme du CO2 et rejette de l'O2 ; à l'obscurité, elle consomme de l'O2 (respiration seule)."
+    },
+    {
+      "id": "echelles-biodiversite",
+      "titre": "Les échelles de la biodiversité",
+      "ordre": 4,
+      "periode": "T1",
+      "notions": [
+        "Définir la biodiversité et ses trois échelles : écosystèmes, espèces, gènes",
+        "Définir une espèce par le critère d'interfécondité et en connaître les limites",
+        "Expliquer que la diversité génétique repose sur la coexistence de plusieurs allèles issus de mutations",
+        "Mettre en œuvre un protocole d'échantillonnage pour estimer une biodiversité",
+        "Caractériser la variabilité phénotypique d'une espèce et en chercher les causes"
+      ],
+      "motsCles": [
+        "biodiversité",
+        "écosystème",
+        "espèce",
+        "diversité génétique",
+        "allèle",
+        "mutation",
+        "variabilité",
+        "interfécondité",
+        "échantillonnage",
+        "phénotype",
+        "capture-marquage-recapture"
+      ],
+      "reference": "La biodiversité désigne la diversité du vivant et sa dynamique, à trois échelles emboîtées.\nDiversité des écosystèmes : variété des milieux (forêt, prairie, mare, récif) et des communautés d'êtres vivants qui les peuplent.\nDiversité spécifique : nombre et abondance des espèces. Environ 2 millions d'espèces ont été décrites ; les estimations du total dépassent 8 millions, la plupart restant inconnues (insectes, micro-organismes).\nDiversité génétique : variations entre individus d'une même espèce.\nL'espèce est un concept créé par l'être humain pour classer le vivant. Critère principal : des individus appartiennent à la même espèce s'ils peuvent se reproduire entre eux et engendrer une descendance viable et fertile. Ex. l'âne et la jument donnent un mulet, stérile : ce sont deux espèces.\nLimites de ce critère : inapplicable aux fossiles et aux organismes à reproduction asexuée (bactéries) ; on utilise alors des critères de ressemblance et des comparaisons d'ADN.\nAu sein d'une espèce, la diversité des individus repose sur la variabilité de l'ADN. Un même gène peut exister sous plusieurs versions, les allèles, qui coexistent dans une population.\nLes allèles sont issus de mutations, modifications aléatoires et rares de la séquence de l'ADN, accumulées au fil des générations.\nLe phénotype d'un individu dépend de ses allèles et de son environnement (ex. taille d'une plante selon l'ensoleillement).\nEstimer une biodiversité : on ne peut pas tout compter, on échantillonne. Quadrats pour les plantes, pièges pour les insectes, méthode de capture-marquage-recapture pour estimer un effectif : N = (nombre marqué × nombre capturé la 2e fois) / nombre de marqués recapturés.\nLes sciences participatives (ex. programmes de comptage d'oiseaux ou de papillons) permettent de suivre la biodiversité à grande échelle.\nMéthode : comparer deux séquences d'ADN d'individus d'une même espèce puis de deux espèces proches ; les différences sont plus nombreuses entre espèces."
+    },
+    {
+      "id": "biodiversite-change-au-cours-du-temps",
+      "titre": "La biodiversité change au cours du temps",
+      "ordre": 5,
+      "periode": "T1",
+      "notions": [
+        "Montrer que la biodiversité évolue en permanence, y compris sur des temps courts",
+        "Utiliser les fossiles pour montrer que la biodiversité actuelle n'est qu'une étape de l'histoire du vivant",
+        "Définir une crise biologique : extinction massive suivie d'une diversification",
+        "Décrire la crise Crétacé-Paléogène et ses causes probables",
+        "Expliquer les causes humaines de la 6e crise biologique",
+        "Placer des organismes actuels et fossiles dans l'arbre du vivant"
+      ],
+      "motsCles": [
+        "fossile",
+        "crise biologique",
+        "extinction massive",
+        "diversification",
+        "Crétacé-Paléogène",
+        "météorite",
+        "volcanisme",
+        "archosauriens",
+        "foraminifères",
+        "6e crise",
+        "espèces exotiques envahissantes"
+      ],
+      "reference": "La biodiversité évolue en permanence, au niveau génétique comme au niveau des espèces.\nExemples d'évolution rapide observée : les moustiques Culex de la région de Montpellier sont devenus résistants aux insecticides en quelques décennies ; la taille du bec des pinsons des Galapagos a changé en quelques générations après une sécheresse (1977).\nLes fossiles montrent que les espèces actuelles ne représentent qu'une infime partie de celles qui ont existé : plus de 99 % des espèces ayant vécu sont éteintes.\nUne crise biologique est une modification importante et rapide de la biodiversité à l'échelle planétaire : extinction massive d'espèces suivie d'une diversification des groupes survivants.\nOn compte cinq grandes crises : fin de l'Ordovicien (−445 Ma), fin du Dévonien (−372 Ma), fin du Permien (−252 Ma, la plus importante, environ 90 % des espèces marines disparues), fin du Trias (−201 Ma), fin du Crétacé (−66 Ma).\nCrise Crétacé-Paléogène (−66 Ma) : environ 75 % des espèces disparaissent, dont les dinosaures non aviens, les ammonites, de nombreux foraminifères planctoniques. Causes les plus probables : l'impact d'une météorite (cratère de Chicxulub, Mexique) et un volcanisme intense (trapps du Deccan, Inde).\nChez les archosauriens, seuls les crocodiliens et les oiseaux (dinosaures aviens) ont survécu. Les mammifères se sont ensuite diversifiés et ont occupé les milieux libérés.\nUne crise n'est donc pas qu'une fin : elle ouvre une nouvelle étape de l'histoire du vivant.\nLa 6e crise biologique est en cours : les extinctions actuelles sont beaucoup plus rapides que le rythme naturel. Selon l'IPBES (2019), environ 1 million d'espèces sont menacées d'extinction.\nSes causes sont humaines : destruction et fragmentation des habitats, surexploitation (pêche, chasse), changement climatique, pollutions, espèces exotiques envahissantes (ex. frelon asiatique).\nMéthode : pour lire un graphique d'évolution du nombre de familles au cours du temps, repérer les chutes brutales (extinctions) puis les remontées (diversifications)."
+    },
+    {
+      "id": "forces-evolutives",
+      "titre": "Les forces évolutives : dérive génétique, sélection naturelle et spéciation",
+      "ordre": 6,
+      "periode": "T1",
+      "notions": [
+        "Définir la fréquence d'un allèle dans une population",
+        "Expliquer la dérive génétique et le rôle de l'effectif de la population",
+        "Expliquer la sélection naturelle à partir de la pression du milieu et des ressources limitées",
+        "Expliquer la spéciation par la séparation de sous-populations",
+        "Modéliser la dérive et la sélection sur des temps courts",
+        "Situer quelques grandes découvertes sur l'évolution et expliquer ce qu'est une théorie scientifique"
+      ],
+      "motsCles": [
+        "population",
+        "fréquence allélique",
+        "dérive génétique",
+        "hasard",
+        "effectif",
+        "sélection naturelle",
+        "pression de sélection",
+        "isolement reproducteur",
+        "spéciation",
+        "Darwin",
+        "théorie de l'évolution"
+      ],
+      "reference": "Une population est un ensemble d'individus d'une même espèce vivant au même endroit et se reproduisant entre eux.\nLa fréquence d'un allèle = nombre de copies de cet allèle / nombre total de copies du gène dans la population. L'évolution se traduit par la modification de ces fréquences au fil des générations.\nDérive génétique : variation aléatoire (due au hasard) de la fréquence des allèles d'une génération à l'autre, car seuls certains individus se reproduisent et chacun ne transmet qu'un allèle sur deux à chaque descendant.\nLa dérive est d'autant plus rapide que l'effectif de la population est faible ; elle peut conduire à la disparition ou à la fixation (100 %) d'un allèle, sans lien avec son utilité. Ex. effet fondateur : une petite population isolée sur une île.\nSélection naturelle : dans un milieu aux ressources limitées, les individus porteurs de certains caractères survivent et se reproduisent mieux ; ils laissent plus de descendants et leurs allèles deviennent plus fréquents.\nLa sélection résulte de la pression du milieu (climat, prédateurs, insecticide) et des interactions entre organismes. Elle trie des variations apparues par hasard (mutations), elle ne les crée pas.\nEx. phalène du bouleau : la forme sombre est devenue majoritaire dans les régions anglaises noircies par la pollution au XIXe siècle, car moins repérée par les oiseaux.\nSpéciation : une population se sépare en sous-populations isolées (barrière géographique, ou mutations rendant les individus incompatibles). Elles évoluent indépendamment (mutations, dérive, sélection) jusqu'à ne plus pouvoir se reproduire entre elles : une nouvelle espèce est apparue.\nRepères : Lamarck (1809) propose la transformation des espèces ; Darwin publie De l'origine des espèces (1859) et y décrit la sélection naturelle, comme Wallace ; la génétique (Mendel, ADN) a ensuite expliqué l'origine des variations.\nUne théorie scientifique est un ensemble cohérent d'explications appuyées sur des faits, qui permet des prédictions testables et peut être corrigée ; ce n'est pas une simple opinion.\nMéthode : dans une simulation, plus l'effectif est petit, plus les courbes de fréquence allélique varient fortement d'une simulation à l'autre."
+    },
+    {
+      "id": "communication-selection-sexuelle",
+      "titre": "Communication intraspécifique et sélection sexuelle",
+      "ordre": 7,
+      "periode": "T2",
+      "notions": [
+        "Définir la communication entre un émetteur et un récepteur",
+        "Identifier les différentes modalités de communication (chimique, sonore, visuelle)",
+        "Relier une communication à une fonction biologique (reproduction, alimentation, défense)",
+        "Expliquer la sélection sexuelle et le rôle du choix des partenaires",
+        "Interpréter l'existence de caractères sexuels extravagants",
+        "Expliquer comment une difficulté de communication peut conduire à une spéciation"
+      ],
+      "motsCles": [
+        "communication",
+        "émetteur",
+        "récepteur",
+        "signal",
+        "phéromone",
+        "comportement",
+        "vie en société",
+        "sélection sexuelle",
+        "dimorphisme sexuel",
+        "caractère sexuel secondaire",
+        "isolement reproducteur"
+      ],
+      "reference": "La communication est la transmission d'un message (signal) par un organisme émetteur à un organisme récepteur, qui peut modifier son comportement en réponse.\nElle sert une fonction biologique : reproduction (parade nuptiale), alimentation (indiquer une source de nourriture), défense (cri d'alarme), cohésion d'un groupe.\nModalités variées : chimique (phéromones : le bombykol émis par la femelle du papillon bombyx attire les mâles à plusieurs kilomètres), sonore (chant des oiseaux, des grillons), visuelle (couleurs, postures), tactile.\nChez les espèces vivant en société (abeilles, fourmis), la communication organise le groupe : la danse des abeilles, décrite par Karl von Frisch, indique la direction et la distance d'une source de nourriture.\nSélection sexuelle : forme de sélection naturelle liée à l'accès à la reproduction. Les caractères qui augmentent le succès reproducteur se répandent, même s'ils réduisent la survie.\nElle s'exerce par le choix du partenaire (le plus souvent fait par les femelles, qui investissent davantage dans chaque descendant) et par la compétition entre mâles (combats, bois des cerfs, cornes des bovidés ou des scarabées).\nElle explique le dimorphisme sexuel, différence d'aspect entre mâles et femelles d'une même espèce.\nCaractères extravagants : la queue du paon gêne le vol et attire les prédateurs, mais les femelles préfèrent les mâles aux queues les plus ornées (plus d'ocelles), qui ont donc plus de descendants. Un ornement coûteux peut être un signal honnête de bonne santé.\nDarwin a décrit la sélection sexuelle en 1871.\nSi, dans une population, certains individus ne reconnaissent plus le signal des autres (chant, couleur, phéromone différents), ils cessent de se reproduire entre eux : cet isolement reproducteur peut être à l'origine d'une nouvelle espèce.\nMéthode : pour étudier une communication, identifier l'émetteur, le signal, le récepteur et la réponse, puis tester par une expérience (signal présent ou supprimé)."
+    },
+    {
+      "id": "erosion-processus-risques",
+      "titre": "L'érosion : processus, conséquences et risques",
+      "ordre": 8,
+      "periode": "T2",
+      "notions": [
+        "Distinguer altération (physique et chimique) et érosion (ablation et transport)",
+        "Expliquer le rôle principal de l'eau dans l'altération et l'érosion des reliefs",
+        "Relier l'intensité de l'altération à la nature de la roche, au climat, au relief et à la végétation",
+        "Identifier les modes de transport des produits d'érosion par un cours d'eau",
+        "Identifier des zones d'érosion, les risques associés et les moyens de prévention",
+        "Expliquer comment l'activité humaine peut accélérer ou limiter l'érosion"
+      ],
+      "motsCles": [
+        "paysage",
+        "relief",
+        "altération",
+        "érosion",
+        "gélifraction",
+        "hydrolyse",
+        "dissolution",
+        "arène granitique",
+        "transport",
+        "diagramme de Hjulström",
+        "trait de côte",
+        "risque"
+      ],
+      "reference": "L'érosion affecte tous les reliefs : un paysage change inéluctablement avec le temps.\nL'altération est la modification physique et chimique des roches sur place ; l'érosion est l'ablation et le transport des produits de l'altération. L'eau est le principal agent des deux.\nAltération physique : fragmentation sans changement de composition. Ex. gélifraction : l'eau qui gèle dans les fissures augmente de volume (environ 9 %) et fait éclater la roche.\nAltération chimique : transformation des minéraux par l'eau. Le granite s'altère en arène granitique : les feldspaths sont hydrolysés en argiles, le quartz résiste et donne des sables. Le calcaire est dissous par l'eau chargée de CO2 (formation de grottes, karst).\nL'altération dépend de la nature de la roche (cohérence, composition), du climat (plus intense en climat chaud et humide), du relief et de la végétation (les racines fissurent la roche mais retiennent le sol).\nLes produits d'altération sont transportés en solution (ions dissous, ex. Ca2+), en suspension (argiles, limons) ou par charriage sur le fond (sables, galets).\nLa capacité de transport d'un cours d'eau augmente avec sa vitesse et son débit. Le diagramme de Hjulström indique, selon la taille des particules et la vitesse du courant, s'il y a érosion, transport ou dépôt.\nL'activité humaine peut accélérer l'érosion (déforestation, labour dans le sens de la pente, surpâturage, imperméabilisation des sols) ou la limiter (reboisement, haies, terrasses, couverts végétaux).\nLes barrages retiennent les sédiments : les côtes en aval sont moins alimentées et reculent.\nRisques liés à l'érosion : recul du trait de côte (falaises, plages), glissements de terrain, éboulements, coulées de boue, perte de sols agricoles, désertification.\nPrévention : cartographie des zones à risque (plans de prévention des risques), enrochements et épis sur le littoral, restauration des dunes par plantation d'oyats, filets et murs de protection, reboisement des versants.\nMéthode : pour décrire un paysage, repérer reliefs, pentes et ruptures de pente, circulation de l'eau, puis proposer une hypothèse reliant la forme du relief à la roche."
+    },
+    {
+      "id": "sedimentation-roches-detritiques",
+      "titre": "Sédimentation, roches détritiques et ressources",
+      "ordre": 9,
+      "periode": "T2",
+      "notions": [
+        "Expliquer où et pourquoi les sédiments se déposent",
+        "Classer les sédiments détritiques selon la taille des particules",
+        "Identifier les principales roches détritiques : conglomérats, grès, pélites",
+        "Décrire le passage du sédiment à la roche par compaction et cimentation",
+        "Reconstituer un paléoenvironnement grâce au principe d'actualisme",
+        "Identifier les produits de l'érosion et de la sédimentation utilisés par l'être humain"
+      ],
+      "motsCles": [
+        "sédiment",
+        "sédimentation",
+        "granulométrie",
+        "roche détritique",
+        "conglomérat",
+        "grès",
+        "pélite",
+        "compaction",
+        "cimentation",
+        "milieu de sédimentation",
+        "actualisme",
+        "granulats"
+      ],
+      "reference": "Les produits de l'érosion se déposent quand la vitesse du courant diminue : en bas des pentes, dans les plaines alluviales, les lacs, les deltas, les plages et au fond des mers. C'est la sédimentation.\nLes particules les plus grosses se déposent en premier, les plus fines plus loin : le dépôt réalise un tri.\nClasses de taille (granulométrie) : argiles (moins de 4 µm), silts ou limons (de 4 à 63 µm), sables (de 63 µm à 2 mm), graviers et galets (plus de 2 mm).\nUne roche détritique est formée de débris (clastes) issus de l'érosion d'autres roches.\nConglomérat : galets cimentés (poudingue si les galets sont arrondis, brèche s'ils sont anguleux). Grès : grains de sable, souvent de quartz, cimentés. Pélites : roches à grain très fin, formées d'argiles et de silts (argilites, siltites).\nLa forme des grains renseigne sur le transport : un grain arrondi et poli a été transporté longtemps.\nLe sédiment meuble devient une roche après enfouissement : la compaction chasse l'eau et rapproche les grains ; la cimentation les soude par un ciment (calcite, silice) qui précipite entre eux.\nLa roche formée dépend des apports (nature des particules) et du milieu de sédimentation (rivière, plage, lac, mer profonde).\nPrincipe d'actualisme (Hutton, Lyell) : les processus qui agissent aujourd'hui agissaient de la même façon dans le passé. Ex. un grès à grains bien triés, arrondis et à rides de courant indique une ancienne plage ou un ancien fleuve.\nL'être humain utilise de nombreux produits de l'érosion et de la sédimentation : sables et graviers (granulats pour le béton et les routes), argiles (briques, tuiles, céramiques), sable de quartz (verre), calcaire et argile (ciment).\nLe sable et le gravier sont, après l'eau, les ressources naturelles les plus exploitées au monde (plusieurs dizaines de milliards de tonnes par an), ce qui pose des problèmes d'épuisement local et de recul des côtes.\nMéthode : observer une roche à la loupe ou au microscope, décrire la taille, la forme et la nature des grains et la nature du ciment (le ciment calcaire fait effervescence à l'acide chlorhydrique)."
+    },
+    {
+      "id": "agrosystemes-structure-fonctionnement",
+      "titre": "Structure et fonctionnement des agrosystèmes",
+      "ordre": 10,
+      "periode": "T2",
+      "notions": [
+        "Définir un agrosystème et le comparer à un écosystème naturel",
+        "Identifier les entrées, les sorties et les flux de matière et d'énergie d'un agrosystème",
+        "Distinguer agriculture vivrière, extensive et intensive",
+        "Expliquer pourquoi l'exportation de biomasse impose l'apport d'intrants",
+        "Distinguer rendement agricole et rendement écologique",
+        "Relier les intrants à l'augmentation de la production et à leurs conséquences sur l'environnement et la santé"
+      ],
+      "motsCles": [
+        "agrosystème",
+        "écosystème",
+        "biomasse",
+        "production",
+        "exportation",
+        "intrants",
+        "engrais",
+        "produits phytosanitaires",
+        "rendement agricole",
+        "rendement écologique",
+        "agriculture intensive",
+        "terroir"
+      ],
+      "reference": "Un agrosystème est un écosystème géré par l'être humain pour produire de la biomasse utile : alimentation, textiles (coton, lin), agrocarburants, molécules pharmaceutiques. Il peut être terrestre (champ, verger, élevage) ou aquatique (aquaculture).\nLa biomasse est la masse de matière organique vivante présente dans un milieu ; la production est la biomasse fabriquée pendant un temps donné.\nEntrées : lumière, eau, CO2, sels minéraux du sol, et intrants apportés par l'agriculteur. Sorties : la récolte, exportée hors du champ.\nDifférence avec un écosystème naturel : peu d'espèces cultivées (souvent une seule), biodiversité réduite, et surtout exportation de la biomasse. Dans un écosystème naturel, la matière morte reste sur place et est recyclée.\nComme la récolte emporte les éléments minéraux prélevés dans le sol (azote, phosphore, potassium), il faut les compenser par des engrais (minéraux ou organiques comme le fumier) pour maintenir la fertilité.\nLes intrants regroupent engrais, produits phytosanitaires (herbicides, insecticides, fongicides), eau d'irrigation, semences sélectionnées et énergie (carburant des machines).\nAgriculture vivrière : produit d'abord pour nourrir la famille, peu d'intrants. Agriculture extensive : grandes surfaces, peu d'intrants, rendement faible par hectare. Agriculture intensive : beaucoup d'intrants, rendement élevé par hectare.\nLes intrants ont permis de multiplier les rendements au XXe siècle et de nourrir une population mondiale de plus de 8 milliards d'habitants, mais ils ont des conséquences : pollution des eaux par les nitrates (eutrophisation, algues vertes), pesticides dans l'environnement, effets sur la santé, perte de biodiversité.\nRendement agricole : quantité récoltée par unité de surface (ex. tonnes de blé par hectare). Rendement écologique : part de l'énergie ou de la matière disponible qui est réellement transformée en biomasse produite.\nÀ chaque niveau d'une chaîne alimentaire, environ 90 % de l'énergie est perdue (respiration, déchets) : produire de la viande demande beaucoup plus de surface que produire des végétaux.\nL'organisation d'une exploitation dépend des choix de l'agriculteur et des contraintes du milieu (sol, climat, relief) ; ces choix contribuent à définir un terroir.\nMéthode : construire un schéma de l'agrosystème avec ses éléments, ses flux (matière, eau, énergie), ses entrées et ses sorties."
+    },
+    {
+      "id": "sols-biomasse-gestion-durable",
+      "titre": "Les sols, la production de biomasse et la gestion durable des agrosystèmes",
+      "ordre": 11,
+      "periode": "T2",
+      "notions": [
+        "Décrire l'organisation d'un sol en horizons et son origine",
+        "Expliquer le rôle des éléments minéraux du sol dans la production de biomasse",
+        "Décrire la diversité des êtres vivants du sol et leurs réseaux trophiques",
+        "Expliquer le recyclage de la matière organique par les décomposeurs",
+        "Identifier les impacts environnementaux des agrosystèmes",
+        "Proposer des pratiques agricoles durables fondées sur des processus écologiques"
+      ],
+      "motsCles": [
+        "sol",
+        "horizon",
+        "roche mère",
+        "humus",
+        "complexe argilo-humique",
+        "éléments minéraux",
+        "décomposeurs",
+        "réseau trophique",
+        "cycle de la matière",
+        "légumineuses",
+        "agroécologie",
+        "développement durable"
+      ],
+      "reference": "Le sol est la couche superficielle meuble qui recouvre les roches. Il résulte de l'altération de la roche mère et de l'action des êtres vivants (plantes, animaux, microbes) ; il se forme très lentement (de l'ordre de quelques centimètres par siècle ou moins).\nIl est organisé en horizons : en surface, une litière et un horizon riche en matière organique (humus), puis un horizon d'accumulation, puis la roche mère altérée et la roche mère intacte. La nature du sous-sol influence les caractéristiques du sol (texture, acidité).\nUn sol contient des minéraux (sables, limons, argiles), de la matière organique, de l'eau et de l'air.\nL'humus et les argiles forment le complexe argilo-humique, qui retient les ions minéraux et limite leur lessivage.\nLes plantes prélèvent dans le sol l'eau et les éléments minéraux (azote, phosphore, potassium...) nécessaires à la production de biomasse. Une expérience de cultures sur solutions privées d'un élément montre que la croissance est limitée par l'élément manquant.\nLe sol abrite une biodiversité immense : vers de terre, collemboles, acariens, champignons et bactéries. Une poignée de sol contient des milliards de micro-organismes.\nCes êtres vivants forment des réseaux trophiques. Les détritivores (vers de terre) fragmentent la matière morte ; les décomposeurs (champignons, bactéries) la transforment en éléments minéraux : c'est la minéralisation, qui ferme le cycle de la matière et entretient la fertilité.\nImpacts possibles des agrosystèmes : érosion et tassement des sols, baisse de la matière organique, pollution des eaux (nitrates, pesticides), perte de biodiversité (pollinisateurs, haies arrachées), consommation d'eau.\nLa recherche agronomique propose des solutions fondées sur les processus écologiques (agroécologie) : rotation des cultures, cultures de légumineuses qui fixent l'azote de l'air grâce aux bactéries de leurs nodosités, couverts végétaux en hiver, haies et bandes enherbées, agroforesterie, lutte biologique (coccinelles contre les pucerons), réduction du travail du sol, apports de fumier ou de compost.\nUne agriculture durable cherche à couvrir les besoins alimentaires tout en limitant ses impacts, sans compromettre la production des générations futures.\nMéthode : comparer deux parcelles (avec ou sans couvert, avec ou sans haie) à partir de mesures (érosion, nitrates, biodiversité, rendement) avant de conclure."
+    },
+    {
+      "id": "fecondation-puberte",
+      "titre": "Corps humain : de la fécondation à la puberté",
+      "ordre": 12,
+      "periode": "T3",
+      "notions": [
+        "Relier le sexe chromosomique (XX ou XY) au sexe génétique et au gène SRY",
+        "Expliquer la différenciation des gonades indifférenciées en testicules ou en ovaires",
+        "Décrire la structure et le fonctionnement des testicules (tubes séminifères, cellules interstitielles)",
+        "Décrire le fonctionnement cyclique des ovaires (follicules, ovulation, corps jaune)",
+        "Identifier les hormones sexuelles et leurs organes cibles",
+        "Expliquer les transformations de la puberté"
+      ],
+      "motsCles": [
+        "sexe chromosomique",
+        "gène SRY",
+        "gonade indifférenciée",
+        "testicule",
+        "tubes séminifères",
+        "cellules interstitielles",
+        "testostérone",
+        "ovaire",
+        "follicule",
+        "corps jaune",
+        "œstrogènes",
+        "progestérone"
+      ],
+      "reference": "Au plan biologique, l'identité sexuée se construit en plusieurs étapes, de la fécondation à la puberté.\nSexe chromosomique : fixé à la fécondation, XX ou XY selon le chromosome sexuel apporté par le spermatozoïde.\nSexe génétique : le chromosome Y porte le gène SRY. Pendant les premières semaines, l'embryon possède des gonades indifférenciées. En présence du gène SRY (vers la 7e semaine), elles se différencient en testicules ; en son absence, elles deviennent des ovaires.\nLes testicules produisent ensuite de la testostérone qui oriente les voies génitales et les organes génitaux externes vers le type masculin ; en son absence, ils se développent selon le type féminin.\nÀ la naissance, les appareils génitaux sont formés mais non fonctionnels. La puberté (en général entre 10 et 15 ans) les rend fonctionnels et fait apparaître les caractères sexuels secondaires (pilosité, mue de la voix, développement des seins, répartition des graisses et des muscles).\nTesticule : il contient des tubes séminifères, où les spermatozoïdes sont produits en continu de la puberté à la fin de la vie, et des cellules interstitielles (cellules de Leydig), situées entre les tubes, qui sécrètent la testostérone.\nOvaire : il contient des follicules, chacun entourant un ovocyte ; leur stock est constitué avant la naissance et diminue jusqu'à la ménopause (vers 50 ans).\nCycle ovarien (environ 28 jours) : phase folliculaire, où un follicule mûrit et sécrète des œstrogènes ; ovulation vers le 14e jour, où le follicule libère l'ovocyte ; phase lutéale, où le follicule vidé devient le corps jaune qui sécrète progestérone et œstrogènes.\nSans fécondation, le corps jaune régresse, la production d'hormones chute et la muqueuse utérine s'élimine : ce sont les règles.\nUne hormone est une molécule sécrétée par une glande dans le sang, qui agit à distance sur des organes cibles possédant des récepteurs. Ex. les œstrogènes et la progestérone agissent sur l'utérus (épaississement de la muqueuse).\nMéthode : pour lire un graphique d'un cycle, mettre en relation la courbe des hormones ovariennes avec l'état du follicule et l'épaisseur de la muqueuse utérine."
+    },
+    {
+      "id": "cerveau-plaisir-sexualite",
+      "titre": "Cerveau, plaisir et sexualité",
+      "ordre": 13,
+      "periode": "T3",
+      "notions": [
+        "Montrer que le système nerveux est impliqué dans la sexualité",
+        "Identifier les structures cérébrales du système de récompense",
+        "Expliquer le rôle de la dopamine dans la sensation de plaisir",
+        "Montrer que le comportement sexuel humain dépend aussi de facteurs affectifs, cognitifs et culturels",
+        "Distinguer identité sexuelle, rôles sociaux et stéréotypes, et orientation sexuelle",
+        "Comparer le comportement reproducteur humain à celui d'autres mammifères"
+      ],
+      "motsCles": [
+        "système nerveux",
+        "système de récompense",
+        "plaisir",
+        "dopamine",
+        "aire tegmentale ventrale",
+        "noyau accumbens",
+        "cortex préfrontal",
+        "IRM fonctionnelle",
+        "comportement sexuel",
+        "orientation sexuelle",
+        "stéréotypes"
+      ],
+      "reference": "Chez l'homme et chez la femme, le système nerveux est impliqué dans la réalisation de la sexualité : les stimulations sensorielles (toucher, vue, odorat) sont transmises au cerveau, qui commande les réponses du corps.\nLe plaisir repose en partie sur des mécanismes biologiques : l'activation dans le cerveau du système de récompense.\nCe système relie notamment l'aire tegmentale ventrale, le noyau accumbens et le cortex préfrontal. Ses neurones libèrent un messager chimique, la dopamine, associée à la sensation de plaisir et à la motivation à renouveler l'expérience.\nL'imagerie cérébrale (IRM fonctionnelle) montre l'activation de ces zones lors de l'activité sexuelle, mais aussi lors d'autres comportements : manger, rire, écouter de la musique, réussir une tâche. Certaines drogues détournent ce système, d'où l'addiction.\nL'activité sexuelle humaine dépend donc à la fois des hormones sexuelles et des zones cérébrales du plaisir.\nChez de nombreux mammifères, le comportement sexuel est étroitement contrôlé par les hormones : la femelle n'accepte l'accouplement que pendant la période d'ovulation (œstrus, ou chaleurs).\nChez l'être humain, l'activité sexuelle est largement indépendante du cycle et des hormones ; elle n'est pas uniquement tournée vers la reproduction.\nLes facteurs affectifs (sentiments, relation), cognitifs (apprentissages, représentations) et le contexte culturel ont une influence majeure sur le comportement sexuel. La sexualité ne se réduit pas à sa composante biologique.\nIl faut distinguer : l'identité sexuelle et les rôles attribués aux hommes et aux femmes, qui relèvent de l'espace social et sont souvent chargés de stéréotypes ; l'orientation sexuelle (attirance pour des personnes de l'autre sexe, du même sexe, ou des deux), qui relève de l'intimité de chaque personne.\nLa sexualité suppose le respect et le consentement de chaque partenaire.\nMéthode : à partir d'images d'IRM fonctionnelle, comparer les zones activées dans différentes situations et en déduire les structures communes au système de récompense."
+    },
+    {
+      "id": "hormones-procreation",
+      "titre": "Hormones et procréation humaine",
+      "ordre": 14,
+      "periode": "T3",
+      "notions": [
+        "Décrire le contrôle des gonades par l'hypothalamus et l'hypophyse (GnRH, FSH, LH)",
+        "Expliquer comment des hormones de synthèse agissent comme des leurres pour la contraception",
+        "Distinguer contraception régulière, contraception d'urgence et contragestion",
+        "Identifier les moyens de protection contre les infections sexuellement transmissibles",
+        "Relier une cause d'infertilité à une technique d'assistance médicale à la procréation",
+        "Évoquer le cadre éthique des techniques de procréation"
+      ],
+      "motsCles": [
+        "hypothalamus",
+        "hypophyse",
+        "GnRH",
+        "FSH",
+        "LH",
+        "pilule contraceptive",
+        "contraception d'urgence",
+        "IVG médicamenteuse",
+        "préservatif",
+        "IST",
+        "assistance médicale à la procréation",
+        "fécondation in vitro"
+      ],
+      "reference": "Le fonctionnement de l'appareil reproducteur est contrôlé par un dispositif neuroendocrinien : hypothalamus → hypophyse → gonades.\nL'hypothalamus (dans le cerveau) sécrète une neurohormone, la GnRH. Elle stimule l'hypophyse, qui sécrète deux hormones, FSH et LH, dans le sang.\nFSH et LH agissent sur les gonades : chez la femme, croissance des follicules, ovulation (déclenchée par un pic de LH) et sécrétion d'œstrogènes et de progestérone ; chez l'homme, production des spermatozoïdes et sécrétion de testostérone.\nLa connaissance de ces hormones naturelles (endogènes) a permis de fabriquer des molécules de synthèse (exogènes) qui leurrent ce système.\nPilule contraceptive combinée : un œstrogène et un progestatif de synthèse, pris chaque jour. Le cerveau réagit comme si les ovaires produisaient beaucoup d'hormones : la sécrétion de FSH et LH baisse, il n'y a pas d'ovulation.\nContraception d'urgence : comprimé à prendre le plus tôt possible après un rapport non protégé (lévonorgestrel jusqu'à 72 h, ulipristal acétate jusqu'à 120 h) ; il bloque ou retarde l'ovulation.\nContragestion : l'IVG médicamenteuse associe la mifépristone (molécule anti-progestérone qui provoque le détachement de l'embryon) puis une prostaglandine qui déclenche des contractions de l'utérus.\nContraception hormonale masculine : des injections de testostérone peuvent bloquer la production de spermatozoïdes ; méthode encore peu diffusée.\nSeuls les préservatifs (externe ou interne) protègent à la fois d'une grossesse et des infections sexuellement transmissibles (IST : VIH, hépatite B, papillomavirus, chlamydia, syphilis). La vaccination protège contre l'hépatite B et les papillomavirus (recommandée de 11 à 14 ans pour les filles et les garçons).\nInfertilité : difficulté à concevoir après 12 mois de rapports sans contraception. Causes possibles : absence d'ovulation, trompes bouchées, spermatozoïdes peu nombreux ou peu mobiles.\nAssistance médicale à la procréation (AMP) : stimulation ovarienne par hormones ; insémination artificielle (spermatozoïdes déposés dans l'utérus) ; fécondation in vitro (FIV), où la fécondation a lieu en laboratoire puis l'embryon est transféré dans l'utérus.\nCes techniques sont encadrées par les lois de bioéthique ; depuis 2021, l'AMP est ouverte aux couples de femmes et aux femmes seules.\nMéthode : sur un schéma de l'axe hypothalamo-hypophysaire, placer la molécule de synthèse et indiquer quelle étape elle bloque."
+    },
+    {
+      "id": "agents-pathogenes-maladies-vectorielles",
+      "titre": "Agents pathogènes et maladies vectorielles",
+      "ordre": 15,
+      "periode": "T3",
+      "notions": [
+        "Définir un agent pathogène, un hôte, un réservoir et un vecteur",
+        "Distinguer transmission directe et transmission vectorielle",
+        "Décrire la transmission du VIH et les conduites qui limitent sa propagation",
+        "Décrire le cycle du paludisme et les moyens de lutte",
+        "Distinguer épidémie, endémie et pandémie",
+        "Expliquer comment le changement climatique étend certaines maladies vectorielles"
+      ],
+      "motsCles": [
+        "agent pathogène",
+        "hôte",
+        "réservoir",
+        "vecteur",
+        "maladie vectorielle",
+        "épidémie",
+        "endémie",
+        "porteur sain",
+        "VIH",
+        "paludisme",
+        "Plasmodium",
+        "prophylaxie"
+      ],
+      "reference": "Un agent pathogène (virus, certaines bactéries, certains eucaryotes unicellulaires ou parasites) vit aux dépens d'un autre organisme, l'hôte, en lui portant préjudice : ce sont les symptômes.\nLe pathogène se propage en changeant d'hôte : par contact direct entre hôtes, par le milieu (air, eau, aliments), ou par un vecteur.\nUn vecteur est un être vivant (souvent un insecte ou une tique) qui transmet le pathogène d'un hôte à l'autre et en assure la maturation ou la multiplication : on parle de maladie vectorielle.\nLe réservoir est l'endroit où le pathogène se maintient : humain ou animal, malade ou non. Un porteur sain héberge le pathogène sans symptômes mais peut le transmettre.\nÉpidémie : augmentation rapide du nombre de cas dans une région. Endémie : présence permanente d'une maladie dans une région. Pandémie : épidémie à l'échelle mondiale (ex. covid-19).\nVIH (virus de l'immunodéficience humaine), maladie à transmission directe : par voie sexuelle, par le sang et de la mère à l'enfant. Il détruit des lymphocytes T CD4 ; sans traitement, il évolue vers le sida. Environ 40 millions de personnes vivent avec le VIH dans le monde.\nPrévention du VIH : préservatif, dépistage, matériel d'injection stérile, traitement préventif (PrEP). Les traitements antirétroviraux ne guérissent pas mais empêchent le virus de se multiplier ; une personne traitée dont la charge virale est indétectable ne transmet pas le virus.\nPaludisme, maladie vectorielle : causé par un eucaryote unicellulaire, Plasmodium, transmis par la piqûre d'un moustique femelle du genre Anopheles. Le parasite se multiplie dans le foie puis dans les globules rouges, qu'il fait éclater (fièvres). Il cause environ 250 millions de cas et plus de 600 000 décès par an, surtout chez les jeunes enfants africains (OMS).\nLutte contre le paludisme : moustiquaires imprégnées d'insecticide, élimination des eaux stagnantes, insecticides, médicaments (dérivés de l'artémisinine), vaccins recommandés par l'OMS depuis 2021.\nProtection : gestes d'hygiène, vaccination, isolement des malades, lutte contre les vecteurs.\nLe changement climatique étend l'aire de certains vecteurs : le moustique tigre (Aedes albopictus), vecteur de la dengue, du chikungunya et du Zika, est désormais installé dans la majorité des départements de France métropolitaine.\nMéthode : pour expliquer une maladie, identifier le pathogène, le réservoir, le mode de transmission (et le vecteur), puis en déduire les moyens de lutte individuels et collectifs."
+    },
+    {
+      "id": "microbiote-sante",
+      "titre": "Microbiote humain et santé",
+      "ordre": 16,
+      "periode": "T3",
+      "notions": [
+        "Définir le microbiote humain et la symbiose entre l'hôte et ses microorganismes",
+        "Estimer la proportion de microbes par rapport au nombre de cellules humaines",
+        "Expliquer la mise en place du microbiote dès la naissance et les facteurs qui le modifient",
+        "Décrire le rôle du microbiote intestinal dans la digestion et l'immunité",
+        "Expliquer qu'un microorganisme bénin peut devenir pathogène",
+        "Adapter les mesures d'hygiène au juste nécessaire"
+      ],
+      "motsCles": [
+        "microbiote",
+        "symbiose",
+        "hôte",
+        "microbiote intestinal",
+        "fibres",
+        "antibiotiques",
+        "dysbiose",
+        "immunité",
+        "pathogène opportuniste",
+        "transplantation fécale",
+        "hygiène"
+      ],
+      "reference": "Le microbiote humain est l'ensemble des microorganismes (bactéries surtout, mais aussi champignons, virus) qui vivent sur et dans le corps : intestin, peau, bouche, voies respiratoires, vagin.\nLe corps abrite environ 38 000 milliards de bactéries, autant ou un peu plus que de cellules humaines (environ 30 000 milliards). La grande majorité vit dans le côlon.\nLa relation entre l'hôte et son microbiote est une symbiose : association durable à bénéfice réciproque. L'hôte offre un milieu et des nutriments ; les microbes rendent des services.\nChaque individu a un microbiote unique. Sa diversité et sa composition sont des indicateurs de santé.\nMise en place : l'intestin est colonisé dès la naissance, d'abord par le microbiote de la mère (différent selon l'accouchement par voie basse ou par césarienne), puis selon l'allaitement et l'alimentation. Il se stabilise vers l'âge de 2 à 3 ans.\nIl évolue ensuite selon l'alimentation (les fibres végétales nourrissent de nombreuses bactéries), les traitements antibiotiques, l'âge et le mode de vie.\nRôles du microbiote intestinal : digestion de fibres que nos enzymes ne savent pas dégrader, production de vitamines (K, certaines B), éducation et régulation du système immunitaire, protection contre les pathogènes par compétition (il occupe la place et consomme les ressources). Certaines bactéries ont des propriétés anti-inflammatoires.\nUn déséquilibre du microbiote (dysbiose) est associé à des maladies (obésité, maladies inflammatoires de l'intestin, allergies) : ce sont des corrélations, la cause n'est pas toujours établie.\nLes antibiotiques détruisent aussi des bactéries utiles ; une bactérie résistante comme Clostridioides difficile peut alors proliférer et provoquer des diarrhées graves. La transplantation de microbiote fécal d'un donneur sain soigne les infections récidivantes à C. difficile.\nCertains microorganismes normalement bénins deviennent pathogènes quand le système immunitaire est affaibli : ce sont des pathogènes opportunistes (ex. la levure Candida albicans).\nHygiène au juste nécessaire : se laver les mains au savon avant de manger, après les toilettes, en rentrant chez soi ; le gel hydroalcoolique dépanne sans eau ; une désinfection excessive n'est pas utile au quotidien.\nMéthode : pour calculer un rapport, diviser le nombre de bactéries par le nombre de cellules humaines (38 000 / 30 000 ≈ 1,3)."
+    }
+  ]
+}

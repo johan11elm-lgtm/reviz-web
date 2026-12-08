@@ -1,0 +1,329 @@
+{
+  "classe": "2nde",
+  "matiere": "Histoire",
+  "programme": "Histoire-géographie, enseignement commun de seconde générale et technologique : histoire « Grandes étapes de la formation du monde moderne » (arrêté du 17-1-2019, BO spécial n°1 du 22 janvier 2019, en vigueur depuis la rentrée 2019, sans modification pour la seconde à la rentrée 2026) ; EMC : programme du lycée de 2024 (arrêté du 29-5-2024, BO n°24 du 13 juin 2024, abrogeant le programme de 2019), thème de seconde « Droits, libertés et responsabilité », appliqué en seconde depuis la rentrée 2024",
+  "modele": "claude-opus-5-5 (abonnement)",
+  "genereLe": "2026-12-04",
+  "relu": false,
+  "chapitres": [
+    {
+      "id": "mediterranee-antique",
+      "titre": "La Méditerranée antique : les empreintes grecques et romaines",
+      "ordre": 1,
+      "periode": "T1",
+      "notions": [
+        "Situer les grandes périodes de l'Antiquité grecque et romaine et quelques figures de référence",
+        "Expliquer le fonctionnement de la démocratie athénienne au temps de Périclès et ses limites",
+        "Montrer comment Athènes associe démocratie et empire maritime",
+        "Expliquer comment Auguste fonde le principat et la naissance de l'Empire romain",
+        "Décrire le brassage des héritages culturels et religieux dans l'Empire romain",
+        "Expliquer le rôle de Constantin dans la christianisation et la réorganisation de l'Empire"
+      ],
+      "motsCles": [
+        "démocratie",
+        "citoyen",
+        "ecclésia",
+        "Périclès",
+        "ligue de Délos",
+        "thalassocratie",
+        "principat",
+        "Auguste",
+        "romanisation",
+        "citoyenneté romaine",
+        "Constantin",
+        "christianisation"
+      ],
+      "reference": "Thème 1 du programme : « Le monde méditerranéen : empreintes de l'Antiquité et du Moyen Âge ». L'Antiquité méditerranéenne est présentée comme le creuset de l'Europe.\nAthènes : réformes de Clisthène (508-507 av. J.-C.) qui posent les bases de la démocratie (« pouvoir du peuple »).\nInstitutions : l'ecclésia (assemblée des citoyens) vote les lois, la guerre et la paix ; la Boulè (conseil de 500 membres tirés au sort) prépare les décisions ; l'Héliée est le tribunal populaire ; la plupart des magistrats sont tirés au sort, mais les 10 stratèges (chefs militaires) sont élus.\nPériclès : stratège réélu presque chaque année de 443 à sa mort en 429 av. J.-C. ; il fait créer le misthos, indemnité qui permet aux citoyens pauvres de siéger.\nLimites : seuls les hommes libres nés de parents athéniens (loi de 451 av. J.-C.) sont citoyens, soit quelques dizaines de milliers de personnes ; femmes, métèques (étrangers résidents) et esclaves sont exclus.\nEmpire maritime : la ligue de Délos (478-477 av. J.-C.) unit des cités contre les Perses ; Athènes la domine, transfère le trésor sur l'Acropole (454 av. J.-C.) et finance avec le tribut le Parthénon (447-432 av. J.-C.). Sa puissance repose sur la flotte de trières, où rament les citoyens pauvres (thètes), et sur le port du Pirée. Défaite face à Sparte dans la guerre du Péloponnèse (431-404 av. J.-C.).\nRome : République fondée selon la tradition en 509 av. J.-C. Octave bat Antoine et Cléopâtre à Actium (31 av. J.-C.) ; en 27 av. J.-C., le Sénat lui donne le titre d'Auguste.\nLe principat : Auguste, « princeps » (premier des citoyens), concentre les pouvoirs (imperium militaire, puissance tribunicienne, grand pontificat en 12 av. J.-C.) tout en conservant en apparence les institutions républicaines ; culte impérial ; il meurt en 14 ap. J.-C. Début de la pax romana.\nEmpire territorial : de l'Écosse à l'Euphrate, environ 50 à 70 millions d'habitants (estimations). Romanisation : villes, routes, droit, latin à l'ouest et grec à l'est. Édit de Caracalla (212) : citoyenneté romaine accordée à presque tous les hommes libres.\nBrassage culturel et religieux : héritage grec (philosophie, arts), cultes orientaux (Isis, Mithra), judaïsme, essor du christianisme malgré des persécutions.\nConstantin (empereur de 306 à 337) : victoire du pont Milvius (312) ; édit de Milan (313) avec Licinius, qui accorde la liberté de culte aux chrétiens ; concile de Nicée (325) ; fondation de Constantinople, inaugurée en 330, nouvelle capitale à l'est ; baptisé peu avant sa mort (337).\nSuites : Théodose fait du christianisme nicéen la religion officielle (380) et interdit les cultes païens (391-392) ; partage de l'Empire en 395 ; fin de l'Empire d'Occident en 476.\nPoints de passage du programme : Périclès et la démocratie athénienne ; le principat d'Auguste ; Constantin, empereur d'un empire qui se christianise et se réorganise."
+    },
+    {
+      "id": "mediterranee-medievale",
+      "titre": "La Méditerranée médiévale : espace d'échanges et de conflits à la croisée de trois civilisations",
+      "ordre": 2,
+      "periode": "T1",
+      "notions": [
+        "Identifier les trois grands ensembles de civilisation autour de la Méditerranée médiévale",
+        "Expliquer les contacts et les affrontements entre Chrétienté et Islam, notamment les croisades",
+        "Montrer la diversité religieuse et politique entre Rome et Byzance et au sein du monde musulman",
+        "Expliquer le rôle de Bernard de Clairvaux dans la deuxième croisade",
+        "Décrire la puissance maritime et commerciale de Venise",
+        "Montrer la circulation des biens, des hommes et des idées en Méditerranée"
+      ],
+      "motsCles": [
+        "Chrétienté",
+        "Empire byzantin",
+        "califat",
+        "schisme",
+        "croisade",
+        "Bernard de Clairvaux",
+        "États latins d'Orient",
+        "Reconquista",
+        "Venise",
+        "comptoir",
+        "dhimmi",
+        "monothéisme"
+      ],
+      "reference": "Un espace marqué par trois monothéismes (judaïsme, christianisme, islam) et trois ensembles de civilisation.\nOccident chrétien latin : autorité religieuse du pape à Rome ; royaumes et seigneuries.\nEmpire byzantin : héritier de l'Empire romain d'Orient, chrétien de langue grecque, capitale Constantinople ; l'empereur (basileus) a aussi un rôle religieux.\nSchisme de 1054 : séparation entre l'Église de Rome (catholique) et celle de Constantinople (orthodoxe).\nMonde musulman : Hégire en 622 ; califat omeyyade (661-750, capitale Damas), puis abbasside (750-1258, Bagdad) ; califat omeyyade de Cordoue (929) ; califat fatimide chiite au Caire (fondé en 969). L'islam est divisé entre sunnites et chiites.\nStatut de dhimmi : juifs et chrétiens en terre d'islam sont protégés mais soumis à un impôt et à des restrictions.\nCroisades : appel du pape Urbain II à Clermont (1095) ; prise de Jérusalem (1099) ; fondation des États latins d'Orient.\nDeuxième croisade : après la chute d'Édesse (1144), Bernard de Clairvaux, abbé cistercien, la prêche à Vézelay le 31 mars 1146 ; conduite par le roi de France Louis VII et l'empereur Conrad III, elle échoue devant Damas (1148).\nSuite : Saladin reprend Jérusalem (1187) ; la quatrième croisade pille Constantinople (1204) ; chute d'Acre, dernier bastion latin (1291).\nPéninsule Ibérique : Reconquista chrétienne (prise de Tolède en 1085, Las Navas de Tolosa en 1212, prise de Grenade en 1492).\nVenise : république gouvernée par un doge ; flotte de galères construite à l'Arsenal ; privilèges commerciaux à Constantinople (1082) ; après 1204, possessions en Méditerranée orientale (Crète) ; réseau de comptoirs ; commerce des épices, de la soie, du sel. Rivalité avec Gênes. Le marchand vénitien Marco Polo (1254-1324) voyage jusqu'en Chine.\nÉchanges intellectuels : traductions de textes grecs et arabes (Tolède, Sicile), chiffres dits arabes venus d'Inde, savants comme Averroès (Cordoue, 1126-1198) ou Maïmonide (1138-1204).\nFin de la période : prise de Constantinople par les Ottomans de Mehmed II (29 mai 1453).\nPoints de passage du programme : Bernard de Clairvaux et la deuxième croisade ; Venise, grande puissance maritime et commerciale."
+    },
+    {
+      "id": "ouverture-atlantique",
+      "titre": "L'ouverture atlantique : les conséquences de la découverte du « Nouveau Monde »",
+      "ordre": 3,
+      "periode": "T1",
+      "notions": [
+        "Expliquer le basculement des échanges de la Méditerranée vers l'Atlantique après 1453 et 1492",
+        "Décrire la constitution des empires coloniaux espagnol et portugais",
+        "Expliquer les conséquences de la conquête pour les populations amérindiennes",
+        "Montrer le développement de l'économie sucrière et de l'esclavage",
+        "Expliquer la circulation de l'or et de l'argent entre les Amériques et l'Europe",
+        "Présenter la controverse de Valladolid et le rôle de Las Casas"
+      ],
+      "motsCles": [
+        "grandes découvertes",
+        "conquistador",
+        "empire colonial",
+        "traité de Tordesillas",
+        "choc microbien",
+        "métissage",
+        "Las Casas",
+        "controverse de Valladolid",
+        "traite",
+        "esclavage",
+        "économie sucrière",
+        "mondialisation"
+      ],
+      "reference": "Thème 2 : « XVe-XVIe siècles : un nouveau rapport au monde, un temps de mutation intellectuelle ».\nContexte : prise de Constantinople par les Ottomans (1453) ; recherche d'une route directe vers les épices d'Asie ; progrès de la navigation (caravelle, boussole, astrolabe, cartes portulans).\nÉtapes : Christophe Colomb, au service des Rois catholiques de Castille, atteint les Bahamas le 12 octobre 1492 ; traité de Tordesillas (1494) partageant le monde à découvrir entre Espagne et Portugal ; Vasco de Gama atteint l'Inde (1498) ; Cabral aborde le Brésil (1500) ; premier tour du monde par l'expédition de Magellan, achevée par Elcano (1519-1522).\nConquêtes : Cortés soumet l'Empire aztèque (chute de Tenochtitlan en 1521) ; Pizarro conquiert l'Empire inca (1532-1533).\nEmpires coloniaux : vice-royautés de Nouvelle-Espagne et du Pérou ; conquistadores, marchands et missionnaires ; encomienda (Amérindiens confiés à un colon contre leur évangélisation) et mita (travail forcé dans les mines).\nOr et argent : mines de Potosí (1545) et de Zacatecas (1546) ; les métaux arrivent à Séville, siège de la Casa de Contratación (1503) ; selon les estimations classiques (E. Hamilton), environ 180 tonnes d'or et 16 000 tonnes d'argent entre 1500 et 1650 ; hausse générale des prix en Europe. Le galion de Manille (à partir de 1565) relie Acapulco à l'Asie.\nPopulations amérindiennes : effondrement démographique dû surtout aux épidémies (variole, rougeole : « choc microbien »), aux violences et au travail forcé ; les ordres de grandeur sont débattus, mais la population du Mexique central aurait chuté de plus de 80 % au XVIe siècle. Métissage et peuplement européen.\nBartolomé de Las Casas (1484-1566) : dominicain, dénonce les violences (Très brève relation de la destruction des Indes, 1542) ; Leyes Nuevas de 1542. Controverse de Valladolid (1550-1551) : il s'oppose à Juan Ginés de Sepúlveda, qui justifie la conquête ; débat sur la nature des Amérindiens et la manière légitime de les évangéliser.\nEsclavage : il existait avant la conquête (traites internes à l'Afrique, transsaharienne, méditerranéenne). Les Portugais développent la canne à sucre à Madère puis à São Tomé (fin XVe siècle), puis au Brésil (Pernambouc, Bahia) avec des esclaves africains dans les moulins à sucre (engenhos).\nTraite atlantique : environ 12,5 millions d'Africains embarqués du XVIe au XIXe siècle (base Slave Voyages).\nConnaissance du monde : la carte de Waldseemüller (1507) nomme « America » ; projection de Mercator (1569).\nNotion : début d'une première mondialisation reliant Amériques, Afrique, Europe et Asie.\nPoints de passage du programme : l'or et l'argent des Amériques à l'Europe ; Las Casas et la controverse de Valladolid ; l'économie sucrière et l'esclavage dans les îles portugaises et au Brésil."
+    },
+    {
+      "id": "renaissance-humanisme-reformes",
+      "titre": "Renaissance, Humanisme et réformes religieuses : les mutations de l'Europe",
+      "ordre": 4,
+      "periode": "T2",
+      "notions": [
+        "Expliquer le rôle de l'imprimerie dans la diffusion des idées",
+        "Définir l'humanisme et son nouveau rapport aux textes antiques",
+        "Décrire la Renaissance artistique à partir d'exemples (Michel-Ange, chapelle Sixtine)",
+        "Présenter Érasme comme figure de l'humanisme européen",
+        "Expliquer les causes et les principes de la Réforme protestante",
+        "Expliquer la réponse de l'Église catholique et les divisions religieuses de l'Europe"
+      ],
+      "motsCles": [
+        "Renaissance",
+        "humanisme",
+        "imprimerie",
+        "Érasme",
+        "mécénat",
+        "perspective",
+        "Michel-Ange",
+        "Réforme",
+        "Luther",
+        "Calvin",
+        "indulgences",
+        "concile de Trente"
+      ],
+      "reference": "Mutation intellectuelle : les humanistes veulent rompre avec le « Moyen Âge » (terme qu'ils inventent) et revenir aux sources antiques.\nImprimerie : Gutenberg met au point à Mayence vers 1450-1455 l'imprimerie à caractères mobiles métalliques (Bible à 42 lignes, vers 1455). Vers 1500, des presses fonctionnent dans plus de 200 villes européennes ; les livres imprimés avant 1501 sont appelés incunables. Le livre devient moins cher et les idées circulent plus vite.\nHumanisme : mouvement intellectuel qui place l'homme au centre de la réflexion, étudie les textes antiques dans leur langue d'origine (latin, grec, hébreu) et les critique (philologie). Confiance dans l'éducation.\nÉrasme (vers 1466-1536), « prince des humanistes » : Éloge de la folie (1511), édition du Nouveau Testament en grec (1516), correspondance avec toute l'Europe ; défend la paix et une foi intérieure. Autres humanistes : Thomas More (Utopie, 1516), Rabelais, Montaigne.\nRenaissance artistique : née en Italie (Florence, Rome), mécénat des princes et des papes (Médicis, Jules II) ; perspective, étude de l'anatomie, références antiques ; Léonard de Vinci, Raphaël.\nMichel-Ange : en 1508, le pape Jules II lui commande la fresque du plafond de la chapelle Sixtine (achevée en 1512) ; il y peint aussi le Jugement dernier (1536-1541).\nSciences : Copernic propose l'héliocentrisme (1543) ; Vésale publie un traité d'anatomie (1543).\nRéforme protestante : en 1517, Martin Luther diffuse 95 thèses contre la vente des indulgences ; excommunié (1521), il refuse de se rétracter devant la diète de Worms (1521) et traduit la Bible en allemand. Principes : salut par la foi seule, autorité de l'Écriture seule, sacerdoce universel, deux sacrements.\nDiffusion : Calvin à Genève (Institution de la religion chrétienne, 1536 ; prédestination) ; Henri VIII rompt avec Rome (Acte de suprématie, 1534 : Église anglicane).\nRéforme catholique : concile de Trente (1545-1563) qui réaffirme les dogmes, les sept sacrements et l'autorité du pape, et réforme la formation du clergé ; Compagnie de Jésus fondée par Ignace de Loyola (1540).\nDivision religieuse : paix d'Augsbourg (1555) dans le Saint-Empire (la religion du prince s'impose à ses sujets) ; guerres de religion en France (1562-1598).\nPoints de passage du programme : 1508, Michel-Ange entreprend la fresque de la chapelle Sixtine ; Érasme, prince des humanistes ; 1517, Luther ouvre le temps des réformes."
+    },
+    {
+      "id": "etat-royaume-de-france",
+      "titre": "L'affirmation de l'État dans le royaume de France",
+      "ordre": 5,
+      "periode": "T2",
+      "notions": [
+        "Expliquer le rôle de la guerre dans l'affirmation du pouvoir monarchique",
+        "Décrire l'extension du territoire soumis à l'autorité royale",
+        "Expliquer les liens entre pouvoir royal et conflits religieux (édit de Nantes et sa révocation)",
+        "Décrire le développement de l'administration, de l'impôt et du contrôle de l'économie",
+        "Expliquer comment Louis XIV soumet la noblesse à Versailles",
+        "Identifier les limites de l'autorité royale"
+      ],
+      "motsCles": [
+        "État",
+        "monarchie absolue",
+        "droit divin",
+        "ordonnance de Villers-Cotterêts",
+        "intendant",
+        "impôt",
+        "mercantilisme",
+        "Colbert",
+        "édit de Nantes",
+        "Versailles",
+        "société de cour",
+        "Fronde"
+      ],
+      "reference": "Thème 3 : « L'État à l'époque moderne : France et Angleterre ».\nOrdonnance de Villers-Cotterêts (août 1539, François Ier) : les actes de justice et d'administration doivent être rédigés en « langage maternel françois » ; les curés doivent tenir des registres des baptêmes, ancêtres de l'état civil. Elle illustre la construction administrative.\nGuerre et État : les guerres (guerres d'Italie 1494-1559, guerre de Trente Ans pour la France 1635-1648, guerres de Louis XIV) imposent une armée permanente, des impôts plus lourds et une administration ; l'armée de Louis XIV compte plusieurs centaines de milliers d'hommes à la fin du règne.\nExtension du territoire : traités de Westphalie (1648, une partie de l'Alsace), des Pyrénées (1659, Roussillon et Artois), de Nimègue (1678, Franche-Comté) ; Vauban fortifie les frontières (« pré carré »).\nConflits religieux : guerres de religion (1562-1598), massacre de la Saint-Barthélemy (24 août 1572) ; Henri IV, converti au catholicisme (1593), signe l'édit de Nantes (13 avril 1598) : liberté de conscience et culte protestant autorisé dans certains lieux, places de sûreté. Richelieu prend La Rochelle (1628) ; l'édit de grâce d'Alès (1629) retire les places de sûreté. Louis XIV révoque l'édit de Nantes par l'édit de Fontainebleau (18 octobre 1685) ; dragonnades ; environ 150 000 à 200 000 protestants émigrent.\nAdministration : conseils du roi, secrétaires d'État, intendants envoyés dans les provinces (justice, police, finances). Impôts : taille, gabelle (sel), aides, puis capitation (1695) et dixième (1710).\nColbert, contrôleur général des finances (1665-1683) et secrétaire d'État à la Marine (1669) : mercantilisme (enrichir le royaume en exportant plus qu'on n'importe, accumuler les métaux précieux) ; manufactures royales (Gobelins, Saint-Gobain) ; Compagnies des Indes orientales et occidentales (1664) et du Levant (1670) ; arsenaux (Brest, Rochefort, Toulon) et marine de guerre ; préparation du Code noir (promulgué en 1685).\nNoblesse : la Fronde (1648-1653) marque Louis XIV (roi de 1643 à 1715, règne personnel à partir de 1661). Versailles devient la résidence de la cour en 1682 ; l'étiquette et les faveurs royales placent les grands nobles sous le regard du roi. Le « roi-soleil » met en scène son pouvoir.\nMonarchie absolue de droit divin : le roi tient son pouvoir de Dieu (théorisé par Bossuet) et concentre les pouvoirs, sans être tyrannique : il doit respecter les lois fondamentales du royaume.\nLimites : droit de remontrance des parlements, privilèges des provinces et des corps, révoltes antifiscales, lenteur des communications, diversité des coutumes.\nPoints de passage du programme : 1539, l'ordonnance de Villers-Cotterêts ; Colbert ; Versailles, le roi-soleil et la société de cour ; l'édit de Nantes et sa révocation."
+    },
+    {
+      "id": "modele-britannique",
+      "titre": "Le modèle britannique et son influence",
+      "ordre": 6,
+      "periode": "T2",
+      "notions": [
+        "Décrire l'évolution politique anglaise au XVIIe siècle et la révolution de 1688-1689",
+        "Expliquer l'affirmation des droits du Parlement face à la Couronne (Habeas Corpus, Bill of Rights)",
+        "Montrer l'influence du modèle britannique sur les philosophes des Lumières",
+        "Expliquer comment les colons américains retournent les principes anglais contre leur métropole",
+        "Présenter la Constitution des États-Unis et ses limites",
+        "Mesurer les conséquences de l'intervention française en Amérique"
+      ],
+      "motsCles": [
+        "monarchie parlementaire",
+        "Parlement",
+        "Habeas Corpus",
+        "Bill of Rights",
+        "Glorieuse Révolution",
+        "Voltaire",
+        "Lettres philosophiques",
+        "Treize colonies",
+        "Déclaration d'indépendance",
+        "Constitution",
+        "fédéralisme",
+        "Washington"
+      ],
+      "reference": "Angleterre au XVIIe siècle : conflit entre les rois Stuart, tentés par l'absolutisme, et le Parlement (Chambre des lords, Chambre des communes). Guerre civile (1642-1649), exécution de Charles Ier (1649), république de Cromwell, restauration de la monarchie (1660).\nHabeas Corpus Act (1679) : une personne arrêtée doit être présentée rapidement à un juge, qui vérifie la légalité de sa détention ; protection contre l'arbitraire.\nGlorieuse Révolution (1688-1689) : le catholique Jacques II est chassé ; le Parlement offre la couronne à Guillaume d'Orange et Marie II, qui acceptent le Bill of Rights (février 1689) : le roi ne peut lever d'impôts ni entretenir une armée en temps de paix sans l'accord du Parlement, élections libres, liberté de parole au Parlement. Acte de tolérance (1689) pour les protestants non anglicans.\nNaissance d'une monarchie parlementaire : Locke (Deux traités du gouvernement civil, 1690) justifie le droit de résister à un pouvoir tyrannique ; Acte d'Union avec l'Écosse (1707) qui forme la Grande-Bretagne ; Walpole est considéré comme le premier « Premier ministre » (1721-1742).\nInfluence sur les Lumières : Voltaire, exilé en Angleterre (1726-1728), admire la tolérance et la liberté anglaises dans les Lettres philosophiques ou Lettres anglaises (publiées en anglais en 1733, en français en 1734, condamnées par le parlement de Paris). Montesquieu, De l'esprit des lois (1748) : séparation des pouvoirs inspirée de l'Angleterre.\nAmérique : après la guerre de Sept Ans (1756-1763), Londres taxe les Treize colonies (Stamp Act, 1765). Les colons invoquent les droits des Anglais : « pas de taxation sans représentation ». Boston Tea Party (16 décembre 1773).\nIndépendance : Déclaration d'indépendance du 4 juillet 1776 (rédigée principalement par Jefferson) qui proclame des droits naturels (vie, liberté, recherche du bonheur). Guerre d'indépendance : alliance française (1778), La Fayette, Rochambeau ; victoire de Yorktown (1781) ; traité de Paris (1783).\nConstitution des États-Unis (17 septembre 1787, Philadelphie) : république fédérale, séparation des pouvoirs (président, Congrès bicaméral, Cour suprême) ; complétée par le Bill of Rights américain (10 premiers amendements, 1791). George Washington premier président (1789-1797).\nLimites : l'esclavage est maintenu (près de 700 000 esclaves au recensement de 1790), les Amérindiens et les femmes sont exclus de la citoyenneté.\nConséquences pour la France : l'intervention coûte très cher (de l'ordre d'un milliard de livres selon les estimations) et aggrave la crise financière de la monarchie ; elle diffuse aussi les idées de liberté.\nPoints de passage du programme : 1679 et 1689, l'Habeas Corpus et le Bill of Rights ; Voltaire et les Lettres philosophiques (1726-1733) ; Washington, premier président des États-Unis."
+    },
+    {
+      "id": "lumieres-et-sciences",
+      "titre": "Les Lumières et le développement des sciences",
+      "ordre": 7,
+      "periode": "T3",
+      "notions": [
+        "Expliquer l'essor de l'esprit scientifique au XVIIe siècle à partir de l'exemple de Galilée",
+        "Définir les Lumières et leurs principales idées",
+        "Expliquer la diffusion des idées et des savoirs au XVIIIe siècle, notamment par l'Encyclopédie",
+        "Présenter les idées des physiocrates",
+        "Montrer le lien entre nouvelles techniques et origines de la révolution industrielle",
+        "Identifier le rôle de femmes dans la vie scientifique et culturelle"
+      ],
+      "motsCles": [
+        "révolution scientifique",
+        "méthode expérimentale",
+        "héliocentrisme",
+        "Galilée",
+        "Newton",
+        "Lumières",
+        "raison",
+        "Encyclopédie",
+        "physiocrates",
+        "machine à vapeur",
+        "Émilie du Châtelet",
+        "académie"
+      ],
+      "reference": "Thème 4 : « Dynamiques et ruptures dans les sociétés des XVIIe et XVIIIe siècles ».\nEsprit scientifique : observation, expérience, mesure et mathématiques plutôt que l'autorité des Anciens ou de l'Église.\nGalilée (1564-1642) : observe le ciel avec une lunette (1609-1610 : satellites de Jupiter, relief de la Lune) ; soutient l'héliocentrisme de Copernic ; après son Dialogue sur les deux grands systèmes du monde (1632), il est jugé par l'Inquisition et doit abjurer (1633). Symbole de la rupture scientifique du XVIIe siècle.\nAutres repères : Descartes, Discours de la méthode (1637) ; Newton, Principia (1687), loi de la gravitation universelle ; Royal Society à Londres (1660) ; Académie royale des sciences à Paris (1666), créée sous Colbert.\nLes Lumières (XVIIIe siècle) : mouvement intellectuel qui veut éclairer les hommes par la raison, critique l'arbitraire, l'intolérance et les superstitions, et croit au progrès. Kant (1784) : « Ose savoir ! ». Philosophes : Montesquieu, Voltaire, Rousseau, Diderot.\nEncyclopédie de Diderot et d'Alembert (1751-1772) : 17 volumes de textes et 11 de planches ; elle valorise les sciences et les techniques ; plusieurs fois interdite.\nDiffusion : salons, cafés, académies de province, loges maçonniques, correspondances (« République des lettres »), journaux.\nPhysiocrates : Quesnay (Tableau économique, 1758) estime que la terre est la seule source de richesse ; ils défendent la liberté du commerce des grains (« laisser faire, laisser passer », formule attribuée à Gournay). Turgot, contrôleur général (1774-1776), tente d'appliquer ces idées.\nTechniques : en 1712, Thomas Newcomen met au point une machine à vapeur pour pomper l'eau dans les mines ; James Watt l'améliore (brevet de 1769). Fonte au coke (Darby, 1709), navette volante (Kay, 1733). Ces innovations sont aux origines de la « révolution industrielle », d'abord en Grande-Bretagne.\nÉmilie du Châtelet (1706-1749) : mathématicienne et physicienne, auteure des Institutions de physique (1740) ; elle traduit et commente en français les Principia de Newton (publication posthume complète en 1759). Elle travaille avec Voltaire à Cirey.\nAutres femmes : salonnières comme Mme Geoffrin ; difficulté pour les femmes d'accéder aux académies.\nPoints de passage du programme : Galilée ; 1712, la machine de Newcomen ; Émilie du Châtelet, femme de science."
+    },
+    {
+      "id": "societe-d-ordres",
+      "titre": "Tensions, mutations et crispations de la société d'ordres",
+      "ordre": 8,
+      "periode": "T3",
+      "notions": [
+        "Décrire l'organisation de la société d'ordres et ses privilèges",
+        "Expliquer le poids de la fiscalité et des droits seigneuriaux sur les paysans",
+        "Montrer l'amélioration progressive de la condition paysanne au XVIIIe siècle",
+        "Décrire la ville comme lieu où coexistent hiérarchies juridiques et économiques",
+        "Expliquer le maintien de l'influence de la noblesse",
+        "Expliquer le rôle des ports français dans l'économie de plantation et la traite"
+      ],
+      "motsCles": [
+        "société d'ordres",
+        "privilège",
+        "clergé",
+        "noblesse",
+        "tiers état",
+        "droits seigneuriaux",
+        "révolte antifiscale",
+        "bourgeoisie",
+        "salon",
+        "économie de plantation",
+        "traite",
+        "commerce triangulaire"
+      ],
+      "reference": "Société d'ordres : trois ordres hiérarchisés par la naissance et la fonction (clergé qui prie, noblesse qui combat, tiers état qui travaille). Clergé et noblesse ont des privilèges (exemptions d'impôts comme la taille, droits honorifiques, tribunaux particuliers).\nOrdres de grandeur vers 1789 : environ 28 millions d'habitants en France ; clergé et noblesse représentent chacun moins de 2 % de la population ; les paysans environ 80 %.\nCharges paysannes : dîme due au clergé ; droits seigneuriaux (cens, champart, corvées, banalités) ; impôts royaux (taille, gabelle, puis vingtième à partir de 1749).\nRévolte des Va-nu-pieds (juillet-novembre 1639) : soulèvement en Basse-Normandie (Avranches, Rouen) contre un projet d'extension de la gabelle ; réprimée par l'armée de Gassion et le chancelier Séguier (début 1640). Autres révoltes antifiscales : Croquants (1636-1637), Bonnets rouges en Bretagne (1675).\nAmélioration au XVIIIe siècle : après le « grand hiver » de 1709, plus de grande famine ; croissance démographique (environ 22 millions vers 1700, 28 millions en 1789) ; recul de la mortalité. Mais crises de subsistance (guerre des farines en 1775, mauvaise récolte de 1788).\nVille : Paris compte environ 600 000 habitants à la fin du XVIIIe siècle. Côtoiement de hiérarchies juridiques (ordres) et de hiérarchies économiques nouvelles : bourgeoisie de négociants, financiers, officiers, professions libérales ; artisans, domestiques, journaliers ; pauvres et mendiants (Hôpital général de Paris, 1656).\nNoblesse : reste au sommet (terres, charges, armée, cour). Les bourgeois enrichis achètent des charges anoblissantes. Crispation : édit de Ségur (1781) réservant les grades d'officier aux nobles ayant quatre quartiers de noblesse.\nFemmes d'influence : salons tenus par des femmes, lieux de sociabilité et de débat. Mme de Tencin (1682-1749) reçoit à partir des années 1730 Montesquieu, Fontenelle, Marivaux ; puis Mme Geoffrin, Mme du Deffand. Femmes influentes en politique (Mme de Maintenon, Mme de Pompadour) et en religion.\nPorts et économie de plantation : Nantes (premier port négrier français, plus de 40 % des expéditions de traite françaises), Bordeaux (premier port colonial), La Rochelle, Le Havre. Commerce triangulaire : produits européens vers l'Afrique, captifs africains vers les Antilles, sucre, café, indigo vers l'Europe.\nSaint-Domingue devient à la fin du XVIIIe siècle la première colonie sucrière du monde, avec près de 500 000 esclaves en 1789. Les navires français auraient déporté environ 1,3 million d'Africains (estimation Slave Voyages). Code noir (1685) : réglemente l'esclavage dans les colonies.\nPoints de passage du programme : 1639, la révolte des Va-nu-pieds ; riches et pauvres à Paris ; un salon au XVIIIe siècle (Mme de Tencin) ; les ports français et le développement de l'économie de plantation et de la traite."
+    },
+    {
+      "id": "emc-etat-de-droit",
+      "titre": "EMC – L'État de droit garantit les droits, les libertés et le pluralisme",
+      "ordre": 9,
+      "periode": "T1",
+      "notions": [
+        "Définir l'État de droit et expliquer son origine historique",
+        "Expliquer la hiérarchie des normes et le contrôle des pouvoirs publics par le juge",
+        "Expliquer le principe de laïcité à partir de la loi du 9 décembre 1905",
+        "Distinguer les obligations de neutralité des agents publics et la liberté des usagers",
+        "Montrer comment la loi crée de nouveaux droits depuis les années 1960",
+        "Expliquer le rôle des cours européennes et les restrictions légitimes des libertés"
+      ],
+      "motsCles": [
+        "État de droit",
+        "hiérarchie des normes",
+        "Constitution",
+        "Conseil constitutionnel",
+        "Conseil d'État",
+        "sécularisation",
+        "laïcité",
+        "neutralité",
+        "pluralisme",
+        "CEDH",
+        "ordre public",
+        "droits fondamentaux"
+      ],
+      "reference": "Programme d'EMC de seconde 2024 : « Droits, libertés et responsabilité », axe 1 (6 heures).\nÉtat de droit : État dans lequel les pouvoirs publics sont soumis au droit, la justice est indépendante et les citoyens sont égaux devant la loi ; il garantit les libertés et les droits fondamentaux.\nIl résulte d'une triple évolution : sécularisation du politique (séparation des autorités politique et religieuse), affirmation des droits fondamentaux de la personne (DDHC du 26 août 1789), hiérarchie des normes qui soumet l'État lui-même à la loi.\nHiérarchie des normes (théorie de Hans Kelsen) : bloc de constitutionnalité (Constitution du 4 octobre 1958, DDHC de 1789, Préambule de 1946, Charte de l'environnement de 2004), puis traités internationaux, lois, règlements (décrets, arrêtés). Contrôle : Conseil constitutionnel (9 membres ; question prioritaire de constitutionnalité depuis 2010) ; Conseil d'État, juge suprême de l'administration.\nLaïcité : Constitution de 1958, art. 1 : la France est une République « indivisible, laïque, démocratique et sociale ». Loi du 9 décembre 1905 de séparation des Églises et de l'État : art. 1, la République assure la liberté de conscience et garantit le libre exercice des cultes dans les limites de l'ordre public ; art. 2, elle ne reconnaît, ne salarie ni ne subventionne aucun culte. La laïcité n'est pas l'athéisme : elle protège toutes les convictions.\nNeutralité : obligatoire pour les agents publics, pas pour les usagers ; à l'école publique, la loi du 15 mars 2004 interdit aux élèves le port de signes religieux ostensibles. Dans une entreprise privée, des restrictions sont possibles si elles sont justifiées et proportionnées (règlement intérieur). Exception : régime concordataire en Alsace-Moselle.\nNouveaux droits : contraception (loi Neuwirth, 1967), IVG (loi Veil, 17 janvier 1975), divorce par consentement mutuel (1975), mariage pour tous (17 mai 2013), PMA pour toutes les femmes (loi de bioéthique du 2 août 2021) ; la liberté garantie de recourir à l'IVG est inscrite dans la Constitution le 8 mars 2024.\nEurope : Convention européenne des droits de l'homme (signée en 1950, ratifiée par la France en 1974), appliquée par la Cour européenne des droits de l'homme à Strasbourg (Conseil de l'Europe, 46 États). Charte des droits fondamentaux de l'UE (2000), contraignante depuis le traité de Lisbonne (2009), appliquée par la Cour de justice de l'UE à Luxembourg.\nLimites : l'État de droit peut restreindre des libertés pour l'ordre public (état d'urgence, loi de 1955) ou priver de liberté une personne condamnée ; les détenus gardent des droits (contrôle par le Contrôleur général des lieux de privation de liberté, créé en 2007 ; condamnations de la France par la CEDH pour conditions de détention, arrêt J.M.B. de 2020)."
+    },
+    {
+      "id": "emc-liberte-information",
+      "titre": "EMC – Liberté et responsabilité : l'exemple de l'information",
+      "ordre": 10,
+      "periode": "T2",
+      "notions": [
+        "Expliquer pourquoi la liberté de la presse et la liberté de s'informer sont des piliers de la démocratie",
+        "Décrire le travail des journalistes, leurs méthodes et leur déontologie",
+        "Expliquer comment la loi garantit et encadre la liberté d'expression",
+        "Distinguer mésinformation, désinformation et malinformation",
+        "Évaluer la fiabilité d'une source et identifier les effets des algorithmes et de l'IA",
+        "Présenter la régulation des médias sociaux en France et dans l'Union européenne"
+      ],
+      "motsCles": [
+        "liberté de la presse",
+        "liberté d'expression",
+        "pluralisme",
+        "déontologie",
+        "loi de 1881",
+        "diffamation",
+        "désinformation",
+        "chambre d'écho",
+        "algorithme de recommandation",
+        "ARCOM",
+        "DSA",
+        "esprit critique"
+      ],
+      "reference": "Programme d'EMC de seconde 2024, axe 2 (6 heures), lié à l'éducation aux médias et à l'information (EMI).\nFondements : DDHC, art. 11 : « La libre communication des pensées et des opinions est un des droits les plus précieux de l'Homme », sauf à répondre de l'abus de cette liberté dans les cas déterminés par la loi. Loi du 29 juillet 1881 sur la liberté de la presse.\nLimites fixées par la loi : diffamation et injure ; provocation à la haine raciale (loi Pleven, 1er juillet 1972) ; négationnisme (loi Gayssot, 13 juillet 1990) ; apologie du terrorisme (Code pénal, art. 421-2-5, depuis 2014).\nJournalisme : vérification et recoupement des sources, distinction faits et opinions, protection du secret des sources (loi de 2010), chartes de déontologie (charte de Munich, 1971). Difficultés : pressions économiques ou politiques, censure, autocensure, violences contre les journalistes. Reporters sans frontières publie chaque année un classement mondial de la liberté de la presse.\nPluralisme : l'ARCOM (Autorité de régulation de la communication audiovisuelle et numérique, créée le 1er janvier 2022 par fusion du CSA et de la Hadopi) veille au pluralisme politique dans les médias audiovisuels.\nDésordres informationnels : mésinformation (information fausse partagée sans intention de nuire), désinformation (information fausse diffusée volontairement pour tromper), malinformation (information vraie utilisée pour nuire) ; chambres d'écho et bulles de filtre créées par les algorithmes de recommandation ; contenus générés par l'intelligence artificielle (hypertrucages ou deepfakes).\nÉvaluer une source : identifier l'auteur et son intention, la date, recouper avec d'autres sources, distinguer information, publicité et opinion, vérifier images (recherche inversée).\nRégulation : loi du 22 décembre 2018 contre la manipulation de l'information en période électorale ; plateforme PHAROS de signalement des contenus illicites ; Code européen de bonnes pratiques contre la désinformation (2018, renforcé en 2022) ; règlement européen sur les services numériques (DSA, 2022), pleinement applicable depuis le 17 février 2024, qui oblige les plateformes à retirer les contenus illicites et à évaluer leurs risques.\nResponsabilités partagées : celle des utilisateurs (ne pas relayer, signaler), des plateformes et hébergeurs, des États.\nRessource : Semaine de la presse et des médias dans l'école, organisée chaque année par le CLEMI."
+    },
+    {
+      "id": "emc-environnement-biodiversite",
+      "titre": "EMC – Droits et responsabilité : protéger l'environnement et la biodiversité",
+      "ordre": 11,
+      "periode": "T3",
+      "notions": [
+        "Expliquer le contenu de la Charte de l'environnement et sa place dans le bloc de constitutionnalité",
+        "Définir développement durable, transition écologique et démocratie environnementale",
+        "Expliquer la responsabilité des États, des producteurs et des consommateurs",
+        "Analyser l'influence des groupes de pression sur les politiques publiques",
+        "Expliquer l'évolution du statut juridique de l'animal",
+        "Identifier des façons d'agir à son échelle (écodélégués, CVL)"
+      ],
+      "motsCles": [
+        "Charte de l'environnement",
+        "bloc de constitutionnalité",
+        "principe de précaution",
+        "développement durable",
+        "transition écologique",
+        "biodiversité",
+        "démocratie environnementale",
+        "préjudice écologique",
+        "lobby",
+        "responsabilité",
+        "écodélégué",
+        "accord de Paris"
+      ],
+      "reference": "Programme d'EMC de seconde 2024, axe 3 (6 heures).\nCharte de l'environnement : adoptée en 2004 et intégrée au préambule de la Constitution par la loi constitutionnelle du 1er mars 2005 ; elle fait partie du bloc de constitutionnalité. Article 1 : chacun a le droit de vivre dans un environnement équilibré et respectueux de la santé. Chacun a le devoir de prendre part à la préservation de l'environnement (art. 2). Principe de prévention (art. 3), réparation des dommages (art. 4), principe de précaution (art. 5), droit à l'information et à la participation (art. 7).\nDéveloppement durable : « développement qui répond aux besoins du présent sans compromettre la capacité des générations futures de répondre aux leurs » (rapport Brundtland, 1987). Transition écologique : passage vers un modèle économique et social sobre en ressources et en carbone.\nDémocratie environnementale : droit d'accès à l'information, participation du public, accès à la justice (convention d'Aarhus, 1998). Exemple : Convention citoyenne pour le climat (2019-2020, 150 citoyens tirés au sort, 149 propositions), puis loi Climat et résilience (22 août 2021).\nResponsabilité des États : accord de Paris (COP21, 2015) visant à limiter le réchauffement nettement en dessous de 2 °C, si possible 1,5 °C ; « Affaire du siècle » : le tribunal administratif de Paris reconnaît en 2021 une carence fautive de l'État dans la lutte contre le changement climatique ; décisions du Conseil d'État sur Grande-Synthe (2020-2021).\nResponsabilité des producteurs : principe pollueur-payeur ; naufrage de l'Erika (1999) ; préjudice écologique inscrit dans le Code civil par la loi biodiversité du 8 août 2016. Responsabilité des consommateurs : choix de consommation, sobriété, tri.\nGroupes de pression (lobbies) : ils cherchent à influencer les décisions publiques (santé, pesticides, énergie) ; en France, les représentants d'intérêts doivent s'inscrire sur un répertoire tenu par la Haute Autorité pour la transparence de la vie publique (loi Sapin II, 2016).\nAnimal : depuis la loi du 16 février 2015, le Code civil (art. 515-14) reconnaît les animaux comme des « êtres vivants doués de sensibilité » ; loi du 30 novembre 2021 contre la maltraitance animale. Le programme parle de l'animal comme « objet de droit » dans une logique de respect du vivant.\nAgir : écodélégués dans les classes, conseil de la vie lycéenne (CVL), projets d'établissement, engagement associatif."
+    }
+  ]
+}

@@ -1,0 +1,416 @@
+{
+  "classe": "2nde",
+  "matiere": "SNT",
+  "programme": "Programme d'enseignement de sciences numériques et technologie de la classe de seconde générale et technologique, arrêté du 17-1-2019 (JO du 20-1-2019), BO spécial n° 1 du 22 janvier 2019, en vigueur à la rentrée 2026 (1 h 30 hebdomadaire). Révision en cours : saisine du Conseil supérieur des programmes du 20 juillet 2026 (intégration de l'IA, horaire porté à 2 h), application prévue à la rentrée 2027.",
+  "modele": "claude-opus-5-5 (abonnement)",
+  "genereLe": "2026-12-04",
+  "relu": false,
+  "chapitres": [
+    {
+      "id": "programmer-en-python",
+      "titre": "Programmer en Python : notions transversales",
+      "ordre": 1,
+      "periode": "T1",
+      "notions": [
+        "Utiliser des variables et des affectations",
+        "Écrire une séquence d'instructions",
+        "Écrire une instruction conditionnelle",
+        "Programmer une boucle bornée et une boucle non bornée",
+        "Définir et appeler une fonction",
+        "Écrire, exécuter et mettre au point un programme",
+        "Écrire des programmes qui répondent à un problème ou modélisent un phénomène"
+      ],
+      "motsCles": [
+        "algorithme",
+        "programme",
+        "Python",
+        "variable",
+        "affectation",
+        "type",
+        "instruction conditionnelle",
+        "boucle for",
+        "boucle while",
+        "fonction",
+        "bug",
+        "indentation"
+      ],
+      "reference": "Un algorithme est une méthode décrite par une suite finie d'instructions ; un programme est sa traduction dans un langage compris par l'ordinateur. En SNT comme en mathématiques, on utilise Python.\nVariable : nom associé à une valeur stockée en mémoire. Affectation : age = 15 range la valeur 15 dans la variable age ; age = age + 1 la fait passer à 16.\nTypes courants : entier (int) 42, flottant (float) 3.14, chaîne de caractères (str) \"Bonjour\", booléen (bool) True ou False. input() renvoie toujours une chaîne : int(input()) la convertit en entier.\nSéquence : les instructions s'exécutent dans l'ordre, de haut en bas.\nInstruction conditionnelle : if note >= 10: print(\"admis\") elif note >= 8: print(\"oral\") else: print(\"refusé\"). Les deux-points et l'indentation (4 espaces) délimitent les blocs.\nComparaisons : == égal, != différent, <, <=, >, >=. Connecteurs logiques : and, or, not.\nBoucle bornée : for i in range(5): print(i) affiche 0, 1, 2, 3, 4. On l'utilise quand on connaît le nombre de répétitions.\nBoucle non bornée : while condition: … répète tant que la condition est vraie. Exemple : doubler une somme de 100 € jusqu'à dépasser 1 000 € demande 4 doublements (1 600 €).\nRisque : une boucle while dont la condition reste toujours vraie ne s'arrête jamais (boucle infinie).\nFonction : def aire_rectangle(longueur, largeur): return longueur * largeur. Appel : aire_rectangle(4, 3) renvoie 12. Une fonction évite de répéter du code.\nMettre au point (déboguer) : lire le message d'erreur (SyntaxError, NameError, IndentationError…), tester sur des cas simples dont on connaît le résultat, afficher des valeurs intermédiaires avec print.\nModélisation : un programme peut simuler un phénomène, par exemple le nombre d'abonnés qui augmente de 3 % par mois : abonnes = abonnes * 1.03 dans une boucle.\nCes notions sont réinvesties dans chaque thème : traitement d'images, données CSV, objets connectés, graphes."
+    },
+    {
+      "id": "internet-protocoles-et-routage",
+      "titre": "Internet : protocoles TCP/IP et routage des paquets",
+      "ordre": 2,
+      "periode": "T1",
+      "notions": [
+        "Distinguer le rôle des protocoles IP et TCP",
+        "Expliquer le découpage de l'information en paquets",
+        "Caractériser les principes du routage et ses limites",
+        "Distinguer la fiabilité de transmission et l'absence de garantie temporelle",
+        "Situer les grandes étapes de l'histoire d'internet"
+      ],
+      "motsCles": [
+        "internet",
+        "protocole",
+        "IP",
+        "TCP",
+        "paquet",
+        "routeur",
+        "routage",
+        "adresse IP",
+        "fiabilité",
+        "garantie temporelle",
+        "ArpaNet",
+        "neutralité du Net"
+      ],
+      "reference": "Internet est un réseau mondial de réseaux qui relie des ordinateurs, des téléphones et des objets connectés. Il est défini par des protocoles, c'est-à-dire des règles de communication communes.\nRepères : ArpaNet aux États-Unis (1969-1970), Cyclades en France (1971), adoption de TCP/IP et naissance d'internet (1983).\nLes informations (texte, image, son, vidéo) sont découpées en paquets. Chaque paquet contient une partie des données et des informations d'en-tête, dont l'adresse IP de l'émetteur et celle du destinataire.\nProtocole IP (Internet Protocol) : il attribue une adresse à chaque machine connectée et achemine les paquets d'une adresse à une autre.\nAdresse IPv4 : 4 nombres de 0 à 255 (4 octets, 32 bits), par exemple 192.168.1.15. Les adresses IPv6 (128 bits) sont nées de la pénurie d'adresses IPv4.\nRoutage : les paquets traversent une succession de routeurs. Chaque routeur choisit vers quel voisin envoyer un paquet grâce à sa table de routage, sans connaître la carte complète du réseau. Les routeurs s'ajustent en permanence quand un lien ou un routeur tombe en panne.\nLes paquets d'un même message peuvent suivre des chemins différents et arriver dans le désordre.\nChaque paquet porte un nombre maximal de routeurs à traverser (durée de vie, TTL) : s'il est atteint, le paquet est détruit pour ne pas encombrer le réseau. Un paquet peut aussi être perdu à cause d'une panne.\nProtocole TCP (Transmission Control Protocol) : il fiabilise la communication. Le destinataire accuse réception des paquets ; les paquets manquants sont réémis, puis remis dans l'ordre.\nTCP garantit que les données arrivent complètes, mais ni IP ni TCP ne garantissent un délai d'arrivée : c'est une difficulté pour le streaming, les jeux en ligne et la visioconférence.\nAutres protocoles qui s'appuient sur internet : HTTP et HTTPS pour le Web, SMTP pour le courrier électronique, NTP pour synchroniser les horloges.\nNeutralité du Net : principe selon lequel les opérateurs transmettent tous les paquets de la même façon, quel que soit leur contenu ou leur émetteur.\nLimites : attaques par déni de service (saturer un serveur de requêtes), absence de garantie temporelle."
+    },
+    {
+      "id": "internet-adresses-dns-et-reseaux",
+      "titre": "Internet : adresses symboliques, DNS, pair-à-pair et réseaux physiques",
+      "ordre": 3,
+      "periode": "T1",
+      "notions": [
+        "Retrouver une adresse IP à partir d'une adresse symbolique et inversement",
+        "Expliquer le rôle des serveurs DNS",
+        "Décrire l'intérêt des réseaux pair-à-pair et les usages illicites qu'on peut en faire",
+        "Caractériser quelques types de réseaux physiques : filaires ou non, rapides ou lents, obsolètes ou actuels",
+        "Caractériser l'ordre de grandeur du trafic de données sur internet et son évolution",
+        "Utiliser des commandes simples pour observer son réseau"
+      ],
+      "motsCles": [
+        "adresse symbolique",
+        "nom de domaine",
+        "DNS",
+        "serveur",
+        "pair-à-pair",
+        "réseau physique",
+        "fibre optique",
+        "Wi-Fi",
+        "4G",
+        "débit",
+        "trafic",
+        "ping"
+      ],
+      "reference": "Les humains retiennent des adresses symboliques (noms de domaine) comme education.gouv.fr, alors que les machines communiquent par adresses IP numériques.\nLe DNS (Domain Name System) traduit un nom de domaine en adresse IP. C'est un annuaire réparti sur un grand nombre de serveurs dans le monde, mis à jour en permanence.\nUn nom de domaine se lit de droite à gauche : extension (domaine de premier niveau) .fr, .org, .com ; puis le nom choisi ; puis éventuellement des sous-domaines (www).\nCommandes utiles : nslookup nom donne l'adresse IP d'un nom ; ping adresse teste la connexion et mesure le temps d'aller-retour ; tracert (Windows) ou traceroute affiche les routeurs traversés ; ipconfig (Windows) ou ifconfig affiche l'adresse IP de sa machine.\nModèle client-serveur : des clients interrogent des serveurs qui détiennent les données. Réseau pair-à-pair (peer-to-peer) : chaque ordinateur est à la fois client et serveur et partage une partie de ses fichiers.\nIntérêt du pair-à-pair : répartir la charge, partager de gros fichiers rapidement (mises à jour de logiciels, distributions libres), résister à la panne d'une machine.\nUsages illicites : téléchargement et partage d'œuvres protégées par le droit d'auteur sans autorisation (films, musique, logiciels).\nInternet est indépendant du réseau physique : les mêmes protocoles fonctionnent sur des réseaux très différents.\nRéseaux filaires : Ethernet (câble), ADSL (ligne téléphonique en cuivre, en voie de disparition), fibre optique (lumière dans des fibres de verre, très haut débit, câbles sous-marins intercontinentaux).\nRéseaux sans fil : Wi-Fi (local), Bluetooth (très courte portée), réseaux mobiles 4G et 5G, satellites.\nLe débit s'exprime en bits par seconde : Mbit/s, Gbit/s. 1 octet = 8 bits. Exemple : un fichier de 100 Mo (800 Mbit) se télécharge en 8 s à 100 Mbit/s.\nTrafic mondial : il se compte en milliers de milliards de milliards d'octets (zettaoctets, 10²¹ octets) par an et ne cesse d'augmenter ; la vidéo en représente la plus grande part.\nMatériel : box, routeurs, commutateurs, antennes-relais, câbles sous-marins, centres de données."
+    },
+    {
+      "id": "le-web-html-css-et-url",
+      "titre": "Le Web : pages, HTML, CSS et URL",
+      "ordre": 4,
+      "periode": "T1",
+      "notions": [
+        "Connaître les étapes du développement du Web",
+        "Distinguer le Web et internet",
+        "Distinguer le contenu d'une page (HTML) et son style de présentation (CSS)",
+        "Étudier et modifier une page HTML simple",
+        "Maîtriser les renvois d'un texte à différents contenus par des liens hypertextes",
+        "Décomposer l'URL d'une page",
+        "Connaître certaines notions juridiques : licence, droit d'auteur, droit d'usage"
+      ],
+      "motsCles": [
+        "Web",
+        "hypertexte",
+        "lien",
+        "page web",
+        "HTML",
+        "balise",
+        "CSS",
+        "URL",
+        "nom de domaine",
+        "navigateur",
+        "W3C",
+        "droit d'auteur"
+      ],
+      "reference": "Le Web (World Wide Web, la toile) est un service qui fonctionne sur internet : un ensemble de pages et de ressources reliées par des liens hypertextes. Internet est le réseau ; le Web n'est qu'une de ses applications, comme le courrier électronique.\nRepères : 1965, notion d'hypertexte (Ted Nelson) ; 1989, invention du Web au CERN par Tim Berners-Lee ; 1993, Web dans le domaine public et navigateur Mosaic ; 1995, JavaScript et PHP pour des sites interactifs et dynamiques.\nLes formats du Web sont normalisés par le W3C (World Wide Web Consortium), ce qui permet à tous les navigateurs d'afficher les mêmes pages.\nHTML (HyperText Markup Language) décrit la structure et le contenu d'une page avec des balises : <h1>Titre</h1>, <p>paragraphe</p>, <a href=\"https://exemple.fr\">lien</a>, <img src=\"photo.jpg\" alt=\"description\">, <ul><li>élément de liste</li></ul>.\nLa plupart des balises vont par paires (ouvrante et fermante) ; certaines sont orphelines comme <img>. Une page commence par <!DOCTYPE html> et contient <head> (informations) et <body> (contenu affiché).\nCSS (Cascading Style Sheets) définit la présentation : couleurs, polices, tailles, mise en page. Exemple : h1 { color: blue; font-size: 32px; }. Séparer contenu et style permet de changer l'apparence sans toucher au texte.\nHypertexte : texte comportant des liens vers d'autres ressources (pages, images, sons), sur n'importe quelle machine du réseau. L'ensemble des pages et des liens forme un graphe.\nURL (Uniform Resource Locator) : adresse unique d'une ressource. Exemple : https://www.exemple.fr/dossier/page.html?recherche=chat.\nDécomposition : https (protocole) ; www.exemple.fr (nom de domaine du serveur) ; /dossier/page.html (chemin de la ressource) ; ?recherche=chat (paramètres).\nLe navigateur (Firefox, Chrome, Safari…) récupère les fichiers HTML, CSS, images et scripts, puis affiche la page.\nDroit d'auteur : l'auteur d'une œuvre (texte, image, musique) détient des droits sur sa reproduction et sa diffusion. Une licence précise ce qu'on a le droit de faire. Les licences Creative Commons autorisent certains usages (par exemple avec attribution, sans usage commercial).\nAvant de réutiliser une image trouvée sur le Web, il faut vérifier sa licence et citer l'auteur."
+    },
+    {
+      "id": "le-web-http-moteurs-et-securite",
+      "titre": "Le Web : client-serveur, moteurs de recherche et confidentialité",
+      "ordre": 5,
+      "periode": "T1",
+      "notions": [
+        "Décrire le modèle client-serveur et décomposer une requête HTTP",
+        "Reconnaître une page sécurisée (HTTPS)",
+        "Distinguer ce qui est exécuté par le client et par le serveur",
+        "Expliquer le fonctionnement d'un moteur de recherche et analyser ses résultats de façon critique",
+        "Comprendre que toute requête laisse des traces",
+        "Maîtriser les réglages de cookies, de sécurité et de confidentialité d'un navigateur"
+      ],
+      "motsCles": [
+        "client",
+        "serveur",
+        "requête HTTP",
+        "HTTPS",
+        "chiffrement",
+        "JavaScript",
+        "moteur de recherche",
+        "indexation",
+        "classement",
+        "cookie",
+        "traces",
+        "hameçonnage"
+      ],
+      "reference": "Le Web repose sur le dialogue client-serveur : le client (navigateur) envoie une requête HTTP ; le serveur renvoie une réponse (page HTML, image…) stockée ou fabriquée à la demande.\nUne requête HTTP contient notamment une méthode (GET pour obtenir une ressource, POST pour envoyer des données d'un formulaire), l'URL demandée et des paramètres. Exemple : GET /recherche?q=volcan.\nLa réponse contient un code d'état : 200 (succès), 404 (ressource introuvable), 500 (erreur du serveur).\nHTTPS est la version sécurisée de HTTP : les échanges sont chiffrés. Le navigateur l'indique par un cadenas. Le chiffrement protège la confidentialité des données échangées, mais ne garantit pas que le site soit honnête.\nPage statique : identique pour tous. Page dynamique : construite par le serveur selon la requête (par un programme en PHP par exemple). Le code JavaScript, lui, s'exécute sur le client, dans le navigateur ; l'inspecteur du navigateur permet de l'observer.\nMoteur de recherche, trois étapes : (1) des robots parcourent le Web et collectent les pages ; (2) les pages sont analysées et indexées dans un index inversé qui associe à chaque mot la liste des pages qui le contiennent ; (3) à chaque requête, le moteur classe les pages selon leur pertinence et leur popularité.\nPopularité : une page vers laquelle pointent beaucoup de pages populaires est jugée importante (principe de l'algorithme PageRank). Les liens commerciaux sponsorisés sont mêlés aux résultats.\nAnalyse critique : comparer plusieurs moteurs, vérifier la source, la date et l'auteur, repérer les publicités ; les résultats peuvent être personnalisés et enfermer dans une bulle informationnelle.\nTraces : chaque requête laisse des traces (adresse IP, historique du navigateur, journaux des serveurs). Les cookies sont de petits fichiers déposés par les sites sur l'ordinateur : ils mémorisent un panier ou une connexion, mais servent aussi au pistage publicitaire.\nRéglages : effacer l'historique et les cookies, bloquer les cookies tiers, utiliser la navigation privée (qui n'efface que les traces locales), refuser les cookies non essentiels.\nHameçonnage (phishing) : fausse page imitant un site connu pour voler des identifiants. Toujours vérifier l'adresse réelle d'un lien avant de cliquer.\nLe Web ne garantit ni la qualité ni la véracité des informations ; il conserve longtemps les contenus publiés, d'où la question du droit à l'oubli."
+    },
+    {
+      "id": "reseaux-sociaux-identite-et-modele-economique",
+      "titre": "Réseaux sociaux : usages, identité numérique et modèle économique",
+      "ordre": 6,
+      "periode": "T2",
+      "notions": [
+        "Connaître les principaux concepts liés à l'usage des réseaux sociaux",
+        "Distinguer plusieurs réseaux sociaux selon leurs caractéristiques et l'ordre de grandeur de leur nombre d'abonnés",
+        "Définir l'identité numérique, l'e-réputation, l'identification et l'authentification",
+        "Paramétrer des abonnements pour assurer la confidentialité de ses données personnelles",
+        "Identifier les sources de revenus des entreprises de réseautage social",
+        "Décrire comment l'information présentée est conditionnée par le choix préalable de ses amis et par les algorithmes"
+      ],
+      "motsCles": [
+        "réseau social",
+        "identité numérique",
+        "e-réputation",
+        "identification",
+        "authentification",
+        "données personnelles",
+        "confidentialité",
+        "modèle économique",
+        "publicité ciblée",
+        "algorithme de recommandation",
+        "bulle de filtre"
+      ],
+      "reference": "Un réseau social est une application fondée sur les technologies du Web qui met en relation des utilisateurs pour qu'ils échangent et forment des communautés.\nRepères : Classmates (1995), LinkedIn (2003, professionnel), Facebook (2004), Twitter, devenu X (2006, messages courts), WhatsApp (2009), Instagram (2010), Snapchat (2011), TikTok (2016 à l'international). Plusieurs milliards de personnes utilisent des réseaux sociaux.\nLes réseaux se distinguent par le type de contenu (texte, photo, vidéo courte), la durée de vie des publications, le public visé et le nombre d'utilisateurs (de quelques millions à plusieurs milliards).\nIdentité numérique : ensemble des traces associées à une personne en ligne (profils, publications, photos, commentaires, traces laissées par d'autres). E-réputation : image que ces traces donnent d'elle.\nIdentification : dire qui l'on est (identifiant, pseudo). Authentification : le prouver (mot de passe, code reçu par SMS, empreinte). La double authentification combine deux preuves.\nBonnes pratiques : mot de passe long et différent pour chaque service, profil privé, réfléchir avant de publier, ne pas publier d'informations sur autrui sans son accord (droit à l'image).\nParamètres de confidentialité : choisir qui voit ses publications, qui peut écrire, désactiver la géolocalisation, contrôler les autorisations accordées aux applications tierces.\nModèle économique : l'inscription est gratuite ; les revenus viennent surtout de la publicité ciblée, rendue possible par l'exploitation des données des utilisateurs (centres d'intérêt, âge, localisation). Autres sources : abonnements payants, vente de services, commissions.\nFormule : « si c'est gratuit, c'est vous le produit » ; l'attention et les données des utilisateurs sont ce qui est vendu aux annonceurs.\nLes algorithmes de recommandation choisissent les contenus affichés selon les interactions passées et le réseau d'amis : risque de bulle de filtre (ne voir que des avis proches des siens) et d'amplification de contenus choquants.\nConditions générales d'utilisation : contrat accepté à l'inscription, qui précise l'usage des données et l'âge minimum. En France, un mineur de moins de 15 ans a besoin de l'accord d'un parent pour le traitement de ses données fondé sur le consentement."
+    },
+    {
+      "id": "reseaux-sociaux-graphes-et-cyberviolence",
+      "titre": "Réseaux sociaux : graphes, petit monde et cyberviolence",
+      "ordre": 7,
+      "periode": "T2",
+      "notions": [
+        "Représenter un réseau social par un graphe",
+        "Déterminer la distance entre deux sommets, l'excentricité, le rayon, le diamètre et le centre d'un graphe simple",
+        "Expliquer la notion de « petit monde » et l'expérience de Milgram",
+        "Connaître les différentes formes de cyberviolence",
+        "Connaître les dispositions de l'article 222-33-2-2 du Code pénal sur le harcèlement",
+        "Connaître les ressources disponibles pour lutter contre la cyberviolence"
+      ],
+      "motsCles": [
+        "graphe",
+        "sommet",
+        "arête",
+        "distance",
+        "excentricité",
+        "diamètre",
+        "rayon",
+        "centre",
+        "petit monde",
+        "expérience de Milgram",
+        "cyberharcèlement",
+        "3018"
+      ],
+      "reference": "Un réseau social se modélise par un graphe : les sommets représentent les utilisateurs, les arêtes les liens (amitié, abonnement). Un abonnement à sens unique se représente par une flèche (graphe orienté).\nDistance entre deux sommets : nombre minimal d'arêtes d'un chemin qui les relie.\nExcentricité d'un sommet : plus grande distance entre ce sommet et les autres sommets du graphe.\nDiamètre : plus grande excentricité (plus grande distance entre deux sommets). Rayon : plus petite excentricité. Centre : sommet (ou sommets) d'excentricité minimale, égale au rayon.\nExemple : chaîne A – B – C – D – E. Excentricités : A 4, B 3, C 2, D 3, E 4. Diamètre 4, rayon 2, centre C.\nUn graphe où beaucoup de liens se concentrent dans des groupes denses fait apparaître des communautés.\nExpérience de Milgram (1967) : des lettres devaient atteindre un destinataire inconnu en passant de connaissance en connaissance ; celles qui sont arrivées l'ont fait en moyenne en environ 6 étapes. C'est l'idée des « six degrés de séparation ».\nPetit monde : dans les grands réseaux sociaux, la distance moyenne entre deux personnes est faible (de l'ordre de 4 à 5 sur Facebook selon une étude de 2016) : une information peut se propager très vite.\nCyberviolence : violence exercée par des moyens numériques. Formes : cyberharcèlement (messages répétés humiliants ou menaçants), moqueries collectives, usurpation d'identité, diffusion d'images intimes sans accord, discrimination, exclusion d'un groupe.\nArticle 222-33-2-2 du Code pénal : le harcèlement moral (propos ou comportements répétés dégradant les conditions de vie de la victime) est un délit. Il est aussi constitué quand plusieurs personnes agissent de façon concertée ou successive, même si chacune n'a agi qu'une fois.\nPeines de base : 1 an d'emprisonnement et 15 000 € d'amende, alourdies notamment si la victime a moins de 15 ans ou si un service de communication en ligne est utilisé.\nRessources : en parler à un adulte de confiance, conserver les preuves (captures d'écran), signaler le contenu à la plateforme, appeler le 3018 (numéro national gratuit contre le harcèlement et le cyberharcèlement), site nonauharcelement.education.gouv.fr."
+    },
+    {
+      "id": "donnees-structurees-et-traitement",
+      "titre": "Données structurées et leur traitement",
+      "ordre": 8,
+      "periode": "T2",
+      "notions": [
+        "Définir une donnée, un descripteur, une collection et une table",
+        "Distinguer la valeur d'une donnée de son descripteur",
+        "Identifier les principaux formats et représentations de données, dont le format CSV",
+        "Utiliser un site de données ouvertes pour sélectionner et récupérer des données",
+        "Réaliser des opérations de recherche, de filtre, de tri ou de calcul sur une ou plusieurs tables",
+        "Définir une donnée personnelle"
+      ],
+      "motsCles": [
+        "donnée",
+        "descripteur",
+        "collection",
+        "table",
+        "donnée structurée",
+        "CSV",
+        "tableur",
+        "tri",
+        "filtre",
+        "données ouvertes",
+        "base de données",
+        "donnée personnelle"
+      ],
+      "reference": "Une donnée est une valeur qui décrit un objet, une personne ou un événement. Exemple : « 06 12 34 56 78 » est un numéro de téléphone.\nUn descripteur est la caractéristique décrite (nom, prénom, téléphone). Il ne faut pas confondre le descripteur (« ville ») et la valeur de la donnée (« Lyon »).\nUne collection regroupe des objets partageant les mêmes descripteurs (tous les contacts d'un carnet). On la présente sous forme de table : une ligne par objet, une colonne par descripteur, la donnée à l'intersection. Les données sont alors structurées.\nFormat CSV (Comma-Separated Values) : fichier texte où chaque ligne est un objet et les valeurs sont séparées par un séparateur (virgule ou point-virgule). La première ligne contient souvent les descripteurs. Exemple : nom;prenom;classe puis Martin;Léa;2nde3.\nUn fichier CSV s'ouvre avec un tableur, un éditeur de texte ou un programme Python (module csv).\nAutres formats standardisés : vCard (.vcf) pour les contacts, iCalendar (.ics) pour les agendas, JSON pour les échanges entre applications.\nOpérations sur une table : rechercher une information, filtrer les lignes qui vérifient une condition (élèves de 2nde3), trier selon un ou plusieurs descripteurs (ordre alphabétique, ordre décroissant des notes), calculer (moyenne, somme), visualiser (graphique).\nCroiser deux tables : si elles partagent un descripteur commun (par exemple un code de ville), on peut les relier pour obtenir une information nouvelle ; utiliser deux tables évite de répéter les mêmes informations.\nBase de données : ensemble de collections reliées entre elles. Exemple : une bibliothèque relie les livres, les abonnés et les emprunts.\nDonnées ouvertes (open data) : données publiées librement pour être réutilisées, par exemple sur data.gouv.fr (horaires de transport, qualité de l'air, résultats électoraux).\nDonnée personnelle : toute information qui permet d'identifier directement ou indirectement une personne physique (nom, photo, adresse IP, numéro de téléphone, géolocalisation).\nBig data : exploitation de données massives en santé, en sciences ou en économie, avec des enjeux de surveillance et de vie privée."
+    },
+    {
+      "id": "metadonnees-cloud-et-rgpd",
+      "titre": "Métadonnées, données dans le nuage, RGPD et impact énergétique",
+      "ordre": 9,
+      "periode": "T2",
+      "notions": [
+        "Retrouver les métadonnées d'un fichier personnel",
+        "Distinguer les métadonnées enregistrées par un appareil de celles saisies par l'utilisateur",
+        "Utiliser un support de stockage dans le nuage, partager des fichiers et paramétrer la synchronisation",
+        "Connaître les principes du RGPD et les droits des personnes sur leurs données",
+        "Identifier les principales causes de la consommation énergétique des centres de données et leur ordre de grandeur",
+        "Sécuriser sa navigation et protéger ses données"
+      ],
+      "motsCles": [
+        "métadonnées",
+        "EXIF",
+        "stockage",
+        "nuage",
+        "cloud",
+        "synchronisation",
+        "sauvegarde",
+        "centre de données",
+        "consommation énergétique",
+        "RGPD",
+        "CNIL",
+        "données personnelles"
+      ],
+      "reference": "Les métadonnées sont des données qui décrivent un fichier : taille, date de création, format, auteur, titre ; pour une photo, modèle de l'appareil, réglages et parfois coordonnées GPS (format EXIF).\nCertaines métadonnées sont enregistrées automatiquement par l'appareil (date, géolocalisation) ; d'autres sont renseignées par l'utilisateur (titre, auteur, mots-clés). On les consulte dans les propriétés du fichier.\nRisque : une photo publiée peut révéler le lieu où elle a été prise. On peut supprimer les métadonnées avant de partager.\nSupports de stockage : internes (disque dur, SSD), externes (clé USB, disque externe), distants (nuage, cloud). Ordres de grandeur : une clé USB contient quelques dizaines à quelques centaines de gigaoctets (Go).\nUnités : 1 octet = 8 bits ; 1 ko = 10³ octets ; 1 Mo = 10⁶ ; 1 Go = 10⁹ ; 1 To = 10¹².\nStockage dans le nuage : les fichiers sont conservés sur les serveurs d'un fournisseur et accessibles depuis n'importe quel appareil connecté. La synchronisation maintient les mêmes versions sur tous les appareils ; le partage par lien permet de donner accès à d'autres personnes, en lecture ou en écriture.\nSauvegarde : les supports peuvent tomber en panne ; on conserve plusieurs copies, dont une hors du lieu principal.\nCentres de données (data centers) : bâtiments qui hébergent des milliers de serveurs. Ils consomment de l'électricité pour fonctionner et surtout pour être refroidis, de l'eau pour le refroidissement, et des métaux pour la fabrication des équipements.\nOrdre de grandeur : les centres de données consomment de l'ordre de 1 à 2 % de l'électricité mondiale, part en hausse avec l'intelligence artificielle et la vidéo.\nGestes de sobriété : limiter le stockage inutile, préférer le Wi-Fi au réseau mobile, baisser la définition des vidéos, garder ses appareils plus longtemps (la fabrication pèse lourd dans l'impact).\nRGPD (règlement général sur la protection des données), appliqué depuis le 25 mai 2018 dans l'Union européenne : les données doivent être collectées pour un but précis, en quantité limitée et avec le consentement ou une autre base légale.\nDroits des personnes : accès à ses données, rectification, effacement (droit à l'oubli), opposition, portabilité. En France, la CNIL veille au respect de ces règles et reçoit les plaintes."
+    },
+    {
+      "id": "localisation-et-gps",
+      "titre": "Localisation : GPS, Galileo et trames NMEA",
+      "ordre": 10,
+      "periode": "T3",
+      "notions": [
+        "Décrire le principe de fonctionnement de la géolocalisation par satellites",
+        "Expliquer pourquoi plusieurs satellites sont nécessaires pour se localiser",
+        "Décoder une trame NMEA pour trouver des coordonnées géographiques",
+        "Convertir des coordonnées exprimées en degrés et minutes en degrés décimaux",
+        "Régler les paramètres de confidentialité d'un téléphone pour partager ou non sa position",
+        "Citer les limites de la géolocalisation par satellites"
+      ],
+      "motsCles": [
+        "géolocalisation",
+        "GPS",
+        "Galileo",
+        "satellite",
+        "horloge atomique",
+        "trilatération",
+        "latitude",
+        "longitude",
+        "trame NMEA",
+        "coordonnées géographiques",
+        "confidentialité",
+        "brouillage"
+      ],
+      "reference": "Le GPS (Global Positioning System) est un système américain conçu par l'armée dans les années 1960-1970 ; premier satellite lancé en 1978. Il compte une trentaine de satellites, à environ 20 000 km d'altitude. Galileo est le système européen ; il en existe d'autres (GLONASS russe, BeiDou chinois).\nChaque satellite embarque une horloge atomique très précise et émet en permanence des signaux contenant l'heure d'émission et sa position.\nLe récepteur mesure la durée de trajet Δt du signal. Comme le signal se propage à la vitesse de la lumière c = 3,0 × 10⁸ m/s, la distance au satellite vaut d = c × Δt.\nExemple : Δt = 0,070 s donne d = 3,0 × 10⁸ × 0,070 = 2,1 × 10⁷ m, soit 21 000 km.\nUne erreur de 1 microseconde sur le temps donne une erreur de 300 m sur la distance : d'où la nécessité d'horloges très précises.\nTrilatération : connaissant sa distance à trois satellites, le récepteur se situe à l'intersection de trois sphères. Un quatrième satellite est nécessaire pour corriger l'imprécision de l'horloge du récepteur. En pratique, 4 à 6 satellites au moins sont visibles de tout point de la Terre.\nEn ville ou en intérieur, la localisation est complétée par les bornes Wi-Fi et les antennes-relais.\nUne position est donnée par la latitude (de 0° à 90° Nord ou Sud de l'équateur) et la longitude (de 0° à 180° Est ou Ouest du méridien de Greenwich).\nLes récepteurs fournissent la position dans des trames au format NMEA 0183. Exemple : $GPGGA,123519,4807.038,N,01131.000,E,1,08,0.9,545.4,M,46.9,M,,*47.\nLecture : 123519 = heure 12 h 35 min 19 s (UTC) ; 4807.038,N = latitude 48° 07,038′ Nord ; 01131.000,E = longitude 11° 31,000′ Est ; 1 = position valide ; 08 = nombre de satellites utilisés ; 545.4,M = altitude en mètres.\nConversion en degrés décimaux : 48 + 7,038/60 ≈ 48,1173° N ; 11 + 31,000/60 ≈ 11,5167° E.\nConfidentialité : de nombreuses applications ont accès à la position (publicité, suivi des déplacements). On règle, application par application, l'accès à la localisation, et on consulte ou efface son historique de positions.\nLimites : signal facile à brouiller ou à leurrer, imprécision en ville, dépendance aux satellites. L'heure fournie par le GPS sert aussi à synchroniser les horloges des ordinateurs."
+    },
+    {
+      "id": "cartographie-et-itineraires",
+      "titre": "Cartographie numérique et calcul d'itinéraires",
+      "ordre": 11,
+      "periode": "T3",
+      "notions": [
+        "Identifier les différentes couches d'information d'une carte numérique (Géoportail)",
+        "Expliquer les problèmes de représentation liés au changement d'échelle",
+        "Contribuer de façon collaborative à OpenStreetMap",
+        "Utiliser un logiciel pour calculer un itinéraire",
+        "Représenter un calcul d'itinéraire comme un problème de plus court chemin dans un graphe",
+        "Citer les enjeux de la mise à jour des cartes et de leurs erreurs"
+      ],
+      "motsCles": [
+        "carte numérique",
+        "couche",
+        "Géoportail",
+        "OpenStreetMap",
+        "échelle",
+        "itinéraire",
+        "graphe pondéré",
+        "sommet",
+        "arête",
+        "poids",
+        "plus court chemin",
+        "algorithme de Dijkstra"
+      ],
+      "reference": "Les cartes ont été numérisées à la fin du XXe siècle. Une carte numérique rassemble toutes les échelles et superpose des couches d'information : fond topographique, photographies aériennes, routes, cadastre, relief, transports.\nGéoportail, service public de l'IGN, permet de choisir les couches à afficher et d'extraire différents types de données.\nLes informations proviennent des services géographiques de l'État, de photos prises par satellites, avions ou voitures, et des contributions des utilisateurs.\nOpenStreetMap est une carte libre et collaborative : chacun peut ajouter ou corriger des informations (bâtiments, chemins, commerces), visibles ensuite par tous.\nChangement d'échelle : le zoom est discret (par niveaux). À petite échelle on supprime des détails ; une route garde à l'écran à peu près la même largeur quelle que soit l'échelle, et les noms doivent rester lisibles.\nCalcul d'itinéraire : le réseau routier est modélisé par un graphe pondéré. Les sommets sont les carrefours ou les villes, les arêtes les tronçons de route, et le poids de chaque arête est une distance, une durée ou un coût.\nChercher le meilleur itinéraire revient à chercher le plus court chemin entre deux sommets, c'est-à-dire celui dont la somme des poids est minimale.\nExemple : A–B 5 km, B–D 4 km, A–C 2 km, C–D 8 km, C–B 2 km. Chemins de A à D : A–B–D = 9 km ; A–C–D = 10 km ; A–C–B–D = 8 km, le plus court.\nL'algorithme de Dijkstra (1959) trouve méthodiquement le plus court chemin ; les applications de navigation utilisent des algorithmes de ce type, en tenant compte du trafic en temps réel.\nLe résultat dépend du critère choisi : le plus court en distance n'est pas toujours le plus rapide en temps.\nLes cartes servent dans l'agriculture, l'urbanisme, les transports, les secours, les loisirs. Leur mise à jour demande d'énormes moyens ; une erreur de carte peut avoir des conséquences graves.\nLa localisation couplée à la carte permet le suivi en temps réel de sa position sur un itinéraire précalculé."
+    },
+    {
+      "id": "informatique-embarquee-et-objets-connectes",
+      "titre": "Informatique embarquée et objets connectés",
+      "ordre": 12,
+      "periode": "T3",
+      "notions": [
+        "Définir un système informatique embarqué",
+        "Identifier capteurs, actionneurs et interface homme-machine dans un système courant",
+        "Identifier des algorithmes de contrôle des comportements physiques à partir des données des capteurs",
+        "Réaliser une interface homme-machine simple d'un objet connecté",
+        "Écrire des programmes simples d'acquisition de données ou de commande d'un actionneur",
+        "Citer les enjeux de sûreté, de sécurité et de consommation énergétique des objets connectés"
+      ],
+      "motsCles": [
+        "système embarqué",
+        "objet connecté",
+        "capteur",
+        "actionneur",
+        "interface homme-machine",
+        "microcontrôleur",
+        "temps réel",
+        "internet des objets",
+        "acquisition",
+        "commande",
+        "sûreté",
+        "sécurité"
+      ],
+      "reference": "Un système informatique embarqué est un ordinateur intégré dans un objet pour en commander le fonctionnement : voiture, avion, lave-linge, montre, robot, vélo électrique.\nRepères : 1967, système de guidage des missions Apollo ; 1971, premier microprocesseur (Intel) ; 1984, Airbus A320 à commandes de vol électriques ; 1998, métro automatique Météor (ligne 14 à Paris) ; 1999, expression « internet des objets » ; 2007, smartphone.\nCapteur : mesure une grandeur physique et la transforme en donnée (température, lumière, distance, accélération). Actionneur : agit sur le monde physique (moteur, LED, haut-parleur, vanne).\nInterface homme-machine (IHM) : permet à l'utilisateur d'interagir avec le système (boutons, écran tactile, voyants, application sur téléphone).\nChaîne d'information : les capteurs et l'IHM fournissent des données ; le programme les traite et décide ; les actionneurs exécutent.\nExemple : thermostat. Si la température mesurée est inférieure à la consigne choisie sur l'IHM, le programme allume le chauffage, sinon il l'éteint ; la boucle se répète en permanence.\nExemple : freinage ABS. Des capteurs détectent le blocage d'une roue ; le calculateur relâche et réapplique le freinage plusieurs fois par seconde pour garder le contrôle du véhicule.\nMicrocontrôleur (micro:bit, Arduino) : petit ordinateur programmable qui lit des capteurs et commande des actionneurs. Programme type en Python : boucle infinie while True: lire le capteur, tester, agir, attendre.\nCommande par messages : un tableau de correspondance associe une chaîne reçue à une action ; par exemple « A50 » commande le moteur A à 50 % de sa vitesse maximale.\nTemps réel : le système doit réagir dans un délai garanti (airbag, pilotage d'avion), ce qui impose des méthodes de programmation spécifiques.\nObjet connecté : objet embarquant de l'informatique et communiquant par un réseau (Wi-Fi, Bluetooth), souvent piloté depuis un smartphone. On estime leur nombre à plusieurs dizaines de milliards.\nEnjeux : sûreté (absence de pannes ou d'erreurs pour les systèmes critiques), sécurité (résistance aux attaques ; des objets mal protégés sont détournés pour lancer des attaques), consommation électrique (appareils sur pile), collecte de données personnelles."
+    },
+    {
+      "id": "photographie-numerique-capteur-et-pixels",
+      "titre": "Photographie numérique : capteur, pixels et métadonnées",
+      "ordre": 13,
+      "periode": "T3",
+      "notions": [
+        "Distinguer les photosites du capteur et les pixels de l'image",
+        "Comparer la résolution du capteur et celle de l'image selon les réglages",
+        "Expliquer le codage d'une couleur en RVB et la profondeur de couleur",
+        "Calculer la taille d'une image non compressée",
+        "Distinguer les formats d'image compressés ou non, avec ou sans perte",
+        "Retrouver les métadonnées EXIF d'une photographie"
+      ],
+      "motsCles": [
+        "photographie numérique",
+        "capteur",
+        "photosite",
+        "pixel",
+        "résolution",
+        "définition",
+        "RVB",
+        "profondeur de couleur",
+        "octet",
+        "compression",
+        "JPEG",
+        "EXIF"
+      ],
+      "reference": "Repères : 1826, première photographie (argentique) ; 1969, capteur CCD ; 1975, premier appareil photo numérique ; 2007, smartphone. Chaque jour, des milliards de photos sont prises et partagées.\nLe capteur est une matrice de photosites, cellules sensibles à la lumière. Ils sont recouverts de filtres colorés groupés par quatre : deux verts, un rouge, un bleu (matrice de Bayer). La résolution du capteur se mesure en millions de photosites.\nL'image finale est une grille de pixels (picture elements), chacun d'une couleur uniforme. Sa définition se compte en mégapixels : 4 000 × 3 000 pixels = 12 millions de pixels (12 Mpx). Elle n'est pas forcément égale au nombre de photosites.\nCodage RVB : la couleur d'un pixel est donnée par trois nombres, les intensités de rouge, vert et bleu. Avec 8 bits (1 octet) par composante, chaque valeur va de 0 à 255.\nExemples : (255, 0, 0) rouge ; (0, 0, 0) noir ; (255, 255, 255) blanc ; (255, 255, 0) jaune ; (128, 128, 128) gris moyen.\nProfondeur de couleur : 3 × 8 = 24 bits par pixel, soit 2²⁴ ≈ 16,7 millions de couleurs possibles.\nTaille d'une image non compressée : nombre de pixels × 3 octets. Pour 12 Mpx : 12 × 10⁶ × 3 = 36 × 10⁶ octets = 36 Mo.\nFormats : RAW (données brutes du capteur, non traitées), BMP et TIFF (non compressés ou compressés sans perte), PNG (compression sans perte), JPEG (compression avec perte, fichiers beaucoup plus légers).\nLa compression avec perte supprime des détails peu visibles ; enregistrer plusieurs fois une image en JPEG dégrade sa qualité.\nAutre système de représentation des couleurs : TSL (teinte, saturation, luminosité), avec des formules de passage depuis RVB.\nMétadonnées EXIF : modèle de l'appareil, objectif, date et heure, vitesse d'obturation, ouverture, sensibilité, coordonnées GPS. On les lit dans les propriétés du fichier ou avec un logiciel.\nUsages : photo souvenir, photo partagée, photo utilitaire (ticket, tableau, place de parking). Problèmes : droit à l'image, trucages difficiles à détecter, droit à l'oubli, archivage."
+    },
+    {
+      "id": "traitement-d-image-et-algorithmes",
+      "titre": "Traitement d'image et algorithmes de la photographie",
+      "ordre": 14,
+      "periode": "T3",
+      "notions": [
+        "Traiter une image par programme en agissant sur les trois composantes de ses pixels",
+        "Programmer le passage d'une image couleur en niveaux de gris",
+        "Programmer le passage au négatif d'une image",
+        "Expliciter des algorithmes associés à la prise de vue",
+        "Identifier les étapes de la construction de l'image finale",
+        "Expliquer le principe de la fusion d'images (HDR, panorama, réduction du bruit)"
+      ],
+      "motsCles": [
+        "traitement d'image",
+        "pixel",
+        "RVB",
+        "niveaux de gris",
+        "négatif",
+        "seuil",
+        "contours",
+        "balance des blancs",
+        "mise au point",
+        "HDR",
+        "fusion d'images",
+        "Python"
+      ],
+      "reference": "Une image numérique est un tableau de pixels repérés par leurs coordonnées (x ; y) ; l'origine (0 ; 0) est en général le coin en haut à gauche. Traiter une image consiste à modifier les valeurs (R, V, B) des pixels par un programme.\nEn Python, avec le module PIL (Pillow) : img = Image.open(\"photo.jpg\") ; r, v, b = img.getpixel((x, y)) ; img.putpixel((x, y), (r2, v2, b2)). Deux boucles for imbriquées parcourent tous les pixels.\nNiveaux de gris : on remplace chaque pixel par (g, g, g) avec g = (R + V + B)/3, arrondi à l'entier. Exemple : (200, 100, 30) devient (110, 110, 110).\nUne formule pondérée, g = 0,299 R + 0,587 V + 0,114 B, tient compte de la sensibilité de l'œil, plus forte pour le vert.\nNégatif : chaque composante v devient 255 − v. Exemple : (200, 100, 30) devient (55, 155, 225).\nExtraction de contours : on compare chaque pixel à son voisin ; si la différence de luminosité dépasse un seuil choisi, le pixel est colorié en noir (contour), sinon en blanc.\nAutres traitements : modifier la luminosité (ajouter une valeur à chaque composante en restant entre 0 et 255), le contraste, ne garder qu'une composante (filtre rouge), recadrer, faire une symétrie.\nAlgorithmes lors de la prise de vue : calcul de l'exposition, mise au point automatique, stabilisation, détection des visages, prise en rafale avant et après l'appui sur le déclencheur.\nDéveloppement de l'image brute : reconstitution des trois couleurs de chaque pixel à partir des photosites voisins (dématriçage), balance des blancs, gestion du contraste, netteté, débouchage des ombres, correction des distorsions de l'objectif, puis compression.\nFusion d'images : plusieurs prises combinées pour réduire le bruit, améliorer la netteté, créer un panorama, une image HDR (High Dynamic Range, détails dans les zones très claires et très sombres) ou étendre la zone nette (focus stacking).\nGrâce aux algorithmes, les smartphones compensent un capteur et un objectif minuscules ; l'évolution de la photographie est aujourd'hui davantage due aux algorithmes qu'à l'optique.\nLes appareils embarquent plusieurs processeurs, dont certains spécialisés, pour effectuer ces calculs en une fraction de seconde."
+    }
+  ]
+}

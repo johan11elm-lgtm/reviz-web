@@ -1,0 +1,677 @@
+{
+  "classe": "Première",
+  "matiere": "Français",
+  "programme": "Programme de français de seconde générale et technologique et de première des voies générale et technologique (arrêté du 17-1-2019, BO spécial n° 1 du 22 janvier 2019, modifié par l'arrêté du 10-4-2020 et par l'arrêté du 28-9-2020 (BO n° 40 du 22 octobre 2020, partie grammaire : « (dès la classe de seconde) »)), inchangé à la rentrée 2026 ; programme national d'œuvres pour l'année 2026-2027 et les épreuves anticipées de la session 2028 (note de service du 4-7-2025, BO n° 30 du 24 juillet 2025) ; épreuves anticipées de français : note de service du 11-9-2026 (BO spécial n° 4 du 17 septembre 2026), applicable à la session 2028, qui abroge la note du 23-7-2020 modifiée ; terminologie : Grammaire du français, terminologie grammaticale (2020)",
+  "modele": "claude-opus-5-5 (abonnement)",
+  "genereLe": "2026-12-05",
+  "relu": false,
+  "chapitres": [
+    {
+      "id": "epreuves-anticipees-2028",
+      "titre": "Les épreuves anticipées de français : ce qui t'attend en juin 2027",
+      "ordre": 1,
+      "periode": "T1",
+      "notions": [
+        "Connaître le format de l'écrit (4 h, coefficient 5) et les deux sujets possibles selon la voie",
+        "Connaître le déroulé de l'oral (30 min de préparation, 20 min d'épreuve, coefficient 5) et son barème",
+        "Comprendre le rôle du récapitulatif (liste des textes et œuvre choisie)",
+        "Situer les quatre objets d'étude et le programme national d'œuvres de l'année",
+        "Savoir quels documents on a le droit d'annoter pour l'oral",
+        "Repérer ce que change la note de service de 2026 par rapport à celle de 2020"
+      ],
+      "motsCles": [
+        "épreuves anticipées",
+        "bac de français",
+        "session 2028",
+        "coefficient",
+        "récapitulatif",
+        "objet d'étude",
+        "parcours",
+        "œuvre intégrale",
+        "lecture cursive",
+        "commentaire",
+        "dissertation",
+        "explication linéaire"
+      ],
+      "reference": "Texte de référence : note de service du 11-9-2026 (NOR MENE2622658N, BO spécial n° 4 du 17 septembre 2026). Elle s'applique à partir de l'année 2026-2027 aux épreuves passées au titre de la session 2028 : ce sont donc les élèves de première de 2026-2027, qui passent les épreuves en juin 2027. Elle abroge la note du 23-7-2020 modifiée (NOR MENE2019312N).\nÉcrit : 4 heures, coefficient 5 (voies générale et technologique). Voie générale : commentaire OU dissertation (un des trois sujets, chacun lié à une œuvre du programme et à son parcours). Voie technologique : commentaire guidé (hors littérature d'idées) OU contraction de texte suivie d'un essai (10 + 10 points).\nOral : 30 minutes de préparation, 20 minutes d'épreuve, coefficient 5. Première partie (12 min, 12 points) : situer le texte et le lire à voix haute (2 points), explication linéaire d'un passage d'une vingtaine de lignes (8 points), question de grammaire (2 points). Seconde partie (8 min, 8 points) : présentation de l'œuvre choisie et entretien. Seule la note globale sur 20 est reportée.\nRécapitulatif : établi et signé par le professeur, il contient la liste des textes, une copie des textes et l'œuvre choisie par l'élève. Par objet d'étude : au moins 4 textes en voie générale (au moins 2 extraits de l'œuvre et 1 du parcours), au moins 3 en voie technologique (au moins 2 extraits de l'œuvre et 1 du parcours).\nProgramme : quatre objets d'étude (poésie du XIXe au XXIe siècle ; littérature d'idées du XVIe au XVIIIe siècle ; roman et récit du Moyen Âge au XXIe siècle ; théâtre du XVIIe au XXIe siècle). Pour chacun, le programme national fixe trois œuvres avec un parcours ; le professeur en choisit une. Le programme est renouvelé en partie chaque année (en 2026-2027, seul l'objet d'étude roman et récit change : Chrétien de Troyes, Zola, Schwarz-Bart).\nCe que la note de 2026 écrit noir sur blanc (la comparaison ligne à ligne avec le texte de 2020 et sa version consolidée de 2024 reste à faire) : (1) un paragraphe « Maîtrise de la langue » et des échelles descriptives de notation de l'écrit (annexes I A et I B) ; une copie défaillante sur l'ensemble de la maîtrise de la langue (orthographe, syntaxe, vocabulaire, clarté, organisation) ne peut pas avoir la moyenne ; (2) à l'oral, les textes de la première partie doivent être vierges de toute annotation ; pour l'œuvre choisie, des passages surlignés ou des annotations limitées et non rédigées sont tolérés (c'était déjà la consigne des vademecums académiques, par exemple celui de l'académie de Strasbourg mis à jour en 2024 ; la note l'inscrit désormais dans le texte officiel) ; (3) une grille d'aide à l'évaluation de l'oral (annexe II) et une nouvelle fiche d'évaluation (annexe III).\nCe qui ne change pas : la durée, les coefficients, les exercices de l'écrit, la structure de l'oral et son barème. Le projet de refonte présenté aux enseignants au printemps 2026 (oral sur une liste d'œuvres avec un extrait choisi par l'examinateur, 1 h de préparation, nouvel écrit en voie technologique) visait l'épreuve de 2028 (session 2029, élèves de première en 2027-2028) : il ne concerne pas les élèves de 2026-2027, et la note du 11-9-2026 n'en reprend rien. Ne pas l'annoncer comme abandonné.\nDates de la session 2027 (pour les élèves de première de 2026-2027) : écrit le mardi 15 juin 2027 au matin (BO spécial n° 2 du 25 août 2026) ; oraux à partir du 21 juin 2027, aux dates fixées par chaque académie."
+    },
+    {
+      "id": "explication-lineaire",
+      "titre": "L'explication linéaire et la lecture à voix haute",
+      "ordre": 2,
+      "periode": "T1",
+      "notions": [
+        "Situer brièvement le texte dans l'œuvre ou le parcours associé",
+        "Lire le texte à voix haute de façon juste, fluide et expressive",
+        "Formuler un projet de lecture (problématique) et dégager les mouvements du texte",
+        "Expliquer le texte dans l'ordre, en citant, en nommant les procédés et en les interprétant",
+        "Éviter la paraphrase et relier chaque remarque au projet de lecture",
+        "Conclure en répondant au projet de lecture et tenir les 12 minutes de la première partie"
+      ],
+      "motsCles": [
+        "explication linéaire",
+        "lecture expressive",
+        "projet de lecture",
+        "problématique",
+        "mouvement du texte",
+        "procédé",
+        "interprétation",
+        "paraphrase",
+        "citation",
+        "situer le texte",
+        "diérèse",
+        "e muet"
+      ],
+      "reference": "Note de service du 11-9-2026 : l'examinateur choisit un texte du récapitulatif et, si le texte dépasse une vingtaine de lignes de prose, le passage à expliquer ; il le note sur une fiche que le candidat signe avant ses 30 minutes de préparation.\nBarème : situer le texte et le lire à voix haute = 2 points ; explication linéaire = 8 points. La grille officielle (annexe II) évalue la situation du texte, la lecture, la compréhension du sens littéral, l'analyse des éléments textuels et stylistiques, l'interprétation, la mobilisation de la connaissance de l'œuvre et du parcours, l'organisation du propos dans le temps imparti, la langue orale et la qualité de la communication.\nLecture : respecter la ponctuation, les liaisons et le rythme ; en poésie, compter les e muets et les diérèses ; au théâtre, distinguer les voix. Au meilleur niveau, la grille officielle décrit une lecture fluide qui rend compte du sens du texte et de ses effets, « au service d'une interprétation ».\nIntroduction : situer le texte (auteur, œuvre, date, place dans l'œuvre ou le parcours), lire, formuler le projet de lecture, annoncer les mouvements.\nDéveloppement : suivre le texte mouvement par mouvement ; pour chaque passage, citer, nommer le procédé (figure, temps verbal, rythme, champ lexical, type de phrase), dire l'effet produit et le rattacher au projet de lecture.\nConclusion : répondre au projet de lecture, faire le bilan, ouvrir éventuellement vers un autre texte du parcours ou une autre œuvre.\nLes documents de la première partie doivent être vierges de toute annotation (règle désormais écrite dans la note de 2026, déjà appliquée auparavant par les académies) : l'élève doit connaître ses explications sans support annoté."
+    },
+    {
+      "id": "grammaire-subordonnees-circonstancielles",
+      "titre": "Les subordonnées conjonctives circonstancielles (cause, conséquence, but, condition, concession)",
+      "ordre": 3,
+      "periode": "T1",
+      "notions": [
+        "Délimiter une subordonnée conjonctive circonstancielle et repérer sa conjonction ou locution conjonctive",
+        "Identifier sa fonction de complément circonstanciel et préciser la relation logique exprimée",
+        "Distinguer cause, conséquence, but, condition et concession, y compris avec des outils rares",
+        "Justifier le mode de la subordonnée (indicatif, subjonctif, conditionnel)",
+        "Comparer la subordonnée avec d'autres moyens d'exprimer la même relation (connecteur, groupe prépositionnel, participe)",
+        "Distinguer conjonctive circonstancielle, conjonctive complétive et relative"
+      ],
+      "motsCles": [
+        "subordonnée conjonctive",
+        "circonstancielle",
+        "cause",
+        "conséquence",
+        "but",
+        "condition",
+        "concession",
+        "locution conjonctive",
+        "subjonctif",
+        "connecteur logique",
+        "proposition principale",
+        "complétive"
+      ],
+      "reference": "Programme de première (arrêté du 17-1-2019 modifié) : point de grammaire de la classe de première. Le professeur rappelle les subordonnées conjonctives compléments circonstanciels de cause, de conséquence, de but, de condition et de concession, et les outils qui les construisent, « y compris les plus rares et complexes » ; on les rapproche des autres moyens d'exprimer les mêmes relations (connecteurs, groupes prépositionnels) et on explique leurs emplois argumentatifs.\nCause : parce que, puisque (cause connue ou admise), comme (en tête de phrase), étant donné que, vu que, sous prétexte que ; indicatif.\nConséquence : si bien que, de sorte que (+ indicatif), si / tellement / tant ... que, au point que ; la conséquence visée (de sorte que + subjonctif) se rapproche du but.\nBut : pour que, afin que, de peur que, de crainte que ; toujours au subjonctif (de peur que peut entraîner un ne explétif).\nCondition : si (+ indicatif ; jamais de futur ni de conditionnel après si de condition), au cas où (+ conditionnel), à condition que, pourvu que, à moins que (+ subjonctif).\nConcession : bien que, quoique, encore que (+ subjonctif) ; même si, alors que, tandis que (+ indicatif ; alors que et tandis que marquent souvent l'opposition).\nAnalyse attendue à l'oral : délimiter la proposition (du mot subordonnant au dernier mot qui en dépend), donner sa nature (subordonnée conjonctive circonstancielle), sa fonction (complément circonstanciel de ... de la principale ou du verbe), son mode et l'effet dans le texte.\nTerminologie : Grammaire du français, terminologie grammaticale (2020). Pièges : que relatif (avec antécédent) contre que conjonction ; quand subordonnant contre quand interrogatif ; si conditionnel contre si interrogatif indirect."
+    },
+    {
+      "id": "rimbaud-cahier-de-douai",
+      "titre": "Rimbaud, Cahier de Douai (parcours : émancipations créatrices)",
+      "ordre": 4,
+      "periode": "T1",
+      "notions": [
+        "Situer le Cahier de Douai dans la vie de Rimbaud en 1870 (fugues, guerre franco-prussienne)",
+        "Connaître les 22 poèmes, de « Première soirée » à « Ma Bohème », et leurs grands ensembles",
+        "Analyser l'usage du sonnet et sa subversion (Le Dormeur du val, Vénus Anadyomène, Ma Bohème)",
+        "Repérer les révoltes du recueil : contre la guerre, l'Empire, la religion, l'ordre bourgeois",
+        "Montrer l'émancipation d'un jeune poète qui imite puis s'affranchit de ses modèles",
+        "Préparer une dissertation sur le parcours « émancipations créatrices »"
+      ],
+      "motsCles": [
+        "Rimbaud",
+        "Cahier de Douai",
+        "Recueil Demeny",
+        "Paul Demeny",
+        "Georges Izambard",
+        "1870",
+        "fugue",
+        "sonnet",
+        "Le Dormeur du val",
+        "Ma Bohème",
+        "révolte",
+        "émancipations créatrices"
+      ],
+      "reference": "Programme national d'œuvres 2026-2027 (note de service du 4-7-2025, BO n° 30 du 24 juillet 2025), objet d'étude « La poésie du XIXe siècle au XXIe siècle », œuvre maintenue, voies générale et technologique : « Rimbaud, Cahier de Douai (aussi connu sous les titres Cahiers de Douai, Recueil Demeny ou Recueil de Douai), 22 poèmes, de Première soirée à Ma Bohème (Fantaisie) » ; parcours : émancipations créatrices.\nArthur Rimbaud (1854-1891), né à Charleville. En 1870, à 15-16 ans, encouragé par son professeur Georges Izambard, il fugue deux fois (fin août vers Paris, où il est arrêté ; en octobre vers la Belgique) ; il séjourne à Douai et confie au poète Paul Demeny 15 poèmes le 26 septembre 1870, puis 7 autres en octobre (deux cahiers). En juin 1871, il demande à Demeny de les brûler ; Demeny ne le fait pas. Rimbaud n'a jamais publié ce recueil : les poèmes paraissent ensemble en 1891 dans Reliquaire, chez Genonceaux. Le manuscrit est aujourd'hui à la British Library.\nLes 22 poèmes, dans l'ordre le plus courant des éditions qui vont « de Première soirée à Ma Bohème » comme le libellé du BO : Première soirée, Sensation, Le Forgeron, Soleil et Chair, Ophélie, Bal des pendus, Le Châtiment de Tartufe, Vénus Anadyomène, Les Reparties de Nina, À la musique, « Morts de Quatre-vingt-douze et de Quatre-vingt-treize... », Les Effarés, Roman, Le Mal, Rages de Césars (fin du premier cahier, 15 poèmes) ; Rêvé pour l'hiver, Le Dormeur du val, Au Cabaret-Vert, La Maline, L'Éclatante Victoire de Sarrebrück, Le Buffet, Ma Bohème (second cahier, 7 poèmes). L'ordre des poèmes du premier cahier varie selon les éditions (l'édition Brunel, 1999, suit celle de Reliquaire et commence par Les Reparties de Nina) : vérifier sur l'édition de la classe.\nContexte : guerre franco-prussienne (juillet 1870), chute du Second Empire (septembre 1870). Poèmes de dénonciation : Le Dormeur du val (soldat mort, chute du sonnet), Le Mal, Rages de Césars (Napoléon III), L'Éclatante Victoire de Sarrebrück.\nThèmes : l'errance et la liberté (Sensation, Ma Bohème, Au Cabaret-Vert), l'amour adolescent et l'ironie (Première soirée, Roman : « On n'est pas sérieux, quand on a dix-sept ans. », premier vers), la misère (Les Effarés), la satire religieuse et bourgeoise (Le Châtiment de Tartufe, À la musique), la parodie du beau (Vénus Anadyomène).\nForme : beaucoup de sonnets, souvent en alexandrins, que Rimbaud détourne (familiarités, enjambements, chute ironique) ; héritage parnassien et romantique (Hugo, Banville) puis prise de distance.\nParcours « émancipations créatrices » : se libérer de la famille, de l'école, de la patrie en guerre, de la religion, mais aussi des formes et des modèles poétiques ; la création comme émancipation. La lettre dite « du Voyant » (mai 1871) est postérieure au recueil et peut servir d'ouverture."
+    },
+    {
+      "id": "ponge-rage-de-l-expression",
+      "titre": "Ponge, La Rage de l'expression (parcours : dans l'atelier du poète)",
+      "ordre": 5,
+      "periode": "T1",
+      "notions": [
+        "Situer Ponge et son projet : dire les choses au plus juste (« le parti pris des choses »)",
+        "Connaître les textes de La Rage de l'expression et leur forme de carnets et de brouillons",
+        "Analyser la mise en scène du travail d'écriture : essais, ratures, reprises, dates",
+        "Étudier le rapport entre l'objet décrit et les mots (sonorités, étymologie, dictionnaire)",
+        "Distinguer poème en prose, notes et texte en chantier",
+        "Préparer une dissertation sur le parcours « dans l'atelier du poète »"
+      ],
+      "motsCles": [
+        "Ponge",
+        "La Rage de l'expression",
+        "Le Parti pris des choses",
+        "poème en prose",
+        "Berges de la Loire",
+        "La Guêpe",
+        "Le Mimosa",
+        "Le Carnet du bois de pins",
+        "La Mounine",
+        "brouillon",
+        "atelier du poète",
+        "objet"
+      ],
+      "reference": "Programme national d'œuvres 2026-2027 (BO n° 30 du 24 juillet 2025), objet d'étude « La poésie du XIXe siècle au XXIe siècle », œuvre maintenue : voie générale, l'œuvre entière ; voie technologique, « de Berges de la Loire à Le mimosa inclus » ; parcours : dans l'atelier du poète.\nFrancis Ponge (1899-1988). Le Parti pris des choses (1942) : courts poèmes en prose sur des objets ordinaires (le cageot, l'huître, la bougie). La Rage de l'expression paraît en 1952 (éditions Mermod, Lausanne) ; les textes datent pour la plupart des années de guerre (vers 1938-1944).\nTextes du recueil, dans l'ordre : Berges de la Loire ; La Guêpe ; Notes prises pour un oiseau ; L'Œillet ; Le Mimosa ; Le Carnet du bois de pins ; La Mounine ou Note après coup sur un ciel de Provence.\nPoétique : dans Berges de la Loire (daté de Roanne, mai 1941), Ponge s'engage à ne jamais sacrifier l'objet de son étude à une « trouvaille verbale » ; il cherche une expression qui rende justice à la chose, quitte à multiplier les tentatives. Le livre publie le travail lui-même : versions successives, notes datées, commentaires sur l'échec ou la réussite, recours au dictionnaire (Littré).\nLe titre : la « rage » dit l'acharnement à trouver l'expression juste, et l'insatisfaction du poète devant les mots.\nParcours « dans l'atelier du poète » : manuscrits et brouillons (Flaubert, Hugo, Baudelaire, Valéry), arts poétiques, poèmes qui parlent de leur propre fabrication ; la poésie comme travail et non seulement comme inspiration."
+    },
+    {
+      "id": "dorion-mes-forets",
+      "titre": "Hélène Dorion, Mes forêts (parcours : la poésie, la nature, l'intime)",
+      "ordre": 6,
+      "periode": "T1",
+      "notions": [
+        "Situer Hélène Dorion, poète québécoise contemporaine, et son recueil Mes forêts",
+        "Repérer la composition du recueil en sections et la forme des poèmes (vers libres, brièveté)",
+        "Analyser le lien entre la forêt et le moi : le paysage comme miroir de l'intime",
+        "Étudier les thèmes du temps, de la perte, de la fragilité du vivant et de l'écologie",
+        "Comparer avec la tradition lyrique de la nature (romantisme, Ponge, Jaccottet)",
+        "Préparer une dissertation sur le parcours « la poésie, la nature, l'intime »"
+      ],
+      "motsCles": [
+        "Hélène Dorion",
+        "Mes forêts",
+        "Québec",
+        "poésie contemporaine",
+        "vers libre",
+        "forêt",
+        "nature",
+        "intime",
+        "lyrisme",
+        "écopoésie",
+        "temps",
+        "fragilité"
+      ],
+      "reference": "Programme national d'œuvres 2026-2027 (BO n° 30 du 24 juillet 2025), objet d'étude « La poésie du XIXe siècle au XXIe siècle », œuvre maintenue, voies générale et technologique ; parcours : la poésie, la nature, l'intime.\nHélène Dorion, poète québécoise née en 1958 à Québec. Mes forêts paraît en 2021 aux éditions Bruno Doucey (repris en 2023 en format de poche dans la collection « Sacoche » du même éditeur).\nLe recueil est composé de quatre sections : « L'écorce incertaine », « Une chute de galets », « L'onde du chaos », « Le bruissement du temps » ; poèmes en vers libres, souvent brefs, sans ponctuation forte ; la forêt y est à la fois un lieu réel, un ensemble d'êtres vivants (arbres, mousses, oiseaux) et une image du moi (« mes » forêts).\nThèmes : la forêt comme mémoire et comme refuge, le passage du temps et des saisons, le deuil et la fragilité, la blessure faite au vivant (préoccupation écologique), la recherche d'un accord entre l'humain et la nature.\nParcours « la poésie, la nature, l'intime » : la nature confidente des romantiques (Lamartine, « Le Lac » ; Hugo), le paysage-état d'âme (Verlaine), la poésie attentive aux choses (Ponge, Jaccottet), l'écopoésie contemporaine.\nÀ l'oral, situer un extrait dans un recueil sans intrigue suppose de connaître sa composition : apprendre l'ordre des sections est utile pour la partie « situer le texte »."
+    },
+    {
+      "id": "commentaire-litteraire",
+      "titre": "Le commentaire littéraire",
+      "ordre": 7,
+      "periode": "T1",
+      "notions": [
+        "Lire un texte inconnu et en dégager le sens, la situation d'énonciation et la composition",
+        "Formuler une problématique et construire un plan en deux ou trois parties",
+        "Rédiger des paragraphes qui citent, analysent un procédé et l'interprètent",
+        "Rédiger l'introduction (amorce, présentation, problématique, annonce) et la conclusion",
+        "En voie technologique, s'appuyer sur les questions qui guident le sujet",
+        "Gérer les 4 heures et soigner la langue, désormais évaluée par une échelle précise"
+      ],
+      "motsCles": [
+        "commentaire",
+        "problématique",
+        "axe de lecture",
+        "plan",
+        "paragraphe",
+        "citation",
+        "procédé",
+        "interprétation",
+        "introduction",
+        "conclusion",
+        "texte inconnu",
+        "commentaire guidé"
+      ],
+      "reference": "Note de service du 11-9-2026 : le commentaire porte sur un texte littéraire en lien avec un des objets d'étude de première ; le texte n'est jamais extrait d'une des œuvres au programme. Voie technologique : l'objet d'étude littérature d'idées du XVIe au XVIIIe siècle est exclu, et le sujet est formulé de manière à guider le candidat. Noté sur 20.\nGrille officielle de la voie générale (annexe I B) : aptitude à comprendre, analyser et interpréter un texte littéraire ; aptitude à mobiliser une culture littéraire ; aptitude à construire une réflexion et à la rendre intelligible ; maîtrise de la langue (orthographe, syntaxe, lexique). En voie technologique (annexe I A), le candidat doit en plus s'approprier les axes de lecture proposés par le sujet. Repères de barème : très insuffisant 1 à 6, insuffisant 7 à 9, satisfaisant 10 à 15, très satisfaisant 16 à 20. Une copie défaillante sur l'ensemble de la maîtrise de la langue ne peut pas avoir la moyenne.\nCompétences détaillées par l'annexe I B : rendre compte du sens du texte, percevoir son mouvement et sa composition, analyser ses éléments saillants, percevoir ses implicites et ses résistances, proposer une réception sensible, interroger sa portée (morale, esthétique, historique).\nMéthode : lire plusieurs fois ; repérer genre, registre, énonciation, mouvement ; noter au brouillon les procédés avec leur effet ; regrouper les remarques en axes qui répondent à la problématique.\nParagraphe : idée directrice, citation courte, procédé nommé, interprétation, lien avec l'axe. Éviter la paraphrase et le relevé de procédés sans interprétation.\nGestion du temps (indicative) : environ 1 h 30 de brouillon (lecture, plan détaillé, introduction rédigée), 2 h de rédaction, 15 à 20 minutes de relecture."
+    },
+    {
+      "id": "grammaire-interrogation",
+      "titre": "L'interrogation : syntaxe, sens et usages",
+      "ordre": 8,
+      "periode": "T1",
+      "notions": [
+        "Distinguer interrogation totale (réponse oui / non) et interrogation partielle (mot interrogatif)",
+        "Reconnaître les trois constructions de l'interrogation directe et leur niveau de langue",
+        "Donner la nature et la fonction du mot interrogatif",
+        "Distinguer interrogation directe et subordonnée interrogative indirecte, et passer de l'une à l'autre",
+        "Interpréter une question rhétorique, une demande polie ou un ordre déguisé (actes de langage)",
+        "Analyser une interrogation dans un texte littéraire à l'oral"
+      ],
+      "motsCles": [
+        "interrogation",
+        "totale",
+        "partielle",
+        "inversion du sujet",
+        "est-ce que",
+        "intonation",
+        "mot interrogatif",
+        "interrogative indirecte",
+        "subordonnée interrogative",
+        "question rhétorique",
+        "acte de langage",
+        "registre"
+      ],
+      "reference": "Programme de première : point de grammaire de la classe de première, « L'interrogation : syntaxe, sémantique et pragmatique ». On présente les formes de la phrase interrogative selon le niveau de langue, mais on vise surtout la distinction entre interrogation directe et interrogatives indirectes (ou enchâssées) ; on étudie la nature et la fonction du mot interrogatif ; prolongements possibles vers l'exclamative et le discours rapporté ; ouverture pragmatique (actes de langage).\nInterrogation totale : porte sur toute la phrase, réponse oui / non (Viendras-tu ?). Interrogation partielle : porte sur un élément, introduite par un mot interrogatif (Qui viendra ? Où vas-tu ?).\nTrois constructions de l'interrogation directe : intonation seule (Tu viens ? : familier ou courant), « est-ce que » (courant), inversion du sujet (Viens-tu ? : soutenu) ; inversion complexe quand le sujet est un nom (Pierre vient-il ?).\nMots interrogatifs : pronoms (qui, que, quoi, lequel), déterminant (quel), adverbes (où, quand, comment, pourquoi, combien). Leur fonction se trouve en répondant à la question (Qui as-tu vu ? : qui est COD de as vu).\nInterrogative indirecte : subordonnée complément (souvent COD) d'un verbe comme demander, savoir, ignorer ; pas de point d'interrogation, pas d'inversion ; introduite par si (totale) ou par un mot interrogatif, ce que / ce qui (Je me demande s'il viendra ; Dis-moi ce que tu veux).\nPragmatique : la question rhétorique attend une réponse évidente et sert à affirmer ; la question peut être une demande polie (Pouvez-vous fermer la porte ?) ou exprimer une émotion (délibération, indignation, notamment au théâtre).\nÀ l'oral du bac, la question porte sur la syntaxe (type d'interrogation, construction, nature et fonction du mot interrogatif, passage direct / indirect) ; la valeur pragmatique se donne en prolongement.\nPiège : si interrogatif (Je ne sais pas si...) contre si de condition ; que interrogatif (Que veux-tu ?) contre que relatif ou conjonction."
+    },
+    {
+      "id": "la-boetie-servitude-volontaire",
+      "titre": "La Boétie, Discours de la servitude volontaire (parcours : « Défendre » et « entretenir » la liberté)",
+      "ordre": 9,
+      "periode": "T2",
+      "notions": [
+        "Situer La Boétie, l'humanisme et les conditions d'écriture et de publication du Discours",
+        "Comprendre la thèse : le tyran n'a de pouvoir que celui que le peuple lui donne",
+        "Expliquer les causes de la servitude : la coutume, les divertissements, le prestige du pouvoir, la chaîne des complices",
+        "Analyser l'argumentation : apostrophes, exemples antiques, images, ironie",
+        "Situer le texte dans l'histoire des idées de liberté (Montaigne, Lumières)",
+        "Préparer une dissertation ou un essai sur le parcours « Défendre » et « entretenir » la liberté"
+      ],
+      "motsCles": [
+        "La Boétie",
+        "Discours de la servitude volontaire",
+        "Contr'un",
+        "tyran",
+        "servitude",
+        "liberté",
+        "coutume",
+        "humanisme",
+        "Montaigne",
+        "discours",
+        "argumentation",
+        "Antiquité"
+      ],
+      "reference": "Programme national d'œuvres 2026-2027 (BO n° 30 du 24 juillet 2025), objet d'étude « La littérature d'idées du XVIe siècle au XVIIIe siècle », œuvre maintenue, voies générale et technologique ; parcours : « Défendre » et « entretenir » la liberté.\nÉtienne de La Boétie (1530-1563), magistrat au parlement de Bordeaux, humaniste, ami de Montaigne (« Parce que c'était lui, parce que c'était moi. », Essais, livre I, chapitre 28 « De l'amitié », numéroté 27 dans certaines éditions ; ponctuation variable selon les éditions). Le Discours est écrit jeune (à seize ans selon une première indication de Montaigne, avant dix-huit ans selon sa correction), circule en manuscrit, et n'est publié qu'après sa mort par des protestants qui s'en servent contre la monarchie : un extrait dans Le Réveille-matin des François (1574), le texte complet dans les Mémoires de l'État de France sous Charles IX de Simon Goulart (1576) ; il est aussi appelé le Contr'un.\nThèse : un seul homme ne peut tenir un peuple que si ce peuple consent à le servir ; il suffit donc de cesser de servir pour être libre (« Soyez résolus de ne servir plus, et vous voilà libres. », texte de 1576 en orthographe modernisée ; certaines éditions en français modernisé donnent « Soyez résolus à ne plus servir » : citer d'après l'édition de la classe).\nCauses de la servitude volontaire : la coutume (on naît serf et on ne regrette pas une liberté jamais connue) ; l'abêtissement par les jeux, les spectacles et les festins ; le prestige quasi religieux du pouvoir ; la chaîne des complices, des favoris aux petits profiteurs, qui tiennent le peuple pour le tyran.\nArgumentation : discours oratoire (apostrophes, questions rhétoriques, gradations), exemples de l'Antiquité grecque et romaine, comparaisons avec les animaux qui défendent leur liberté.\nParcours : la liberté qu'il faut défendre (contre la tyrannie) et entretenir (par l'éducation, l'amitié, l'esprit critique) ; textes possibles de Montaigne, Rabelais (abbaye de Thélème), Rousseau, Voltaire, Montesquieu.\nVoie technologique : l'œuvre sert aussi de base à l'essai qui suit la contraction de texte."
+    },
+    {
+      "id": "fontenelle-pluralite-des-mondes",
+      "titre": "Fontenelle, Entretiens sur la pluralité des mondes (parcours : le goût de la science)",
+      "ordre": 10,
+      "periode": "T2",
+      "notions": [
+        "Situer Fontenelle entre la fin du XVIIe siècle et les Lumières",
+        "Comprendre le dispositif : des entretiens du soir entre un philosophe et une marquise",
+        "Expliquer les savoirs exposés : système de Copernic, tourbillons de Descartes, mondes habités",
+        "Analyser l'art de la vulgarisation : plaire et instruire, galanterie, images et comparaisons",
+        "Montrer la remise en cause de la place de l'homme dans l'univers et l'éloge de l'esprit critique",
+        "Préparer une dissertation ou un essai sur le parcours « le goût de la science »"
+      ],
+      "motsCles": [
+        "Fontenelle",
+        "Entretiens sur la pluralité des mondes",
+        "marquise",
+        "dialogue",
+        "vulgarisation",
+        "Copernic",
+        "héliocentrisme",
+        "Descartes",
+        "tourbillons",
+        "Modernes",
+        "galanterie",
+        "goût de la science"
+      ],
+      "reference": "Programme national d'œuvres 2026-2027 (BO n° 30 du 24 juillet 2025), objet d'étude « La littérature d'idées du XVIe siècle au XVIIIe siècle », œuvre maintenue : voie générale, l'œuvre entière ; voie technologique, Premier, Second et Troisième soir ; parcours : le gout de la science (orthographe rectifiée du BO).\nBernard Le Bouyer de Fontenelle (1657-1757), neveu de Corneille, partisan des Modernes dans la querelle des Anciens et des Modernes, secrétaire perpétuel de l'Académie des sciences (à partir de 1697). Les Entretiens paraissent en 1686 avec cinq soirs ; un sixième soir est ajouté dans l'édition de 1687.\nDispositif : le narrateur, un philosophe, explique l'astronomie à une marquise au cours de promenades nocturnes dans un parc ; la conversation mondaine rend la science accessible et agréable. La marquise est curieuse et vive : elle objecte et tire les conséquences.\nContenus : le système de Copernic (la Terre tourne autour du Soleil), les tourbillons de Descartes, la Lune et les planètes peut-être habitées, la multitude des étoiles comme autant de soleils. Comparaison célèbre de la nature avec un spectacle d'opéra dont on ne voit pas les machines, cachées comme les ressorts du monde (Premier soir).\nEnjeux : décentrer l'homme, combattre la superstition et les préjugés, faire confiance à la raison et à l'observation, tout en avouant les limites du savoir ; annonce les Lumières.\nParcours « le goût de la science » : textes de Cyrano de Bergerac (L'Autre Monde), Pascal (les deux infinis), Voltaire (Micromégas), Diderot et l'Encyclopédie, Buffon."
+    },
+    {
+      "id": "graffigny-lettres-d-une-peruvienne",
+      "titre": "Françoise de Graffigny, Lettres d'une Péruvienne (parcours : « un nouvel univers s'est offert à mes yeux »)",
+      "ordre": 11,
+      "periode": "T2",
+      "notions": [
+        "Situer le roman épistolaire de Graffigny (1747) dans le siècle des Lumières",
+        "Résumer l'histoire de Zilia, princesse inca enlevée puis amenée en France",
+        "Analyser le regard étranger qui critique la société française",
+        "Étudier la condition et l'éducation des femmes, et le choix final de l'indépendance",
+        "Comprendre la forme épistolaire (une seule voix, les quipus, l'apprentissage de la langue)",
+        "Préparer une dissertation ou un essai sur le parcours « un nouvel univers s'est offert à mes yeux »"
+      ],
+      "motsCles": [
+        "Graffigny",
+        "Lettres d'une Péruvienne",
+        "Zilia",
+        "Aza",
+        "Déterville",
+        "roman épistolaire",
+        "quipus",
+        "regard étranger",
+        "Lumières",
+        "condition des femmes",
+        "Incas",
+        "Lettres persanes"
+      ],
+      "reference": "Programme national d'œuvres 2026-2027 (BO n° 30 du 24 juillet 2025), objet d'étude « La littérature d'idées du XVIe siècle au XVIIIe siècle », œuvre maintenue, voies générale et technologique : l'édition de 1747 « en incluant les éléments de la seconde édition augmentée de 1752 suivants : l'introduction historique aux Lettres Péruviennes et les Lettres XXVIII, XXIX, XXX et XXXIV » ; parcours : « un nouvel univers s'est offert à mes yeux ».\nFrançoise de Graffigny (1695-1758) publie les Lettres d'une Péruvienne en 1747 ; grand succès ; seconde édition augmentée en 1752.\nIntrigue : Zilia, jeune femme inca, est enlevée par les Espagnols le jour où elle devait épouser Aza ; le navire est pris par les Français et l'officier Déterville l'emmène en France et tombe amoureux d'elle. Elle écrit à Aza, d'abord avec des quipus (cordons à nœuds), puis en français qu'elle apprend. Aza, converti, épouse une Espagnole ; Zilia refuse d'épouser Déterville et choisit l'amitié, une vie indépendante et le simple « plaisir d'être ».\nRegard étranger : comme dans les Lettres persanes de Montesquieu (1721), le regard d'une étrangère rend visibles les absurdités françaises (vanité, goût du paraître, politesse sans sincérité, argent).\nCondition des femmes : critique de l'éducation des filles et de leur dépendance ; le dénouement refuse le mariage attendu. Le contenu exact des lettres ajoutées en 1752 (XXVIII, XXIX, XXX, XXXIV) est à vérifier sur l'édition avant de rédiger la fiche.\nParcours : la découverte d'un monde nouveau et le décentrement (Montaigne, « Des cannibales » ; Montesquieu ; Voltaire, L'Ingénu ; Diderot, Supplément au voyage de Bougainville)."
+    },
+    {
+      "id": "dissertation-sur-oeuvre",
+      "titre": "La dissertation sur une œuvre et son parcours",
+      "ordre": 12,
+      "periode": "T2",
+      "notions": [
+        "Choisir le sujet lié à l'œuvre étudiée en classe parmi les trois proposés",
+        "Analyser les termes du sujet et formuler une problématique",
+        "Construire un plan dialectique ou thématique qui répond à la question",
+        "Rédiger des arguments illustrés d'exemples précis tirés de l'œuvre et du parcours",
+        "Rédiger l'introduction, les transitions et la conclusion",
+        "Constituer des fiches d'exemples et de citations pour chaque œuvre au programme"
+      ],
+      "motsCles": [
+        "dissertation",
+        "sujet",
+        "problématique",
+        "plan dialectique",
+        "plan thématique",
+        "argument",
+        "exemple",
+        "citation",
+        "parcours",
+        "œuvre intégrale",
+        "transition",
+        "culture personnelle"
+      ],
+      "reference": "Note de service du 11-9-2026 (voie générale seulement) : réflexion personnelle organisée sur une question littéraire portant sur une des œuvres et son parcours associé ; le candidat choisit un des trois sujets, chacun en rapport avec une œuvre du programme et son parcours ; il s'appuie sur l'œuvre, les textes étudiés dans l'objet d'étude, ses lectures et sa culture personnelles. Noté sur 20.\nDans les sujets des sessions passées, les trois sujets portent sur les trois œuvres d'un même objet d'étude, choisi par les concepteurs du sujet et inconnu à l'avance ; l'élève a donc intérêt à traiter celui de l'œuvre étudiée en classe. C'est une pratique, pas une règle : la note dit seulement que le candidat « choisit l'un des trois sujets ».\nGrille officielle (annexe I B) : comprendre, analyser et interpréter une œuvre (lecture effective, se repérer dans l'œuvre avec précision, réception sensible, portée) ; mobiliser une culture littéraire ; construire une réflexion (explorer les enjeux du sujet) ; maîtrise de la langue ; une copie défaillante sur l'ensemble de la maîtrise de la langue ne peut pas avoir la moyenne.\nMéthode : définir chaque mot du sujet, repérer la thèse implicite, reformuler en question ; plan dialectique (thèse, nuance ou antithèse, dépassement) ou thématique ; chaque argument illustré par un exemple précis (scène, poème, lettre, citation courte) et analysé.\nPour chaque œuvre : préparer une dizaine d'exemples classés par thème, des citations courtes, les dates et la structure de l'œuvre, et deux ou trois textes du parcours."
+    },
+    {
+      "id": "contraction-essai-techno",
+      "titre": "La contraction de texte et l'essai (voie technologique)",
+      "ordre": 13,
+      "periode": "T2",
+      "notions": [
+        "Comprendre un texte argumentatif d'environ 750 mots : thèse, arguments, exemples, mouvement",
+        "Le réduire au quart (environ 190 mots, à plus ou moins 10 %) en gardant l'énonciation et l'ordre",
+        "Reformuler sans citer, sans commenter et sans changer de point de vue",
+        "Compter et indiquer le nombre de mots",
+        "Rédiger un essai argumenté sur le thème partagé avec l'œuvre de littérature d'idées étudiée",
+        "Mobiliser l'œuvre, le parcours et sa culture personnelle dans l'essai"
+      ],
+      "motsCles": [
+        "contraction de texte",
+        "résumé",
+        "quart",
+        "nombre de mots",
+        "énonciation",
+        "thèse",
+        "mouvement",
+        "reformulation",
+        "essai",
+        "argument",
+        "littérature d'idées",
+        "voie technologique"
+      ],
+      "reference": "Note de service du 11-9-2026, voie technologique : la contraction s'appuie sur un texte relevant d'une forme moderne et contemporaine de la littérature d'idées, d'environ 750 mots, contracté au quart avec une marge de plus ou moins 10 % ; le candidat indique le nombre de mots. Elle doit respecter l'énonciation, la thèse, la composition et le mouvement du texte.\nL'essai porte sur le thème ou la question que le texte partage avec l'œuvre et le parcours de l'objet d'étude « La littérature d'idées du XVIe siècle au XVIIIe siècle » étudiés dans l'année (en 2026-2027 : La Boétie, Fontenelle ou Graffigny). Notation : contraction sur 10, essai sur 10.\nLe format n'a pas changé par rapport à la note de 2020. Le projet de refonte présenté au printemps 2026 (remplacer la contraction-essai par un essai littéraire) visait l'épreuve de 2028 (session 2029) et ne concerne pas les élèves de première de 2026-2027.\nContraction : garder le « je » ou le « nous » de l'auteur, ne pas écrire « l'auteur dit que », supprimer exemples et répétitions, conserver les liens logiques, paragraphes qui suivent le mouvement du texte.\nÉchelle de notation spécifique à la voie technologique : annexe I A de la note de 2026 (non détaillée ici, à lire avant de rédiger la fiche).\nEssai : introduction (reformulation de la question, annonce), deux ou trois parties argumentées, exemples tirés de l'œuvre, du parcours et de la culture personnelle, conclusion."
+    },
+    {
+      "id": "grammaire-negation",
+      "titre": "L'expression de la négation",
+      "ordre": 14,
+      "periode": "T2",
+      "notions": [
+        "Distinguer négation totale (ne... pas, ne... point) et négations partielles (ne... plus, jamais, rien, personne, aucun, guère)",
+        "Repérer les mots négatifs et leur nature (adverbe, pronom, déterminant, conjonction ni)",
+        "Ne pas confondre la restriction (ne... que) et le ne explétif avec une négation",
+        "Reconnaître la négation lexicale : préfixes (in-, dé-, mé-, a-) et antonymes",
+        "Analyser les effets de la négation dans un texte : refus, implicite, litote, niveau de langue",
+        "Répondre à une question de grammaire sur la négation à l'oral"
+      ],
+      "motsCles": [
+        "négation",
+        "négation totale",
+        "négation partielle",
+        "ne... pas",
+        "ne... que",
+        "restriction",
+        "ne explétif",
+        "ni... ni",
+        "préfixe négatif",
+        "antonymie",
+        "litote",
+        "niveau de langue"
+      ],
+      "reference": "Programme de première : point de grammaire de la classe de première, « L'expression de la négation » : différentes formes de construction de la négation ; phrase négative, préfixation et antonymie (unités de niveaux différents, mot et proposition) ; à l'échelle du texte, fonctionnement pragmatique (négations partielles, énonciations implicites) et niveaux de langue.\nNégation totale : ne... pas, ne... point (vieilli ou littéraire). Négations partielles : ne... plus, ne... jamais (temps), ne... rien, ne... personne (pronoms), ne... aucun, ne... nul (déterminants ou pronoms), ne... guère, ne... nullement ; ni... ni pour coordonner.\nNe... que exprime une restriction (« seulement ») : la phrase est grammaticalement négative par sa forme mais son sens est affirmatif. Ne explétif (après avant que, de peur que, à moins que, plus... que, craindre que) : pas de valeur négative.\nÀ l'oral familier, ne disparaît souvent (J'sais pas) ; en langue soutenue, ne seul subsiste avec certains verbes (Je ne saurais ; Je n'ose).\nNégation lexicale : préfixes in-/im-/il-/ir- (inutile, illisible), dé-/dés- (défaire), mé-/més- (mécontent), a- (amoral), non- ; antonymes (grand / petit) ; préposition sans.\nÀ l'oral du bac, la négation lexicale (préfixes, antonymes) n'est pas interrogée en pratique : la question porte sur la syntaxe de la phrase négative (vademecum de l'académie de Strasbourg, 2024, d'après Eduscol). Elle reste au programme et utile à l'écrit.\nEffets : la litote dit moins pour suggérer plus (« Va, je ne te hais point. », Chimène à Rodrigue, Corneille, Le Cid, acte III, scène 4) ; la négation peut contredire un discours implicite ou exprimer le refus, le vide, le manque."
+    },
+    {
+      "id": "chretien-de-troyes-chevalier-charrette",
+      "titre": "Chrétien de Troyes, Le Chevalier de la charrette (parcours : le roman et l'invention de l'amour)",
+      "ordre": 15,
+      "periode": "T2",
+      "notions": [
+        "Situer Chrétien de Troyes, le roman en vers du XIIe siècle et la matière de Bretagne",
+        "Résumer la quête de Lancelot pour délivrer la reine Guenièvre",
+        "Expliquer l'épisode de la charrette et ce qu'il dit de l'honneur et de l'amour",
+        "Analyser la fin'amor : le chevalier soumis à sa dame, l'amour comme épreuve",
+        "Lire l'édition bilingue : repérer les traits de l'ancien français et du vers octosyllabique",
+        "Préparer une dissertation sur le parcours (voie générale : le roman et l'invention de l'amour ; voie technologique : héroïsme et amour)"
+      ],
+      "motsCles": [
+        "Chrétien de Troyes",
+        "Le Chevalier de la charrette",
+        "Lancelot",
+        "Guenièvre",
+        "Méléagant",
+        "Arthur",
+        "charrette",
+        "fin'amor",
+        "amour courtois",
+        "roman de chevalerie",
+        "matière de Bretagne",
+        "octosyllabe"
+      ],
+      "reference": "Programme national d'œuvres 2026-2027 (BO n° 30 du 24 juillet 2025), objet d'étude « Le roman et le récit du Moyen Âge au XXIe siècle », œuvre nouvelle, libellée « (édition bilingue) » par le BO. Les ressources Eduscol précisent que les sujets d'examen peuvent s'appuyer sur la traduction de Catherine Croizy-Naquet. Parcours : voie générale, « le roman et l'invention de l'amour » ; voie technologique, « héroïsme et amour ».\nChrétien de Troyes (XIIe siècle), auteur de romans arthuriens en vers (Érec et Énide, Cligès, Yvain ou le Chevalier au lion, Perceval ou le Conte du Graal). Le Chevalier de la charrette (vers 1177-1181, datation approximative) est écrit pour Marie de Champagne : le prologue dit que la comtesse lui a donné la « matière » et le « sens » (san) du récit ; la fin est rédigée par Godefroi de Leigni. Vers octosyllabes à rimes plates.\nIntrigue : Méléagant enlève la reine Guenièvre, épouse du roi Arthur, et l'emmène au royaume de Gorre. Lancelot, dont le cheval est mort d'épuisement, accepte de monter dans une charrette, véhicule réservé aux criminels, pour avoir des nouvelles de la reine, mais il hésite le temps de faire deux pas. Il traverse le pont de l'Épée, libère la reine et les captifs ; la reine l'accueille froidement à cause de cette hésitation. Au tournoi, il accepte, sur l'ordre de la reine, de combattre « au pire » puis « au mieux ». Il finit par tuer Méléagant en combat singulier à la cour d'Arthur.\nFin'amor (amour courtois) : l'amant se soumet entièrement à sa dame, l'amour est un service, une épreuve et une source de prouesse ; l'amour de Lancelot pour la femme du roi est adultère et secret.\nLe nom de Lancelot n'est révélé que tard dans le récit, par Guenièvre.\nParcours « le roman et l'invention de l'amour » : Tristan et Iseut, La Princesse de Clèves (Mme de La Fayette), Manon Lescaut (Prévost), La Nouvelle Héloïse (Rousseau), Belle du Seigneur (Cohen) ; le roman comme genre qui invente et interroge les représentations de l'amour."
+    },
+    {
+      "id": "zola-pot-bouille",
+      "titre": "Zola, Pot-Bouille (parcours : dévoiler les rouages de la société) — voie générale",
+      "ordre": 16,
+      "periode": "T2",
+      "notions": [
+        "Situer Pot-Bouille dans Les Rougon-Macquart et le naturalisme",
+        "Résumer l'arrivée d'Octave Mouret dans un immeuble bourgeois parisien et ses intrigues",
+        "Analyser l'immeuble comme microcosme : façade respectable et coulisses (escalier, cour des domestiques)",
+        "Étudier la satire de la bourgeoisie : mariages arrangés, adultères, argent, hypocrisie religieuse",
+        "Repérer les procédés naturalistes : documentation, description, point de vue, ironie",
+        "Préparer une dissertation sur le parcours « dévoiler les rouages de la société »"
+      ],
+      "motsCles": [
+        "Zola",
+        "Pot-Bouille",
+        "Rougon-Macquart",
+        "naturalisme",
+        "Octave Mouret",
+        "immeuble",
+        "bourgeoisie",
+        "Second Empire",
+        "satire",
+        "hypocrisie",
+        "domestiques",
+        "Au Bonheur des Dames"
+      ],
+      "reference": "Programme national d'œuvres 2026-2027 (BO n° 30 du 24 juillet 2025), objet d'étude « Le roman et le récit du Moyen Âge au XXIe siècle », œuvre nouvelle, voie générale seulement (la voie technologique étudie Thérèse Raquin) ; parcours : dévoiler les rouages de la société.\nÉmile Zola (1840-1902), chef de file du naturalisme (Le Roman expérimental, 1880). Pot-Bouille (1882) est le dixième roman des Rougon-Macquart, « histoire naturelle et sociale d'une famille sous le Second Empire » ; il précède Au Bonheur des Dames (1883), où l'on retrouve Octave Mouret.\nIntrigue : Octave Mouret, jeune provincial ambitieux, s'installe dans un immeuble cossu de la rue de Choiseul à Paris. Il découvre derrière la façade respectable les mariages d'argent (la famille Josserand qui cherche à marier ses filles), les adultères, les hypocrisies ; lui-même cherche à séduire des femmes utiles à sa réussite (dont Berthe Josserand, mariée à Auguste Vabre).\nL'immeuble : grand escalier bourgeois d'un côté, cour de service et propos crus des bonnes de l'autre ; la structure de l'immeuble révèle la structure sociale. Le titre désigne la cuisine ordinaire d'un ménage (le pot-au-feu quotidien), image de la médiocrité bourgeoise.\nPersonnages et détails à vérifier sur l'édition avant rédaction de la fiche (noms secondaires, chronologie).\nParcours « dévoiler les rouages de la société » : Balzac (La Comédie humaine), Maupassant (Bel-Ami), Flaubert, Perec (La Vie mode d'emploi, autre roman d'immeuble), Annie Ernaux ; le roman comme enquête sur le fonctionnement social."
+    },
+    {
+      "id": "zola-therese-raquin",
+      "titre": "Zola, Thérèse Raquin (parcours : anatomie des passions) — voie technologique",
+      "ordre": 17,
+      "periode": "T2",
+      "notions": [
+        "Situer Thérèse Raquin (1867) dans l'œuvre de Zola, avant Les Rougon-Macquart",
+        "Résumer l'histoire de Thérèse et de Laurent, du désir au meurtre puis au remords",
+        "Comprendre la préface de 1868 : étudier des tempéraments plutôt que des caractères",
+        "Analyser les lieux (passage du Pont-Neuf, la Seine, la morgue) et leur atmosphère",
+        "Étudier la représentation physiologique des passions : désir, peur, hallucinations",
+        "Préparer le parcours « anatomie des passions » en voie technologique"
+      ],
+      "motsCles": [
+        "Zola",
+        "Thérèse Raquin",
+        "Laurent",
+        "Camille",
+        "Madame Raquin",
+        "tempérament",
+        "naturalisme",
+        "préface",
+        "passage du Pont-Neuf",
+        "meurtre",
+        "remords",
+        "anatomie des passions"
+      ],
+      "reference": "Programme national d'œuvres 2026-2027 (BO n° 30 du 24 juillet 2025), objet d'étude « Le roman et le récit du Moyen Âge au XXIe siècle », œuvre nouvelle, voie technologique seulement ; parcours : anatomie des passions.\nÉmile Zola publie Thérèse Raquin en 1867 ; dans la préface de la deuxième édition (1868), il répond aux critiques qui jugent le livre immoral : il écrit : « J'ai voulu étudier des tempéraments et non des caractères. » et dit avoir fait sur deux corps vivants le travail d'analyse que les chirurgiens font sur des cadavres. Le roman ne fait pas partie des Rougon-Macquart.\nIntrigue : Thérèse, mariée à son cousin Camille, homme maladif, vit avec lui et la mère de Camille, Madame Raquin, dans une mercerie du passage du Pont-Neuf à Paris. Elle devient la maîtresse de Laurent, un ami de Camille. Les amants noient Camille lors d'une promenade en barque sur la Seine, près de Saint-Ouen ; Camille mord Laurent au cou. Ils se marient, mais le souvenir du noyé les hante ; Madame Raquin, paralysée, comprend la vérité sans pouvoir parler. Le couple, qui songeait à s'entretuer, finit par s'empoisonner ensemble sous ses yeux.\nThèmes : le désir comme force physiologique, la peur, le remords sous forme d'hallucinations (le noyé, la morgue), le huis clos, l'enfermement dans un lieu sombre et humide.\nParcours « anatomie des passions » : Racine (Phèdre), Prévost, Flaubert (Madame Bovary), Maupassant ; la passion observée comme un phénomène physique et destructeur."
+    },
+    {
+      "id": "schwarz-bart-telumee-miracle",
+      "titre": "Simone Schwarz-Bart, Pluie et vent sur Télumée Miracle (parcours : tisser les mémoires, habiter le monde)",
+      "ordre": 18,
+      "periode": "T2",
+      "notions": [
+        "Situer Simone Schwarz-Bart et le roman (1972) dans la littérature des Antilles",
+        "Résumer la vie de Télumée et la lignée des femmes Lougandor en Guadeloupe",
+        "Analyser la narration à la première personne et la transmission orale (contes, proverbes, créole)",
+        "Étudier la mémoire de l'esclavage et la résistance des femmes face au malheur",
+        "Comprendre l'enracinement dans un lieu et la manière d'« habiter le monde »",
+        "Préparer une dissertation sur le parcours « tisser les mémoires, habiter le monde »"
+      ],
+      "motsCles": [
+        "Simone Schwarz-Bart",
+        "Pluie et vent sur Télumée Miracle",
+        "Télumée",
+        "Guadeloupe",
+        "Antilles",
+        "Lougandor",
+        "Reine Sans Nom",
+        "mémoire",
+        "esclavage",
+        "transmission",
+        "oralité",
+        "résilience"
+      ],
+      "reference": "Programme national d'œuvres 2026-2027 (BO n° 30 du 24 juillet 2025), objet d'étude « Le roman et le récit du Moyen Âge au XXIe siècle », œuvre nouvelle, voies générale et technologique ; parcours : tisser les mémoires, habiter le monde.\nSimone Schwarz-Bart, romancière guadeloupéenne née en 1938 (à Saintes, en Charente-Maritime, selon la plupart des sources ; elle grandit en Guadeloupe) ; Pluie et vent sur Télumée Miracle paraît en 1972 (éditions du Seuil) et reçoit en 1973 le Grand prix des lectrices de Elle. Elle a aussi écrit avec son mari André Schwarz-Bart.\nLe roman : Télumée, devenue vieille, raconte sa vie et celle des femmes de sa lignée, les Lougandor, en Guadeloupe après l'abolition de l'esclavage (1848). Deux parties : « Présentation des miens » (ses aïeules, de Minerve à sa grand-mère Toussine, surnommée Reine Sans Nom, et sa mère Victoire) puis « Histoire de ma vie » (enfance à Fond-Zombi auprès de Reine Sans Nom, amour pour Élie puis abandon, misère, travail dans les champs de canne, vie avec Amboise, tué lors d'une grève, adoption de Sonore), traversée avec dignité ; les gens du morne La Folie finissent par l'appeler « Télumée Miracle », pour sa force à rester debout.\nÉcriture : récit à la première personne, langue française nourrie de créole, de proverbes et de contes ; la parole des aînées transmet une manière de résister au malheur (« pluie et vent »).\nParcours « tisser les mémoires, habiter le monde » : Aimé Césaire, Maryse Condé, Patrick Chamoiseau, Édouard Glissant ; récits de filiation et de transmission (Annie Ernaux, Marguerite Yourcenar) ; la mémoire collective et l'attachement à un lieu."
+    },
+    {
+      "id": "corneille-le-menteur",
+      "titre": "Corneille, Le Menteur (parcours : mensonge et comédie)",
+      "ordre": 19,
+      "periode": "T3",
+      "notions": [
+        "Situer Le Menteur (1644) dans la carrière de Corneille et le théâtre du XVIIe siècle",
+        "Résumer l'intrigue : Dorante, ses mensonges et ses quiproquos amoureux",
+        "Analyser le menteur comme virtuose de la parole et créateur d'illusions",
+        "Étudier les ressorts comiques : quiproquo, valet, père abusé, enchaînement des mensonges",
+        "Réfléchir à la morale de la pièce : le mensonge puni, récompensé ou admiré ?",
+        "Préparer une dissertation sur le parcours « mensonge et comédie »"
+      ],
+      "motsCles": [
+        "Corneille",
+        "Le Menteur",
+        "Dorante",
+        "Cliton",
+        "Géronte",
+        "comédie",
+        "quiproquo",
+        "mensonge",
+        "illusion",
+        "alexandrin",
+        "baroque",
+        "valet"
+      ],
+      "reference": "Programme national d'œuvres 2026-2027 (BO n° 30 du 24 juillet 2025), objet d'étude « Le théâtre du XVIIe siècle au XXIe siècle », œuvre maintenue, voies générale et technologique ; parcours : mensonge et comédie.\nPierre Corneille (1606-1684), auteur du Cid (1637) et de L'Illusion comique (1636). Le Menteur, comédie en cinq actes et en alexandrins, est créé vers 1643-1644 ; Corneille l'adapte d'une comédie espagnole de Juan Ruiz de Alarcón (La verdad sospechosa). Une Suite du Menteur suit en 1645.\nIntrigue : Dorante, jeune homme qui revient de ses études de droit à Poitiers, arrive à Paris et ment sans cesse pour briller : il s'invente un passé militaire, une fête somptueuse donnée sur l'eau, puis un mariage secret à Poitiers pour échapper au mariage que veut lui imposer son père Géronte. Il confond les noms de Clarice et de Lucrèce ; son valet Cliton commente ses mensonges. Il finit par épouser Lucrèce.\nEnjeux : le mensonge comme art de l'imagination et du récit (Dorante est presque un poète ou un dramaturge), le théâtre comme illusion, l'esthétique baroque du masque et des apparences ; la morale reste ambiguë.\nComique : quiproquos, malentendus sur les noms, valet témoin, colère du père, querelle et duel avec Alcippe, jaloux à cause de la fête inventée.\nParcours « mensonge et comédie » : Molière (Tartuffe, Dom Juan, Les Fourberies de Scapin), Marivaux (Le Jeu de l'amour et du hasard, Les Fausses Confidences), Beaumarchais ; la comédie comme jeu des masques.\nDétails de répartition des scènes et noms secondaires à vérifier sur l'édition avant rédaction de la fiche."
+    },
+    {
+      "id": "musset-on-ne-badine-pas-avec-l-amour",
+      "titre": "Musset, On ne badine pas avec l'amour (parcours : les jeux du cœur et de la parole)",
+      "ordre": 20,
+      "periode": "T3",
+      "notions": [
+        "Situer Musset, le romantisme et le genre du proverbe dramatique",
+        "Résumer l'intrigue : Perdican, Camille et Rosette, du jeu amoureux à la tragédie",
+        "Analyser le mélange des registres : comédie des fantoches, lyrisme, drame",
+        "Étudier les joutes verbales et l'orgueil des deux cousins",
+        "Expliquer les grandes tirades (Perdican à l'acte II) et le dénouement",
+        "Préparer une dissertation sur le parcours « les jeux du cœur et de la parole »"
+      ],
+      "motsCles": [
+        "Musset",
+        "On ne badine pas avec l'amour",
+        "Perdican",
+        "Camille",
+        "Rosette",
+        "le Baron",
+        "Blazius",
+        "Bridaine",
+        "Dame Pluche",
+        "proverbe",
+        "romantisme",
+        "mélange des registres"
+      ],
+      "reference": "Programme national d'œuvres 2026-2027 (BO n° 30 du 24 juillet 2025), objet d'étude « Le théâtre du XVIIe siècle au XXIe siècle », œuvre maintenue, voies générale et technologique ; parcours : les jeux du cœur et de la parole.\nAlfred de Musset (1810-1857), poète et dramaturge romantique. On ne badine pas avec l'amour, en prose et en trois actes, paraît en 1834 dans la Revue des Deux Mondes ; écrite pour être lue (« Un spectacle dans un fauteuil »), elle n'est jouée qu'en 1861, à la Comédie-Française. Le titre est un proverbe : la pièce en illustre la leçon.\nIntrigue : le Baron veut marier son fils Perdican, docteur à 21 ans, et sa nièce Camille, 18 ans, qui sort du couvent. Camille, instruite par les religieuses à se méfier des hommes, le repousse. Par dépit, Perdican courtise Rosette, une paysanne, sœur de lait de Camille. Les deux cousins s'aiment mais leur orgueil les pousse à se blesser ; quand ils s'avouent leur amour, Rosette, qui a tout entendu, meurt. Camille dit adieu à Perdican (« Elle est morte. Adieu, Perdican ! », dernière réplique).\nRegistres : personnages grotesques (Maître Blazius, Maître Bridaine, Dame Pluche, le Baron), chœur de paysans inspiré du théâtre antique, dialogues lyriques des jeunes gens, fin tragique.\nTirade célèbre de Perdican (acte II, scène 5) : tous les hommes et toutes les femmes sont imparfaits, mais l'amour vaut d'être vécu, même au prix de la souffrance ; elle se termine par « J'ai souffert souvent, je me suis trompé quelquefois, mais j'ai aimé. » (Musset reprend là une lettre de George Sand.)\nParcours « les jeux du cœur et de la parole » : Marivaux (marivaudage, Le Jeu de l'amour et du hasard), Racine, Rostand (Cyrano de Bergerac), Feydeau ; le langage qui révèle, cache ou blesse les sentiments."
+    },
+    {
+      "id": "sarraute-pour-un-oui-ou-pour-un-non",
+      "titre": "Nathalie Sarraute, Pour un oui ou pour un non (parcours : théâtre et dispute)",
+      "ordre": 21,
+      "periode": "T3",
+      "notions": [
+        "Situer Nathalie Sarraute, le Nouveau Roman et la notion de tropisme",
+        "Résumer la dispute de deux amis, H1 et H2, née d'une intonation",
+        "Analyser la « sous-conversation » : ce que les mots disent sous ce qu'ils disent",
+        "Étudier un théâtre sans action extérieure, où le langage est l'action",
+        "Repérer les procédés : répétitions, points de suspension, questions, retournements",
+        "Préparer une dissertation sur le parcours « théâtre et dispute »"
+      ],
+      "motsCles": [
+        "Nathalie Sarraute",
+        "Pour un oui ou pour un non",
+        "H1",
+        "H2",
+        "tropisme",
+        "sous-conversation",
+        "Nouveau Roman",
+        "dispute",
+        "langage",
+        "amitié",
+        "théâtre contemporain",
+        "points de suspension"
+      ],
+      "reference": "Programme national d'œuvres 2026-2027 (BO n° 30 du 24 juillet 2025), objet d'étude « Le théâtre du XVIIe siècle au XXIe siècle », œuvre maintenue, voies générale et technologique ; parcours : théâtre et dispute.\nNathalie Sarraute (1900-1999), romancière liée au Nouveau Roman (L'Ère du soupçon, 1956). Tropismes (1939) : mouvements intérieurs à peine perceptibles qui précèdent ou accompagnent les paroles. Pour un oui ou pour un non paraît en 1982 chez Gallimard ; écrite d'abord pour la radio, la pièce est créée au théâtre en 1986 (Théâtre du Rond-Point, mise en scène de Simone Benmussa).\nIntrigue : H1 vient demander à son ami H2 pourquoi il s'est éloigné de lui ; H2 finit par avouer que c'est à cause d'une petite phrase que H1 a prononcée autrefois, « C'est bien... ça », avec un suspens et une intonation traînante sur « bien » qu'il a ressentis comme condescendants (graphie exacte à reprendre de l'édition, le texte allonge le mot). Les deux amis se disputent sur ce « rien », appellent des voisins (H3 et F) comme témoins, et la pièce s'achève sur l'opposition du « oui » et du « non ».\nEnjeux : l'amitié et la rivalité, la différence entre deux façons de vivre (H2 contemplatif, H1 qui réussit socialement), le pouvoir des mots et de l'intonation, l'impossibilité de s'entendre.\nProcédés : personnages désignés par des lettres, pas d'action extérieure, dialogue fait de reprises de mots, de silences et de points de suspension ; la dispute est l'action même.\nParcours « théâtre et dispute » : Molière (Le Misanthrope), Marivaux, Beckett, Ionesco, Yasmina Reza (Art) ; la scène comme lieu de l'affrontement verbal."
+    },
+    {
+      "id": "entretien-oeuvre-choisie",
+      "titre": "L'entretien de l'oral : présenter l'œuvre choisie et dialoguer",
+      "ordre": 22,
+      "periode": "T3",
+      "notions": [
+        "Choisir son œuvre parmi les œuvres étudiées en classe ou les lectures cursives obligatoires",
+        "Présenter brièvement l'œuvre et justifier son choix de façon personnelle",
+        "Préparer des relances possibles : personnages, thèmes, scènes marquantes, liens avec le parcours",
+        "Nuancer, défendre un point de vue et s'appuyer sur des exemples précis",
+        "Relier l'œuvre à d'autres arts, à d'autres savoirs et à son expérience du monde",
+        "Gérer les 8 minutes : un exposé court puis un vrai dialogue"
+      ],
+      "motsCles": [
+        "entretien",
+        "œuvre choisie",
+        "lecture cursive",
+        "présentation",
+        "justifier son choix",
+        "relance",
+        "dialogue",
+        "nuancer",
+        "point de vue",
+        "expérience de lecture",
+        "8 points",
+        "seconde partie"
+      ],
+      "reference": "Note de service du 11-9-2026 : seconde partie de l'oral, 8 minutes, 8 points. Le candidat présente brièvement l'œuvre choisie (étudiée en classe ou proposée par le professeur en lecture cursive obligatoire) et les raisons de son choix ; l'essentiel est l'échange avec l'examinateur, qui ne revient pas sur la première partie et évite les questions fermées.\nNote de 2026 : pour l'œuvre choisie, des passages surlignés ou des annotations limitées et non rédigées sont tolérés (les textes de la première partie, eux, doivent être vierges). Les académies toléraient déjà un exemplaire très peu annoté ; la note l'écrit désormais.\nGrille officielle (annexe II), trois critères : présenter brièvement l'œuvre pour en justifier le choix ; témoigner dans l'échange d'une interprétation personnelle en mobilisant la connaissance de l'œuvre ; dialoguer (écouter les questions, nourrir l'échange). Le meilleur niveau présente l'œuvre « en tissant des liens entre sa lecture littéraire et son expérience du monde ».\nPréparation conseillée : une présentation de 2 minutes environ (auteur, contexte, résumé, ce qui m'a marqué), trois scènes ou passages précis, deux citations, un avis argumenté, des liens avec d'autres œuvres ou d'autres arts (adaptation, mise en scène, tableau).\nDurée indicative de la présentation : la note dit seulement « brièvement » ; la durée de 2 minutes est un usage, pas une règle."
+    },
+    {
+      "id": "question-de-grammaire-oral",
+      "titre": "La question de grammaire à l'oral : méthode et révision des notions de seconde",
+      "ordre": 23,
+      "periode": "T3",
+      "notions": [
+        "Comprendre ce que vise la question : l'analyse syntaxique d'une courte phrase ou partie de phrase",
+        "Appliquer une méthode : délimiter, nommer (nature et fonction), justifier, interpréter",
+        "Réviser les points de première : circonstancielles, interrogation, négation",
+        "Mobiliser les notions de seconde : accords, valeurs des temps et des modes, phrase complexe, relatives",
+        "Employer la terminologie grammaticale officielle",
+        "S'entraîner sur des phrases tirées des textes du récapitulatif"
+      ],
+      "motsCles": [
+        "question de grammaire",
+        "analyse syntaxique",
+        "proposition",
+        "nature",
+        "fonction",
+        "subordonnée",
+        "relative",
+        "conjonctive",
+        "interrogation",
+        "négation",
+        "terminologie",
+        "2 points"
+      ],
+      "reference": "Note de service du 11-9-2026 : la question de grammaire, notée sur 2 points, est posée par l'examinateur au moment du tirage ; elle ne porte que sur un passage de l'extrait expliqué et « vise l'analyse syntaxique d'une courte phrase ou d'une partie de phrase ». La grille (annexe II) demande d'analyser un fait de langue « en mobilisant la connaissance des notions du programme ».\nPoints du programme : seconde (accords dans le groupe nominal et sujet-verbe ; le verbe, valeurs temporelles, aspectuelles et modales, concordance des temps ; relations au sein de la phrase complexe ; subordonnées relatives) ; première (subordonnées conjonctives circonstancielles ; interrogation ; négation) ; lexique (seconde et première).\nDepuis l'arrêté du 28-9-2020, les points de seconde sont « à travailler dès la classe de seconde » : selon Eduscol, la question peut porter indifféremment sur un point vu dès la seconde ou sur un point de première. La note de 2026 ne dit rien de plus.\nCadrage pratique (vademecum de l'académie de Strasbourg, mis à jour en novembre 2024, qui reprend les précisions d'Eduscol) : le lexique est exclu, puisque la question vise l'analyse syntaxique ; pour le verbe, seule la concordance des temps peut être interrogée ; pour la négation, la négation lexicale est exclue ; pour les circonstancielles et l'interrogation, la question porte sur la syntaxe, le sens et la pragmatique venant en prolongement. La question commence par un verbe-consigne (analysez, transformez, expliquez, identifiez et commentez, justifiez) et porte sur une occurrence précise, typique, jamais sur un cas limite. Ces précisions ne figurent pas dans la note de 2026 : les présenter comme l'usage des examinateurs.\nMéthode : recopier ou citer le segment, délimiter les propositions (une par verbe conjugué), donner la nature (indépendante, principale, subordonnée relative, conjonctive complétive, conjonctive circonstancielle, interrogative indirecte, infinitive, participiale) et la fonction, justifier par une manipulation (suppression, déplacement, remplacement), puis dire en une phrase l'effet dans le texte.\nTerminologie de référence : Grammaire du français, terminologie grammaticale (Eduscol, 2020)."
+    }
+  ]
+}

@@ -1,0 +1,300 @@
+{
+  "classe": "Première",
+  "matiere": "Géographie",
+  "programme": "Histoire-géographie, enseignement commun de première générale : géographie « Les dynamiques d'un monde en recomposition » (arrêté du 17-1-2019, NOR MENE1901577A, annexe 2, BO spécial n° 1 du 22 janvier 2019, en vigueur depuis la rentrée 2019 ; aucun nouveau programme trouvé pour la rentrée 2026, vérifié sur le BO le 05/12/2026) ; 3 thèmes de deux questions avec une question spécifique sur la France, plus un thème conclusif sur la Chine",
+  "modele": "claude-opus-5-5 (abonnement)",
+  "genereLe": "2026-12-05",
+  "relu": false,
+  "chapitres": [
+    {
+      "id": "villes-poids-des-metropoles",
+      "titre": "Les villes à l'échelle mondiale : le poids croissant des métropoles",
+      "ordre": 1,
+      "periode": "T1",
+      "notions": [
+        "Distinguer urbanisation et métropolisation",
+        "Décrire la croissance urbaine mondiale et ses rythmes selon les régions",
+        "Définir une métropole et ses fonctions de commandement",
+        "Identifier les principales métropoles mondiales et leur hiérarchie",
+        "Expliquer la concentration des populations, des activités et des fonctions dans les métropoles",
+        "Lire une carte par anamorphose ou un planisphère des grandes villes"
+      ],
+      "motsCles": [
+        "urbanisation",
+        "taux d'urbanisation",
+        "métropole",
+        "métropolisation",
+        "ville mondiale",
+        "mégapole",
+        "mégalopole",
+        "fonctions de commandement",
+        "centralité",
+        "réseau",
+        "hiérarchie urbaine",
+        "archipel métropolitain mondial"
+      ],
+      "reference": "Programme de première générale (arrêté du 17-1-2019, annexe 2), géographie « Les dynamiques d'un monde en recomposition », thème 1 « La métropolisation : un processus mondial différencié » (12-14 heures), question « Les villes à l'échelle mondiale : le poids croissant des métropoles ». Le programme rappelle que depuis 2007 la moitié de la population mondiale vit en ville et que cette part progresse.\nUrbanisation : augmentation de la part de la population vivant en ville. Selon l'ONU (World Urbanization Prospects 2018), 55 % de la population mondiale est urbaine en 2018, environ 68 % prévus en 2050 ; la croissance urbaine est la plus rapide en Afrique et en Asie. Les définitions de la ville varient selon les pays (l'ONU a révisé sa méthode de comptage en 2025 : chiffres à vérifier).\nMétropolisation : concentration des populations, des activités (surtout tertiaires supérieures), des richesses et des fonctions de commandement (sièges sociaux, bourses, pouvoirs politiques, recherche, médias) dans les plus grandes villes, connectées entre elles en réseau.\nMétropole : grande ville qui exerce des fonctions de commandement sur un territoire plus ou moins vaste. Ville mondiale (Saskia Sassen, The Global City, 1991) : New York, Londres, Tokyo, au sommet de la hiérarchie ; puis Paris, Singapour, Hong Kong, Shanghai…\nMégapole (ou mégacité) : agglomération de plus de 10 millions d'habitants (Tokyo, Delhi, Shanghai, São Paulo, Mexico, Le Caire, Mumbai, Lagos…), on en compte plusieurs dizaines ; une mégapole n'est pas forcément une métropole mondiale (Kinshasa, Dacca). Mégalopole : chapelet de grandes villes reliées (Nord-Est des États-Unis, Japon de Tokyo à Osaka, dorsale européenne).\nArchipel métropolitain mondial (Olivier Dollfus) : ensemble des métropoles connectées qui dirigent la mondialisation, plus liées entre elles qu'à leur arrière-pays.\nClassements : GaWC (Globalization and World Cities Research Network) classe les villes selon leurs services avancés (alpha++ : Londres, New York)."
+    },
+    {
+      "id": "metropoles-inegales-en-mutation",
+      "titre": "Des métropoles inégales et en mutation",
+      "ordre": 2,
+      "periode": "T1",
+      "notions": [
+        "Identifier les caractéristiques métropolitaines (quartier d'affaires, équipements, nœuds de transport)",
+        "Montrer que les métropoles sont inégalement attractives et influentes",
+        "Expliquer l'étalement urbain et l'émergence de nouvelles centralités",
+        "Décrire la recomposition des espaces intra-métropolitains",
+        "Analyser les inégalités socio-spatiales au sein des métropoles (gentrification, ségrégation, quartiers informels)",
+        "Étudier un cas : Londres, Mumbai, le Brésil ou la mégalopole du Nord-Est des États-Unis"
+      ],
+      "motsCles": [
+        "CBD",
+        "quartier d'affaires",
+        "étalement urbain",
+        "périurbanisation",
+        "centralité",
+        "edge city",
+        "gentrification",
+        "ségrégation socio-spatiale",
+        "bidonville",
+        "quartier fermé",
+        "fragmentation",
+        "mégalopole"
+      ],
+      "reference": "Programme de première générale, thème 1, question « Des métropoles inégales et en mutation ». Études de cas possibles : la métropolisation au Brésil, dynamiques et contrastes ; Londres, une métropole de rang mondial ; Mumbai, une métropole fragmentée ; la mégalopole du Nord-Est des États-Unis (de Boston à Washington), des synergies métropolitaines.\nCaractéristiques métropolitaines (programme) : quartier d'affaires, équipement culturel de premier plan, nœuds de transport et de communication majeurs, institutions de recherche et d'innovation. Mais les métropoles sont très diverses, inégalement attractives et influentes.\nÉchelle locale : étalement urbain combiné à l'émergence de nouveaux centres fonctionnels, dans la ville-centre comme dans les périphéries (pôles d'affaires périphériques, edge cities, zones aéroportuaires) ; accentuation des contrastes et des inégalités.\nLondres : City (finance) et Canary Wharf (quartier d'affaires des Docklands, réhabilités à partir des années 1980) ; aéroport de Heathrow ; Jeux olympiques de 2012 dans l'Est londonien (Stratford) ; gentrification et coût du logement ; ceinture verte (green belt).\nMumbai : capitale économique de l'Inde, plus de 20 millions d'habitants dans l'agglomération (estimation) ; Bollywood, bourse (BSE, la plus ancienne d'Asie, 1875) ; bidonville de Dharavi (environ 1 million d'habitants selon les estimations courantes, projet de réaménagement) ; tours de luxe ; fragmentation.\nBrésil : São Paulo (première métropole d'Amérique du Sud, avenue Paulista), Rio de Janeiro ; favelas et condominios fechados (quartiers fermés).\nMégalopole du Nord-Est des États-Unis (BosWash), décrite par Jean Gottmann (Megalopolis, 1961) : environ 50 millions d'habitants, de Boston à Washington, via New York, Philadelphie et Baltimore ; synergies (universités, finance, pouvoir politique, ports).\nGentrification : remplacement progressif des populations modestes d'un quartier par des catégories plus aisées. Ségrégation : séparation spatiale des groupes sociaux."
+    },
+    {
+      "id": "france-metropolisation",
+      "titre": "La France : la métropolisation et ses effets",
+      "ordre": 3,
+      "periode": "T1",
+      "notions": [
+        "Expliquer le poids de Paris, ville primatiale",
+        "Présenter les métropoles régionales métropolitaines et ultramarines et leur attractivité différenciée",
+        "Analyser la concurrence entre métropoles françaises",
+        "Décrire la situation des villes petites et moyennes (dévitalisation ou renouveau)",
+        "Connaître le statut juridique de métropole (loi MAPTAM)",
+        "Présenter des politiques publiques : Grand Paris, Action cœur de ville, Petites villes de demain"
+      ],
+      "motsCles": [
+        "ville primatiale",
+        "macrocéphalie",
+        "aire d'attraction des villes",
+        "métropole régionale",
+        "Grand Paris",
+        "MAPTAM",
+        "intercommunalité",
+        "villes moyennes",
+        "dévitalisation",
+        "Action cœur de ville",
+        "Petites villes de demain",
+        "LGV"
+      ],
+      "reference": "Programme de première générale, thème 1, question spécifique sur la France : « La France : la métropolisation et ses effets ». La métropolisation renforce le poids de Paris (ville primatiale) et recompose les dynamiques urbaines ; l'attractivité des métropoles régionales métropolitaines et ultramarines se renforce de façon différenciée ; les villes petites et moyennes sont, pour certaines, mises à l'écart (dévitalisation des centres-villes), pour d'autres portées par un renouveau.\nParis : aire d'attraction (zonage Insee 2020) d'environ 13 millions d'habitants, près d'un cinquième de la population française et environ 30 % du PIB national (ordre de grandeur Insee) ; La Défense, premier quartier d'affaires européen par la surface de bureaux ; deux grands aéroports. Métropole du Grand Paris (2016) ; Grand Paris Express (200 km de métro automatique, mises en service échelonnées depuis 2024).\nStatut de métropole : loi MAPTAM (27 janvier 2014) et loi NOTRe (2015) ; 22 métropoles en 2024 (dont la Métropole de Lyon, collectivité à statut particulier depuis 2015, et la Métropole d'Aix-Marseille-Provence). Grandes métropoles régionales : Lyon, Marseille, Toulouse, Lille, Bordeaux, Nantes. Dynamisme démographique des métropoles de l'Ouest et du Sud (Toulouse, Montpellier, Bordeaux, Nantes, Rennes).\nOutre-mer : Saint-Denis de La Réunion, Fort-de-France, Pointe-à-Pitre, Cayenne : centralités régionales.\nConnexions : réseau des lignes à grande vitesse en étoile depuis Paris (TGV depuis 1981).\nVilles petites et moyennes : vacance commerciale, départ des services ; programmes de l'ANCT : Action cœur de ville (lancé en 2018, 222 villes moyennes puis 244) ; Petites villes de demain (2020, environ 1 600 communes) ; regain d'attractivité de certaines villes (télétravail après 2020, cadre de vie)."
+    },
+    {
+      "id": "espaces-de-production-diversite",
+      "titre": "Les espaces de production dans le monde : une diversité croissante",
+      "ordre": 4,
+      "periode": "T2",
+      "notions": [
+        "Identifier les principaux espaces productifs mondiaux (agriculture, industrie, services)",
+        "Montrer que les espaces productifs sont plus nombreux, plus divers et interconnectés",
+        "Définir la chaîne de valeur ajoutée et la division internationale du travail",
+        "Expliquer le rôle des firmes multinationales dans l'organisation des réseaux de production",
+        "Montrer le rôle des acteurs publics, des savoir-faire et des coûts dans les localisations",
+        "Expliquer comment l'économie numérique élargit les espaces et les acteurs de la production"
+      ],
+      "motsCles": [
+        "espace productif",
+        "système productif",
+        "firme multinationale",
+        "chaîne de valeur ajoutée",
+        "délocalisation",
+        "relocalisation",
+        "division internationale du travail",
+        "technopôle",
+        "cluster",
+        "économie numérique",
+        "IDE",
+        "attractivité"
+      ],
+      "reference": "Programme de première générale, thème 2 « Une diversification des espaces et des acteurs de la production » (12-14 heures), question « Les espaces de production dans le monde : une diversité croissante ». À l'échelle mondiale, les logiques et dynamiques des principaux espaces et acteurs de production de richesses (services compris) se recomposent ; les espaces productifs majeurs sont divers, plus ou moins spécialisés, de plus en plus nombreux et interconnectés.\nEspace productif : espace aménagé pour produire des biens ou des services (bassin agricole, zone industrialo-portuaire, technopôle, quartier d'affaires, espace touristique). Système productif : ensemble des facteurs et acteurs concourant à la production et leurs interactions sur un territoire.\nChaîne de valeur ajoutée (ou chaîne de valeur mondiale) : étapes successives de la conception à la vente, réparties entre plusieurs pays ; exemple de l'iPhone conçu en Californie, assemblé surtout en Chine avec des composants venus de nombreux pays. La valeur se concentre aux extrémités (conception, marketing) selon la « courbe du sourire ».\nActeurs : firmes multinationales (sièges, filiales, sous-traitants), États (zones franches, subventions, fiscalité), collectivités, centres de recherche. Facteurs de localisation : coût et qualification de la main-d'œuvre, accès aux marchés, infrastructures, stabilité politique, aménités.\nRecompositions : montée de l'Asie orientale (Chine premier producteur industriel mondial depuis les années 2010) ; délocalisations puis relocalisations partielles et « friendshoring » après la crise de la Covid-19 (2020) et les tensions sino-américaines.\nÉconomie numérique : plateformes (Amazon, Alibaba), cloud et centres de données, travail à distance ; nouveaux acteurs (start-up, travailleurs indépendants des plateformes).\nÉtude de cas possible : la Silicon Valley, espace productif intégré de l'échelle locale à l'échelle mondiale (Stanford, capital-risque, sièges d'Apple, Alphabet, Meta, Nvidia)."
+    },
+    {
+      "id": "metropolisation-littoralisation-flux",
+      "titre": "Métropolisation, littoralisation des espaces productifs et accroissement des flux",
+      "ordre": 5,
+      "periode": "T2",
+      "notions": [
+        "Expliquer la concentration des espaces productifs dans les métropoles et sur les littoraux",
+        "Décrire le rôle des ports, des zones industrialo-portuaires et de la conteneurisation",
+        "Mesurer l'accroissement des flux matériels et immatériels",
+        "Analyser la mise en concurrence des territoires",
+        "Étudier un cas : Singapour, l'aéronautique européenne ou les investissements chinois en Afrique",
+        "Identifier les grandes routes maritimes et les points de passage stratégiques"
+      ],
+      "motsCles": [
+        "littoralisation",
+        "interface",
+        "ZIP",
+        "conteneur",
+        "hub",
+        "façade maritime",
+        "détroit",
+        "flux immatériels",
+        "câbles sous-marins",
+        "Airbus",
+        "Singapour",
+        "nouvelles routes de la soie"
+      ],
+      "reference": "Programme de première générale, thème 2, question « Métropolisation, littoralisation des espaces productifs et accroissement des flux ». Les espaces productifs se concentrent surtout dans les métropoles et sur les littoraux ; les processus de production s'organisent en chaînes de valeur ajoutée qui multiplient les flux matériels et immatériels. Études de cas possibles : les espaces des industries aéronautique et aérospatiale européennes, une production en réseau ; Singapour, l'articulation de la finance, de la production et des flux ; les investissements chinois en Afrique ; la Silicon Valley.\nLittoralisation : concentration des hommes et des activités sur les littoraux ; environ 80 à 90 % du commerce mondial de marchandises en volume se fait par voie maritime (Cnuced, ordre de grandeur). Conteneur standard (EVP, équivalent vingt pieds) inventé par Malcolm McLean (1956). Premiers ports à conteneurs : Shanghai, Singapour, Ningbo-Zhoushan, Shenzhen ; en Europe, Rotterdam et Anvers-Bruges.\nFaçades maritimes : Asie orientale, Northern Range (du Havre à Hambourg), façade atlantique nord-américaine. Points de passage : détroits de Malacca, d'Ormuz, de Bab el-Mandeb, canaux de Suez (crise de la mer Rouge depuis fin 2023) et de Panama.\nFlux immatériels : données transportées à plus de 95 % par les câbles sous-marins (ordre de grandeur courant), flux financiers, brevets.\nSingapour : cité-État de près de 6 millions d'habitants, sur le détroit de Malacca ; l'un des deux premiers ports à conteneurs mondiaux, hub aérien (Changi), place financière, raffinage et pétrochimie (île de Jurong), zones franches ; peu de territoire (poldérisation).\nAéronautique européenne : Airbus (fondé en 1970 en GIE), assemblage final à Toulouse et Hambourg (et Mobile aux États-Unis, Tianjin en Chine) ; tronçons transportés par avion Beluga et par bateau depuis l'Allemagne, l'Espagne, le Royaume-Uni (Broughton, ailes). Spatial : Ariane, base de Kourou (Guyane).\nInvestissements chinois en Afrique : nouvelles routes de la soie (Belt and Road Initiative, 2013), ports (Djibouti), chemin de fer Addis-Abeba-Djibouti (2016-2018), mines (cobalt de RDC), endettement ; Forum sur la coopération sino-africaine (FOCAC, 2000)."
+    },
+    {
+      "id": "france-systemes-productifs",
+      "titre": "La France : les systèmes productifs entre valorisation locale et intégration européenne et mondiale",
+      "ordre": 6,
+      "periode": "T2",
+      "notions": [
+        "Identifier les lieux et les acteurs de la production en France (Outre-mer inclus)",
+        "Décrire la tertiarisation de l'économie et la désindustrialisation",
+        "Présenter les espaces productifs majeurs : métropoles, ZIP, technopôles, espaces agricoles et touristiques",
+        "Expliquer la valorisation locale (pôles de compétitivité, labels, savoir-faire)",
+        "Montrer l'intégration européenne et mondiale des systèmes productifs français",
+        "Présenter les politiques de réindustrialisation (France 2030)"
+      ],
+      "motsCles": [
+        "système productif",
+        "tertiarisation",
+        "désindustrialisation",
+        "réindustrialisation",
+        "pôle de compétitivité",
+        "technopôle",
+        "ZIP",
+        "AOP",
+        "IGP",
+        "HAROPA",
+        "France 2030",
+        "attractivité"
+      ],
+      "reference": "Programme de première générale, thème 2, question spécifique sur la France : « La France : les systèmes productifs entre valorisation locale et intégration européenne et mondiale ». L'étude met en avant les lieux et acteurs de la production à l'échelle nationale, Outre-mer inclus, et l'articulation entre valorisation locale et intégration européenne et mondiale.\nStructure : le tertiaire représente environ les trois quarts des emplois et de la valeur ajoutée ; l'industrie environ 10-13 % de la valeur ajoutée (ordres de grandeur Insee, à vérifier) ; désindustrialisation depuis les années 1970, reprise des ouvertures nettes d'usines entre 2017 et 2023.\nEspaces : Île-de-France (sièges sociaux, La Défense, plateau de Saclay) ; métropoles régionales (Toulouse et l'aéronautique, Lyon et la chimie-santé, Grenoble et la microélectronique) ; zones industrialo-portuaires (Le Havre et Rouen, réunis avec Paris dans HAROPA Port en 2021 ; Dunkerque, Fos-Marseille) ; espaces agricoles (Bassin parisien céréalier, Bretagne agroalimentaire, vignobles) ; espaces touristiques (France première destination mondiale en arrivées).\nValorisation locale : pôles de compétitivité (créés en 2004-2005, environ 50 ; Aerospace Valley, Minalogic) ; signes de qualité (AOP, IGP, Label rouge) ; savoir-faire (luxe, Vallée de l'Arve).\nIntégration : 1er partenaire commercial l'Allemagne ; IDE (France souvent première destination européenne des projets d'investissements étrangers selon le baromètre EY) ; firmes multinationales françaises (TotalEnergies, LVMH, Airbus, Stellantis) ; marché unique européen (1993) et fonds européens (FEDER).\nOutre-mer : spatial à Kourou, nickel en Nouvelle-Calédonie, tourisme, pêche (ZEE française d'environ 10,2 millions de km², la deuxième du monde).\nPolitiques : plan France 2030 (lancé en 2021, 54 milliards d'euros), Territoires d'industrie (2018), gigafactories de batteries dans les Hauts-de-France (« vallée de la batterie »)."
+    },
+    {
+      "id": "espaces-ruraux-fragmentation",
+      "titre": "La fragmentation des espaces ruraux dans le monde",
+      "ordre": 7,
+      "periode": "T3",
+      "notions": [
+        "Définir l'espace rural et ses différentes définitions selon les pays",
+        "Expliquer les liens de plus en plus étroits entre espaces ruraux et urbains",
+        "Montrer la diminution de la part des agriculteurs dans les populations rurales",
+        "Expliquer les dynamiques contrastées : valorisation, mise à l'écart, protection",
+        "Décrire la diversification des débouchés agricoles (alimentaires et non alimentaires)",
+        "Étudier un cas : Toscane, Inde, Canada"
+      ],
+      "motsCles": [
+        "espace rural",
+        "ruralité",
+        "fragmentation",
+        "périurbanisation",
+        "agriculture productiviste",
+        "agriculture vivrière",
+        "agrobusiness",
+        "révolution verte",
+        "exode rural",
+        "déprise",
+        "agrocarburants",
+        "Toscane"
+      ],
+      "reference": "Programme de première générale, thème 3 « Les espaces ruraux : multifonctionnalité ou fragmentation ? » (12-14 heures), question « La fragmentation des espaces ruraux ». Paradoxe : liens de plus en plus étroits avec les espaces urbains et affirmation de spécificités rurales (paysagères, économiques, socio-culturelles) ; dynamiques contrastées de valorisation, de mise à l'écart ou de protection ; la part des agriculteurs diminue, mais l'agriculture reste structurante pour certains espaces, avec des débouchés alimentaires et non alimentaires. Études de cas possibles : les mutations des espaces ruraux de Toscane ; les transformations paysagères d'une région française ; mutations agricoles et recomposition des espaces ruraux en Inde ; les espaces ruraux canadiens.\nEspace rural : espace de faible densité où dominent les paysages agricoles, forestiers ou naturels ; les définitions varient selon les pays.\nPopulation : environ 43-45 % de la population mondiale est rurale (ONU, ordre de grandeur selon les définitions) ; environ un quart des actifs mondiaux travaillent dans l'agriculture (OIT/Banque mondiale), plus de 40 % en Inde contre moins de 3 % en France.\nFragmentation : juxtaposition d'espaces ruraux intégrés et dynamiques (périurbain, littoraux touristiques, grandes régions agro-exportatrices) et d'espaces en marge (déprise, enclavement, pauvreté rurale).\nAgricultures : productiviste et mondialisée (Corn Belt, Mato Grosso brésilien, Pampa) ; vivrière ; agrobusiness ; diversification non alimentaire (agrocarburants, fibres, énergie).\nInde : révolution verte (à partir des années 1960, Pendjab) ; petites exploitations (moyenne d'environ 1 ha) ; manifestations paysannes de 2020-2021 contre trois lois agricoles, retirées en novembre 2021.\nToscane : collines viticoles (Chianti), agritourisme, résidences secondaires d'étrangers, paysages classés (Val d'Orcia, Unesco 2004), produits de qualité.\nCanada : grandes exploitations céréalières des Prairies (Saskatchewan), ruralité touristique et résidentielle, espaces de nature (parcs, forêt boréale), communautés autochtones."
+    },
+    {
+      "id": "multifonctionnalite-conflits-usages",
+      "titre": "Affirmation des fonctions non agricoles et conflits d'usages dans les espaces ruraux",
+      "ordre": 8,
+      "periode": "T3",
+      "notions": [
+        "Définir la multifonctionnalité des espaces ruraux",
+        "Décrire les fonctions résidentielle, industrielle, environnementale et touristique",
+        "Expliquer les conflits d'usages et leurs acteurs",
+        "Analyser les enjeux fonciers, dont l'accaparement des terres",
+        "Montrer la dépendance des espaces ruraux aux espaces urbains",
+        "Étudier un conflit d'usages précis à partir de documents"
+      ],
+      "motsCles": [
+        "multifonctionnalité",
+        "fonction résidentielle",
+        "néoruraux",
+        "tourisme vert",
+        "agritourisme",
+        "fonction environnementale",
+        "parc naturel",
+        "conflit d'usages",
+        "foncier",
+        "accaparement des terres",
+        "artificialisation",
+        "énergies renouvelables"
+      ],
+      "reference": "Programme de première générale, thème 3, question « Affirmation des fonctions non agricoles et conflits d'usages ». À l'échelle mondiale, la multifonctionnalité s'affirme de manière inégale : en plus de la fonction agricole, fonctions résidentielle, industrielle, environnementale ou touristique, qui diversifient et fragilisent ces espaces. Multifonctionnalité et fragmentation expliquent en partie une conflictualité accrue, notamment foncière : accaparement des terres, conflits d'usage ; question de la dépendance aux espaces urbains.\nMultifonctionnalité : coexistence de plusieurs fonctions sur un même espace rural.\nFonctions : résidentielle (périurbanisation, néoruraux, résidences secondaires, retraités) ; productive non agricole (industries agroalimentaires, carrières, entrepôts logistiques) ; touristique (tourisme vert, sports d'hiver, agritourisme) ; environnementale (parcs nationaux et régionaux, réserves, puits de carbone) ; énergétique (éoliennes, méthaniseurs, panneaux photovoltaïques au sol, agrivoltaïsme).\nConflits d'usages : oppositions entre acteurs pour l'utilisation d'un espace ou d'une ressource : agriculteurs contre néoruraux (bruits, odeurs, épandages), projets d'aménagement (aéroport de Notre-Dame-des-Landes, abandonné en 2018), retenues d'eau (« méga-bassines » de Sainte-Soline, Deux-Sèvres, 2022-2023), éoliennes, chasse et promeneurs, extension urbaine sur les terres agricoles.\nFoncier : en France, objectif « zéro artificialisation nette » (ZAN) d'ici 2050 fixé par la loi Climat et résilience (22 août 2021). Accaparement des terres (land grabbing) : achats ou locations à grande échelle de terres agricoles, surtout en Afrique, par des États ou des investisseurs étrangers (Golfe, Chine, fonds), dénoncés après la crise alimentaire de 2007-2008 (projet Daewoo à Madagascar, 2008, abandonné en 2009).\nDépendance : emplois et services en ville, mobilités pendulaires, marchés urbains, mais aussi ressources (eau, nourriture, énergie, loisirs) fournies par les campagnes aux villes."
+    },
+    {
+      "id": "france-espaces-ruraux",
+      "titre": "La France : des espaces ruraux multifonctionnels, entre initiatives locales et politiques européennes",
+      "ordre": 9,
+      "periode": "T3",
+      "notions": [
+        "Décrire la mutation des systèmes agricoles français",
+        "Expliquer la pression urbaine croissante et les liens accrus avec les villes",
+        "Analyser les dynamiques démographiques : vieillissement et renouveau des populations rurales",
+        "Présenter les enjeux d'aménagement : services publics, numérique, télétravail, environnement",
+        "Connaître les acteurs du développement rural, du local à l'Union européenne",
+        "Expliquer le rôle de la politique agricole commune (PAC)"
+      ],
+      "motsCles": [
+        "rural",
+        "grille de densité",
+        "périurbain",
+        "exploitation agricole",
+        "PAC",
+        "FEADER",
+        "LEADER",
+        "France Services",
+        "zone blanche",
+        "télétravail",
+        "parc naturel régional",
+        "Agenda rural"
+      ],
+      "reference": "Programme de première générale, thème 3, question spécifique sur la France : « La France : des espaces ruraux multifonctionnels, entre initiatives locales et politiques européennes ». Mutations : systèmes agricoles et diversification des fonctions productives ; pression urbaine et liens accrus avec la ville ; vieillissement et renouveau des populations rurales. Enjeux d'aménagement : soutien de l'agriculture, équipement numérique, télétravail, protection de l'environnement, services publics ; acteurs du développement local aux politiques nationales et européennes.\nDéfinition Insee (depuis 2020, grille communale de densité) : sont rurales les communes peu denses ou très peu denses, soit environ 88 % des communes et un tiers de la population (environ 22 millions d'habitants).\nAgriculture : environ 390 000 exploitations en 2020 (recensement agricole), contre plus de 1 million en 1988 ; concentration, spécialisation régionale ; moins de 2 % des actifs ; vieillissement des exploitants (un quart a plus de 60 ans) ; France premier producteur agricole de l'UE. Mouvements agricoles de 2024.\nPression urbaine : périurbanisation, artificialisation, navettes domicile-travail.\nDémographie : renouveau dans les campagnes proches des villes, littorales et touristiques ; déclin dans la « diagonale du vide » (des Ardennes aux Landes, faible densité) ; regain d'attractivité après la crise sanitaire de 2020.\nServices : Maisons France Services (label créé en 2019, plus de 2 700) ; déserts médicaux ; New Deal mobile (2018) pour couvrir les zones blanches ; plan France Très Haut Débit (2013). Agenda rural (2019, 181 mesures).\nPolitiques européennes : PAC créée en 1962, premier budget de l'UE ; premier pilier (aides directes aux agriculteurs), second pilier (développement rural, FEADER) ; programme LEADER (depuis 1991) soutenant des initiatives locales ; PAC 2023-2027 avec écorégimes.\nInitiatives locales : parcs naturels régionaux (58 en 2024), circuits courts, AMAP, tiers-lieux, tourisme vert."
+    },
+    {
+      "id": "chine-recompositions",
+      "titre": "La Chine : des recompositions spatiales multiples",
+      "ordre": 10,
+      "periode": "T3",
+      "notions": [
+        "Décrire les évolutions démographiques de la Chine (vieillissement, fin de la politique de l'enfant unique, déclin)",
+        "Expliquer le développement et la persistance des inégalités",
+        "Analyser les pressions sur les ressources et l'environnement",
+        "Expliquer l'urbanisation et les migrations des campagnes vers les villes (hukou)",
+        "Montrer la littoralisation et l'insertion dans la mondialisation",
+        "Décrire les mutations des espaces ruraux et les contrastes territoriaux"
+      ],
+      "motsCles": [
+        "Chine",
+        "transition démographique",
+        "enfant unique",
+        "hukou",
+        "mingong",
+        "urbanisation",
+        "littoralisation",
+        "ZES",
+        "Shenzhen",
+        "Barrage des Trois-Gorges",
+        "pollution",
+        "nouvelles routes de la soie"
+      ],
+      "reference": "Programme de première générale, thème 4 conclusif « La Chine : des recompositions spatiales multiples » (8-10 heures). Questions : développement et inégalités ; des ressources et des environnements sous pression ; recompositions spatiales : urbanisation, littoralisation, mutations des espaces ruraux. Les évolutions démographiques et les transitions (urbaine, environnementale, énergétique) engendrent de nombreux paradoxes et des recompositions spectaculaires.\nDémographie : environ 1,41 milliard d'habitants ; la population diminue depuis 2022 (Bureau national des statistiques) ; l'Inde l'a dépassée en 2023 selon l'ONU. Politique de l'enfant unique (1979-1980 à 2015), deux enfants (2016), trois enfants (2021) ; vieillissement, déséquilibre des sexes.\nDéveloppement : réformes de Deng Xiaoping (1978), ouverture ; zones économiques spéciales (1980 : Shenzhen, Zhuhai, Shantou, Xiamen) ; adhésion à l'OMC (2001) ; deuxième PIB mondial ; « atelier du monde » puis montée en gamme (véhicules électriques, numérique). Inégalités entre littoral et intérieur, villes et campagnes ; politique de développement de l'Ouest (2000) ; fin officielle de l'extrême pauvreté annoncée en 2021.\nUrbanisation : environ 66 % d'urbains en 2023 (contre moins de 20 % en 1980) ; migrants intérieurs (mingong) dont les droits dépendent du hukou (enregistrement de résidence) ; mégapoles (Shanghai, Pékin, Chongqing, Canton, Shenzhen) ; delta de la rivière des Perles (Grande Baie), delta du Yangzi.\nRessources et environnement : premier émetteur mondial de CO2 ; charbon encore majoritaire dans l'électricité mais premier investisseur mondial dans le solaire et l'éolien ; pollution de l'air (« airpocalypse ») ; stress hydrique dans le Nord (projet de transfert d'eau Sud-Nord) ; barrage des Trois-Gorges sur le Yangzi (achevé en 2006, pleinement opérationnel en 2012), plus d'1 million de déplacés.\nLittoralisation et mondialisation : façade maritime avec plusieurs des premiers ports du monde (Shanghai, Ningbo-Zhoushan, Shenzhen) ; nouvelles routes de la soie (2013).\nEspaces ruraux : exode rural, villages vieillis, terres collectives, remembrement, tourisme rural, « revitalisation rurale » (2017)."
+    }
+  ]
+}

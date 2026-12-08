@@ -1,0 +1,212 @@
+{
+  "classe": "Terminale",
+  "matiere": "Maths expertes",
+  "programme": "Programme d'enseignement optionnel de mathématiques expertes de terminale générale, BO spécial n° 8 du 25 juillet 2019 ; programme en vigueur en 2026-2027. Le BO n° 14 du 2 avril 2026 ne contient pas de nouveau programme pour cette option : au 5-12-2026, Eduscol liste toujours le texte de 2019 parmi les programmes en vigueur. Option de 3 h par semaine pour les élèves qui gardent la spécialité mathématiques. Trois parties : nombres complexes, arithmétique, graphes et matrices. Les « problèmes possibles » du programme ne sont pas obligatoires. Option évaluée en contrôle continu, sans épreuve terminale.",
+  "modele": "claude-opus-5-5 (abonnement)",
+  "genereLe": "2026-12-05",
+  "relu": false,
+  "chapitres": [
+    {
+      "id": "complexes-forme-algebrique",
+      "titre": "Nombres complexes : forme algébrique",
+      "ordre": 1,
+      "periode": "T1",
+      "notions": [
+        "Connaître l'ensemble ℂ, le nombre i tel que i² = −1, la partie réelle et la partie imaginaire",
+        "Calculer avec des nombres complexes : somme, produit, puissances",
+        "Utiliser le conjugué et ses propriétés algébriques",
+        "Calculer l'inverse et le quotient de nombres complexes",
+        "Utiliser la formule du binôme de Newton dans ℂ",
+        "Résoudre une équation linéaire az = b",
+        "Résoudre une équation simple faisant intervenir z et z̄"
+      ],
+      "motsCles": [
+        "nombre complexe",
+        "i² = −1",
+        "forme algébrique",
+        "partie réelle",
+        "partie imaginaire",
+        "imaginaire pur",
+        "conjugué",
+        "inverse",
+        "quotient",
+        "formule du binôme"
+      ],
+      "reference": "Évaluation : option sans épreuve terminale, comptée dans le contrôle continu (moyennes annuelles). Rien n'est exclu.\nForme algébrique : z = a + ib avec a = Re(z) et b = Im(z) réels ; i² = −1. z est réel si b = 0, imaginaire pur si a = 0. Deux complexes sont égaux si et seulement s'ils ont mêmes parties réelle et imaginaire.\nCalculs : (2 + 3i)(1 − i) = 2 − 2i + 3i − 3i² = 5 + i. Puissances de i : i² = −1, i³ = −i, i⁴ = 1.\nConjugué : z̄ = a − ib. Conjugué d'une somme, d'un produit, d'un inverse, d'une puissance : conjugué de z + z′ = z̄ + z̄′, de zz′ = z̄z̄′, de 1/z = 1/z̄, de zⁿ = z̄ⁿ (démonstrations au programme). z z̄ = a² + b², réel positif. z réel ⇔ z = z̄ ; z imaginaire pur ⇔ z̄ = −z.\nInverse et quotient : on multiplie par le conjugué du dénominateur. 1/(1 + i) = (1 − i)/2. (3 + i)/(1 − i) = (3 + i)(1 + i)/2 = (2 + 4i)/2 = 1 + 2i.\nBinôme : (a + b)ⁿ = Σ (n k) aᵏbⁿ⁻ᵏ pour k de 0 à n, valable dans ℂ (démonstration au programme). Exemple : (1 + i)² = 2i, donc (1 + i)⁴ = −4.\nÉquation az = b (a ≠ 0) : z = b/a. Exemple : (1 + i)z = 3 − i donne z = (3 − i)(1 − i)/2 = 1 − 2i.\nÉquation avec z̄ : on pose z = x + iy et on identifie. Exemple : 2z + iz̄ = 3 donne 2x + y = 3 et x + 2y = 0, donc z = 2 − i."
+    },
+    {
+      "id": "complexes-module-argument",
+      "titre": "Nombres complexes : point de vue géométrique, module et argument",
+      "ordre": 2,
+      "periode": "T1",
+      "notions": [
+        "Associer un point ou un vecteur du plan à son affixe et inversement",
+        "Interpréter géométriquement le conjugué",
+        "Calculer le module d'un nombre complexe et l'interpréter comme une distance",
+        "Utiliser |z|² = z z̄ et le module d'un produit, d'un inverse, d'une puissance",
+        "Connaître l'ensemble 𝕌 des nombres complexes de module 1",
+        "Déterminer un argument d'un nombre complexe non nul et l'interpréter comme un angle",
+        "Passer de la forme algébrique à la forme trigonométrique et inversement",
+        "Déterminer des ensembles de points définis par une condition sur le module"
+      ],
+      "motsCles": [
+        "plan complexe",
+        "affixe",
+        "image",
+        "module",
+        "argument",
+        "forme trigonométrique",
+        "cercle unité",
+        "𝕌",
+        "distance",
+        "angle orienté"
+      ],
+      "reference": "Évaluation : option sans épreuve terminale, comptée dans le contrôle continu (moyennes annuelles). Rien n'est exclu.\nPlan complexe : le point M(a ; b) a pour affixe z = a + ib ; le vecteur AB a pour affixe z_B − z_A. L'image de z̄ est la symétrique de celle de z par rapport à l'axe des réels.\nModule : |z| = √(a² + b²) = OM ; |z_B − z_A| = AB. |z|² = z z̄ (démonstration au programme). |zz′| = |z| × |z′| ; |1/z| = 1/|z| ; |zⁿ| = |z|ⁿ.\n𝕌 : ensemble des complexes de module 1, image du cercle trigonométrique ; il est stable par produit et par passage à l'inverse.\nArgument (z ≠ 0) : une mesure de l'angle orienté (u, OM), définie à 2π près. Forme trigonométrique : z = r(cos θ + i sin θ) avec r = |z| et θ = arg z.\nExemples : z = 1 + i√3 : |z| = 2, cos θ = 1/2, sin θ = √3/2, arg z = π/3 (2π). z = −1 − i : |z| = √2, arg z = −3π/4 (2π).\nUn réel strictement positif a pour argument 0, un réel strictement négatif π, un imaginaire pur bi avec b > 0 a pour argument π/2.\nEnsembles de points : |z − 2i| = 3 est le cercle de centre A(2i) et de rayon 3 ; |z − a| = |z − b| est la médiatrice de [AB].\nProblèmes possibles : suite zₙ₊₁ = azₙ + b, inégalité triangulaire |z + z′| ⩽ |z| + |z′|, ensemble de Mandelbrot."
+    },
+    {
+      "id": "divisibilite-et-congruences",
+      "titre": "Divisibilité, division euclidienne et congruences",
+      "ordre": 3,
+      "periode": "T1",
+      "notions": [
+        "Utiliser la divisibilité dans ℤ et ses propriétés",
+        "Effectuer la division euclidienne d'un entier relatif par un entier naturel non nul",
+        "Utiliser les congruences et leur compatibilité avec l'addition, la multiplication et les puissances",
+        "Déterminer le reste d'une grande puissance avec des congruences",
+        "Établir et utiliser des critères de divisibilité",
+        "Déterminer les diviseurs d'un entier"
+      ],
+      "motsCles": [
+        "divisibilité",
+        "diviseur",
+        "multiple",
+        "division euclidienne",
+        "quotient",
+        "reste",
+        "congruence",
+        "modulo",
+        "critère de divisibilité",
+        "périodicité des restes"
+      ],
+      "reference": "Évaluation : option sans épreuve terminale, comptée dans le contrôle continu (moyennes annuelles). Rien n'est exclu.\nDivisibilité : a divise b (a | b) s'il existe un entier k tel que b = ka. Si a | b et a | c, alors a divise toute combinaison bu + cv (u, v entiers).\nDivision euclidienne : pour a ∈ ℤ et b ∈ ℕ*, il existe un unique couple (q ; r) tel que a = bq + r avec 0 ⩽ r < b. Exemple : −17 = 5 × (−4) + 3, reste 3.\nCongruence : a ≡ b [n] si n divise a − b, c'est-à-dire si a et b ont le même reste dans la division par n.\nCompatibilité : si a ≡ b [n] et c ≡ d [n], alors a + c ≡ b + d [n], ac ≡ bd [n] et aᵏ ≡ bᵏ [n] pour tout entier naturel k.\nPuissances : 2³ = 8 ≡ 1 [7] et 2 026 = 3 × 675 + 1, donc 2²⁰²⁶ = (2³)⁶⁷⁵ × 2 ≡ 2 [7].\nCritères : 10 ≡ 1 [9], donc un nombre est congru à la somme de ses chiffres modulo 9 (et modulo 3). 10 ≡ −1 [11] : critère par la somme alternée des chiffres.\nTableau de restes : pour montrer que n² + n est toujours pair, on étudie n ≡ 0 et n ≡ 1 [2].\nApplications : codes de contrôle (clé de RIB, ISBN, code Insee), chiffrement de César (décalage modulo 26)."
+    },
+    {
+      "id": "complexes-forme-exponentielle-et-geometrie",
+      "titre": "Forme exponentielle, trigonométrie et géométrie",
+      "ordre": 4,
+      "periode": "T2",
+      "notions": [
+        "Démontrer et utiliser les formules d'addition et de duplication",
+        "Utiliser la notation e^(iθ) et sa relation fonctionnelle",
+        "Écrire un nombre complexe sous forme exponentielle et calculer produits, quotients et puissances",
+        "Utiliser les formules d'Euler et de Moivre pour transformer des expressions trigonométriques",
+        "Interpréter le module et un argument de (c − a)/(b − a)",
+        "Démontrer un alignement, une orthogonalité, calculer une longueur ou un angle avec les complexes"
+      ],
+      "motsCles": [
+        "forme exponentielle",
+        "e^(iθ)",
+        "formule d'Euler",
+        "formule de Moivre",
+        "formules d'addition",
+        "duplication",
+        "linéarisation",
+        "alignement",
+        "orthogonalité",
+        "triangle rectangle isocèle"
+      ],
+      "reference": "Évaluation : option sans épreuve terminale, comptée dans le contrôle continu (moyennes annuelles). Rien n'est exclu.\nFormules d'addition : cos(a + b) = cos a cos b − sin a sin b ; sin(a + b) = sin a cos b + cos a sin b (démonstration d'une formule au programme, par le produit scalaire). Duplication : cos 2a = cos²a − sin²a = 2cos²a − 1 = 1 − 2sin²a ; sin 2a = 2 sin a cos a.\nExponentielle imaginaire : e^(iθ) = cos θ + i sin θ. e^(iθ) × e^(iθ′) = e^(i(θ + θ′)). Forme exponentielle : z = re^(iθ) avec r = |z|. Conjugué : re^(−iθ). e^(iπ) = −1.\nProduits et quotients : les modules se multiplient (ou se divisent), les arguments s'additionnent (ou se soustraient). arg(zⁿ) = n arg z.\nExemple : 1 + i = √2 e^(iπ/4), donc (1 + i)⁸ = 16 e^(2iπ) = 16.\nEuler : cos θ = (e^(iθ) + e^(−iθ))/2 ; sin θ = (e^(iθ) − e^(−iθ))/(2i). Moivre : (cos θ + i sin θ)ⁿ = cos(nθ) + i sin(nθ).\nLinéarisation : cos²θ = (1 + cos 2θ)/2 ; cos³θ = (cos 3θ + 3cos θ)/4. Utile pour calculer des primitives et des intégrales.\nGéométrie : |(c − a)/(b − a)| = AC/AB et arg((c − a)/(b − a)) = (AB, AC) à 2π près. A, B, C alignés ⇔ (c − a)/(b − a) réel ; (AB) ⊥ (AC) ⇔ (c − a)/(b − a) imaginaire pur. Si (c − a)/(b − a) = i, le triangle ABC est rectangle isocèle en A.\nMéthode : choisir la forme adaptée, algébrique pour les sommes, exponentielle pour les produits et puissances."
+    },
+    {
+      "id": "pgcd-bezout-gauss-nombres-premiers",
+      "titre": "PGCD, théorèmes de Bézout et de Gauss, nombres premiers",
+      "ordre": 5,
+      "periode": "T2",
+      "notions": [
+        "Calculer le PGCD de deux entiers par l'algorithme d'Euclide",
+        "Reconnaître des entiers premiers entre eux",
+        "Utiliser le théorème de Bézout et trouver un couple de Bézout",
+        "Utiliser le théorème de Gauss",
+        "Résoudre une équation diophantienne ax + by = c simple",
+        "Résoudre une congruence ax ≡ b [n] et déterminer un inverse modulo n",
+        "Reconnaître un nombre premier et décomposer un entier en facteurs premiers",
+        "Utiliser le petit théorème de Fermat et étudier des problèmes de chiffrement"
+      ],
+      "motsCles": [
+        "PGCD",
+        "algorithme d'Euclide",
+        "premiers entre eux",
+        "théorème de Bézout",
+        "théorème de Gauss",
+        "équation diophantienne",
+        "inverse modulo n",
+        "nombre premier",
+        "décomposition en facteurs premiers",
+        "petit théorème de Fermat",
+        "chiffrement affine",
+        "RSA"
+      ],
+      "reference": "Évaluation : option sans épreuve terminale, comptée dans le contrôle continu (moyennes annuelles). Rien n'est exclu.\nAlgorithme d'Euclide : PGCD(a, b) = PGCD(b, r) où r est le reste de a par b ; le dernier reste non nul est le PGCD. Exemple : 252 = 198 × 1 + 54 ; 198 = 54 × 3 + 36 ; 54 = 36 × 1 + 18 ; 36 = 18 × 2 : PGCD(252, 198) = 18.\nBézout : il existe des entiers u et v tels que au + bv = PGCD(a, b) (démonstration au programme). a et b sont premiers entre eux si et seulement s'il existe u et v tels que au + bv = 1. L'algorithme d'Euclide « remonté » donne un couple.\nGauss : si a divise bc et si a et b sont premiers entre eux, alors a divise c (démonstration au programme). Conséquence : si a et b premiers entre eux divisent n, alors ab divise n.\nÉquation 5x + 3y = 1 : solution particulière (2 ; −3). Par différence, 5(x − 2) = −3(y + 3) ; 5 et 3 sont premiers entre eux, donc 3 divise x − 2 (Gauss). Solutions : x = 2 + 3k, y = −3 − 5k, k ∈ ℤ. Une équation ax + by = c a des solutions si et seulement si PGCD(a, b) divise c.\nInverse modulo n : si a et n sont premiers entre eux, il existe x tel que ax ≡ 1 [n]. Exemple : 3 × 5 = 15 ≡ 1 [7], donc 3x ≡ 4 [7] ⇔ x ≡ 20 ≡ 6 [7].\nNombres premiers : un entier p ⩾ 2 est premier s'il a exactement deux diviseurs positifs. Leur ensemble est infini (démonstration au programme). Si n ⩾ 2 n'a aucun diviseur premier inférieur ou égal à √n, il est premier. Crible d'Ératosthène.\nDécomposition : tout entier n ⩾ 2 s'écrit de façon unique, à l'ordre près, comme produit de nombres premiers. Exemple : 360 = 2³ × 3² × 5.\nPetit théorème de Fermat : si p est premier et ne divise pas a, aᵖ⁻¹ ≡ 1 [p] ; pour tout a, aᵖ ≡ a [p]. Exemple : 3⁶ ≡ 1 [7] et 100 = 6 × 16 + 4, donc 3¹⁰⁰ ≡ 3⁴ = 81 ≡ 4 [7].\nChiffrement affine : y ≡ ax + b [26] ; on peut déchiffrer si a et 26 sont premiers entre eux, grâce à l'inverse de a modulo 26. Pistes : Vigenère, Hill, RSA."
+    },
+    {
+      "id": "equations-polynomiales-et-racines-de-l-unite",
+      "titre": "Équations polynomiales et racines n-ièmes de l'unité",
+      "ordre": 6,
+      "periode": "T2",
+      "notions": [
+        "Résoudre dans ℂ une équation du second degré à coefficients réels",
+        "Factoriser zⁿ − aⁿ par z − a",
+        "Factoriser un polynôme P par z − a lorsque P(a) = 0",
+        "Savoir qu'un polynôme de degré n admet au plus n racines",
+        "Résoudre une équation de degré 3 à coefficients réels dont une racine est connue",
+        "Décrire l'ensemble 𝕌ₙ des racines n-ièmes de l'unité et le représenter",
+        "Utiliser les racines de l'unité dans l'étude des polygones réguliers"
+      ],
+      "motsCles": [
+        "polynôme",
+        "racine",
+        "discriminant",
+        "solutions complexes conjuguées",
+        "factorisation",
+        "degré",
+        "équation du troisième degré",
+        "racines n-ièmes de l'unité",
+        "polygone régulier",
+        "j"
+      ],
+      "reference": "Évaluation : option sans épreuve terminale, comptée dans le contrôle continu (moyennes annuelles). Rien n'est exclu.\nSecond degré à coefficients réels az² + bz + c = 0, Δ = b² − 4ac. Si Δ < 0 : deux solutions complexes conjuguées (−b ± i√(−Δ))/(2a). Exemple : z² − 2z + 5 = 0, Δ = −16, z = 1 ± 2i.\nFactorisation : zⁿ − aⁿ = (z − a)(zⁿ⁻¹ + azⁿ⁻² + … + aⁿ⁻²z + aⁿ⁻¹). Si P(a) = 0, il existe un polynôme Q de degré n − 1 tel que P(z) = (z − a)Q(z) (démonstrations au programme). On admet qu'un polynôme nul a tous ses coefficients nuls.\nUn polynôme de degré n a au plus n racines (démonstration au programme).\nDegré 3 : P(z) = z³ − 3z² + 4z − 2. P(1) = 0, donc P(z) = (z − 1)(z² − 2z + 2) par identification ; racines 1, 1 + i et 1 − i.\nRacines n-ièmes de l'unité : zⁿ = 1 ⇔ z = e^(2ikπ/n), k = 0, 1, …, n − 1. Leurs images sont les sommets d'un polygone régulier à n côtés inscrit dans le cercle unité (démonstration au programme).\nCas particuliers : n = 2 : 1 et −1 ; n = 3 : 1, j = e^(2iπ/3) = −1/2 + i√3/2 et j² = j̄, avec 1 + j + j² = 0 ; n = 4 : 1, i, −1, −i.\nz³ − 1 = (z − 1)(z² + z + 1) : on retrouve les racines cubiques de l'unité.\nProblèmes possibles : somme des racines n-ièmes (nulle pour n ⩾ 2), cos(2π/5) et pentagone régulier, formules de Viète, racines carrées d'un complexe."
+    },
+    {
+      "id": "graphes-matrices-et-chaines-de-markov",
+      "titre": "Graphes, matrices et chaînes de Markov",
+      "ordre": 7,
+      "periode": "T3",
+      "notions": [
+        "Modéliser une situation par un graphe : sommets, arêtes, degré, ordre, chaîne, connexité",
+        "Calculer avec des matrices : somme, produit par un réel, produit, puissances",
+        "Calculer l'inverse d'une matrice carrée et résoudre un système linéaire AX = B",
+        "Représenter par des matrices un graphe, une transformation du plan, un système ou une suite récurrente",
+        "Compter les chemins de longueur n entre deux sommets avec la puissance n-ième de la matrice d'adjacence",
+        "Étudier une suite de matrices colonnes Uₙ₊₁ = AUₙ + C",
+        "Associer une matrice de transition et un graphe pondéré à une chaîne de Markov à deux ou trois états",
+        "Calculer la distribution après n transitions et une distribution invariante"
+      ],
+      "motsCles": [
+        "graphe",
+        "sommet",
+        "arête",
+        "degré",
+        "graphe connexe",
+        "graphe complet",
+        "matrice",
+        "matrice d'adjacence",
+        "produit matriciel",
+        "matrice inverse",
+        "chaîne de Markov",
+        "matrice de transition",
+        "distribution invariante"
+      ],
+      "reference": "Évaluation : option sans épreuve terminale, comptée dans le contrôle continu (moyennes annuelles). Rien n'est exclu.\nGraphe : sommets reliés par des arêtes. Ordre : nombre de sommets ; degré d'un sommet : nombre d'arêtes qui en partent ; chaîne : suite d'arêtes consécutives, sa longueur est son nombre d'arêtes ; graphe connexe : deux sommets quelconques sont reliés par une chaîne. Graphe complet à n sommets : n(n − 1)/2 arêtes. La somme des degrés vaut le double du nombre d'arêtes.\nMatrices : le produit AB (colonnes de A = lignes de B) se calcule ligne par colonne ; en général AB ≠ BA. Iₙ est la matrice identité. A est inversible s'il existe A⁻¹ telle que AA⁻¹ = A⁻¹A = I. Pour A = (a b ; c d) avec ad − bc ≠ 0 : A⁻¹ = (1/(ad − bc)) × (d −b ; −c a).\nSystème : AX = B avec A inversible donne X = A⁻¹B.\nMatrice d'adjacence M : le coefficient (i, j) de Mⁿ est le nombre de chemins de longueur n du sommet i au sommet j (démonstration au programme).\nTransformations du plan : la rotation de centre O et d'angle θ a pour matrice (cos θ −sin θ ; sin θ cos θ).\nSuites : Uₙ₊₁ = AUₙ + C. Si U = AU + C a une solution (I − A inversible), Vₙ = Uₙ − U vérifie Vₙ₊₁ = AVₙ, donc Vₙ = AⁿV₀.\nChaîne de Markov : matrice de transition P, de coefficient (i, j) égal à la probabilité de passer de l'état i à l'état j ; chaque ligne a pour somme 1. Distribution πₙ (matrice ligne) : πₙ₊₁ = πₙP et πₙ = π₀Pⁿ. Le coefficient (i, j) de Pⁿ est la probabilité de passer de i à j en n étapes.\nDistribution invariante : π = πP avec des coefficients de somme 1. Exemple : P = (0,9 0,1 ; 0,2 0,8). π = (a ; b) : a = 0,9a + 0,2b, donc a = 2b, et a + b = 1 : π = (2/3 ; 1/3).\nProblèmes possibles : graphes eulériens, PageRank, modèle d'Ehrenfest, proie-prédateur, marche aléatoire sur un graphe."
+    }
+  ]
+}
