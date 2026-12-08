@@ -1,7 +1,8 @@
 // Test à l'aveugle des blocs `exercices` relus : chaque élément devient une question sans sa
 // réponse, qu'un agent passe comme un bon élève. Une réponse différente du corrigé, ou une
 // hésitation, marque l'élément à réécrire.
-//   node scripts/exercices/aveugle.mjs <dossier de sortie> [nombre de lots]   → lot-1.txt…, cle.json
+//   node scripts/exercices/aveugle.mjs <dossier de sortie> [nombre de lots] [classe]   → lot-1.txt…, cle.json
+//   (classe : « 2nde », « 1ere »… pour ne prendre qu'une classe)
 //   node scripts/exercices/aveugle.mjs --bilan <dossier de sortie>            → lit reponses-*.json
 // Consignes de l'agent : scripts/exercices/consignes-test.md.
 // Format des réponses : [{ "n": 12, "reponse": "B", "verdict": "claire|ambigue|obscure|trop_facile|fausse", "raison": "" }]
@@ -116,7 +117,7 @@ if (a === '--lot') {
   const dossier = a
   const lots = Number(b) || 4
   fs.mkdirSync(dossier, { recursive: true })
-  const chaps = chapitres()
+  const chaps = chapitres().filter(ch => !c || ch.rel.startsWith(`${c}/`))
   const tous = []
   for (const ch of chaps) tous.push(...elements(ch))
   tous.forEach((x, i) => { x.n = i + 1 })
