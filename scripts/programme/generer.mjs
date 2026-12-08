@@ -274,6 +274,8 @@ function consignesExercices() {
 ## Au lycée
 
 - Le niveau est celui du programme de ${CLASSE} : les cartes et les questions demandent d'avoir compris le cours, pas seulement d'en reconnaître les mots.
+- \`calculs\` : UNIQUEMENT en maths, physique-chimie, SVT (vrais calculs du programme : pourcentages, proportions, grandeurs), SES (taux de variation, indices, pourcentages) et SNT/NSI (binaire, débits, tailles). JAMAIS en histoire, géographie, EMC, français, langues, philosophie, HLP : \`[]\`. Une soustraction de dates (« combien d'années entre… ») n'est pas un calcul : interdite.
+- \`calculs\` : le résultat doit être un nombre ordinaire, lisible tel quel (2 ; 0,125 ; 15,6 ; −4). N'écris jamais « en unités de 10ⁿ » ni de résultat en notation scientifique : choisis des données dont le résultat est simple (une quantité de matière en mol, une concentration en g/L, une vitesse en m/s). Les ordres de grandeur en puissances de 10 se travaillent dans le quiz, pas ici.
 - \`calculs\` : la réponse reste UN nombre décimal (le pavé n'accepte ni fraction, ni racine, ni intervalle, ni expression). Choisis des questions dont la réponse est décimale exacte (« Que vaut Δ pour 2x² − x − 1 ? » → 9), ou demande une valeur arrondie en le disant. Une solution comme −1/2 s'écrit −0.5 en JSON, et la question le permet (« donne la valeur décimale »). Si le chapitre ne s'y prête pas, \`[]\`.
 - \`etiquettes\` : en français, très utile pour les procédés d'écriture (figure de style, temps verbal, type de phrase, registre) dans une vraie citation du chapitre ; en SES ou en histoire-géographie, pour la nature d'un document ou d'une notion.
 - \`etapes\` : les méthodes du bac (introduction de dissertation, explication linéaire, étude de document, démonstration type) quand le chapitre les enseigne.
@@ -301,6 +303,8 @@ async function phaseExercices() {
     const brut = extractJson(await callJson({ system, user, maxTokens: 16000, label: `exercices ${ch.matiere} / ${ch.titre}` }))
     const lu = lireExercices(brut)
     if (!lu) throw new Error('moins de 2 catégories utilisables')
+    // Filet : pas de « calcul » dans les matières sans calcul (soustractions de dates…).
+    if (/histoire|g[ée]ographie|emc|fran[çc]ais|anglais|langue|philo|hlp|llcer|grand oral/i.test(ch.matiere)) lu.calculs = []
     chapitre.exercices = { version: 1, ...Object.fromEntries(CLES_EX.map(c => [c, lu[c] ?? []])) }
     await fs.writeFile(ch.file, JSON.stringify(chapitre) + '\n')
     log(`  ✓ ${ch.matiere} / ${ch.titre} : ${CLES_EX.map(c => `${c} ${lu[c].length}`).join(', ')}`)
