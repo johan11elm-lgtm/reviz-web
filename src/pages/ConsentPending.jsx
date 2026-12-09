@@ -3,6 +3,7 @@ import { Navigate, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { entreeSansSession } from '../utils/retour';
 import { sendParentalConsent, consentErrorMessage } from '../services/consentService';
+import { controlerAdresseParent } from '../utils/adresseEmail';
 import { track } from '../services/statsService';
 import { LienParent } from '../components/LienParent';
 import { EntreeEcran, Champ, Encart, RetourAction, LienTexte, Erreur } from '../components/entree/Entree';
@@ -65,6 +66,8 @@ export default function ConsentPending() {
   const [lienParti, setLienParti] = useState(false); // lien envoyé au parent par message (LienParent)
   // Après un envoi, on montre la confirmation : l'élève entre en cliquant « Commencer à réviser ».
   const confirmer = useRef(false);
+  // L'adresse pour laquelle une correction a déjà été proposée : renvoyée telle quelle, elle passe.
+  const averti = useRef(null);
 
   const prenom = currentUser?.displayName ?? '';
   const statut = consent?.status ?? 'a-demander';
@@ -89,18 +92,31 @@ export default function ConsentPending() {
     navigate('/', { replace: true });
   }
 
+  // Erreur avec la correction probable à toucher (« Tu voulais dire lea@gmail.com ? »).
+  function erreurAdresse(message, suggestion) {
+    if (!suggestion) return message;
+    return <>{message} Tu voulais dire <button type="button" className="en-suggestion"
+      onClick={() => { setParentEmail(suggestion); setErreur(''); }}>{suggestion}</button> ?</>;
+  }
+
   async function handleSend() {
-    if (!/^\S+@\S+\.\S+$/.test(parentEmail.trim())) { setErreur('Adresse e-mail invalide.'); return; }
+    const adresse = parentEmail.trim();
+    const controle = controlerAdresseParent(adresse, averti.current);
+    if (controle) {
+      if (controle.suggestion) averti.current = adresse;
+      setErreur(erreurAdresse(controle.erreur, controle.suggestion));
+      return;
+    }
     setLoading(true); setErreur(''); setAttente(false);
     try {
-      await sendParentalConsent(parentEmail.trim(), prenom);
+      await sendParentalConsent(adresse, prenom);
       track('consent_envoye');
       confirmer.current = true;
       setSent(true); setChanger(false);
       // Premier envoi : l'accès s'ouvre (« Commencer à réviser » apparaît).
       await refreshGate?.();
     } catch (err) {
-      setErreur(consentErrorMessage(err.message));
+      setErreur(erreurAdresse(consentErrorMessage(err.message), err.suggestion));
     } finally { setLoading(false); }
   }
 

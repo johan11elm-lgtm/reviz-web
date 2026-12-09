@@ -1,4 +1,4 @@
-import { useState, useMemo, useEffect } from 'react';
+import { useState, useMemo, useEffect, useRef } from 'react';
 import { Navigate, useNavigate, useSearchParams, useLocation } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { erreurConnexionSociale } from '../components/SocialLogin';
@@ -8,7 +8,7 @@ import { lireEntree, niveauDeLEntree } from '../utils/entreeAttente';
 import { sendParentalConsent, consentErrorMessage } from '../services/consentService';
 import { LienParent } from '../components/LienParent';
 import { track } from '../services/statsService';
-import { suggererEmail, adresseExemple } from '../utils/adresseEmail';
+import { suggererEmail, adresseExemple, controlerAdresseParent } from '../utils/adresseEmail';
 import {
   EntreeEcran, Champ, ChampMotDePasse, ChampDate, ChoixClasse, CaseCGU,
   Encart, Ou, BoutonsSociaux, LienTexte, Erreur,
@@ -63,6 +63,8 @@ export default function Inscription() {
   const [password, setPassword]           = useState('');
   const [acceptCgu, setAcceptCgu]         = useState(false);
   const [parentEmail, setParentEmail]     = useState('');
+  // L'adresse du parent pour laquelle une correction a déjà été montrée.
+  const avertiParent = useRef(null);
   // Erreurs sur place, champ par champ ; effacées dès que l'élève corrige.
   const [erreurs, setErreurs]             = useState({});
   const [loading, setLoading]             = useState(false);
@@ -169,8 +171,10 @@ export default function Inscription() {
         break;
       case 'parent':
         if (!parentEmail.trim()) e.parent = 'Entre l’e-mail de ton parent.';
-        else if (!EMAIL_RE.test(parentEmail.trim())) e.parent = 'Adresse e-mail invalide.';
-        else if (adresseExemple(parentEmail)) e.parent = 'C’est une adresse d’exemple : mets celle de ton parent.';
+        // Forme impossible (« gmail..com »), adresse d'exemple, ou faute probable pas encore vue (09/12).
+        else if (controlerAdresseParent(parentEmail, avertiParent.current)) {
+          e.parent = controlerAdresseParent(parentEmail, avertiParent.current).erreur;
+        }
         // Le serveur refuse aussi (PARENT_EMAIL_IS_CHILD) — on échoue tôt ici
         // avec un message clair plutôt qu'après l'aller-retour API.
         else if (parentEmail.trim().toLowerCase() === email.trim().toLowerCase()) {
@@ -206,6 +210,8 @@ export default function Inscription() {
     // Étape 'parent', lien déjà envoyé par message et pas d'adresse saisie : on entre.
     if (stepId === 'parent' && lienEnvoye && !parentEmail.trim()) { await entrerApresLien(); return; }
     const e = erreursEtape(stepId);
+    // La correction proposée a été vue : la même adresse renvoyée passera (domaine rare mais réel).
+    if (e.parent) avertiParent.current = parentEmail.trim();
     if (Object.keys(e).length) { setErreurs(e); return; }
 
     // Étape 'account' : on crée le compte Firebase + profil Firestore
@@ -389,7 +395,7 @@ export default function Inscription() {
             </p>
             <Champ id="signup-parent-email" label="E-mail de ton parent" type="email" placeholder="l’adresse de ton parent"
               value={parentEmail} erreur={erreurs.parent}
-              aide={!erreurs.parent && suggestion(parentEmail, v => { setParentEmail(v); effacer('parent'); })}
+              aide={suggestion(parentEmail, v => { setParentEmail(v); effacer('parent'); })}
               onChange={e => { setParentEmail(e.target.value); effacer('parent'); }}
               autoComplete="email" autoCapitalize="none" enterKeyHint="send" />
             {/* 10/11 : près de deux élèves sur trois choisissaient « Plus tard » et ne donnaient

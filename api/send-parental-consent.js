@@ -29,6 +29,7 @@ const PLAFOND_BLACK_FRIDAY = 60;
 import { envoyeurMail } from './_fournisseurMail.js';
 import { envoiBorne, adressesRejetees, adressesBloqueesBrevo, BUDGET_PAR_DEFAUT, BUDGET_AVEC_BREVO, PLAFOND_RELANCES_PARENTS, PLAFOND_RELANCES_ELEVES, PART_RELANCES_SANS_BREVO } from './_envoiMails.js';
 import { getDb, getAuthAdmin } from './_firebaseAdmin.js';
+import { verifierAdresseParent } from './_adresseParent.js';
 import { nouvelleDemande, demandeEnCours, jetonDe, lienPartage, scorePartage, MAX_ENVOIS_LIEN } from './_accordParent.js';
 import { DELAI_ADRESSE_MS, DELAI_REPONSE_MS } from '../src/utils/consent.js';
 import { relancerLendemain } from './_rappels.js';
@@ -285,7 +286,7 @@ export async function relancerEleves({ db, envoyer, emailDe, maintenant = Date.n
  * (le parent tape la sienne, api/approve-consent.js).
  * @param {{ db, uid:string, email:string, prenom?:string|null, resultat?:object|null,
  *   envoyer:(mail:object)=>Promise<any>, maintenant?:number, secret?:string, viaLien?:boolean }} p
- * @returns {Promise<{ ok?:true, alreadyApproved?:true, rateLimited?:true, tropDEnvois?:true }>}
+ * @returns {Promise<{ ok?:true, alreadyApproved?:true, rateLimited?:true, tropDEnvois?:true, echec?:'adresse'|'envoi' }>}
  */
 export async function enregistrerDemande({ db, uid, email, prenom = null, resultat = null, envoyer, maintenant = Date.now(), secret = process.env.CRON_SECRET, viaLien = false }) {
   const docRef = db.collection('users').doc(uid)
@@ -321,13 +322,30 @@ export async function enregistrerDemande({ db, uid, email, prenom = null, result
     ...(viaLien || d?.lienEnvois ? { lienEnvois: (d?.lienEnvois ?? 0) + (viaLien ? 1 : 0) } : {}),
   });
 
-  await envoyer({
-    from: EXPEDITEUR,
-    to: email,
-    ...mailParent({ prenom, lien: lienAutorisation(jeton, uid), resultat }),
-  });
+  // L'envoyeur ne lève pas d'exception : il rend { data, error } (api/_fournisseurMail.js).
+  // Avant le 09/12, une erreur passait inaperçue : l'élève lisait « e-mail envoyé » pour rien.
+  let envoi;
+  try {
+    envoi = await envoyer({
+      from: EXPEDITEUR,
+      to: email,
+      ...mailParent({ prenom, lien: lienAutorisation(jeton, uid), resultat }),
+    });
+  } catch (err) {
+    envoi = { error: { name: 'exception', message: err?.message || String(err) } };
+  }
+  if (envoi?.error) {
+    console.error('[send-parental-consent:envoi]', uid, envoi.error.name, envoi.error.message);
+    // La demande redevient ce qu'elle était : sinon l'élève attendrait un e-mail jamais parti,
+    // et le délai de réponse courrait sans que le parent ait rien reçu.
+    await (d ? docRef.set(d) : docRef.delete()).catch(() => {});
+    return { echec: REFUS_ADRESSE.has(envoi.error.name) ? 'adresse' : 'envoi' };
+  }
   return { ok: true };
 }
+
+// Refus des fournisseurs qui viennent de l'adresse elle-même.
+const REFUS_ADRESSE = new Set(['validation_error', 'invalid_to_address']);
 
 export default async function handler(req, res) {
   if (req.method === 'GET') {
@@ -436,6 +454,10 @@ export default async function handler(req, res) {
     return res.status(400).json({ error: 'PARENT_EMAIL_IS_CHILD' });
   }
 
+  // 3. Une adresse qui ne peut rien recevoir (« gmail..com », domaine inexistant) : refusée tout de suite.
+  const verif = await verifierAdresseParent(email);
+  if (!verif.ok) return res.status(400).json({ error: 'INVALID_PARENT_EMAIL', raison: verif.raison, suggestion: verif.suggestion });
+
   try {
     const r = await enregistrerDemande({
       db: getDb(), uid, email, prenom: childName, resultat: await resultatQuiz(resultatBrut),
@@ -443,6 +465,8 @@ export default async function handler(req, res) {
     });
     if (r.alreadyApproved) return res.status(200).json({ ok: true, alreadyApproved: true });
     if (r.rateLimited) return res.status(429).json({ error: 'RATE_LIMITED' });
+    if (r.echec === 'adresse') return res.status(400).json({ error: 'INVALID_PARENT_EMAIL', raison: 'refusee' });
+    if (r.echec) return res.status(502).json({ error: 'EMAIL_NOT_SENT' });
     return res.status(200).json({ ok: true });
   } catch (err) {
     console.error('[send-parental-consent]', err?.message || err);

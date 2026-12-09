@@ -57,7 +57,7 @@ describe('<MontreParent />', () => {
   it('refuse une adresse mal tapée, et affiche l’erreur du serveur', async () => {
     render(<MontreParent score={6} total={7} lecon={LECON} />)
     fireEvent.click(screen.getByRole('button', { name: 'Envoyer' }))
-    expect(screen.getByRole('alert')).toHaveTextContent('Adresse e-mail invalide.')
+    expect(screen.getByRole('alert')).toHaveTextContent('n’est pas valide')
     envoi.fn = vi.fn(async () => { throw new Error('PARENT_EMAIL_IS_CHILD') })
     fireEvent.change(screen.getByLabelText('Adresse e-mail d\'un parent'), { target: { value: 'lea@test.fr' } })
     fireEvent.click(screen.getByRole('button', { name: 'Envoyer' }))

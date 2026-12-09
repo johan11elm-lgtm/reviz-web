@@ -5,9 +5,10 @@ const docGet = vi.fn()
 const docSet = vi.fn()
 const docUpdate = vi.fn()
 const emailsSend = vi.fn()
+const docDelete = vi.fn()
 
 function makeDb() {
-  const docRef = { get: docGet, set: docSet, update: docUpdate }
+  const docRef = { get: docGet, set: docSet, update: docUpdate, delete: docDelete }
   const sub = { doc: () => docRef }
   const userDoc = { collection: () => sub }
   return { collection: () => ({ doc: () => userDoc }) }
@@ -17,6 +18,13 @@ vi.mock('../_firebaseAdmin.js', () => ({
   getAuthAdmin: () => ({ verifyIdToken }),
   getDb: () => makeDb(),
 }))
+// Pas de réseau dans les tests : tout domaine a un serveur de messagerie, sauf « nexistepas.fr ».
+vi.mock('node:dns', () => {
+  const absent = () => Promise.reject(Object.assign(new Error('x'), { code: 'ENOTFOUND' }))
+  const selon = ok => d => (d === 'nexistepas.fr' ? absent() : Promise.resolve([ok]))
+  const promises = { resolveMx: selon({ exchange: 'mx' }), resolve4: selon('1.2.3.4'), resolve6: selon('::1') }
+  return { promises, default: { promises } }
+})
 vi.mock('resend', () => ({
   Resend: class { constructor() { this.emails = { send: emailsSend } } },
 }))
@@ -34,7 +42,8 @@ function mockRes() {
 
 beforeEach(() => {
   verifyIdToken.mockReset(); docGet.mockReset(); docSet.mockReset(); docUpdate.mockReset(); emailsSend.mockReset()
-  docSet.mockResolvedValue(); docUpdate.mockResolvedValue(); emailsSend.mockResolvedValue()
+  docSet.mockResolvedValue(); docUpdate.mockResolvedValue(); docDelete.mockReset(); docDelete.mockResolvedValue()
+  emailsSend.mockResolvedValue({ data: { id: 'e1' }, error: null })
 })
 
 describe('send-parental-consent — sécurité', () => {
@@ -432,5 +441,56 @@ describe('prenomPourEmail', () => {
   it('renvoie null quand il ne reste rien', () => {
     expect(prenomPourEmail('<>123')).toBeNull()
     expect(prenomPourEmail(undefined)).toBeNull()
+  })
+})
+
+// 09/12 : « …@gmail..com » acceptée, e-mail jamais parti, l'élève lisait « envoyé ».
+describe('send-parental-consent — adresse qui ne peut rien recevoir', () => {
+  const demande = parentEmail => ({ method: 'POST', body: { idToken: 'ok', parentEmail, childName: 'Sarah' } })
+  beforeEach(() => {
+    verifyIdToken.mockResolvedValue({ uid: 'u1', email: 'kid@test.fr' })
+    docGet.mockResolvedValue({ exists: false })
+  })
+
+  it.each(['jean-marie.poncharville@gmail..com', 'jean-marie.poncharville@gmail.com'])('refuse (400) %s sans rien écrire ni envoyer', async e => {
+    const res = mockRes()
+    await handler(demande(e), res)
+    expect(res.statusCode).toBe(400)
+    expect(res.payload.error).toBe('INVALID_PARENT_EMAIL')
+    expect(docSet).not.toHaveBeenCalled()
+    expect(emailsSend).not.toHaveBeenCalled()
+  })
+
+  it('refuse (400) un domaine qui n’existe pas', async () => {
+    const res = mockRes()
+    await handler(demande('papa@nexistepas.fr'), res)
+    expect(res.statusCode).toBe(400)
+    expect(res.payload).toEqual(expect.objectContaining({ error: 'INVALID_PARENT_EMAIL', raison: 'domaine' }))
+  })
+
+  it('signale (502) un envoi refusé et remet la demande comme avant', async () => {
+    const avant = { status: 'pending', createdAt: 1 }
+    docGet.mockResolvedValue({ exists: true, data: () => avant })
+    emailsSend.mockResolvedValue({ data: null, error: { name: 'daily_quota_exceeded', message: 'quota' } })
+    const res = mockRes()
+    await handler(demande('papa@test.fr'), res)
+    expect(res.statusCode).toBe(502)
+    expect(res.payload.error).toBe('EMAIL_NOT_SENT')
+    expect(docSet).toHaveBeenLastCalledWith(avant)
+  })
+
+  it('efface la demande créée si l’envoi échoue et qu’il n’y en avait pas', async () => {
+    emailsSend.mockResolvedValue({ data: null, error: { name: 'validation_error', message: 'bad to' } })
+    const res = mockRes()
+    await handler(demande('papa@test.fr'), res)
+    expect(res.statusCode).toBe(400)
+    expect(docDelete).toHaveBeenCalled()
+  })
+
+  it('répond ok quand l’e-mail est parti', async () => {
+    const res = mockRes()
+    await handler(demande('jeanmarieponcharville@gmail.com'), res)
+    expect(res.statusCode).toBe(200)
+    expect(emailsSend).toHaveBeenCalledWith(expect.objectContaining({ to: 'jeanmarieponcharville@gmail.com' }))
   })
 })

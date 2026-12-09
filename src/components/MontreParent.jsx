@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { sendParentalConsent, consentErrorMessage } from '../services/consentService';
+import { controlerAdresseParent } from '../utils/adresseEmail';
 import { track } from '../services/statsService';
 import { mesurer } from '../services/mesure';
 import { matiereSlug } from '../utils/programme';
@@ -25,6 +26,7 @@ export function MontreParent({ score, total, lecon = null }) {
   const [erreur, setErreur] = useState('');
   const [envoyeA, setEnvoyeA] = useState('');
   const vu = useRef(false);
+  const averti = useRef(null);
 
   const proposee = !isGuest && !!currentUser && total > 0 && score / total >= 0.5
     && (consent?.status === 'a-fournir' || etat === 'envoye');
@@ -40,7 +42,13 @@ export function MontreParent({ score, total, lecon = null }) {
   async function envoyer(e) {
     e.preventDefault();
     const a = adresse.trim();
-    if (!/^\S+@\S+\.\S+$/.test(a)) { setErreur('Adresse e-mail invalide.'); return; }
+    // Forme impossible, exemple, faute probable (une fois) : voir controlerAdresseParent.
+    const controle = controlerAdresseParent(a, averti.current);
+    if (controle) {
+      if (controle.suggestion) averti.current = a;
+      setErreur(controle.suggestion ? `${controle.erreur} Tu voulais dire ${controle.suggestion} ?` : controle.erreur);
+      return;
+    }
     setEtat('envoi'); setErreur('');
     const chapitre = lecon?.chapterId && lecon?.classe && lecon?.matiere
       ? { classe: lecon.classe, matiere: matiereSlug(lecon.matiere), id: lecon.chapterId }

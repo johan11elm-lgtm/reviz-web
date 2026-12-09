@@ -20,6 +20,7 @@
 import { envoyeurMail } from './_fournisseurMail.js';
 import { getDb, getAuthAdmin } from './_firebaseAdmin.js';
 import { jetonValide, JETON_CONSOMME, partageValide, scorePartage, demandeEnCours } from './_accordParent.js';
+import { verifierAdresseParent } from './_adresseParent.js';
 import { enregistrerDemande, prenomPourEmail } from './send-parental-consent.js';
 
 export const config = { maxDuration: 30 };
@@ -128,6 +129,16 @@ async function pagePartage(req, res) {
   }
 }
 
+/** Le message pour une adresse refusée par verifierAdresseParent, avec la correction probable. */
+function messageAdresse({ raison, suggestion }) {
+  const base = raison === 'gmail'
+    ? 'Une adresse Gmail ne contient que des lettres, des chiffres et des points.'
+    : raison === 'domaine'
+      ? 'Cette adresse ne peut pas recevoir d\'e-mail : le domaine après le @ n\'existe pas.'
+      : 'Cette adresse e-mail ne semble pas valide : vérifiez les points et le @.';
+  return suggestion ? `${base} Vouliez-vous écrire ${suggestion} ?` : base;
+}
+
 async function envoiPartage(req, res) {
   const { uid, e, s, n, t } = req.body;
   if (!partageValide(uid, e, s)) return res.status(410).send(page('Lien expiré', LIEN_PERIME));
@@ -144,12 +155,19 @@ async function envoiPartage(req, res) {
     if (eleve.email && eleve.email.toLowerCase() === email.toLowerCase()) {
       return refaire('C\'est l\'adresse du compte de votre enfant. Indiquez la vôtre.');
     }
+    // Une adresse qui ne peut rien recevoir (« gmail..com », domaine inexistant) : à corriger ici.
+    const verif = await verifierAdresseParent(email);
+    if (!verif.ok) return refaire(messageAdresse(verif));
     const r = await enregistrerDemande({ db, uid, email, prenom, resultat: score, envoyer: envoyeurMail(), viaLien: true });
     if (r.alreadyApproved) {
       return res.status(200).send(page('Déjà accepté', 'Vous avez déjà donné votre accord : votre enfant peut utiliser Réviz.'));
     }
     if (r.rateLimited) {
       return res.status(429).send(page('Un instant', 'Un e-mail vient déjà de partir. Regardez dans votre boîte (et vos indésirables), ou réessayez dans une minute.'));
+    }
+    if (r.echec === 'adresse') return refaire('Cette adresse refuse nos e-mails. Vérifiez-la ou indiquez-en une autre.');
+    if (r.echec) {
+      return res.status(502).send(page('E-mail non envoyé', 'L\'e-mail n\'a pas pu partir. Réessayez dans quelques minutes avec le même lien.'));
     }
     if (r.tropDEnvois) {
       return res.status(429).send(page('Trop de demandes', 'Plusieurs e-mails sont déjà partis depuis ce lien. Votre enfant peut vous renvoyer une demande depuis l\'application.'));

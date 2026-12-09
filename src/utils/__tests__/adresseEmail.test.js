@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { suggererEmail, adresseExemple, boiteMail } from '../adresseEmail'
+import { suggererEmail, adresseExemple, boiteMail, adresseImpossible, controlerAdresseParent } from '../adresseEmail'
 
 describe('suggererEmail — fautes de frappe vues dans les envois (octobre 2026)', () => {
   it.each([
@@ -45,5 +45,42 @@ describe('boiteMail', () => {
   it('rien pour un domaine inconnu', () => {
     expect(boiteMail('lea@ac-lyon.fr')).toBeNull()
     expect(boiteMail('')).toBeNull()
+  })
+})
+
+// Adresses des parents relevées le 09/12 dans les demandes jamais reçues.
+describe('adresseImpossible — rien ne peut arriver à ces adresses', () => {
+  it.each([
+    ['jean-marie.poncharville@gmail..com', 'forme'],
+    ['lea@gmail.c', 'forme'],
+    ['lea@gmail', 'forme'],
+    ['lea.@gmail.com', 'forme'],
+    ['lea@@gmail.com', 'forme'],
+    ['lea gmail.com', 'forme'],
+    ['lea@-gmail.com', 'forme'],
+    ['jean-marie.dupont@gmail.com', 'gmail'],
+    ['jean_marie@gmail.com', 'gmail'],
+  ])('%s → %s', (e, raison) => {
+    expect(adresseImpossible(e)).toBe(raison)
+  })
+  it.each(['jeanmarieponcharville@gmail.com', 'lea+reviz@gmail.com', 'jean-marie@orange.fr', 'y.d@stjosephargenteuil.fr', 'a.b@ac-lyon.fr', ' Lea@Gmail.com '])('%s est possible', e => {
+    expect(adresseImpossible(e)).toBeNull()
+  })
+})
+
+describe('controlerAdresseParent', () => {
+  it('bloque une forme impossible, avec la correction quand elle existe', () => {
+    expect(controlerAdresseParent('a@gmail..com')).toEqual(expect.objectContaining({ erreur: expect.stringContaining('points') }))
+  })
+  it('bloque une faute probable une fois, puis laisse passer la même adresse', () => {
+    expect(controlerAdresseParent('lea@gmail.vom')).toEqual({ erreur: expect.any(String), suggestion: 'lea@gmail.com' })
+    expect(controlerAdresseParent('lea@gmail.vom', 'lea@gmail.vom')).toBeNull()
+  })
+  it('laisse passer une adresse juste', () => {
+    expect(controlerAdresseParent('lea@gmail.com')).toBeNull()
+    expect(controlerAdresseParent('lea@ac-lyon.fr')).toBeNull()
+  })
+  it('refuse l’adresse d’exemple', () => {
+    expect(controlerAdresseParent('parent@exemple.com').erreur).toContain('exemple')
   })
 })

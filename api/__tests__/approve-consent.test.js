@@ -15,6 +15,11 @@ function makeDb() {
 }
 
 vi.mock('../_firebaseAdmin.js', () => ({ getDb: () => makeDb(), getAuthAdmin: () => ({ getUser }) }))
+// Pas de réseau dans les tests : tout domaine a un serveur de messagerie.
+vi.mock('node:dns', () => {
+  const promises = { resolveMx: async () => [{ exchange: 'mx' }], resolve4: async () => ['1.2.3.4'], resolve6: async () => ['::1'] }
+  return { promises, default: { promises } }
+})
 vi.mock('resend', () => ({
   Resend: class { constructor() { this.emails = { send: emailsSend } } },
 }))
@@ -34,7 +39,7 @@ const DAY = 24 * 60 * 60 * 1000
 
 beforeEach(() => {
   for (const f of [docGet, docUpdate, docSet, profilGet, getUser, emailsSend]) f.mockReset()
-  docUpdate.mockResolvedValue(); docSet.mockResolvedValue(); emailsSend.mockResolvedValue()
+  docUpdate.mockResolvedValue(); docSet.mockResolvedValue(); emailsSend.mockResolvedValue({ data: { id: 'e1' }, error: null })
   profilGet.mockResolvedValue({ exists: true, data: () => ({ prenom: 'Léa' }) })
   getUser.mockResolvedValue({ email: 'kid@test.fr' })
 })
@@ -212,6 +217,26 @@ describe('approve-consent — lien partagé par l’élève', () => {
     await handler({ method: 'GET', query: params() }, res)
     expect(res.body).toContain('déjà donné votre accord')
     expect(res.body).not.toContain('name="parentEmail"')
+  }))
+
+  it('POST : une adresse impossible est renvoyée au formulaire avec la correction, sans envoi', () => avecCle(async () => {
+    docGet.mockResolvedValue({ exists: true, data: () => ({ status: 'pending', createdAt: 1000 }) })
+    const res = mockRes()
+    await handler({ method: 'POST', body: { ...params(), parentEmail: 'jean-marie.x@gmail..com' } }, res)
+    expect(res.statusCode).toBe(400)
+    expect(res.body).toContain('jean-marie.x@gmail.com')
+    expect(emailsSend).not.toHaveBeenCalled()
+    expect(docSet).not.toHaveBeenCalled()
+  }))
+
+  it('POST : un envoi qui échoue ne dit pas « C’est envoyé »', () => avecCle(async () => {
+    docGet.mockResolvedValue({ exists: true, data: () => ({ status: 'pending', createdAt: 1000 }) })
+    emailsSend.mockResolvedValue({ data: null, error: { name: 'daily_quota_exceeded', message: 'quota' } })
+    const res = mockRes()
+    await handler({ method: 'POST', body: { ...params(), parentEmail: 'parent@test.fr' } }, res)
+    expect(res.statusCode).toBe(502)
+    expect(res.body).toContain('pas pu partir')
+    expect(res.body).not.toContain('C\'est envoyé')
   }))
 
   it('POST : la demande est enregistrée et le parent reçoit l’e-mail d’autorisation habituel', () => avecCle(async () => {

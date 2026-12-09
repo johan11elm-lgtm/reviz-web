@@ -7,7 +7,8 @@ import { apiFetch } from './apiClient.js'
 
 const ERROR_MESSAGES = {
   PARENT_EMAIL_IS_CHILD: "Utilise l'adresse d'un parent, pas la tienne.",
-  INVALID_PARENT_EMAIL:  'Adresse email invalide.',
+  INVALID_PARENT_EMAIL:  'Cette adresse ne peut pas recevoir d\'e-mail. Vérifie-la.',
+  EMAIL_NOT_SENT:        'L\'e-mail n\'a pas pu partir. Réessaie dans quelques minutes.',
   RATE_LIMITED:          'Un email vient déjà d\'être envoyé. Patiente une minute avant de réessayer.',
   UNAUTHORIZED:          'Ta session a expiré. Reconnecte-toi puis réessaie.',
 }
@@ -35,7 +36,10 @@ export async function sendParentalConsent(parentEmail, childName, resultat = nul
 
   if (!res.ok) {
     const body = await res.json().catch(() => ({}))
-    throw new Error(body.error || `HTTP_${res.status}`)
+    const err = new Error(body.error || `HTTP_${res.status}`)
+    // INVALID_PARENT_EMAIL : la correction probable (« …@gmail.com »), à proposer sous le champ.
+    if (body.suggestion) err.suggestion = body.suggestion
+    throw err
   }
   return res.json().catch(() => ({ ok: true }))
 }
