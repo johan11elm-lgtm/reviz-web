@@ -80,6 +80,8 @@
     const img = (href, extra = '') => `<image href="${base}${href}" width="${T}" height="${T}" ${extra}/>`;
     const yeux = Object.entries(G.yeux).map(([cote, y]) => ({ cote, ...y, pts: y.ouverture.map((p) => p.join(',')).join(' ') }));
     const yS = G.sourcils.y;
+    // Couleurs du pantin (pantin3d.json « couleurs ») ; absentes : celles de l'argile.
+    const COUL = Object.assign({ bras: '#F1C7A0', jambe: '#EDBE97', lisere: '#E2A06E', ombre: '#A8653C', ombreJambe: 0.55 }, G.couleurs || {});
     // Centres des sourcils (pivot de rotation) : au-dessus de chaque iris.
     const centreSourcil = { g: [iris3.g[0], yS], d: [iris3.d[0], yS] };
     // Bras « caoutchouc » : le tube de la maîtresse, en tranches posées le long d'une courbe épaule ->
@@ -114,11 +116,11 @@
     // tube plein de sa couleur (il bouche les encoches à l'intérieur). Ombre du corps en haut.
     const jambeSvg = (c) => { const w = JA[c].tube.largeur;
       return `<defs><linearGradient id="${id}-ombre-j${c}" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stop-color="#B9733A" stop-opacity="0.55"/><stop offset="1" stop-color="#B9733A" stop-opacity="0"/></linearGradient>
+          <stop offset="0" stop-color="#B9733A" stop-opacity="${COUL.ombreJambe}"/><stop offset="1" stop-color="#B9733A" stop-opacity="0"/></linearGradient>
           <mask id="${id}-masque-j${c}" maskUnits="userSpaceOnUse" x="0" y="0" width="${T}" height="${T}">
             <path class="jt-masque" d="" fill="none" stroke="#fff" stroke-width="${f1(w - 1)}" stroke-linecap="round"/></mask></defs>
         <g class="j-tube">
-          <path class="jt-trait" d="" fill="none" stroke="#EDBE97" stroke-width="${f1(w - 2)}" stroke-linecap="round"/>
+          <path class="jt-trait" d="" fill="none" stroke="${COUL.jambe}" stroke-width="${f1(w - 2)}" stroke-linecap="round"/>
           <g mask="url(#${id}-masque-j${c})">${tranches(c, JA[c].tube, `../jambes/${c}-tube.webp`, 36)}</g>
           <path class="jt-ombre" d="" fill="none" stroke="url(#${id}-ombre-j${c})" stroke-width="${f1(w)}" stroke-linecap="butt"/></g>`; };
     const brasSvg = (c) => `<g class="bras" data-cote="${c}">
@@ -131,7 +133,7 @@
       <g class="b-tube">
         <defs><mask id="${id}-masque-b${c}" maskUnits="userSpaceOnUse" x="0" y="0" width="${T}" height="${T}">
           <path class="bt-masque" d="" fill="none" stroke="#fff" stroke-width="${f1(CA[c].tube.largeur - 1)}" stroke-linecap="butt"/></mask></defs>
-        <path class="bt-plein" d="" fill="none" stroke="#F1C7A0" stroke-width="${f1(CA[c].tube.largeur - 4)}" stroke-linecap="butt"/>
+        <path class="bt-plein" d="" fill="none" stroke="${COUL.bras}" stroke-width="${f1(CA[c].tube.largeur - 4)}" stroke-linecap="butt"/>
         <g mask="url(#${id}-masque-b${c})">${tranches(c)}</g></g></g>`;
     const racine = document.createElementNS(NS, 'g');
     racine.setAttribute('class', 'reviz-3d');
@@ -142,9 +144,9 @@
           <feMorphology in="SourceAlpha" operator="dilate" radius="3" result="d"/>
           <feGaussianBlur in="d" stdDeviation="5" result="f"/>
           <feOffset in="f" dx="4" dy="9" result="o"/>
-          <feFlood flood-color="#A8653C" flood-opacity="0.5"/>
+          <feFlood flood-color="${COUL.ombre}" flood-opacity="0.5"/>
           <feComposite in2="o" operator="in" result="ombre"/>
-          <feFlood flood-color="#E2A06E" flood-opacity="0.9"/>
+          <feFlood flood-color="${COUL.lisere}" flood-opacity="0.9"/>
           <feComposite in2="d" operator="in" result="liseré"/>
           <feMerge><feMergeNode in="ombre"/><feMergeNode in="liseré"/><feMergeNode in="SourceGraphic"/></feMerge>
         </filter>
