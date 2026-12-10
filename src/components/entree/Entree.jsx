@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Pantin } from '../Pantin';
-import { Mascot } from '../Mascot';
 import { PastilleVivante } from '../PastilleVivante';
 import { LogoReviz } from '../skin/Skin';
 import { useIsDesktop } from '../../hooks/useMediaQuery';
@@ -21,8 +20,6 @@ const Chevron = () => (
   <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
 );
 
-// Émote de Réviz selon son humeur (les écrans d'entrée n'animent plus le pantin, sauf la bienvenue).
-const POSE = { content: 'hello', fier: 'celebration', reflechit: 'thinking', determine: 'pointing', inquiet: 'confused' };
 
 /**
  * Le décor suit un peu la souris (parallaxe : --mx et --my de -1 à 1 sur la zone). Rien au doigt
@@ -44,22 +41,6 @@ function useSouris(zone) {
     window.addEventListener('pointermove', bouger, { passive: true });
     return () => { window.removeEventListener('pointermove', bouger); cancelAnimationFrame(raf); };
   }, [zone]);
-}
-
-/** Autocollants autour de la carte (ordinateur), comme les photos inclinées de Nomad : Réviz en
- * émotes, qui bougent un peu avec la souris. */
-function Autocollants() {
-  const zone = useRef(null);
-  useSouris(zone);
-  return (
-    <div className="en-autocollants" ref={zone} aria-hidden="true">
-      <span className="en-colle en-colle--a"><Mascot pose="reading" size={260} alt="" /></span>
-      <span className="en-colle en-colle--b"><Mascot pose="celebration" size={215} alt="" /></span>
-      <span className="en-colle en-colle--c"><Mascot pose="hello" size={215} alt="" /></span>
-      <span className="en-colle-mot en-colle-mot--a">réviz</span>
-      <span className="en-colle-mot en-colle-mot--b">réviz</span>
-    </div>
-  );
 }
 
 /**
@@ -126,14 +107,13 @@ export function EntreeEcran({ teinte = 'peche', bulle, expression = 'content', g
   return (
     <div className={`app app--no-halo en-page en-nomad en--${teinte} en--${taille}${isDesktop ? ' app--large en-nomad--large' : ''}`}>
       <div className="content en-defile">
-        {isDesktop && <Autocollants />}
         <div className="en-carte">
           {tete}
           {progression}
-          {/* Téléphone : Réviz en pastille vivante, comme le logo (vectoriel, cf. PastilleVivante). */}
-          {!isDesktop && !pantin && (
+          {/* Réviz en pastille vivante en tête de carte, comme le logo (vectoriel, cf. PastilleVivante). */}
+          {!pantin && (
             <div className="en-pastille" aria-hidden="true">
-              <PastilleVivante size={148} expression={expression} />
+              <PastilleVivante size={isDesktop ? 160 : 148} expression={expression} />
             </div>
           )}
           <div className={`en-titre-ligne${pantin ? ' en-titre-ligne--pantin' : ''}`}>
@@ -143,7 +123,6 @@ export function EntreeEcran({ teinte = 'peche', bulle, expression = 'content', g
               </span>
             )}
             {titre}
-            {!pantin && isDesktop && <span className="en-titre-emote" aria-hidden="true" key={expression}><Mascot pose={POSE[expression] ?? 'hello'} size={64} alt="" /></span>}
           </div>
           {children}
           {dessous && <div className="en-dessous">{dessous}</div>}
