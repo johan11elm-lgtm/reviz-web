@@ -70,7 +70,7 @@ export function mascotVariant(size) {
 
 /**
  * Nouvelle DA : le personnage ne s'affiche qu'en grand, dans six poses ; en dessous de
- * SEUIL_PICTO px, la mascotte devient un picto (trait encre + tache de couleur, cf. utils/pictos).
+ * SEUIL_PICTO px, la mascotte devient un picto illustré (petit objet en couleur, cf. utils/pictos).
  */
 export const SEUIL_PICTO = 80;
 export const POSES_PERSONNAGE = ['hello', 'celebration', 'thinking', 'reading', 'scan', 'sad'];
@@ -127,10 +127,9 @@ export function Mascot({
 
   // Petite taille : le picto, dans un <img> comme la mascotte (mêmes classes, même boîte).
   if (size < SEUIL_PICTO && PICTO_DE_POSE[pose]) {
-    const [trace, teinte] = PICTO_DE_POSE[pose];
     return (
       <img
-        src={pictoUrl(trace, teinte)}
+        src={pictoUrl(PICTO_DE_POSE[pose])}
         alt={alt ?? meta.alt}
         width={size}
         height={size}
