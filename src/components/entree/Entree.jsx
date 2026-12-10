@@ -52,9 +52,9 @@ function Autocollants() {
   useSouris(zone);
   return (
     <div className="en-autocollants" ref={zone} aria-hidden="true">
-      <span className="en-colle en-colle--a"><Mascot pose="reading" size={150} alt="" /></span>
-      <span className="en-colle en-colle--b"><Mascot pose="celebration" size={150} alt="" /></span>
-      <span className="en-colle en-colle--c"><Mascot pose="quiz" size={130} alt="" /></span>
+      <span className="en-colle en-colle--a"><Mascot pose="reading" size={260} alt="" /></span>
+      <span className="en-colle en-colle--b"><Mascot pose="celebration" size={215} alt="" /></span>
+      <span className="en-colle en-colle--c"><Mascot pose="hello" size={215} alt="" /></span>
       <span className="en-colle-mot en-colle-mot--a">réviz</span>
       <span className="en-colle-mot en-colle-mot--b">réviz</span>
     </div>

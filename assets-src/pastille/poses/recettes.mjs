@@ -8,12 +8,15 @@ const CASQUE = (micro) => `<path d="M330 1150 C250 -200 2290 -200 2200 1150" str
   <rect x="245" y="1010" width="120" height="300" rx="60" fill="#FA5C1A"/><rect x="2165" y="1010" width="120" height="300" rx="60" fill="#FA5C1A"/>
   ${micro ? '<path d="M2230 1330 Q2200 1700 1760 1720" stroke="#6B7A90" stroke-width="34" fill="none" stroke-linecap="round"/><ellipse cx="1720" cy="1720" rx="90" ry="70" fill="#042A65"/>' : ''}`;
 
+// Joie en image fixe : yeux ronds et pleins (comme le logo), sourcils hauts et arqués.
+const JOIE = { paupBasG: 0, paupBasD: 0, sourcilGy: -24, sourcilDy: -24, sourcilGcourbe: 10, sourcilDcourbe: 10, sourcilGrot: 0, sourcilDrot: 0 };
+
 export const RECETTES = {
-  'pose-1-reading': { expr: 'content', fixe: { paupBasG: 0.15, paupBasD: 0.15, regardY: 0.55, regardX: 0.1 }, viser: [['g', [820, 1700], { devant: 1, main: 'relachee' }], ['d', [1720, 1700], { devant: 1, main: 'relachee' }]],
+  'pose-1-reading': { expr: 'neutre', fixe: { paupBasG: 0, paupBasD: 0, sourcilGy: -10, sourcilDy: -10, regardY: 0.55, regardX: 0.1 }, viser: [['g', [820, 1700], { devant: 1, main: 'relachee' }], ['d', [1720, 1700], { devant: 1, main: 'relachee' }]],
     objets: [['livre', 1265, 1720, 1150, { dans: 'tete' }]] },
   'pose-2-flashcard': { expr: 'content', fixe: { paupBasG: 0.15, paupBasD: 0.15, paupD: 1 }, viser: [['d', [2330, 1050], { main: 'poing' }]],
     objets: [['carte', 0, -120, 650, tenu('d', { rot: 12, ancre: [0.4, 0.75] })], ['etincelles', 1265, 900, 2400]] },
-  'pose-3-celebration': { expr: 'mortDeRire', geste: ['brasEnLair', 0.5], fixe: { rieurs: 1 }, objets: [['confettis', 1250, 980, 2350, { dans: 'arriere' }]] },
+  'pose-3-celebration': { expr: 'neutre', geste: ['brasEnLair', 0.5], fixe: { ...JOIE, regardY: -0.35 }, objets: [['confettis', 1250, 900, 2000, { dans: 'arriere' }]] },
   'pose-4-sleeping': { expr: 'endormi', fixe: { corpsRot: 0 }, viser: [['g', [560, 1700], { main: 'poing' }]],
     objets: [['pileLivres', 420, 1960, 820, { dans: 'devant' }], ['bonnetNuit', 1330, 420, 1250, { dans: 'tete', rot: 8 }], ['zzz', 2250, 350, 430]] },
   'pose-5-thinking': { expr: 'reflechit', geste: ['gratterTete', 0.5], objets: [['bulleQ', 2150, 470, 440]] },
@@ -23,7 +26,7 @@ export const RECETTES = {
     objets: [['trophee', 0, -40, 800, tenu('d', { ancre: [0.5, 0.86], rot: 6 })], ['etincelles', 1265, 820, 2400]] },
   'pose-8-confused': { expr: 'inquiet', viser: [['g', [230, 1450], { main: 'ouverte' }], ['d', [2300, 1450], { main: 'ouverte' }]],
     objets: [['interro', 2060, 420, 600], ['goutte', 470, 830, 150, { dans: 'tete', rot: -10 }]] },
-  'pose-9-hello': { expr: 'content', geste: ['coucou', 0.45], fixe: { paupBasG: 0.15, paupBasD: 0.15 } },
+  'pose-9-hello': { expr: 'neutre', geste: ['coucou', 0.45], fixe: { ...JOIE, regardX: 0.15 } },
   'pose-11-scan': { expr: 'determine', viser: [['d', [2050, 1500], { devant: 1, main: 'relachee' }]],
     objets: [['telephone', 0, -30, 520, tenu('d', { rot: 10, ancre: [0.4, 0.65] })]] },
   'pose-12-fire': { expr: 'determine', viser: [['g', [260, 1180], { main: 'poing' }], ['d', [2280, 1180], { main: 'poing' }]],

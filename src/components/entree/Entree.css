@@ -280,7 +280,7 @@
 .en-nomad .en-titre { flex: 1; min-width: 0; margin: 0; font-size: 25px; line-height: 1.2; letter-spacing: -.01em; color: #042A65; text-wrap: balance; }
 .en-nomad .en-titre-fort { font-weight: 800; }
 .en-nomad .en-titre-leger { display: block; margin-top: 4px; font-size: 16px; font-weight: 500; line-height: 1.4; color: var(--rv-doux); }
-.en-nomad .en-titre-emote { width: 64px; height: 64px; flex: none; border-radius: 50%; background: #F2EBFF; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.en-nomad .en-titre-emote { width: 64px; height: 64px; flex: none; border-radius: 50%; background: transparent; display: flex; align-items: center; justify-content: center; overflow: hidden; }
 
 /* Champs */
 .en-nomad .en-champ-tete label { font-size: 14px; font-weight: 700; color: #042A65; }
@@ -317,6 +317,11 @@
 .en-colle--a { left: 6%; top: 22%; background: #DCEAFD; transform: rotate(-8deg); }
 .en-colle--b { right: 7%; top: 9%; background: #FF4B0A; transform: rotate(9deg); }
 .en-colle--c { right: 9%; bottom: 10%; width: 170px; height: 200px; background: #B9A6FB; transform: rotate(-6deg); }
+/* Gros plan : le personnage déborde par le bas de la carte, comme une photo. */
+.en-colle .mascot { flex: none; transform: translateY(18%); }
+.en-colle--b .mascot { transform: translateY(8%); }
+.en-colle--c .mascot { transform: translateY(12%); }
+.en-colle--b { background: #FA5C1A; }
 .en-colle-mot { position: absolute; font-size: 54px; font-weight: 800; letter-spacing: -.02em; color: var(--rv-vif); text-shadow: 3px 0 #fff, -3px 0 #fff, 0 3px #fff, 0 -3px #fff, 2px 2px #fff, -2px -2px #fff, 2px -2px #fff, -2px 2px #fff, 0 10px 18px rgba(4,42,101,.18); }
 .en-colle-mot--a { left: 4%; bottom: 12%; transform: rotate(32deg); }
 .en-colle-mot--b { right: 4%; top: 52%; transform: rotate(-58deg); }
