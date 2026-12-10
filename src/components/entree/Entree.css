@@ -394,5 +394,8 @@
 .en-nomad:not(.en-nomad--large):not(.en-nomad--bienvenue) .en-defile { display: flex; flex-direction: column; }
 .en-scene { position: relative; flex: 1 0 230px; width: 100%; max-width: 520px; margin: 14px auto 0; display: flex; align-items: flex-end; justify-content: center; border-radius: 24px; background: #FA5C1A; }
 .en-scene { overflow: hidden; }
-.en-scene > * { margin-bottom: -34px; }
+.en-scene { align-items: center; }
+.en-scene > :first-child { transform: translateY(16%); }
 .en-colle-mot--scene { position: absolute; right: 14px; top: 12px; margin: 0; font-size: 30px; color: #042A65; transform: rotate(8deg); }
+/* Seulement la pastille, comme le logo : pas de bras ni de jambes. */
+.en-scene .bras, .en-scene .bras-fond, .en-scene .bras-devant, .en-scene .jambe, .en-scene .ombre { display: none; }
