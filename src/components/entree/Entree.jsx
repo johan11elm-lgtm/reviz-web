@@ -68,7 +68,6 @@ function AutocollantsMobile() {
     <div className="en-mini" aria-hidden="true">
       <span className="en-mini-carte en-mini-carte--b"><PastilleVivante size={58} expression="content" /></span>
       <span className="en-colle-mot en-mini-mot en-mini-mot--a">réviz</span>
-      <span className="en-mini-carte en-mini-carte--c"><Mascot pose="flashcard" size={42} alt="" /></span>
     </div>
   );
 }
