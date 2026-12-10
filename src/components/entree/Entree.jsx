@@ -6,6 +6,7 @@ import { LogoReviz } from '../skin/Skin';
 import { useIsDesktop } from '../../hooks/useMediaQuery';
 import { fournisseursVisibles } from '../SocialLogin';
 import '../reviz/HerosMatiere.css';
+import { CLASSES_BY_CYCLE, classeAbregee } from '../../utils/levels';
 import './Entree.css';
 
 /**
@@ -275,19 +276,30 @@ export function ChampDate({ value, onChange, erreur, idPrefix = 'naissance' }) {
   );
 }
 
-export const CLASSES_COLLEGE = ['6ème', '5ème', '4ème', '3ème'];
-const TEINTE_CLASSE = { '6ème': 'lavande', '5ème': 'peche', '4ème': 'menthe', '3ème': 'rose' };
+export const CLASSES_COLLEGE = CLASSES_BY_CYCLE.college;
+const TEINTE_CLASSE = {
+  '6ème': 'lavande', '5ème': 'peche', '4ème': 'menthe', '3ème': 'rose',
+  '2nde': 'lavande', '1ère': 'peche', 'Terminale': 'menthe',
+};
 
-/** Le seul sélecteur de classe du parcours : 6e 5e 4e 3e, chacun dans son pastel. Pas de lycée. */
+/** Le seul sélecteur de classe du parcours : le collège (6e à 3e) puis le lycée (2de, 1re, Tle),
+ *  chaque classe dans son pastel. Le cycle se déduit de la classe (levelDeClasse). */
 export function ChoixClasse({ valeur, onChange, erreur, label = 'Ta classe' }) {
+  const bouton = c => (
+    <button key={c} type="button" role="radio" aria-checked={valeur === c}
+      className={`en-classe en-classe--${TEINTE_CLASSE[c]}${CLASSES_BY_CYCLE.lycee.includes(c) ? ' en-classe--lycee' : ''}${valeur === c ? ' is-choisie' : ''}`}
+      onClick={() => onChange(c)}>{classeAbregee(c)}</button>
+  );
   return (
     <div className={`en-champ${erreur ? ' is-erreur' : ''}`}>
-      <div className="en-classes" role="radiogroup" aria-label={label}>
-        {CLASSES_COLLEGE.map(c => (
-          <button key={c} type="button" role="radio" aria-checked={valeur === c}
-            className={`en-classe en-classe--${TEINTE_CLASSE[c]}${valeur === c ? ' is-choisie' : ''}`}
-            onClick={() => onChange(c)}>{c.replace('ème', 'e')}</button>
-        ))}
+      <div className="en-classes-cycles" role="radiogroup" aria-label={label}>
+        <span className="en-classes-cycle">Collège</span>
+        <div className="en-classes">{CLASSES_BY_CYCLE.college.map(bouton)}</div>
+        <span className="en-classes-cycle">Lycée</span>
+        <div className="en-classes en-classes--lycee">
+          {CLASSES_BY_CYCLE.lycee.map(bouton)}
+          <span className="en-classe en-classe--vide" aria-hidden="true" />
+        </div>
       </div>
       <Erreur id="classe-erreur">{erreur}</Erreur>
     </div>

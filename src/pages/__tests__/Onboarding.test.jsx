@@ -82,7 +82,7 @@ describe('<Onboarding />', () => {
     expect(screen.getByRole('alert')).toHaveTextContent('Choisis ta classe.')
     fireEvent.click(screen.getByRole('radio', { name: '5e' }))
     jusquAuControle()
-    expect(auth.setUserLevel).toHaveBeenCalledWith({ cycle: 'college', classe: '5ème' })
+    expect(auth.setUserLevel).toHaveBeenCalledWith({ cycle: 'college', classe: '5ème', specialites: [], filiere: null })
     expect(sans(titre())).toContain('Ton prochain contrôle, c’est en quoi ?')
   })
 
@@ -170,13 +170,12 @@ describe('<Onboarding />', () => {
     expect(nav).toHaveBeenCalledWith('/', { replace: true })
   })
 
-  it('au lycée : le scan d’abord, le programme de 3ème en second', () => {
+  it('au lycée : la séance d’accueil, ou un chapitre de sa classe', () => {
     auth.level = { cycle: 'lycee', classe: 'Terminale', specialites: ['Maths'] }
     ecrire()
     jusquAuPlan()
-    expect(screen.getByRole('button', { name: /voir le programme de 3e/ })).toBeInTheDocument()
-    fireEvent.click(bouton(/Scanner ma première leçon/))
-    expect(nav).toHaveBeenCalledWith('/scan', { replace: true })
+    fireEvent.click(bouton('ou choisir un chapitre de Terminale'))
+    expect(nav).toHaveBeenCalledWith('/programme', { replace: true })
   })
 
   it('déjà vu : renvoie à l’accueil sans rien afficher de plus', () => {

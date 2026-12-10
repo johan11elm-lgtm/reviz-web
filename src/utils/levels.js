@@ -13,6 +13,25 @@ export const CLASSES_BY_CYCLE = {
   lycee:   ['2nde', '1ère', 'Terminale'],
 };
 
+export const TOUTES_CLASSES = [...CLASSES_BY_CYCLE.college, ...CLASSES_BY_CYCLE.lycee];
+
+// Le niveau d'une classe choisie dans un sélecteur : le cycle se déduit de la classe.
+export function levelDeClasse(classe, extra = {}) {
+  const cycle = CLASSES_BY_CYCLE.lycee.includes(classe) ? 'lycee' : 'college';
+  return { cycle, classe, specialites: [], filiere: null, ...extra };
+}
+
+// Étiquette courte d'une classe : '3ème' → '3e', '1ère' → '1re', '2nde' et 'Terminale' inchangées.
+export function classeCourte(classe) {
+  return String(classe ?? '').replace(/ème$/, 'e').replace(/ère$/, 're');
+}
+
+// Étiquette de bouton, la plus courte : 6e … 3e, 2de, 1re, Tle.
+const ABREGE_LYCEE = { '2nde': '2de', '1ère': '1re', 'Terminale': 'Tle' };
+export function classeAbregee(classe) {
+  return ABREGE_LYCEE[classe] ?? classeCourte(classe);
+}
+
 export const SPECIALITES_LYCEE = [
   'Maths', 'NSI', 'HGGSP', 'SES', 'SVT',
   'Physique-Chimie', 'HLP', 'LLCE', 'Arts', 'Philosophie',

@@ -10,6 +10,7 @@ import { track } from '../services/statsService';
 import { MATIERES_CONTROLE, jourIso, ajouterJours, jourCourt, jourEnClair, matiereDuCours } from '../utils/agenda';
 import { loadCatalogue } from '../services/programmeService';
 import { hasProgramme, isProgrammeLessonId } from '../utils/programme';
+import { levelDeClasse } from '../utils/levels';
 import { loadLessons } from '../services/historyService';
 import { chercherAilleurs } from '../utils/agent';
 import '../pages/Agenda.css';
@@ -123,7 +124,7 @@ function LigneChapitre({ coche, onClick, marque, nom, sous }) {
  * chapitre coché ailleurs porte sa classe et sa matière ({ id, titre, classe, programme }).
  */
 const simple = s => String(s ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
-const classeCourte = c => c.replace('ème', 'e');
+const classeCourte = c => c.replace('ème', 'e').replace(/ère$/, 're');
 
 function ChoixChapitres({ classe, matiere, choisis, onChange, onChoix, defiler }) {
   const [etat, setEtat] = useState({ pour: null, chapitres: [], programme: null, catalogue: null });
@@ -249,8 +250,8 @@ function ChoixChapitres({ classe, matiere, choisis, onChange, onChoix, defiler }
  */
 export function AjoutControle({ initial = {}, onClose, onSaved, sansCompte = null }) {
   const { currentUser, getUserLevel } = useAuth();
-  const niveau = sansCompte ? { cycle: 'college', classe: sansCompte.classe, specialites: [] } : getUserLevel?.();
-  // Sans programme pour sa classe (lycée), on ne lui propose pas celui de 3e : ses cours scannés seulement.
+  const niveau = sansCompte ? levelDeClasse(sansCompte.classe) : getUserLevel?.();
+  // Sans programme pour sa classe, on ne lui propose pas celui de 3e : ses cours scannés seulement.
   const classe = hasProgramme(niveau) ? niveau.classe : null;
   const [chapitres, setChapitres] = useState(() => initial.chapitres ?? []);
   const [programme, setProgramme] = useState(initial.programme ?? null);

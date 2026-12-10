@@ -9,7 +9,7 @@ import { useTheme } from '../context/ThemeContext';
 import { useIsDesktop } from '../hooks/useMediaQuery';
 import { useModalA11y } from '../hooks/useModalA11y';
 import { BottomNav } from '../components/BottomNav';
-import { LevelSelector } from '../components/LevelSelector';
+import { TOUTES_CLASSES, levelDeClasse, classeCourte, classeAbregee } from '../utils/levels';
 import { Mascot } from '../components/Mascot';
 import { RevizPlusSheet } from '../components/RevizPlus';
 import { THEMES_PROPOSES, SOMBRE_DISPONIBLE, MODES, themeAffiche } from '../utils/themes';
@@ -33,8 +33,7 @@ import { ACHAT_DANS_L_APP, ACHAT_APPLE, ACHAT_STRIPE } from '../utils/achat';
 import { restaurerApple, URL_GERER_APPLE } from '../services/achatApple';
 import { ACCORD_IA_REQUIS, accordIADonne, retirerAccordIA, demanderAccordIA } from '../utils/accordIA';
 
-const CLASSES_COLLEGE = ['6ème', '5ème', '4ème', '3ème'];
-const classeCourte = c => c?.replace(/ème$/, 'e') ?? '';
+
 const NIVEAU_VIDE = { cycle: null, classe: null, specialites: [], filiere: null };
 const RESEAU = 'Ça n’a pas marché. Vérifie ta connexion et réessaie.';
 
@@ -662,14 +661,12 @@ export default function Reglages() {
             <label className="rg-label" htmlFor="rg-prenom">Prénom</label>
             <input id="rg-prenom" className="rg-input" value={editPrenom} onChange={e => setEditPrenom(e.target.value)} placeholder="Ton prénom" maxLength={30} />
             <span className="rg-label">Classe</span>
-            {(editLevel?.cycle ?? 'college') === 'college' ? (
-              <div className="rg-classes" role="group" aria-label="Classe">
-                {CLASSES_COLLEGE.map(c => (
-                  <button key={c} type="button" className={`rg-classe${editLevel?.classe === c ? ' is-choisie' : ''}`} aria-pressed={editLevel?.classe === c}
-                    onClick={() => setEditLevel({ cycle: 'college', classe: c, specialites: [], filiere: null })}>{classeCourte(c)}</button>
-                ))}
-              </div>
-            ) : <LevelSelector value={editLevel} onChange={setEditLevel} compact />}
+            <div className="rg-classes" role="group" aria-label="Classe">
+              {TOUTES_CLASSES.map(c => (
+                <button key={c} type="button" className={`rg-classe${editLevel?.classe === c ? ' is-choisie' : ''}`} aria-pressed={editLevel?.classe === c}
+                  onClick={() => setEditLevel(levelDeClasse(c))}>{classeAbregee(c)}</button>
+              ))}
+            </div>
             {error && <Message type="erreur" texte={error} />}
             {success && <Message type="reussite" titre="C’est enregistré." texte={success} />}
             {success

@@ -98,11 +98,19 @@ describe('<Programme />', () => {
     expect(screen.getByRole('button', { name: 'Réviser' })).toBeInTheDocument()
   })
 
-  it('un lycéen voit le programme de 3e avec une note', async () => {
+  it('un lycéen voit le programme de sa classe, sans note « bientôt »', async () => {
     authState.level = { cycle: 'lycee', classe: '2nde' }
+    const urls = []
+    vi.stubGlobal('fetch', vi.fn(async url => {
+      urls.push(url)
+      return url === '/programme/2nde/index.json'
+        ? { ok: true, status: 200, json: async () => ({ ...catalogue, classe: '2nde' }) }
+        : { ok: false, status: 404, json: async () => ({}) }
+    }))
     renderPage()
     expect(await screen.findByText('Maths')).toBeInTheDocument()
-    expect(screen.getByText(/Le programme de 2nde arrive bientôt/)).toBeInTheDocument()
+    expect(urls).toContain('/programme/2nde/index.json')
+    expect(screen.queryByText(/arrive bientôt\. En attendant/)).toBeNull()
   })
 
   it('« Ajoute ton cours » mène au scan en mode essai, aux leçons avec un compte', async () => {

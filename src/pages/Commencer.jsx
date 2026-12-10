@@ -5,7 +5,7 @@ import { Mascot } from '../components/Mascot';
 import { AjoutControle } from '../components/AjoutControle';
 import { EntreeEcran, Champ, ChoixClasse, LienTexte } from '../components/entree/Entree';
 import { BLOCAGES, OBJECTIFS, Choix, PlanDepart, quand, minuscule } from '../components/entree/Decouverte';
-import { CLASSES_BY_CYCLE } from '../utils/levels';
+import { TOUTES_CLASSES, classeCourte } from '../utils/levels';
 import { MATIERES_CONTROLE, intituleControle, jourEnClair } from '../utils/agenda';
 import { planRevision } from '../utils/planRevision';
 import { lireEntree, garderEntree } from '../utils/entreeAttente';
@@ -32,6 +32,9 @@ const REACTION_CLASSE = {
   '5ème': ['La 5e, c’est noté.', 'Je connais tout ton programme.'],
   '4ème': ['La 4e, c’est noté.', 'On s’y met avant que ça s’accélère.'],
   '3ème': ['La 3e, l’année du brevet.', 'On le prépare ensemble, pas à pas.'],
+  '2nde': ['La 2de, bienvenue au lycée.', 'Je connais tout ton programme.'],
+  '1ère': ['La 1re, l’année du bac de français.', 'On le prépare ensemble, pas à pas.'],
+  'Terminale': ['La Terminale, l’année du bac.', 'On le prépare ensemble, pas à pas.'],
 };
 
 // Sa tête quand il répond à ce qui bloque. Pas de réaction à effet (idee, emerveille…) : le moteur
@@ -49,7 +52,7 @@ export default function Commencer() {
   const calme = typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 
   // Venu d'une fiche ou d'une page du site : la classe (et le chapitre) sont dans l'adresse.
-  const classeLien = CLASSES_BY_CYCLE.college.includes(params.get('classe')) ? params.get('classe') : null;
+  const classeLien = TOUTES_CLASSES.includes(params.get('classe')) ? params.get('classe') : null;
   const matiereLien = /^[a-z0-9-]{1,40}$/.test(params.get('matiere') ?? '') ? params.get('matiere') : null;
   const chapitreLien = classeLien && matiereLien && /^[a-z0-9-]{1,80}$/.test(params.get('chapitre') ?? '') ? params.get('chapitre') : null;
   const via = /^[a-z0-9_-]{1,30}$/i.test(params.get('via') ?? '') ? params.get('via') : null;
@@ -136,7 +139,7 @@ export default function Commencer() {
   const noteControle = controle && controle !== 'aucun' ? controle : null;
   const choixBlocage = BLOCAGES.find(b => b.id === blocage);
   const choixObjectif = OBJECTIFS.find(o => o.id === objectif);
-  const court = c => c.replace('ème', 'e');
+  const court = classeCourte;
 
   function avancer() { setStep(s => Math.min(s + 1, etapes.length - 1)); }
   function reculer() {
@@ -158,7 +161,7 @@ export default function Commencer() {
     setClasseChoisie(true);
     garderEntree({ classe: c });
     repondre('classe', c);
-    bouge(c === '3ème' ? 'brasEnLair' : 'saut');
+    bouge(['3ème', '1ère', 'Terminale'].includes(c) ? 'brasEnLair' : 'saut');
   }
   function controleChoisi(c) {
     setControle(c);

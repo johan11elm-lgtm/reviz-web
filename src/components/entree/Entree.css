@@ -126,6 +126,12 @@
 .en-date-case > svg { position: absolute; right: 10px; top: 50%; transform: translateY(-50%) rotate(-90deg); width: 14px; height: 14px; color: var(--en-doux); pointer-events: none; }
 
 /* Classes */
+.en-classes-cycles { display: flex; flex-direction: column; gap: 8px; }
+.en-classes-cycle { font-size: 13px; font-weight: 700; color: var(--en-doux); letter-spacing: .02em; }
+.en-classes-cycle + .en-classes { margin-bottom: 6px; }
+/* Deux rangées alignées : 2de 1re Tle sous 6e 5e 4e, une case vide sous la 3e. */
+.en-classe--vide { visibility: hidden; pointer-events: none; }
+.en-classe--lycee { font-size: 19px; }
 .en-classes { display: flex; justify-content: space-between; gap: 8px; }
 .en-classe {
   width: 64px; height: 64px; border: 0; border-radius: 50%;

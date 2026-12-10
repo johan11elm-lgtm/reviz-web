@@ -6,7 +6,7 @@ import { loadRevisions, syncRevisionsFromFirestore } from '../services/revisionS
 import { getUserProfile } from '../services/userProfileService';
 import { xpQuetes } from '../services/quetesService';
 import { BottomNav } from '../components/BottomNav';
-import { LevelSelector } from '../components/LevelSelector';
+import { TOUTES_CLASSES, levelDeClasse, classeCourte, classeAbregee } from '../utils/levels';
 import { Mascot } from '../components/Mascot';
 import { Avatar } from '../components/Avatar';
 import { ChoixAvatar } from '../components/ChoixAvatar';
@@ -27,8 +27,7 @@ import './Profile.css';
 const pluriel = (n, mot, motPluriel = `${mot}s`) => `${n > 1 ? motPluriel : mot}`;
 // Pastels des badges, en boucle : fond et tranche (handoff Moi du 21/10).
 const PASTELS = [['var(--rv-lavande)', 'var(--rv-lavande-bulle)'], ['var(--rv-peche-pale)', 'var(--rv-peche-bulle)'], ['var(--rv-menthe)', 'var(--rv-menthe-tranche)'], ['var(--rv-rose)', 'var(--rv-rose-tranche)']];
-const CLASSES_COLLEGE = ['6ème', '5ème', '4ème', '3ème'];
-const classeCourte = c => c?.replace('ème', 'e') ?? '';
+
 
 const Engrenage = () => (
   <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2" /><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1.03 1.56V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1.12-1.56 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.7 1.7 0 0 0 .34-1.87 1.7 1.7 0 0 0-1.56-1.03H3a2 2 0 1 1 0-4h.09a1.7 1.7 0 0 0 1.56-1.12 1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.7 1.7 0 0 0 1.87.34h.08a1.7 1.7 0 0 0 1.03-1.56V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1.03 1.56 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87v.08a1.7 1.7 0 0 0 1.56 1.03H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.56 1.03Z" /></svg>
@@ -325,14 +324,12 @@ export default function Profile() {
             <input id="mo-prenom" className="mo-input" value={edition.prenom} maxLength={20} placeholder="Ton prénom"
               onChange={e => setEdition(x => ({ ...x, prenom: e.target.value }))} />
             <span className="mo-champ-titre">Ta classe</span>
-            {(edition.niveau?.cycle ?? 'college') === 'college' ? (
-              <div className="mo-classes" role="group" aria-label="Ta classe">
-                {CLASSES_COLLEGE.map(c => (
-                  <button key={c} type="button" className={`mo-classe-choix${edition.niveau?.classe === c ? ' is-choisie' : ''}`} aria-pressed={edition.niveau?.classe === c}
-                    onClick={() => setEdition(x => ({ ...x, niveau: { cycle: 'college', classe: c, specialites: [], filiere: null } }))}>{classeCourte(c)}</button>
-                ))}
-              </div>
-            ) : <LevelSelector value={edition.niveau} onChange={v => setEdition(x => ({ ...x, niveau: v }))} />}
+            <div className="mo-classes" role="group" aria-label="Ta classe">
+              {TOUTES_CLASSES.map(c => (
+                <button key={c} type="button" className={`mo-classe-choix${edition.niveau?.classe === c ? ' is-choisie' : ''}`} aria-pressed={edition.niveau?.classe === c}
+                  onClick={() => setEdition(x => ({ ...x, niveau: levelDeClasse(c) }))}>{classeAbregee(c)}</button>
+              ))}
+            </div>
             <p className="mo-note">Ton programme suit ta classe. Tes leçons et tes badges restent.</p>
             {erreur && <p className="mo-erreur" role="alert">{erreur}</p>}
             <button type="button" className="mo-btn" onClick={enregistrer} disabled={enregistrement || !edition.prenom.trim()}>{enregistrement ? 'Enregistrement…' : 'Enregistrer'}</button>

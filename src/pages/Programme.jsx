@@ -10,6 +10,7 @@ import { track } from '../services/statsService';
 import { useIsDesktop } from '../hooks/useMediaQuery';
 import { subjectMascot } from '../utils/subjects';
 import { hasProgramme, PROGRAMME_CLASSES, PROGRAMME_FALLBACK } from '../utils/programme';
+import { classeCourte } from '../utils/levels';
 import './Programme.css';
 
 /**
@@ -22,7 +23,7 @@ import './Programme.css';
  * maîtrisé, sinon le premier à découvrir), commencé ou à travailler (ouvert, pas maîtrisé),
  * à faire.
  */
-const court = c => c.replace('ème', 'e');
+const court = c => classeCourte(c);
 const pluriel = (n, mot) => `${n} ${mot}${n > 1 ? 's' : ''}`;
 const sansAccents = t => String(t ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 

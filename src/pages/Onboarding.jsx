@@ -2,6 +2,7 @@ import { useState, useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { hasProgramme } from '../utils/programme';
+import { levelDeClasse, classeCourte } from '../utils/levels';
 import { SEANCE_ACCUEIL } from '../utils/seanceAccueil';
 import { MATIERES_CONTROLE, intituleControle, jourEnClair, joursEntre, jourIso } from '../utils/agenda';
 import { planRevision } from '../utils/planRevision';
@@ -35,7 +36,7 @@ const QUESTIONS = ['controle', 'blocage', 'objectif'];
 
 export { BLOCAGES, OBJECTIFS };
 
-const court = c => c.replace('ème', 'e');
+const court = classeCourte;
 function garderReponses(uid, reponses) {
   if (!uid) return;
   try { localStorage.setItem(`reviz-entree-${uid}`, JSON.stringify(reponses)); } catch { /* stockage indisponible */ }
@@ -47,13 +48,12 @@ export default function Onboarding() {
   const navigate = useNavigate();
   const prenom = currentUser?.displayName?.split(' ')[0];
   const niveau = getUserLevel();
-  const lycee = niveau?.cycle === 'lycee';
   // Profil sans classe (rare) : la classe se choisit sur le premier écran.
-  const demanderClasse = !lycee && !niveau?.classe;
-  const [classe, setClasse] = useState(niveau?.cycle === 'college' ? niveau.classe : null);
+  const demanderClasse = !niveau?.classe;
+  const [classe, setClasse] = useState(niveau?.classe ?? null);
   const [erreurClasse, setErreurClasse] = useState('');
-  const programmePret = hasProgramme(lycee ? niveau : { cycle: 'college', classe: classe ?? '3ème' });
-  const classeProgramme = lycee ? '3ème' : (classe ?? '3ème');
+  const programmePret = hasProgramme(levelDeClasse(classe ?? '3ème'));
+  const classeProgramme = classe ?? '3ème';
 
   // Réponses : contrôle noté (objet de l'agenda) ou 'aucun', blocage, objectif.
   const [controle, setControle] = useState(null);
@@ -64,7 +64,7 @@ export default function Onboarding() {
   const [arrivee, setArrivee] = useState(null); // { matiere, ch } une fois le chapitre trouvé
   const [ouvertureArrivee, setOuvertureArrivee] = useState(false);
   useEffect(() => {
-    const a = lycee ? null : arriveeRecente(classeProgramme);
+    const a = arriveeRecente(classeProgramme);
     if (!a) return undefined;
     let vivant = true;
     loadCatalogue(a.classe)
@@ -75,7 +75,7 @@ export default function Onboarding() {
       })
       .catch(() => { /* la séance d'accueil reste proposée */ });
     return () => { vivant = false; };
-  }, [lycee, classeProgramme]);
+  }, [classeProgramme]);
 
   // Déjà faite : l'accueil. Mais pas une fois partie d'ici (séance d'accueil, chapitre) : pendant que
   // la page suivante se charge, la découverte reste affichée, et un compte qui se met à jour (accord
@@ -106,7 +106,7 @@ export default function Onboarding() {
       if (c) {
         try { await ajouterControle(currentUser, c); noterControleNote(u); } catch { /* il le notera dans l'agenda */ }
       } else if (attente.controle === 'aucun') noterDemandeControle(u);
-      if (attente.classe && !lycee && attente.classe !== niveau?.classe) setUserLevel({ cycle: 'college', classe: attente.classe });
+      if (attente.classe && attente.classe !== niveau?.classe) setUserLevel(levelDeClasse(attente.classe));
       localStorage.setItem(`reviz-onboarded-${u}`, '1');
       garderReponses(u, { controle: c ? 'note' : attente.controle, blocage: attente.blocage, objectif: attente.objectif });
       mesurer('entree_fin', { raison: 'avant_compte', controle: c ? 'note' : (attente.controle ?? 'sans'), blocage: attente.blocage, objectif: attente.objectif });
@@ -144,7 +144,7 @@ export default function Onboarding() {
   function suivant() {
     if (etape === 'bonjour' && demanderClasse) {
       if (!classe) { setErreurClasse('Choisis ta classe.'); return; }
-      if (classe !== niveau?.classe) setUserLevel({ cycle: 'college', classe });
+      if (classe !== niveau?.classe) setUserLevel(levelDeClasse(classe));
     }
     setStep(s => Math.min(s + 1, ORDRE.length - 1));
   }

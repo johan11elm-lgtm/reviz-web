@@ -7,8 +7,8 @@
 // -------------------------------------------------------
 
 // Classes dont le catalogue est publié (voir public/programme/<slug>/index.json).
-export const PROGRAMME_CLASSES = ['6ème', '5ème', '4ème', '3ème']
-// Classe montrée à qui n'a pas encore de programme (lycée) : la 3e, celle du brevet.
+export const PROGRAMME_CLASSES = ['6ème', '5ème', '4ème', '3ème', '2nde', '1ère', 'Terminale']
+// Classe montrée à qui n'a pas encore de classe connue : la 3e, celle du brevet.
 export const PROGRAMME_FALLBACK = '3ème'
 
 // Matières de 3e couvertes en premier : les épreuves du brevet, plus la LV1.

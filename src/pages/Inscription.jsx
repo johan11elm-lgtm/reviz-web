@@ -2,7 +2,7 @@ import { useState, useMemo, useEffect } from 'react';
 import { Navigate, useNavigate, useSearchParams, useLocation } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { erreurConnexionSociale } from '../components/SocialLogin';
-import { isUnder15 } from '../utils/levels';
+import { isUnder15, levelDeClasse } from '../utils/levels';
 import { readGuest } from '../services/guestService';
 import { lireEntree, niveauDeLEntree } from '../utils/entreeAttente';
 import { sendParentalConsent, consentErrorMessage } from '../services/consentService';
@@ -285,8 +285,8 @@ export default function Inscription() {
   }
 
   function choisirClasse(classe) {
-    // Collège seulement : le niveau s'enregistre comme avant, cycle 'college'.
-    setLevel({ cycle: 'college', classe, specialites: [], filiere: null });
+    // Collège ou lycée : le cycle se déduit de la classe.
+    setLevel(levelDeClasse(classe));
     effacer('classe');
   }
 

@@ -6,7 +6,7 @@
 // compte ; la découverte (pages/Onboarding.jsx) les range alors sur le compte (agenda, réponses)
 // et lance la séance d'accueil. Rien ne part au serveur avant le compte. Oubliées après 7 jours.
 // -------------------------------------------------------
-import { CLASSES_BY_CYCLE } from './levels.js'
+import { TOUTES_CLASSES, levelDeClasse } from './levels.js'
 
 const CLE = 'reviz-entree-attente'
 const DUREE_MS = 7 * 24 * 60 * 60 * 1000
@@ -30,7 +30,7 @@ export function lireEntree(maintenant = Date.now()) {
   try {
     const e = JSON.parse(localStorage.getItem(CLE) || 'null')
     if (!e || typeof e !== 'object' || !Number.isFinite(e.le) || maintenant - e.le > DUREE_MS) return null
-    const classe = CLASSES_BY_CYCLE.college.includes(e.classe) ? e.classe : null
+    const classe = TOUTES_CLASSES.includes(e.classe) ? e.classe : null
     const prenom = typeof e.prenom === 'string' ? e.prenom.trim().slice(0, 30) : ''
     return {
       prenom,
@@ -60,5 +60,5 @@ export function oublierEntree() {
 
 /** Le niveau au format du profil, si la classe est connue. */
 export function niveauDeLEntree(entree = lireEntree()) {
-  return entree?.classe ? { cycle: 'college', classe: entree.classe, specialites: [] } : null
+  return entree?.classe ? levelDeClasse(entree.classe) : null
 }

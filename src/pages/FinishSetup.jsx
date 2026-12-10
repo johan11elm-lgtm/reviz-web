@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Navigate, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
-import { isUnder15 } from '../utils/levels';
+import { isUnder15, levelDeClasse } from '../utils/levels';
 import { niveauDeLEntree } from '../utils/entreeAttente';
 import { doc, setDoc } from 'firebase/firestore';
 import { db } from '../services/firebaseConfig';
@@ -144,7 +144,7 @@ export default function FinishSetup() {
         ) : (
           <>
             <ChoixClasse valeur={level.classe} erreur={erreurs.classe}
-              onChange={classe => { setLevel({ cycle: 'college', classe, specialites: [] }); effacer('classe'); }} />
+              onChange={classe => { setLevel(levelDeClasse(classe)); effacer('classe'); }} />
             {demanderCgu && cgu}
           </>
         )}

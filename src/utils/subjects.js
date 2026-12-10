@@ -31,6 +31,8 @@ export const SUBJECT_MAP = {
   'musique':     { color: 'purple', dot: '#A855F7', bg: '#FAF5FF', mascot: 'musique' },
 
   // --- Spécialités lycée ---
+  'enseignement scientifique': { color: 'green', dot: '#22C55E', bg: '#F0FDF4', mascot: 'sciences' },
+  'ingénieur':   { color: 'cyan',   dot: '#06B6D4', bg: '#ECFEFF', emoji: '⚙️', mascot: 'technonsi' },
   'ses':         { color: 'green',  dot: '#22C55E', bg: '#F0FDF4', emoji: '📊', mascot: 'histgeo' },
   'nsi':         { color: 'cyan',   dot: '#06B6D4', bg: '#ECFEFF', emoji: '💻', mascot: 'technonsi' },
   'hggsp':       { color: 'indigo', dot: '#6366F1', bg: '#EEF2FF', emoji: '🌐', mascot: 'histgeo' },

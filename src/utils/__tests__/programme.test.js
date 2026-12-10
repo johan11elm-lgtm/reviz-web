@@ -29,9 +29,10 @@ describe('programme — slugs et chemins', () => {
 })
 
 describe('programme — classes et matières', () => {
-  it('tout le collège est publié, pas encore le lycée', () => {
+  it('tout le collège et tout le lycée sont publiés', () => {
     for (const c of ['6ème', '5ème', '4ème', '3ème']) expect(hasProgramme({ cycle: 'college', classe: c })).toBe(true)
-    expect(hasProgramme({ cycle: 'lycee', classe: '2nde' })).toBe(false)
+    for (const c of ['2nde', '1ère', 'Terminale']) expect(hasProgramme({ cycle: 'lycee', classe: c })).toBe(true)
+    expect(hasProgramme({ cycle: 'lycee', classe: 'BTS' })).toBe(false)
     expect(hasProgramme(null)).toBe(false)
   })
 
