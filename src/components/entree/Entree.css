@@ -393,6 +393,4 @@
 /* Téléphone : la carte centrée dans l'écran, Réviz en pastille animée en tête de carte. */
 .en-nomad:not(.en-nomad--large):not(.en-nomad--bienvenue) .en-defile { display: flex; flex-direction: column; }
 .en-nomad:not(.en-nomad--large):not(.en-nomad--bienvenue) .en-carte { margin: auto; width: 100%; box-sizing: border-box; }
-.en-pastille { align-self: center; width: 148px; height: 148px; flex: none; border-radius: 50%; background: #FA5C1A; overflow: hidden; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 0 5px #fff, 0 10px 24px -10px rgba(250,92,26,.55); }
-.en-pastille > :first-child { flex: none; transform: translateY(11%); }
-.en-pastille .bras, .en-pastille .bras-fond, .en-pastille .bras-devant, .en-pastille .jambe, .en-pastille .ombre { display: none; }
+.en-pastille { align-self: center; flex: none; line-height: 0; border-radius: 50%; box-shadow: 0 0 0 5px #fff, 0 10px 24px -10px rgba(250,92,26,.55); }

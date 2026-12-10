@@ -1,0 +1,47 @@
+/* Réviz en pastille vivante (cf. PastilleVivante.jsx). Repères : viewBox 384, yeux à y 221. */
+.pastille-vivante { display: inline-block; flex: none; line-height: 0; }
+.pastille-vivante svg { display: block; overflow: visible; }
+.pastille-vivante * { transform-box: view-box; }
+
+/* Vie au repos */
+.pv-respire { animation: pv-respire 3.2s ease-in-out infinite; }
+@keyframes pv-respire { 0%, 100% { transform: translateY(0) scale(1, 1); } 50% { transform: translateY(3px) scale(1.018, .982); } }
+.pv-oeil { animation: pv-cligne 4.6s infinite; }
+@keyframes pv-cligne { 0%, 90%, 100% { transform: scaleY(1); } 93% { transform: scaleY(.08); } 96% { transform: scaleY(1); } }
+.pv-regard { animation: pv-regard 6s infinite; }
+@keyframes pv-regard { 0%, 28% { transform: translate(0, 0); } 32%, 58% { transform: translate(5px, -2px); } 62%, 88% { transform: translate(-4px, 2px); } 92%, 100% { transform: translate(0, 0); } }
+
+/* Passage d'une expression à l'autre, avec rebond */
+.pv-sG, .pv-sD, .pv-pup, .pv-paup, .pv-corps { transition: transform .45s cubic-bezier(.34, 1.5, .6, 1); }
+.pv-paup { transform: translateY(-104px); }
+
+.pv--content .pv-sG { transform: translateY(-26px) rotate(-36deg); }
+.pv--content .pv-sD { transform: translateY(-26px) rotate(36deg); }
+.pv--content .pv-saut { animation: pv-hop 2.4s ease-out infinite; }
+.pv--reflechit .pv-sG { transform: translateY(-20px) rotate(-36deg); }
+.pv--reflechit .pv-sD { transform: translateY(6px) rotate(8deg); }
+.pv--reflechit .pv-pup { transform: translate(13px, -14px); }
+.pv--reflechit .pv-paup { transform: translateY(-86px); }
+.pv--reflechit .pv-corps { transform: rotate(-4deg); }
+.pv--surpris .pv-sG { transform: translateY(-32px) rotate(-24deg); }
+.pv--surpris .pv-sD { transform: translateY(-32px) rotate(24deg); }
+.pv--surpris .pv-pup { transform: scale(.7); }
+.pv--surpris .pv-saut { animation: pv-sursaut 3.2s infinite; }
+.pv--fier .pv-sG { transform: translateY(-10px) rotate(-14deg); }
+.pv--fier .pv-sD { transform: translateY(-10px) rotate(14deg); }
+.pv--fier .pv-pup { transform: translateY(5px); }
+.pv--fier .pv-paup { transform: translateY(-66px); }
+.pv--decu .pv-sG { transform: translateY(-4px) rotate(-50deg); }
+.pv--decu .pv-sD { transform: translateY(-4px) rotate(50deg); }
+.pv--decu .pv-pup { transform: translateY(11px); }
+.pv--decu .pv-paupG { transform: translateY(-72px) rotate(-14deg); }
+.pv--decu .pv-paupD { transform: translateY(-72px) rotate(14deg); }
+.pv--decu .pv-corps { transform: scale(1.015, .975); }
+
+@keyframes pv-hop { 0%, 55%, 100% { transform: none; } 64% { transform: translateY(-18px) scale(.97, 1.04); } 74% { transform: translateY(0) scale(1.05, .95); } 84% { transform: none; } }
+@keyframes pv-sursaut { 0%, 62%, 100% { transform: none; } 66% { transform: translateY(-20px) scale(.94, 1.07); } 76% { transform: translateY(0) scale(1.03, .97); } 84% { transform: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .pv-respire, .pv-oeil, .pv-regard, .pv-saut { animation: none !important; }
+  .pv-sG, .pv-sD, .pv-pup, .pv-paup, .pv-corps { transition: none; }
+}

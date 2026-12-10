@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Pantin } from '../Pantin';
 import { Mascot } from '../Mascot';
+import { PastilleVivante } from '../PastilleVivante';
 import { LogoReviz } from '../skin/Skin';
 import { useIsDesktop } from '../../hooks/useMediaQuery';
 import { fournisseursVisibles } from '../SocialLogin';
@@ -129,10 +130,10 @@ export function EntreeEcran({ teinte = 'peche', bulle, expression = 'content', g
         <div className="en-carte">
           {tete}
           {progression}
-          {/* Téléphone : Réviz en pastille animée (sans bras ni jambes), dans un rond orange comme le logo. */}
+          {/* Téléphone : Réviz en pastille vivante, comme le logo (vectoriel, cf. PastilleVivante). */}
           {!isDesktop && !pantin && (
             <div className="en-pastille" aria-hidden="true">
-              <Pantin size={150} expression={expression} entree={geste} repli={null} label="Réviz" />
+              <PastilleVivante size={148} expression={expression} />
             </div>
           )}
           <div className={`en-titre-ligne${pantin ? ' en-titre-ligne--pantin' : ''}`}>
