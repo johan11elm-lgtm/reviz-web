@@ -66,12 +66,9 @@ function Autocollants() {
 function AutocollantsMobile() {
   return (
     <div className="en-mini" aria-hidden="true">
-      <span className="en-mini-carte en-mini-carte--a"><Mascot pose="reading" size={44} alt="" /></span>
       <span className="en-mini-carte en-mini-carte--b"><PastilleVivante size={58} expression="content" /></span>
-      <span className="en-mini-carte en-mini-carte--c"><Mascot pose="flashcard" size={42} alt="" /></span>
-      <span className="en-mini-carte en-mini-carte--d"><Mascot pose="trophy" size={40} alt="" /></span>
       <span className="en-colle-mot en-mini-mot en-mini-mot--a">réviz</span>
-      <span className="en-colle-mot en-mini-mot en-mini-mot--b">réviz</span>
+      <span className="en-mini-carte en-mini-carte--c"><Mascot pose="flashcard" size={42} alt="" /></span>
     </div>
   );
 }

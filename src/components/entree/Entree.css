@@ -398,12 +398,9 @@
 /* Téléphone : petites cartes flottantes autour de la carte (derrière elle si la place manque). */
 .en-mini { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
 .en-mini-carte { position: absolute; display: flex; align-items: center; justify-content: center; width: 74px; height: 86px; border-radius: 18px; box-shadow: 0 10px 22px -12px rgba(4,42,101,.4); animation: en-flotte 5s ease-in-out infinite; }
-.en-mini-carte--a { left: 7%; top: calc(env(safe-area-inset-top, 0px) + 26px); background: #DCEAFD; --r: -9deg; }
-.en-mini-carte--b { right: 8%; top: calc(env(safe-area-inset-top, 0px) + 14px); width: 84px; height: 96px; background: #FA5C1A; --r: 8deg; animation-delay: -1.6s; }
-.en-mini-carte--c { right: 9%; bottom: calc(env(safe-area-inset-bottom, 0px) + 30px); background: #B9A6FB; --r: -7deg; animation-delay: -3.1s; }
-.en-mini-carte--d { left: 9%; bottom: calc(env(safe-area-inset-bottom, 0px) + 20px); width: 66px; height: 76px; background: #FFE8A3; --r: 10deg; animation-delay: -.8s; }
+.en-mini-carte--b { left: 50%; margin-left: 8px; top: calc(env(safe-area-inset-top, 0px) + 18px); width: 84px; height: 96px; background: #FA5C1A; --r: 8deg; animation-delay: -1.6s; }
+.en-mini-carte--c { left: 50%; margin-left: -88px; bottom: calc(env(safe-area-inset-bottom, 0px) + 26px); background: #B9A6FB; --r: -7deg; animation-delay: -3.1s; }
 .en-mini-mot { font-size: 30px; animation: en-flotte 6s ease-in-out infinite; }
-.en-mini-mot--a { left: 38%; top: calc(env(safe-area-inset-top, 0px) + 48px); --r: -12deg; animation-delay: -2s; }
-.en-mini-mot--b { left: 36%; bottom: calc(env(safe-area-inset-bottom, 0px) + 44px); --r: 9deg; animation-delay: -4s; }
+.en-mini-mot--a { right: 50%; margin-right: 6px; top: calc(env(safe-area-inset-top, 0px) + 50px); --r: -12deg; animation-delay: -2s; }
 @keyframes en-flotte { 0%, 100% { transform: translateY(0) rotate(var(--r, 0deg)); } 50% { transform: translateY(-6px) rotate(calc(var(--r, 0deg) * 1.2)); } }
 @media (prefers-reduced-motion: reduce) { .en-mini-carte, .en-mini-mot { animation: none; transform: rotate(var(--r, 0deg)); } }
