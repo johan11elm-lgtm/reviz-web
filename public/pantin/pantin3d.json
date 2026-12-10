@@ -1029,8 +1029,8 @@
  "couleurs": {
   "bras": "#FDE0B9",
   "jambe": "#FDE0B9",
-  "lisere": "#FA5C1A",
-  "ombre": "#C8440F",
+  "lisere": "#FDE0B9",
+  "ombre": "#D99A62",
   "ombreJambe": 0
  }
 }

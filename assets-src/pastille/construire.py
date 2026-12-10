@@ -24,7 +24,12 @@ V = json.loads((Path(__file__).parent / 'visage.json').read_text())
 
 CREME, ORANGE, BRUN, PLI = '#FDE0B9', '#FA5C1A', '#481E0F', '#FB6235'
 CREME_RGB, ORANGE_RGB = (253, 224, 185), (250, 92, 26)
+import os
 DESCENTE = 195      # px HD
+# Membres : couleur à plat et couleur des plis (VARIANTE=creme|brun|orange pour comparer).
+MEMBRES = {'creme': ('#FDE0B9', '#EDB98A'), 'brun': ('#481E0F', '#6E3A24'), 'orange': ('#FA5C1A', '#C8440F')}[os.environ.get('VARIANTE', 'creme')]
+OMBRE_CORPS = '#F6CB98'  # ombre plate dans le bas du nuage
+hexrgb = lambda h: tuple(int(h[i:i + 2], 16) for i in (1, 3, 5))
 DECALE_BRAS = 110   # px HD : les épaules rentrent sous le nuage, plus étroit que l'ancien corps
 T = 2508
 
@@ -58,8 +63,25 @@ def svg(contenu, vb, defs=''):
 
 # ---------- Corps : nuage crème cerné d'orange, le pli, les trous des yeux ----------
 trous = ''.join(f'<path d="{e["oeil"]}" fill="#000"/>' for e in V['yeux'])
+def nuage_lisse(d, sigma=1.6, zoom=6):
+    """Le contour tracé du logo tremble un peu : on le redessine en courbes douces."""
+    import cv2
+    png = subprocess.run(['rsvg-convert', '-w', str(384 * zoom), '-h', str(384 * zoom)],
+                         input=svg(f'<path d="{d}" fill="#000"/>', '0 0 384 384').encode(), capture_output=True, check=True).stdout
+    m = (np.array(Image.open(io.BytesIO(png)).convert('RGBA'))[..., 3] > 127).astype(np.uint8)
+    c = max(cv2.findContours(m, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)[0], key=cv2.contourArea)[:, 0, :].astype(float) / zoom
+    c = np.stack([ndimage.gaussian_filter1d(c[:, k], sigma * zoom, mode='wrap') for k in (0, 1)], 1)[::zoom]
+    n = len(c); out = f'M{c[0][0]:.2f} {c[0][1]:.2f}'
+    for i in range(n):
+        p0, p1, p2, p3 = c[i - 1], c[i], c[(i + 1) % n], c[(i + 2) % n]
+        a1, a2 = p1 + (p2 - p0) / 6, p2 - (p3 - p1) / 6
+        out += f'C{a1[0]:.2f} {a1[1]:.2f} {a2[0]:.2f} {a2[1]:.2f} {p2[0]:.2f} {p2[1]:.2f}'
+    return out + 'Z'
+NUAGE = nuage_lisse(V['nuage'])
 corps = svg(f'''<g mask="url(#m)"><g transform="{MAT}">
-  <path d="{V['nuage']}" fill="{CREME}" stroke="{ORANGE}" stroke-width="{34 / S:.3f}" stroke-linejoin="round"/>
+  <clipPath id="n"><path d="{NUAGE}"/></clipPath>
+  <path d="{NUAGE}" fill="{CREME}"/>
+  <g clip-path="url(#n)"><path d="{NUAGE}" fill="{OMBRE_CORPS}" transform="translate(4 9)"/><path d="{NUAGE}" fill="{CREME}" transform="translate(-5 -7)"/></g>
   <path d="{V['pli']}" fill="none" stroke="{PLI}" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></g></g>''',
   f'0 0 {T} {T}', f'<mask id="m" maskUnits="userSpaceOnUse" x="0" y="0" width="{T}" height="{T}"><rect width="{T}" height="{T}" fill="#fff"/><g transform="{MAT}">{trous}</g></mask>')
 rendre_svg(corps, PANTIN / 'corps.webp', T // 2, T // 2)
@@ -124,7 +146,7 @@ nouveau['larmes']['y'] = ANCIEN['larmes']['y'] + DESCENTE
 nouveau['attaches']['bras-g'][0] += DECALE_BRAS
 nouveau['attaches']['bras-d'][0] -= DECALE_BRAS
 # Couleurs lues par reviz-rig3d.js (absentes : celles de l'argile).
-nouveau['couleurs'] = {'bras': CREME, 'jambe': CREME, 'lisere': ORANGE, 'ombre': '#C8440F', 'ombreJambe': 0}
+nouveau['couleurs'] = {'bras': MEMBRES[0], 'jambe': MEMBRES[0], 'lisere': MEMBRES[0], 'ombre': '#D99A62', 'ombreJambe': 0}
 (PANTIN / 'pantin3d.json').write_text(json.dumps(nouveau, indent=1, ensure_ascii=False))
 
 # ---------- Bras : les épaules rentrent sous le nuage ----------
@@ -144,28 +166,19 @@ for f in sorted((PANTIN / 'bras/grandes').glob('*.json')):
 
 # ---------- Membres repeints à plat ----------
 def repeindre(chemin, tube=False):
+    """L'image d'argile repeinte à plat : une couleur, les plis (creux de l'argile) d'un ton plus foncé."""
     im = Image.open(io.BytesIO(git_bytes(f'public/pantin/{chemin}'))).convert('RGBA')
     a = np.array(im).astype(float)
     alpha = a[..., 3]
     m = alpha > 110
     lum = a[..., 0] * 0.3 + a[..., 1] * 0.59 + a[..., 2] * 0.11
     out = np.zeros_like(a)
-    out[..., :3] = CREME_RGB
+    out[..., :3] = hexrgb(MEMBRES[0])
     out[..., 3] = alpha
-    if tube:  # contour sur les côtés seulement : les tranches se suivent sans couture
-        larg = m.sum(1, keepdims=True)
-        ep = np.maximum(2, np.round(larg * 0.13)).astype(int)
-        gauche = np.cumsum(m, 1); droite = np.cumsum(m[:, ::-1], 1)[:, ::-1]
-        bord = m & ((gauche <= ep) | (droite <= ep))
-    else:
-        ep = max(2, round(max(im.size) * 0.03))
-        bord = m & ~ndimage.binary_erosion(m, iterations=ep)
+    if not tube:
         flou = ndimage.gaussian_filter(lum, max(1.5, max(im.size) / 60))
-        pli = m & ndimage.binary_erosion(m, iterations=ep + 1) & ((flou - lum) > 16)
-        pli = ndimage.binary_opening(pli, iterations=1)
-        bord |= pli
-    out[bord, :3] = ORANGE_RGB
-    out[bord & ~m, 3] = 0
+        pli = m & ndimage.binary_erosion(m, iterations=max(2, round(max(im.size) * 0.03))) & ((flou - lum) > 16)
+        out[ndimage.binary_opening(pli, iterations=1), :3] = hexrgb(MEMBRES[1])
     Image.fromarray(out.clip(0, 255).astype(np.uint8)).save(PANTIN / chemin, 'WEBP', quality=92, method=6)
 
 for p in sorted(PANTIN.glob('bras/*.webp')) + sorted(PANTIN.glob('bras/grandes/*.webp')) + sorted(PANTIN.glob('jambes/*.webp')) + [PANTIN / 'jambes.webp']:
