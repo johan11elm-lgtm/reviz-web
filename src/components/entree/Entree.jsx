@@ -129,6 +129,12 @@ export function EntreeEcran({ teinte = 'peche', bulle, expression = 'content', g
         <div className="en-carte">
           {tete}
           {progression}
+          {/* Téléphone : Réviz en pastille animée (sans bras ni jambes), dans un rond orange comme le logo. */}
+          {!isDesktop && !pantin && (
+            <div className="en-pastille" aria-hidden="true">
+              <Pantin size={150} expression={expression} entree={geste} repli={null} label="Réviz" />
+            </div>
+          )}
           <div className={`en-titre-ligne${pantin ? ' en-titre-ligne--pantin' : ''}`}>
             {pantin && (
               <span className="en-titre-pantin" aria-hidden="true">
@@ -141,13 +147,6 @@ export function EntreeEcran({ teinte = 'peche', bulle, expression = 'content', g
           {children}
           {dessous && <div className="en-dessous">{dessous}</div>}
         </div>
-        {/* Téléphone : Réviz en grand sous la carte, dans le bloc orange, au lieu d'un écran vide. */}
-        {!isDesktop && !pantin && (
-          <div className="en-scene" aria-hidden="true">
-            <Pantin size={280} expression={expression} entree={geste} repli={null} label="Réviz" />
-            <span className="en-colle-mot en-colle-mot--scene">réviz</span>
-          </div>
-        )}
       </div>
     </div>
   );
