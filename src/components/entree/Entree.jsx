@@ -62,16 +62,6 @@ function Autocollants() {
   );
 }
 
-/** Téléphone : petites cartes inclinées au-dessus et au-dessous de la carte, qui flottent doucement. */
-function AutocollantsMobile() {
-  return (
-    <div className="en-mini" aria-hidden="true">
-      <span className="en-mini-carte en-mini-carte--b"><PastilleVivante size={58} expression="content" /></span>
-      <span className="en-colle-mot en-mini-mot en-mini-mot--a">réviz</span>
-    </div>
-  );
-}
-
 /**
  * Écrans d'entrée façon app Nomad (29/10) : fond crème, une carte blanche centrée avec le retour
  * et le logo en tête, ce que dit Réviz en titre (deux graisses) avec son émote, la progression en
@@ -136,7 +126,7 @@ export function EntreeEcran({ teinte = 'peche', bulle, expression = 'content', g
   return (
     <div className={`app app--no-halo en-page en-nomad en--${teinte} en--${taille}${isDesktop ? ' app--large en-nomad--large' : ''}`}>
       <div className="content en-defile">
-        {isDesktop ? <Autocollants /> : <AutocollantsMobile />}
+        {isDesktop && <Autocollants />}
         <div className="en-carte">
           {tete}
           {progression}

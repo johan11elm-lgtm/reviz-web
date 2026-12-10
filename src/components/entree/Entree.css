@@ -394,12 +394,3 @@
 .en-nomad:not(.en-nomad--large):not(.en-nomad--bienvenue) .en-defile { display: flex; flex-direction: column; }
 .en-nomad:not(.en-nomad--large):not(.en-nomad--bienvenue) .en-carte { margin: auto; width: 100%; box-sizing: border-box; }
 .en-pastille { align-self: center; flex: none; line-height: 0; border-radius: 50%; box-shadow: 0 0 0 5px #fff, 0 10px 24px -10px rgba(250,92,26,.55); }
-
-/* Téléphone : petites cartes flottantes autour de la carte (derrière elle si la place manque). */
-.en-mini { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
-.en-mini-carte { position: absolute; display: flex; align-items: center; justify-content: center; width: 74px; height: 86px; border-radius: 18px; box-shadow: 0 10px 22px -12px rgba(4,42,101,.4); animation: en-flotte 5s ease-in-out infinite; }
-.en-mini-carte--b { left: 50%; margin-left: 8px; top: calc(env(safe-area-inset-top, 0px) + 18px); width: 84px; height: 96px; background: #FA5C1A; --r: 8deg; animation-delay: -1.6s; }
-.en-mini-mot { font-size: 30px; animation: en-flotte 6s ease-in-out infinite; }
-.en-mini-mot--a { right: 50%; margin-right: 6px; top: calc(env(safe-area-inset-top, 0px) + 50px); --r: -12deg; animation-delay: -2s; }
-@keyframes en-flotte { 0%, 100% { transform: translateY(0) rotate(var(--r, 0deg)); } 50% { transform: translateY(-6px) rotate(calc(var(--r, 0deg) * 1.2)); } }
-@media (prefers-reduced-motion: reduce) { .en-mini-carte, .en-mini-mot { animation: none; transform: rotate(var(--r, 0deg)); } }
