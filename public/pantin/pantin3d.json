@@ -1026,6 +1026,7 @@
   "w": 1254,
   "h": 303
  },
+ "paupBas": true,
  "couleurs": {
   "bras": "#FDE0B9",
   "jambe": "#FDE0B9",

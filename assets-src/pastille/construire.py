@@ -31,6 +31,8 @@ MEMBRES = {'creme': ('#FDE0B9', '#EDB98A'), 'brun': ('#481E0F', '#6E3A24'), 'ora
 OMBRE_CORPS = '#F6CB98'  # ombre plate dans le bas du nuage
 hexrgb = lambda h: tuple(int(h[i:i + 2], 16) for i in (1, 3, 5))
 DECALE_BRAS = 110   # px HD : les épaules rentrent sous le nuage, plus étroit que l'ancien corps
+# La tête du logo est plus grosse que l'ancien corps : bras plus longs et plus épais, mains plus grandes.
+ALLONGE, EPAIS, MAIN = 1.3, 1.35, 1.3
 T = 2508
 
 def git_bytes(chemin):
@@ -126,6 +128,17 @@ for i, cote in enumerate(['g', 'd']):
         clip = f'<clipPath id="l"><path d="{lid}"/></clipPath><clipPath id="o"><path d="{e["oeil"]}"/></clipPath>'
         rendre_svg(cadre(f'<g clip-path="url(#l)"><path d="{e["oeil"]}" fill="{CREME}" stroke="{CREME}" stroke-width="6"/></g>'
                          f'<g clip-path="url(#o)">{trait}</g>', clip), dossier / f'paupiere-{etape}.webp', W // 2, H // 2)
+    # Paupières basses : le bas de l'œil remonte en arc (yeux qui sourient), et l'œil rieur fermé.
+    hh = gy1 - gy0
+    for etape, f in [('b25', .3), ('b40', .45)]:
+        yc, ys = gy1 - hh * f, gy1 - hh * f * .3
+        bas = f'M{gx0 - 10} {gy1 + 10} V{ys} Q{(gx0 + gx1) / 2} {2 * yc - ys} {gx1 + 10} {ys} V{gy1 + 10} Z'
+        rendre_svg(cadre(f'<g clip-path="url(#l)"><path d="{e["oeil"]}" fill="{CREME}" stroke="{CREME}" stroke-width="6"/></g>',
+                         f'<clipPath id="l"><path d="{bas}"/></clipPath>'), dossier / f'paupiere-{etape}.webp', W // 2, H // 2)
+    yj = gy0 + hh * .62
+    rendre_svg(cadre(f'<path d="{e["oeil"]}" fill="{CREME}" stroke="{CREME}" stroke-width="6"/>'
+                     f'<path d="M{gx0 + 8} {yj} Q{(gx0 + gx1) / 2} {yj - hh * .62} {gx1 - 8} {yj}" fill="none" stroke="{BRUN}" stroke-width="10" stroke-linecap="round"/>'),
+               dossier / 'paupiere-joie.webp', W // 2, H // 2)
     r = pr * 1.05
     etoile = ' '.join(f'{px + (r if k % 2 == 0 else r * .45) * np.sin(k * np.pi / 5):.1f},{py - (r if k % 2 == 0 else r * .45) * np.cos(k * np.pi / 5):.1f}' for k in range(10))
     coeur = f'M{px} {py + r * .85} C{px - r * 1.3} {py - r * .1} {px - r * .75} {py - r * 1.05} {px} {py - r * .35} C{px + r * .75} {py - r * 1.05} {px + r * 1.3} {py - r * .1} {px} {py + r * .85} Z'
@@ -143,6 +156,7 @@ for i, cote in enumerate(['g', 'd']):
 sy = np.mean([np.array(points(d))[:, 1].mean() for d in V['sourcils']])
 nouveau['sourcils']['y'] = round(TY + sy * S, 1)
 nouveau['larmes']['y'] = ANCIEN['larmes']['y'] + DESCENTE
+nouveau['paupBas'] = True
 nouveau['attaches']['bras-g'][0] += DECALE_BRAS
 nouveau['attaches']['bras-d'][0] -= DECALE_BRAS
 # Couleurs lues par reviz-rig3d.js (absentes : celles de l'argile).
@@ -154,11 +168,37 @@ ca = git_json('public/pantin/bras/caoutchouc.json')
 for cote, sens in [('g', 1), ('d', -1)]:
     for k in ('S', 'W'):
         ca[cote][k][0] += sens * DECALE_BRAS
+def grossir_main(m):
+    m['taille'] = [round(v * MAIN, 1) for v in m['taille']]
+    for k in ('poignet', 'cheville'):
+        if k in m:
+            m[k] = [round(v * MAIN, 1) for v in m[k]]
+def epaissir_tube(t):
+    t['taille'][0] = round(t['taille'][0] * EPAIS)
+    t['largeur'] = round(t['largeur'] * EPAIS, 2)
+for cote in ('g', 'd'):
+    S0, W0 = ca[cote]['S'], ca[cote]['W']
+    ca[cote]['W'] = [round(S0[k] + (W0[k] - S0[k]) * ALLONGE, 1) for k in (0, 1)]
+    epaissir_tube(ca[cote]['tube']); grossir_main(ca[cote]['main'])
+for cote, j in ca.get('coucou', {}).items():
+    epaissir_tube(j['tube']); grossir_main(j['main'])
 (PANTIN / 'bras/caoutchouc.json').write_text(json.dumps(ca, indent=1))
+br = git_json('public/pantin/bras/bras.json')
+for m in br['pieces'].values():
+    grossir_main(m)
+(PANTIN / 'bras/bras.json').write_text(json.dumps(br, indent=1))
+ja = git_json('public/pantin/jambes/jambes.json')
+for cote in ('g', 'd'):
+    epaissir_tube(ja[cote]['tube'])
+    for k in ('pied', 'pointe'):
+        if k in ja[cote]:
+            grossir_main(ja[cote][k])
+(PANTIN / 'jambes/jambes.json').write_text(json.dumps(ja, indent=1))
 for f in sorted((PANTIN / 'bras/grandes').glob('*.json')):
     if f.name == 'index.json':
         continue
     j = git_json(f'public/pantin/bras/grandes/{f.name}')
+    epaissir_tube(j['tube']); grossir_main(j['main'])
     if 'axe_hd' in j:
         sens = 1 if '-g.' in f.name else -1
         j['axe_hd'] = [[round(a + sens * DECALE_BRAS, 1), b] for a, b in j['axe_hd']]
@@ -179,7 +219,10 @@ def repeindre(chemin, tube=False):
         flou = ndimage.gaussian_filter(lum, max(1.5, max(im.size) / 60))
         pli = m & ndimage.binary_erosion(m, iterations=max(2, round(max(im.size) * 0.03))) & ((flou - lum) > 16)
         out[ndimage.binary_opening(pli, iterations=1), :3] = hexrgb(MEMBRES[1])
-    Image.fromarray(out.clip(0, 255).astype(np.uint8)).save(PANTIN / chemin, 'WEBP', quality=92, method=6)
+    im2 = Image.fromarray(out.clip(0, 255).astype(np.uint8))
+    if tube:
+        im2 = im2.resize((round(im2.width * EPAIS), im2.height), Image.LANCZOS)
+    im2.save(PANTIN / chemin, 'WEBP', quality=92, method=6)
 
 for p in sorted(PANTIN.glob('bras/*.webp')) + sorted(PANTIN.glob('bras/grandes/*.webp')) + sorted(PANTIN.glob('jambes/*.webp')) + [PANTIN / 'jambes.webp']:
     rel = p.relative_to(PANTIN).as_posix()

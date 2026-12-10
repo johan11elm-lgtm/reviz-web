@@ -10,31 +10,31 @@
   ],
   "tube": {
    "taille": [
-    140,
+    189,
     288
    ],
    "debut": 90,
    "longueur": 175,
-   "largeur": 100.0
+   "largeur": 135.0
   },
   "pied": {
    "taille": [
-    308,
-    204
+    400.4,
+    265.2
    ],
    "cheville": [
-    219.48407836072965,
+    285.3,
     0.0
    ]
   },
   "pointe": {
    "taille": [
-    220,
-    232
+    286.0,
+    301.6
    ],
    "cheville": [
-    169.0,
-    28.0
+    219.7,
+    36.4
    ],
    "angle": 47.0,
    "source": "jambes-saut-v2a"
@@ -51,31 +51,31 @@
   ],
   "tube": {
    "taille": [
-    140,
+    189,
     289
    ],
    "debut": 90,
    "longueur": 176,
-   "largeur": 101.0
+   "largeur": 136.35
   },
   "pied": {
    "taille": [
-    308,
-    204
+    400.4,
+    265.2
    ],
    "cheville": [
-    87.83133317998113,
+    114.2,
     0.0
    ]
   },
   "pointe": {
    "taille": [
-    220,
-    232
+    286.0,
+    301.6
    ],
    "cheville": [
-    40.0,
-    34.0
+    52.0,
+    44.2
    ],
    "angle": -46.0,
    "source": "jambes-saut-v2a"

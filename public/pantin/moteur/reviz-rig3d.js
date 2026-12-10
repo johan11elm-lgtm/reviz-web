@@ -170,7 +170,9 @@
           ${img('corps.webp')}
           ${img('sous-sourcils.webp')}
           ${yeux.map((y) => `<g transform="translate(${y.x} ${y.y})">${['p25', 'p50', 'p75', 'p100'].map((e) =>
-            `<image class="paup" data-cote="${y.cote}" data-etape="${e}" href="${base}${y.dossier}/paupiere-${e}.webp" width="${y.w}" height="${y.h}" opacity="0"/>`).join('')}</g>`).join('')}
+            `<image class="paup" data-cote="${y.cote}" data-etape="${e}" href="${base}${y.dossier}/paupiere-${e}.webp" width="${y.w}" height="${y.h}" opacity="0"/>`).join('')}
+            ${G.paupBas ? ['b25', 'b40', 'joie'].map((e) =>
+            `<image class="paupb" data-cote="${y.cote}" data-etape="${e}" href="${base}${y.dossier}/paupiere-${e}.webp" width="${y.w}" height="${y.h}" opacity="0"/>`).join('') : ''}</g>`).join('')}
           ${['g', 'd'].map((c) => `<g class="sourcil" data-cote="${c}"><g clip-path="url(#${id}-demi-${c})">${img('sourcils.webp')}</g></g>`).join('')}
           <g class="bras-devant" filter="url(#${id}-ombre-bras)"></g>
           <g class="bouche">${BOUCHES_3D.map((n) => `<g class="vis" data-nom="${n}" opacity="${n === 'repos' ? 1 : 0}">${img('bouche-' + n + '.webp')}</g>`).join('')}</g>
@@ -237,6 +239,7 @@
     // Yeux spéciaux (argile3d/yeux_speciaux.py) : etat.yeux<Nom> (0 -> 1), l'objet grossit, l'iris s'efface.
     const nomYeux = (n) => 'yeux' + n[0].toUpperCase() + n.slice(1);
     const specialEl = qa('.special'), irisNormalEl = qa('.iris-normal');
+    const paupbEl = qa('.paupb');
     const irisEl = qa('.iris'), paupEl = qa('.paup'), sourcilEl = qa('.sourcil'), visEl = qa('.vis'), boucheEl = q('.bouche');
 
     // Course de l'iris : jusqu'au bord de l'ouverture dans la direction du regard (lancer de rayon).
@@ -438,8 +441,18 @@
         el.setAttribute('transform', tr);
       }
       // Paupières : étapes générées (25, 50, 75, 100 %).
+      // Paupières basses (pantin3d.json « paupBas ») : l'œil se plisse par en dessous (content), et les
+      // yeux rieurs se ferment en arc ; sans elles, les rieurs ferment la paupière du haut.
+      // Yeux spéciaux (étoiles, cœurs, spirale) : rien ne les cache.
+      const special = Object.keys(G.speciaux || {}).some((n) => etat[nomYeux(n)] > 0.3);
+      const joie = G.paupBas && !special && etat.rieurs >= 0.5;
+      if (G.paupBas) for (const cote of ['g', 'd']) {
+        const fb = joie ? 1 : Math.max(etat['paupBas' + cote.toUpperCase()] || 0, etat.rieurs);
+        const etape = special ? null : joie ? 'joie' : fb < 0.12 ? null : fb < 0.3 ? 'b25' : 'b40';
+        for (const el of paupbEl) if (el.dataset.cote === cote) el.setAttribute('opacity', el.dataset.etape === etape ? 1 : 0);
+      }
       for (const cote of ['g', 'd']) {
-        const f = Math.min(1, etat['paup' + cote.toUpperCase()] + etat.clin + etat.rieurs);
+        const f = joie ? 0 : Math.min(1, etat['paup' + cote.toUpperCase()] + etat.clin + (G.paupBas ? 0 : etat.rieurs));
         const etape = f < 0.125 ? null : f < 0.375 ? 'p25' : f < 0.625 ? 'p50' : f < 0.875 ? 'p75' : 'p100';
         for (const el of paupEl) if (el.dataset.cote === cote) el.setAttribute('opacity', el.dataset.etape === etape ? 1 : 0);
       }
