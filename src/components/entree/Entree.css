@@ -394,3 +394,8 @@
 .en-nomad:not(.en-nomad--large):not(.en-nomad--bienvenue) .en-defile { display: flex; flex-direction: column; }
 .en-nomad:not(.en-nomad--large):not(.en-nomad--bienvenue) .en-carte { margin: auto; width: 100%; box-sizing: border-box; }
 .en-pastille { align-self: center; flex: none; line-height: 0; border-radius: 50%; box-shadow: 0 0 0 5px #fff, 0 10px 24px -10px rgba(250,92,26,.55); }
+
+/* Ordinateur : fond pêche et très grand « réviz » en filigrane derrière la carte. */
+.en-nomad--filigrane { background: #FCE3D3; }
+.en-nomad--filigrane .en-defile { overflow: hidden; }
+.en-nomad--filigrane .en-defile::before { content: 'réviz'; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%) rotate(-8deg); font-size: 420px; font-weight: 800; letter-spacing: -.04em; color: #FA5C1A; opacity: .08; pointer-events: none; white-space: nowrap; }
