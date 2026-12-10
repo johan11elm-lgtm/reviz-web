@@ -669,9 +669,7 @@ html.native .home-page .hm-case--maintenant .hm-case-rond { animation: none; }
 .home-page .nm-stats li { display: grid; grid-template-columns: auto auto; justify-content: center; align-items: center; column-gap: 6px; text-align: center; }
 .home-page .nm-stats b { font-size: 21px; font-weight: 800; color: var(--rv-encre); }
 .home-page .nm-stats small { grid-column: 1 / -1; font-size: 11.5px; line-height: 1.25; color: var(--rv-doux); }
-.home-page .nm-stat-ico { width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: #E8F1FC; color: var(--rv-vif); }
-.home-page .nm-stat-ico svg { width: 18px; height: 18px; }
-.home-page .nm-stat-ico--xp, .home-page .nm-stat-ico--niveau { background: var(--rv-encre); color: #fff; font-size: 11px; font-weight: 800; }
+.home-page .nm-stat-ico { width: 34px; height: 34px; display: block; }
 
 /* Recherche et raccourcis ronds */
 .home-page .nm-recherche {

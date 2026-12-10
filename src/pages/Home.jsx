@@ -1,4 +1,5 @@
 import { useState, useEffect, useMemo, useRef } from 'react';
+import { pictoUrl } from '../utils/pictos';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { BottomNav, EtoileIA } from '../components/BottomNav';
@@ -78,11 +79,7 @@ function jourDans(n) {
   return majuscule(d.toLocaleDateString('fr-FR', { weekday: 'long' }));
 }
 
-const Flamme = () => (
-  <svg width="15" height="15" viewBox="0 0 24 24" fill="#FF8A3D" aria-hidden="true">
-    <path d="M12 2c1 3.5 5 6 5 11a5 5 0 0 1-10 0c0-2.2 1-3.8 2.2-5 .2 1.6 1 2.6 2 3 0-3.3.4-6 .8-9z" />
-  </svg>
-);
+const Flamme = () => <img src={pictoUrl('flamme')} width="18" height="18" alt="" aria-hidden="true" style={{ display: 'block' }} />;
 
 function useProchainControle(currentUser) {
   const uid = currentUser?.uid;
@@ -498,11 +495,9 @@ export default function Home() {
 
   const stats = (
     <ul className="nm-stats" aria-label="Tes chiffres">
-      <li><span className="nm-stat-ico nm-stat-ico--xp" aria-hidden="true">XP</span><b>{xpTotal}</b><small>Points d’expérience</small></li>
-      <li><span className="nm-stat-ico" aria-hidden="true"><Flamme /></span><b>{streak}</b><small>{gels.length ? 'jours, série protégée' : 'jours de suite'}</small></li>
-      <li><span className="nm-stat-ico nm-stat-ico--niveau" aria-hidden="true">
-        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="9" r="5.5" /><path d="m9 13.5-1.5 7.5 4.5-2.5 4.5 2.5-1.5-7.5" /></svg>
-      </span><b>{level}</b><small>Niveau</small></li>
+      <li><img className="nm-stat-ico" src={pictoUrl('xp')} width="34" height="34" alt="" /><b>{xpTotal}</b><small>Points d’expérience</small></li>
+      <li><img className="nm-stat-ico" src={pictoUrl('flamme')} width="34" height="34" alt="" /><b>{streak}</b><small>{gels.length ? 'jours, série protégée' : 'jours de suite'}</small></li>
+      <li><img className="nm-stat-ico" src={pictoUrl('niveau')} width="34" height="34" alt="" /><b>{level}</b><small>Niveau</small></li>
     </ul>
   );
   const tete = !isDesktop && (
