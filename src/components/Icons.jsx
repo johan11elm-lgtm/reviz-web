@@ -3,7 +3,8 @@
 // Remplacent les emojis d'interface : une icône fait 1em (classe .rv-ico,
 // icons.css) et hérite donc de la taille du texte ou du conteneur. Dans un
 // .rv-icon-square, la taille est fixée par le carré.
-// Les illustrations (badges, matières, états vides) restent des mascottes.
+// En petit, les mascottes deviennent des pictos (utils/pictos.js, même trait) ;
+// le personnage ne reste que pour les grands formats (cf. Mascot.jsx).
 // -------------------------------------------------------
 
 const Icon = ({ children, className = '', ...rest }) => (

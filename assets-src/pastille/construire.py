@@ -32,7 +32,7 @@ OMBRE_CORPS = '#F6CB98'  # ombre plate dans le bas du nuage
 hexrgb = lambda h: tuple(int(h[i:i + 2], 16) for i in (1, 3, 5))
 DECALE_BRAS = 110   # px HD : les épaules rentrent sous le nuage, plus étroit que l'ancien corps
 # La tête du logo est plus grosse que l'ancien corps : bras plus longs et plus épais, mains plus grandes.
-ALLONGE, EPAIS, MAIN = 1.3, 1.35, 1.3
+ALLONGE, EPAIS, MAIN = 1.3, 1.45, 1.6
 T = 2508
 
 def git_bytes(chemin):

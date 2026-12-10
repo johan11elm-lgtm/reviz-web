@@ -1,4 +1,5 @@
 import './Mascot.css';
+import { PICTO_DE_POSE, pictoUrl } from '../utils/pictos';
 
 /**
  * Available mascot poses. Each maps to variants in /public/mascot/
@@ -39,6 +40,9 @@ export const MASCOT_POSES = {
   latin:       { num: 'm15', alt: 'Cerveau latiniste couronné de laurier' },
   musique:     { num: 'm16', alt: 'Cerveau musicien à la flûte' },
   eps:         { num: 'm17', alt: 'Cerveau sportif avec son ballon' },
+  // Matières sans illustration : picto seulement (en grand, la pose de repli).
+  nsi:         { num: null, alt: 'Picto informatique' },
+  ses:         { num: null, alt: 'Picto sciences économiques et sociales' },
 
   // --- Situations (série 2026-08) ---
   quiz:        { num: 's1', alt: 'Cerveau qui appuie sur un buzzer' },
@@ -64,11 +68,25 @@ export function mascotVariant(size) {
   return targetPx <= 256 ? '@256' : '@512';
 }
 
+/**
+ * Nouvelle DA : le personnage ne s'affiche qu'en grand, dans six poses ; en dessous de
+ * SEUIL_PICTO px, la mascotte devient un picto (trait encre + tache de couleur, cf. utils/pictos).
+ */
+export const SEUIL_PICTO = 80;
+export const POSES_PERSONNAGE = ['hello', 'celebration', 'thinking', 'reading', 'scan', 'sad'];
+/** Pose du personnage montrée en grand à la place d'une pose sans illustration. */
+export const REPLI_GRAND = {
+  flashcard: 'reading', sleeping: 'sad', writing: 'reading', trophy: 'celebration', confused: 'sad', fire: 'celebration',
+  graduation: 'celebration', search: 'thinking', pointing: 'hello', quiz: 'hello', coach: 'hello', levelup: 'celebration',
+  retour: 'hello', soir: 'reading', examen: 'reading', scanphone: 'scan', muscu: 'thinking',
+};
+const poseGrande = (pose) => (POSES_PERSONNAGE.includes(pose) ? pose : REPLI_GRAND[pose] ?? 'reading');
+
 /** Build the asset base URL for a given pose. */
 function getMascotBase(pose, size) {
-  const meta = MASCOT_POSES[pose];
-  if (!meta) return null;
-  return `/mascot/pose-${meta.num}-${pose}${mascotVariant(size)}`;
+  if (!MASCOT_POSES[pose]) return null;
+  const p = poseGrande(pose);
+  return `/mascot/pose-${MASCOT_POSES[p].num}-${p}${mascotVariant(size)}`;
 }
 
 /**
@@ -105,6 +123,23 @@ export function Mascot({
       console.warn(`<Mascot pose="${pose}"> — unknown pose. Available:`, Object.keys(MASCOT_POSES));
     }
     return null;
+  }
+
+  // Petite taille : le picto, dans un <img> comme la mascotte (mêmes classes, même boîte).
+  if (size < SEUIL_PICTO && PICTO_DE_POSE[pose]) {
+    const [trace, teinte] = PICTO_DE_POSE[pose];
+    return (
+      <img
+        src={pictoUrl(trace, teinte)}
+        alt={alt ?? meta.alt}
+        width={size}
+        height={size}
+        draggable={false}
+        className={['mascot', 'mascot--picto', className].filter(Boolean).join(' ')}
+        style={{ width: size, height: size, ...style }}
+        {...rest}
+      />
+    );
   }
 
   const base = getMascotBase(pose, size);
