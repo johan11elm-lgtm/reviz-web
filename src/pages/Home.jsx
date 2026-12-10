@@ -35,7 +35,6 @@ import { detailSerie, computeLevel, computeBadges } from '../utils/gamification'
 import { subjectMascot } from '../utils/subjects';
 import { refreshReminder, planifierRappelFinEssai } from '../services/reminderService';
 import { AchievementToast } from '../components/AchievementToast';
-import { JeuxAnnonce, annonceJeuxVue } from '../components/jeux/JeuxAnnonce';
 import { RevizPlusAnnonce, annonceRevizPlusVue } from '../components/RevizPlusAnnonce';
 import { ThemeEssai, essaiThemeVu } from '../components/ThemeEssai';
 import { useTheme } from '../context/ThemeContext';
@@ -115,27 +114,22 @@ export default function Home() {
   const [annonceBF, setAnnonceBF] = useState(() => blackFridayEnCours() && ACHAT_DANS_L_APP && !isGuest && !isPremium
     && !!currentUser?.uid && (!blackFridayVu(currentUser.uid) || new URLSearchParams(window.location.search).get('offre') === 'black_friday'));
   const [annonceRevizPlus, setAnnonceRevizPlus] = useState(() => !annonceBF && ACHAT_STRIPE && revizPlusOffert && !isGuest && !!currentUser?.uid && !annonceRevizPlusVue(currentUser.uid));
-  // Annonce de la sortie : Réviz Games (celle de la Battle, du 22/10, n'est plus montrée).
-  // En essai, jamais avant une première révision : c'était le premier écran du nouveau venu, et
-  // un essai sur trois ne faisait que jouer puis repartait (10/11).
-  const [annonceJeux, setAnnonceJeux] = useState(() => !annonceBF && !annonceRevizPlus && !!currentUser?.uid && !annonceJeuxVue(currentUser.uid)
-    && (!isGuest || loadRevisions().length > 0));
   const { theme, isDark } = useTheme();
   const [essaiTheme, setEssaiTheme] = useState(() => !essaiThemeVu());
   // Rappel de 17 h proposé à l'ouverture (08/11), jamais en même temps qu'une annonce,
   // seulement après une première révision ; espacement dans utils/demandeRappel.js.
   // Retour après 3 jours sans réviser (11/11, utils/retourAbsence.js) : avant le rappel, jamais avec une annonce.
-  const [retour, setRetour] = useState(() => (!annonceBF && !annonceRevizPlus && !annonceJeux && !isGuest
+  const [retour, setRetour] = useState(() => (!annonceBF && !annonceRevizPlus && !isGuest
     ? retourAProposer(currentUser?.uid, loadRevisions()) : null));
   const [concentration, setConcentration] = useState(false);
   // Fin de l'essai de 7 jours (17/11) : un écran, une fois, avant toute autre annonce du jour.
   // essaiPlusPris arrive avec le profil (après le premier rendu) : décidé dans un effet.
   const [finEssai, setFinEssai] = useState(false);
   useEffect(() => {
-    if (essaiPlusPris && !hasRevizPlus && !isGuest && currentUser?.uid && !annonceBF && !annonceRevizPlus && !annonceJeux
+    if (essaiPlusPris && !hasRevizPlus && !isGuest && currentUser?.uid && !annonceBF && !annonceRevizPlus
       && !finEssaiVue(currentUser.uid)) setFinEssai(true);
-  }, [essaiPlusPris, hasRevizPlus, isGuest, currentUser?.uid, annonceBF, annonceRevizPlus, annonceJeux]);
-  const [rappelOuverture, setRappelOuverture] = useState(() => !annonceBF && !annonceRevizPlus && !annonceJeux && !retour && loadRevisions().length > 0);
+  }, [essaiPlusPris, hasRevizPlus, isGuest, currentUser?.uid, annonceBF, annonceRevizPlus]);
+  const [rappelOuverture, setRappelOuverture] = useState(() => !annonceBF && !annonceRevizPlus && !retour && loadRevisions().length > 0);
   // Les thèmes Réviz+ sont des thèmes clairs : pas d'invitation à les essayer en sombre.
   const montrerEssai = essaiTheme && hasRevizPlus && !isGuest && !isDark && !themeById(theme)?.premium;
   const [caseChoisie, setCaseChoisie] = useState(null);
@@ -614,10 +608,9 @@ export default function Home() {
 
   return (
     <div className={`app app--no-halo home-page nm-page${isDesktop ? ' app--large nm-page--large' : ''}`} style={style}>
-      {newBadge && !annonceJeux && <AchievementToast badge={newBadge} onDone={() => setNewBadge(null)} />}
+      {newBadge && <AchievementToast badge={newBadge} onDone={() => setNewBadge(null)} />}
       {annonceBF && <AnnonceBlackFriday uid={currentUser.uid} classe={getUserLevel()?.classe} onClose={() => setAnnonceBF(false)} />}
       {annonceRevizPlus && <RevizPlusAnnonce uid={currentUser.uid} onClose={() => setAnnonceRevizPlus(false)} />}
-      {annonceJeux && <JeuxAnnonce uid={currentUser.uid} onClose={() => setAnnonceJeux(false)} />}
       {finEssai && <FinEssaiPlus uid={currentUser.uid} onClose={() => setFinEssai(false)} />}
       {retour && !finEssai && (
         <RetourAbsence uid={currentUser.uid} prenom={currentUser.displayName?.split(' ')[0]} jours={retour.jours} repere={retour.repere}

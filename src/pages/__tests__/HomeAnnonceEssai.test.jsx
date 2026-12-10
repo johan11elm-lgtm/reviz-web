@@ -37,28 +37,17 @@ beforeEach(() => {
   revisions.liste = []
 })
 
-describe('<Home /> — annonce Réviz Games', () => {
-  it('en essai, pas d’annonce tant que l’élève n’a rien révisé', () => {
-    auth.valeur = profil('invite-abc', true)
-    localStorage.setItem('reviz-onboarded-invite-abc', '1')
-    rendre()
-    expect(annonce()).toBeNull()
-    // Elle n'est pas notée comme vue : elle viendra après la première révision.
-    expect(localStorage.getItem('reviz-annonce-jeux-invite-abc')).toBeNull()
-  })
-
-  it('en essai, l’annonce vient après une première révision', () => {
+describe('<Home /> — plus d’annonce Réviz Games', () => {
+  it('ni en essai après une révision, ni avec un compte', () => {
     auth.valeur = profil('invite-abc', true)
     localStorage.setItem('reviz-onboarded-invite-abc', '1')
     revisions.liste = [{ id: '1', type: 'exercices', revisedAt: Date.now() }]
-    rendre()
-    expect(annonce()).toBeInTheDocument()
-  })
-
-  it('avec un compte, l’annonce s’ouvre comme avant, révision ou non', () => {
+    const { unmount } = rendre()
+    expect(annonce()).toBeNull()
+    unmount()
     auth.valeur = profil('abc', false)
     localStorage.setItem('reviz-onboarded-abc', '1')
     rendre()
-    expect(annonce()).toBeInTheDocument()
+    expect(annonce()).toBeNull()
   })
 })
