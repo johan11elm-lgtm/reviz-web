@@ -105,7 +105,8 @@ export function EntreeEcran({ teinte = 'peche', bulle, expression = 'content', g
   if (logo) return <Bienvenue {...{ titre, expression, geste, isDesktop, children, dessous }} />;
 
   return (
-    <div className={`app app--no-halo en-page en-nomad en--${teinte} en--${taille}${isDesktop ? ' app--large en-nomad--large en-nomad--filigrane' : ''}`}>
+    <div className={`app app--no-halo en-page en-nomad en-nomad--filigrane en--${teinte} en--${taille}${isDesktop ? ' app--large en-nomad--large' : ''}`}>
+      <span className="en-filigrane" aria-hidden="true">réviz</span>
       <div className="content en-defile">
         <div className="en-carte">
           {tete}

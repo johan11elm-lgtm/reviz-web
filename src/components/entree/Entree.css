@@ -395,7 +395,8 @@
 .en-nomad:not(.en-nomad--large):not(.en-nomad--bienvenue) .en-carte { margin: auto; width: 100%; box-sizing: border-box; }
 .en-pastille { align-self: center; flex: none; line-height: 0; border-radius: 50%; box-shadow: 0 0 0 5px #fff, 0 10px 24px -10px rgba(250,92,26,.55); }
 
-/* Ordinateur : fond pêche et très grand « réviz » en filigrane derrière la carte. */
-.en-nomad--filigrane { background: #FCE3D3; }
-.en-nomad--filigrane .en-defile { overflow: hidden; }
-.en-nomad--filigrane .en-defile::before { content: 'réviz'; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%) rotate(-8deg); font-size: 420px; font-weight: 800; letter-spacing: -.04em; color: #FA5C1A; opacity: .08; pointer-events: none; white-space: nowrap; }
+/* Fond pêche et très grand « réviz » en filigrane derrière la carte (téléphone et ordinateur). */
+.en-nomad--filigrane { position: relative; overflow: hidden; background: #FCE3D3; }
+.en-filigrane { position: absolute; z-index: 0; left: 50%; bottom: -40px; transform: translateX(-50%) rotate(-8deg); font-size: 190px; font-weight: 800; letter-spacing: -.04em; line-height: 1; color: #FA5C1A; opacity: .08; pointer-events: none; white-space: nowrap; }
+/* Ordinateur : très grand, au centre derrière la carte (sur téléphone, la carte occupe le centre). */
+.en-nomad--large .en-filigrane { top: 50%; bottom: auto; font-size: 420px; transform: translate(-50%, -50%) rotate(-8deg); }
