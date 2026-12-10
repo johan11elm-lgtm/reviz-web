@@ -136,11 +136,18 @@ export function EntreeEcran({ teinte = 'peche', bulle, expression = 'content', g
               </span>
             )}
             {titre}
-            {!pantin && <span className="en-titre-emote" aria-hidden="true" key={expression}><Mascot pose={POSE[expression] ?? 'hello'} size={isDesktop ? 64 : 56} alt="" /></span>}
+            {!pantin && isDesktop && <span className="en-titre-emote" aria-hidden="true" key={expression}><Mascot pose={POSE[expression] ?? 'hello'} size={64} alt="" /></span>}
           </div>
           {children}
           {dessous && <div className="en-dessous">{dessous}</div>}
         </div>
+        {/* Téléphone : Réviz en grand sous la carte, dans le bloc orange, au lieu d'un écran vide. */}
+        {!isDesktop && !pantin && (
+          <div className="en-scene" aria-hidden="true">
+            <Pantin size={280} expression={expression} entree={geste} repli={null} label="Réviz" />
+            <span className="en-colle-mot en-colle-mot--scene">réviz</span>
+          </div>
+        )}
       </div>
     </div>
   );
