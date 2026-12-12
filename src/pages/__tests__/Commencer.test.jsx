@@ -104,6 +104,11 @@ describe('<Commencer /> — les questions avant le compte', () => {
     expect(mesure.mesurer).toHaveBeenCalledWith('entree_vue', { etape: 'bonjour', via: 'fiche', fiche: true })
   })
 
+  it('venu d’un compte TikTok (?via=tiktok-lecons) : via « tiktok » et le compte', () => {
+    ecrire('/commencer?via=tiktok-lecons')
+    expect(mesure.mesurer).toHaveBeenCalledWith('entree_vue', { etape: 'bonjour', via: 'tiktok', tiktok: 'lecons', fiche: false })
+  })
+
   it('plan déjà prêt (retour depuis l’inscription) : « C’est prêt » directement', () => {
     localStorage.setItem('reviz-entree-attente', JSON.stringify({ le: Date.now(), prenom: 'Léa', classe: '4ème', controle: 'aucun', blocage: 'quoi', objectif: 'haut', fini: true }))
     ecrire()

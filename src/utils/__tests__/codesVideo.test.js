@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest'
 import fs from 'node:fs'
-import { CODES_VIDEO, FORME_CODE, VIA_VIDEO, lienEssai, normaliserCode } from '../codesVideo'
+import { CODES_VIDEO, FORME_CODE, VIA_VIDEO, COMPTES_TIKTOK, decouperVia, lienEssai, normaliserCode } from '../codesVideo'
 import { PROGRAMME_CLASSES, classeSlug } from '../programme'
 
 // Garde-fou pour les sessions qui ajoutent des codes : une faute dans le
@@ -46,5 +46,26 @@ describe('lienEssai', () => {
   it('code inconnu : essai simple, sans code', () => {
     expect(lienEssai('zz99')).toBe('/essai?via=reseaux')
     expect(lienEssai('../admin')).toBe('/essai?via=reseaux')
+  })
+})
+
+describe('decouperVia (un lien par compte TikTok)', () => {
+  it('« tiktok-<compte connu> » : via tiktok et le compte', () => {
+    expect(decouperVia('tiktok-lecons')).toEqual({ via: 'tiktok', tiktok: 'lecons' })
+    expect(decouperVia('TIKTOK-Astuces')).toEqual({ via: 'tiktok', tiktok: 'astuces' })
+    for (const c of COMPTES_TIKTOK) expect(decouperVia(`tiktok-${c}`)).toEqual({ via: 'tiktok', tiktok: c })
+  })
+  it('« tiktok-<inconnu> » : via tiktok seul', () => {
+    expect(decouperVia('tiktok-zzz')).toEqual({ via: 'tiktok' })
+    expect(decouperVia('tiktok-a1_b')).toEqual({ via: 'tiktok' })
+  })
+  it('toute autre valeur est rendue telle quelle', () => {
+    for (const v of ['tiktok', 'landing', 'Fiche', 'tiktok-', 'tiktokreviz', 'x-tiktok-reviz', 'tiktok-<x>', null, undefined]) {
+      expect(decouperVia(v)).toEqual({ via: v })
+    }
+  })
+  it('les clés sont celles de reviz-medias/publications.json, et tiennent dans les 20 caractères de ?via=', () => {
+    expect(COMPTES_TIKTOK).toEqual(['reviz', 'astuces', 'brevet', 'lecons'])
+    for (const c of COMPTES_TIKTOK) expect(`tiktok-${c}`.length).toBeLessThanOrEqual(20)
   })
 })

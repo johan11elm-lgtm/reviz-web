@@ -17,11 +17,13 @@ vi.mock('../../context/AuthContext', () => ({ useAuth: () => auth }))
 vi.mock('../../services/firebaseConfig', () => ({ db: {} }))
 vi.mock('firebase/firestore', () => ({ doc: vi.fn(), setDoc: vi.fn(async () => {}) }))
 vi.mock('../../services/userProfileService', () => ({ createUserProfile: vi.fn(async () => {}) }))
+const stats = vi.hoisted(() => ({ track: vi.fn() }))
+vi.mock('../../services/statsService', () => stats)
 
 const { default: FinishSetup } = await import('../FinishSetup')
 
 beforeEach(() => {
-  nav.mockClear(); auth.logout.mockClear()
+  nav.mockClear(); auth.logout.mockClear(); stats.track.mockClear()
   auth.currentUser = google
   auth.getUserLevel.mockReturnValue(null)
 })
@@ -59,5 +61,50 @@ describe('<FinishSetup /> — fin d’inscription Google, Apple…', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Me déconnecter' }))
     await waitFor(() => expect(nav).toHaveBeenCalledWith('/welcome', { replace: true }))
     expect(auth.logout).toHaveBeenCalledTimes(1)
+  })
+
+  // Naissance choisie dans les trois listes (année adulte : pas de détour par l'accord parental).
+  const naissance = () => {
+    fireEvent.change(screen.getByLabelText('Jour'), { target: { value: '3' } })
+    fireEvent.change(screen.getByLabelText('Mois'), { target: { value: '5' } })
+    fireEvent.change(screen.getByLabelText('Année'), { target: { value: '1990' } })
+  }
+
+  it('nouveau compte Google : compté à part (compte_cree_social), avec sa classe', async () => {
+    auth.getUserLevel.mockReturnValue({ cycle: 'college', classe: '4ème', specialites: [] })
+    render(<MemoryRouter><FinishSetup /></MemoryRouter>)
+    naissance()
+    fireEvent.click(screen.getByRole('checkbox'))
+    fireEvent.click(screen.getByRole('button', { name: 'Terminer' }))
+    await waitFor(() => expect(nav).toHaveBeenCalledWith('/', { replace: true }))
+    expect(stats.track).toHaveBeenCalledTimes(1)
+    expect(stats.track).toHaveBeenCalledWith('compte_cree_social', { classe: '4ème' })
+  })
+
+  it('renvoyé après une erreur : compte_cree_social ne part qu’une fois', async () => {
+    const signaler = vi.fn()
+    vi.stubGlobal('reportError', signaler)
+    auth.getUserLevel.mockReturnValue({ cycle: 'college', classe: '4ème', specialites: [] })
+    auth.refreshGate.mockRejectedValueOnce(new Error('réseau'))
+    render(<MemoryRouter><FinishSetup /></MemoryRouter>)
+    naissance()
+    fireEvent.click(screen.getByRole('checkbox'))
+    fireEvent.click(screen.getByRole('button', { name: 'Terminer' }))
+    await screen.findByText('Une erreur est survenue. Réessaie.')
+    fireEvent.click(screen.getByRole('button', { name: 'Terminer' }))
+    await waitFor(() => expect(nav).toHaveBeenCalledWith('/', { replace: true }))
+    expect(signaler).toHaveBeenCalledTimes(1)
+    expect(stats.track).toHaveBeenCalledTimes(1)
+    vi.unstubAllGlobals()
+  })
+
+  it('compte e-mail qui complète son profil : pas compté une deuxième fois', async () => {
+    auth.currentUser = lea
+    auth.getUserLevel.mockReturnValue({ cycle: 'college', classe: '4ème', specialites: [] })
+    render(<MemoryRouter><FinishSetup /></MemoryRouter>)
+    naissance()
+    fireEvent.click(screen.getByRole('button', { name: 'Continuer' }))
+    await waitFor(() => expect(nav).toHaveBeenCalledWith('/', { replace: true }))
+    expect(stats.track).not.toHaveBeenCalled()
   })
 })
