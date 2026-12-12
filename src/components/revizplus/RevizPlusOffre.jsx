@@ -687,8 +687,7 @@ function LimitesGratuites() {
  * Une fois par appareil, au retour sur l'accueil : ce qui revient en gratuit, puis l'offre.
  * 12/12 (A2-01) : le bouton plein ouvre la caisse du mensuel en un geste, le prix écrit dessus
  * (Stripe sur le site, App Store sur iPhone, au prix lu chez Apple). Si la caisse n'aboutit pas,
- * on se replie sur la feuille d'offre. Le Pass brevet et l'annuel restent dans « Voir les autres
- * formules ». La veille de la fin (moment « veille »), une fenêtre qui prévient seulement, une
+ * on se replie sur la feuille d'offre. Le Pass brevet et l'annuel restent dans « Autres formules ». La veille de la fin (moment « veille »), une fenêtre qui prévient seulement, une
  * fois par appareil : aucun paiement depuis elle, car l'offre du 1er mois réduit ne commence
  * qu'à la fin de l'essai (la veille pousserait au prix plein).
  * fin : la fin de l'essai (ms), connue par l'accueil.
@@ -708,7 +707,7 @@ function VeilleFinEssai({ uid, fin, onClose }) {
   }, [uid]);
   return (
     <Fenetre label="Dernier jour de Réviz+ offert" onClose={onClose}>
-      <div className="rpo-panneau rpo-panneau--peche rpo-panneau--centre">
+      <div className="rpo-panneau rpo-panneau--peche rpo-panneau--centre rpo-panneau--veille">
         <span className="ch-grain" aria-hidden="true" />
         <Mascot pose="hello" size={150} alt="" aria-hidden="true" />
       </div>
@@ -831,7 +830,7 @@ function FinEssaiCaisse({ uid, fin, onClose }) {
   if (enAttente) return <DemandeEnvoyee onClose={onClose} />;
   return (
     <Fenetre label="Fin de Réviz+ offert" onClose={onClose}>
-      <div className="rpo-panneau rpo-panneau--peche">
+      <div className={`rpo-panneau rpo-panneau--peche rpo-panneau--fin${ACHAT_DANS_L_APP && remise ? ' rpo-panneau--dense' : ''}`}>
         <span className="ch-grain" aria-hidden="true" />
         <BulleReviz lignes={['Belle semaine avec toi.', 'On continue ensemble ?']} pointe="droite" className="rpo-bulle" />
         <Mascot pose="hello" size={150} alt="" aria-hidden="true" />
@@ -858,10 +857,17 @@ function FinEssaiCaisse({ uid, fin, onClose }) {
       )}
       {/* Site seulement (DemanderParent ne s'affiche ni dans l'app iOS ni pour un invité). */}
       <DemanderParent lieu="fin_essai" enBouton />
-      {direct && <button type="button" className="rpo-lien" onClick={() => setOffre({})} disabled={paiement}>Voir les autres formules</button>}
-      <button type="button" className={ACHAT_DANS_L_APP ? 'rpo-lien' : 'rpo-btn'} onClick={onClose}>
-        {ACHAT_DANS_L_APP ? 'Continuer en gratuit' : 'Compris'}
-      </button>
+      {/* Les deux sorties sur une ligne quand la largeur le permet : « Continuer en gratuit » reste à l'écran. */}
+      {direct ? (
+        <div className="rpo-liens">
+          <button type="button" className="rpo-lien" onClick={() => setOffre({})} disabled={paiement}>Autres formules</button>
+          <button type="button" className="rpo-lien" onClick={onClose}>Continuer en gratuit</button>
+        </div>
+      ) : (
+        <button type="button" className={ACHAT_DANS_L_APP ? 'rpo-lien' : 'rpo-btn'} onClick={onClose}>
+          {ACHAT_DANS_L_APP ? 'Continuer en gratuit' : 'Compris'}
+        </button>
+      )}
     </Fenetre>
   );
 }

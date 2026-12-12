@@ -126,13 +126,13 @@ describe('paiement Réviz+', () => {
     fireEvent.click(screen.getByRole('radio', { name: /Au mois/ }))
     expect(screen.queryByText(/deux heures de cours particulier/)).not.toBeInTheDocument()
   })
-  it('fin d’essai : dit ce qui revient, une seule fois, et « Voir les autres formules » mène à l’offre', () => {
+  it('fin d’essai : dit ce qui revient, une seule fois, et « Autres formules » mène à l’offre', () => {
     localStorage.clear()
     expect(finEssaiVue('u1')).toBe(false)
     ecrire(<FinEssaiPlus uid="u1" onClose={() => {}} />)
     expect(screen.getByRole('heading', { name: 'Ta semaine de Réviz+ est finie' })).toBeInTheDocument()
     expect(finEssaiVue('u1')).toBe(true)
-    fireEvent.click(screen.getByRole('button', { name: 'Voir les autres formules' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Autres formules' }))
     expect(screen.getByRole('heading', { name: 'Garde Réviz+' })).toBeInTheDocument()
   })
   it('paiement pas terminé : le lieu rendu par Stripe est repris dans la mesure', () => {
@@ -344,7 +344,7 @@ describe('fin d’essai en un geste (12/12, A2-01)', () => {
     auth.offreFinEssaiJusquau = null
     auth.refreshPremium = vi.fn(() => new Promise(() => {}))
     ecrire(<FinEssaiPlus uid="u1" fin={t - 2 * H} onClose={() => {}} />)
-    fireEvent.click(screen.getByRole('button', { name: 'Voir les autres formules' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Autres formules' }))
     expect(screen.getByRole('radio', { name: /Au mois/ })).toHaveAccessibleName(/2,99/)
   })
 
@@ -398,10 +398,10 @@ describe('fin d’essai en un geste (12/12, A2-01)', () => {
     expect(screen.getByRole('radio', { name: /Au mois/ })).toHaveAttribute('aria-checked', 'true')
   })
 
-  it('« Voir les autres formules » garde le choix habituel (le Pass en 3e)', () => {
+  it('« Autres formules » garde le choix habituel (le Pass en 3e)', () => {
     auth.getUserLevel = () => ({ classe: '3ème' })
     ecrire(<FinEssaiPlus uid="u1" onClose={() => {}} />)
-    fireEvent.click(screen.getByRole('button', { name: 'Voir les autres formules' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Autres formules' }))
     expect(screen.getByRole('radio', { name: /Jusqu’au brevet/ })).toHaveAttribute('aria-checked', 'true')
   })
 
@@ -418,7 +418,7 @@ describe('fin d’essai en un geste (12/12, A2-01)', () => {
   it('« Demander à un parent » en vrai bouton, puis les liens discrets', () => {
     ecrire(<FinEssaiPlus uid="u1" onClose={() => {}} />)
     expect(screen.getByRole('button', { name: 'Demander à un parent de me l’offrir' })).toHaveClass('rpo-btn--second')
-    expect(screen.getByRole('button', { name: 'Voir les autres formules' })).toHaveClass('rpo-lien')
+    expect(screen.getByRole('button', { name: 'Autres formules' })).toHaveClass('rpo-lien')
     expect(screen.getByRole('button', { name: 'Continuer en gratuit' })).toHaveClass('rpo-lien')
   })
 

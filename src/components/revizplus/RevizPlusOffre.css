@@ -88,6 +88,12 @@
 .rpo-panneau--peche { background: var(--rv-peche-pale); }
 /* Réviz seule, sans bulle (veille de la fin d'essai, 12/12). */
 .rpo-panneau--centre { justify-content: center; }
+/* Fenêtres de fin d'essai : sur un écran trop bas pour tout montrer, le panneau (un décor) s'efface
+   au lieu de s'écraser en une fine bande ; le bouton et « Continuer en gratuit » restent à l'écran. */
+@media (max-height: 789px) { .rpo-panneau--fin { display: none; } }
+@media (max-height: 863px) { .rpo-panneau--fin.rpo-panneau--dense { display: none; } }
+@media (max-height: 739px) { .rpo-panneau--veille { display: none; } }
+.rpo-liens { display: flex; flex-wrap: wrap; justify-content: center; align-self: center; column-gap: 4px; }
 .rpo-panneau > :not(.ch-grain) { position: relative; z-index: 1; }
 .rpo-bulle { flex: 1; justify-content: flex-start; }
 .rpo-bulle .rv-bulle-txt { max-width: 190px; align-items: flex-start; padding: 10px 14px 12px; font-size: 17px; text-align: left; }

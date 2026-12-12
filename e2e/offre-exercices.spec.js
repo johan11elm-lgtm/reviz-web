@@ -109,15 +109,16 @@ test.describe('Limite d\'exercices et essai Réviz+', () => {
   })
 
   // 12/12 (A2-01) : le bouton plein ouvre la caisse du mensuel en un geste, le prix écrit dessus ;
-  // le Pass brevet et l'annuel restent dans « Voir les autres formules ».
+  // le Pass brevet et l'annuel restent dans « Autres formules ».
   test('fin de l’essai : un écran sur l’accueil, une fois, le prix sur le bouton, puis les autres formules', async ({ page }) => {
     await page.setViewportSize(TELEPHONE)
     await mockApiRoutes(page)
     await mockProgramme(page)
     let caisses = 0
     await page.route('**/api/create-checkout', route => { caisses += 1; return route.fulfill({ status: 500, contentType: 'application/json', body: '{}' }) })
-    const passe = Date.now() - 8 * 864e5
-    await compteRapide(page, { prenom: 'Ethan', birthDate: '2011-03-01', profil: { essaiPlus: { debut: passe, fin: passe + 7 * 864e5 } } })
+    // Essai ouvert il y a 15 jours, fini depuis 8 jours (l'offre de 48 h est passée).
+    const debut = Date.now() - 15 * 864e5
+    await compteRapide(page, { prenom: 'Ethan', birthDate: '2011-03-01', profil: { essaiPlus: { debut, fin: debut + 7 * 864e5 } } })
     const fin = page.getByRole('dialog', { name: 'Fin de Réviz+ offert' })
     await expect(fin.getByRole('heading', { name: 'Ta semaine de Réviz+ est finie' })).toBeVisible()
     await expect(fin).toContainText('3 séances d’exercices')
@@ -134,7 +135,7 @@ test.describe('Limite d\'exercices et essai Réviz+', () => {
     expect(await garder.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true)
     await page.waitForTimeout(2500) // la bulle de Réviz s'écrit lettre à lettre
     if (process.env.CAPTURES_DIR) await page.screenshot({ path: `${process.env.CAPTURES_DIR}/01-fin-essai-390.png`, animations: 'disabled' })
-    await fin.getByRole('button', { name: 'Voir les autres formules' }).click()
+    await fin.getByRole('button', { name: 'Autres formules' }).click()
     const offre = page.getByRole('dialog', { name: 'Réviz+' })
     await expect(offre.getByRole('heading', { name: 'Garde Réviz+' })).toBeVisible()
     await expect(offre).toContainText(/Pour Ethan · Brevet dans \d+ jours/i)
@@ -142,8 +143,8 @@ test.describe('Limite d\'exercices et essai Réviz+', () => {
     // Sur téléphone, la feuille défile jusqu'au bouton de paiement (sinon il est hors de l'écran).
     const payer = offre.getByRole('button', { name: 'Passer à Réviz+' })
     await payer.scrollIntoViewIfNeeded()
-    const boite = await payer.boundingBox()
-    expect(boite.y + boite.height).toBeLessThanOrEqual(844)
+    // La feuille monte en glissant : on attend la fin du mouvement avant de mesurer.
+    await expect.poll(async () => { const boite = await payer.boundingBox(); return boite.y + boite.height }).toBeLessThanOrEqual(844)
     await sansDebordement(page, 'offre fin d’essai')
     if (process.env.CAPTURES_DIR) {
       await page.screenshot({ path: `${process.env.CAPTURES_DIR}/02-offre-haut-390.png`, animations: 'disabled' })
@@ -197,10 +198,13 @@ test.describe('Limite d\'exercices et essai Réviz+', () => {
     await page.route('**/api/create-checkout', route => { caisses += 1; return route.fulfill({ status: 500, contentType: 'application/json', body: '{}' }) })
     const finEssai = Date.now() + 12 * 3_600_000
     const jourAParis = t => new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Paris' }).format(t)
-    const quand = jourAParis(finEssai) === jourAParis(Date.now()) ? 'aujourd’hui' : 'demain'
+    const heureAParis = t => Number(new Intl.DateTimeFormat('fr-FR', { timeZone: 'Europe/Paris', hour: '2-digit', hourCycle: 'h23' }).format(t).replace(/\D/g, ''))
+    // Fin avant 5 h vue l'après-midi ou le soir : « cette nuit », pas « demain ».
+    const quand = jourAParis(finEssai) === jourAParis(Date.now()) ? 'aujourd’hui'
+      : heureAParis(finEssai) < 5 && heureAParis(Date.now()) >= 12 ? 'cette nuit' : 'demain'
     await compteRapide(page, { prenom: 'Ethan', birthDate: '2011-03-01', profil: { essaiPlus: { debut: finEssai - 7 * 864e5, fin: finEssai } } })
     const veille = page.getByRole('dialog', { name: 'Dernier jour de Réviz+ offert' })
-    await expect(veille.getByRole('heading', { name: new RegExp(`^Ton essai se termine ${quand} à\\s\\d{1,2}\\sh(\\s\\d{2})?$`) })).toBeVisible()
+    await expect(veille.getByRole('heading', { name: new RegExp(`^Ton essai se termine ${quand} à\\s(minuit|\\d{1,2}\\sh(\\s\\d{2})?)$`) })).toBeVisible()
     await expect(veille).toContainText('Ensuite, la version gratuite reprend ses limites')
     await expect(veille).not.toContainText('€')
     await expect(veille.getByRole('button', { name: /Garder|Demander à un parent|formules/ })).toHaveCount(0)
