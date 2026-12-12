@@ -10,7 +10,7 @@ import { apiFetch, IS_NATIVE } from './apiClient'
 import { GUEST_KEY } from './guestService'
 import { INTERNE } from './interne'
 import { mesurer } from './mesure'
-import { normaliserCode } from '../utils/codesVideo'
+import { normaliserCode, decouperVia } from '../utils/codesVideo'
 
 function device() {
   if (IS_NATIVE) return 'app'
@@ -57,16 +57,17 @@ function mode() {
 }
 
 /**
- * @param {'essai_demarre'|'compte_cree'|'programme_ouvert'|'chapitre_ouvert'|'revision'|'revision_terminee'|'quiz_termine'
+ * @param {'essai_demarre'|'compte_cree'|'compte_cree_social'|'programme_ouvert'|'chapitre_ouvert'|'revision'|'revision_terminee'|'quiz_termine'
  *   |'battle_creee'|'battle_rejointe'|'battle_terminee'|'battle_revanche'|'battle_compte_propose'|'battle_annonce_cta'
  *   |'installer_ouvert'|'app_installee'|'consent_envoye'|'consent_plus_tard'|'consent_lien'|'scan_reussi'|'scan_erreur'|'ouverture'} event
- * @param {object} [props]  classe, matiere, format, source, joueur, issue, plateforme, via, v, code, anciennete (listes fermées côté serveur)
+ * @param {object} [props]  classe, matiere, format, source, joueur, issue, plateforme, via, tiktok, v, code, anciennete (listes fermées côté serveur)
  * @param {object} [extra]  champs ajoutés au corps de la requête ({ essai } pour une révision d'essai)
  */
 export function track(event, props = {}, extra = {}) {
   if (import.meta.env.MODE === 'test' || INTERNE) return
   try {
-    const complet = { mode: mode(), device: device(), ...(VIA ? { via: VIA } : {}), ...(CODE ? { v: CODE } : {}), ...props }
+    // « tiktok-astuces » part en via « tiktok » + tiktok « astuces » (utils/codesVideo.js).
+    const complet = { mode: mode(), device: device(), ...(VIA ? decouperVia(VIA) : {}), ...(CODE ? { v: CODE } : {}), ...props }
     const body = JSON.stringify({ ...extra, event, props: complet })
     // Même événement, mêmes valeurs, vers PostHog : sert aux entonnoirs du jour.
     mesurer(event, complet)

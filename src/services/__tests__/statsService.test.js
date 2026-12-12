@@ -1,9 +1,15 @@
-import { describe, it, expect, vi } from 'vitest'
+import { describe, it, expect, vi, afterEach } from 'vitest'
 
-vi.mock('../apiClient', () => ({ apiFetch: vi.fn(async () => ({})), IS_NATIVE: false }))
+const api = vi.hoisted(() => ({ apiFetch: vi.fn(async () => ({})), IS_NATIVE: false }))
+vi.mock('../apiClient', () => api)
 vi.mock('../guestService', () => ({ GUEST_KEY: 'reviz-guest' }))
+vi.mock('../interne', () => ({ INTERNE: false }))
+const mesure = vi.hoisted(() => ({ mesurer: vi.fn() }))
+vi.mock('../mesure', () => mesure)
 
-const { readVia, scanErrorCode, readCodeVideo } = await import('../statsService')
+const { readVia, scanErrorCode, readCodeVideo, track, setProvenance } = await import('../statsService')
+
+afterEach(() => { vi.unstubAllEnvs(); setProvenance(null, null) })
 
 describe('readVia', () => {
   it('lit la provenance dans la chaîne de requête', () => {
@@ -17,6 +23,28 @@ describe('readVia', () => {
   })
   it('tronque une valeur trop longue (le serveur ne garde que la liste fermée)', () => {
     expect(readVia(`?via=${'a'.repeat(50)}`)).toHaveLength(20)
+  })
+  it('garde le compte TikTok entier, en minuscules', () => {
+    expect(readVia('?via=TikTok-Astuces')).toBe('tiktok-astuces')
+  })
+})
+
+describe('track : provenance d’un compte TikTok', () => {
+  it('« tiktok-lecons » part en via « tiktok » + tiktok « lecons », au compteur comme à PostHog', () => {
+    vi.stubEnv('MODE', 'production')
+    setProvenance('tiktok-lecons', null)
+    track('compte_cree', { classe: '4ème' })
+    expect(mesure.mesurer).toHaveBeenLastCalledWith('compte_cree', expect.objectContaining({ via: 'tiktok', tiktok: 'lecons', classe: '4ème' }))
+    const corps = JSON.parse(api.apiFetch.mock.calls.at(-1)[1].body)
+    expect(corps.props).toMatchObject({ via: 'tiktok', tiktok: 'lecons', classe: '4ème' })
+  })
+  it('une autre provenance part telle quelle, sans compte TikTok', () => {
+    vi.stubEnv('MODE', 'production')
+    setProvenance('instagram', null)
+    track('compte_cree')
+    const props = mesure.mesurer.mock.calls.at(-1)[1]
+    expect(props.via).toBe('instagram')
+    expect(props).not.toHaveProperty('tiktok')
   })
 })
 

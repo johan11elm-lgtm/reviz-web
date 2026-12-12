@@ -31,6 +31,22 @@ export const FORME_CODE = /^[a-z]{1,3}[0-9]{1,3}$/
 
 export const VIA_VIDEO = ['tiktok', 'instagram', 'reseaux']
 
+// Un lien par compte TikTok : ?via=tiktok-<clé>, la clé du compte dans
+// reviz-medias/publications.json (reviz = @revizapp_fr, astuces = @reviz.college,
+// brevet = @revis.brevet, lecons = @revizappfr). Partagé client et serveur (api/track.js).
+export const COMPTES_TIKTOK = ['reviz', 'astuces', 'brevet', 'lecons']
+
+/**
+ * Provenance découpée : « tiktok-astuces » → { via: 'tiktok', tiktok: 'astuces' } ;
+ * « tiktok-<compte inconnu> » → { via: 'tiktok' } ; toute autre valeur est rendue telle quelle.
+ * Ainsi, tout ce qui compare déjà la provenance à 'tiktok' reste juste.
+ */
+export function decouperVia(via) {
+  const m = /^tiktok-([a-z0-9_-]+)$/.exec(String(via ?? '').toLowerCase())
+  if (!m) return { via }
+  return COMPTES_TIKTOK.includes(m[1]) ? { via: 'tiktok', tiktok: m[1] } : { via: 'tiktok' }
+}
+
 /** Code lu dans une adresse, en minuscules, ou null s'il n'a pas la bonne forme. */
 export function normaliserCode(code) {
   const c = String(code ?? '').trim().toLowerCase()
