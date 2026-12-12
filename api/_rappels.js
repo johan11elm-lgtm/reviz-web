@@ -1,7 +1,7 @@
 // -------------------------------------------------------
 // Réviz — Rappel du lendemain (J+1)
 //
-// Appelé par le cron quotidien de api/send-parental-consent.js (16 h UTC) :
+// Appelé par le cron du soir (api/_tacheSoir.js) (16 h UTC) :
 // un e-mail, une seule fois, le lendemain :
 // - de la première session de révision (premiereSession.jour = hier) : il
 //   rouvre la séance d'exercices du chapitre commencé (le quiz jusqu'au 29/10) ;
@@ -263,6 +263,8 @@ export async function relancerLendemain({ db, envoyer, emailDe, auth = null, mai
       const page = await auth.listUsers(1000, pageToken)
       pageToken = page.pageToken
       for (const u of page.users) {
+        // Temps de la tâche écoulé (api/_envoiMails.js, échéance) : inutile de lire d'autres profils.
+        if (envoyer.epuise?.()) break
         const cree = Date.parse(u.metadata?.creationTime ?? '')
         const age = maintenant - cree
         if (!Number.isFinite(cree) || age < AGE_MIN_MS || age >= AGE_MAX_MS) continue
@@ -274,7 +276,7 @@ export async function relancerLendemain({ db, envoyer, emailDe, auth = null, mai
         if (d.premiereSession) continue
         candidats.set(u.uid, { ref, d, compte: u })
       }
-    } while (pageToken)
+    } while (pageToken && !envoyer.epuise?.())
   }
 
   let rappelsJ1 = 0

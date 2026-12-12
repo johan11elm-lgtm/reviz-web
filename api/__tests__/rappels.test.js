@@ -91,6 +91,20 @@ describe('rappel du lendemain (J+1) — première session', () => {
     expect(borne).not.toHaveBeenCalled()
     expect(auth.listUsers).not.toHaveBeenCalled()
   })
+  it('temps de la tâche écoulé pendant la liste des comptes : plus aucune lecture de profil', async () => {
+    users.tom = { prenom: 'Tom', birthDate: ADULTE }
+    users.zoe = { prenom: 'Zoé', birthDate: ADULTE }
+    let fini = false
+    const lus = []
+    const dbEspion = { collection: nom => {
+      const c = db.collection(nom)
+      return { ...c, doc: uid => { const d = c.doc(uid); return { ...d, get: async () => { lus.push(uid); fini = true; return d.get() } } } }
+    } }
+    const borne = Object.assign(vi.fn(), { epuise: () => fini })
+    expect(await relancer({ db: dbEspion, envoyer: borne, auth: makeAuth([compte('tom'), compte('zoe')]) })).toEqual({ rappelsJ1: 0 })
+    expect(lus).toEqual(['tom'])
+    expect(borne).not.toHaveBeenCalled()
+  })
   it('écrit une fois à l’élève commencé hier, avec le lien du chapitre', async () => {
     users.lea = { prenom: 'Léa', birthDate: ADULTE, premiereSession: SESSION, derniereRevisionAt: HIER }
     expect(await relancer()).toEqual({ rappelsJ1: 1 })

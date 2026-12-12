@@ -121,6 +121,15 @@ describe('notifications web — qui les reçoit', () => {
     expect((await lancer({ journal })).notifs).toBe(1)
     expect(journal).toHaveBeenCalledWith(expect.stringContaining('boom'))
   })
+  it('s’arrête quand le temps de la tâche est écoulé (arreter, api/_tacheSoir.js)', async () => {
+    users.a = { birthDate: ADULTE }
+    users.b = { birthDate: ADULTE }
+    pushs.a = [ABO]; pushs.b = [{ ...ABO, endpoint: 'https://fcm.googleapis.com/fcm/send/b' }]
+    let fini = false
+    envoyer.mockImplementation(async () => { fini = true })
+    expect((await lancer({ arreter: () => fini })).notifs).toBe(1)
+    expect(envoyer).toHaveBeenCalledTimes(1)
+  })
 })
 
 describe('notifications web — le message du jour', () => {

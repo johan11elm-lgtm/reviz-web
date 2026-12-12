@@ -5,7 +5,7 @@
 // d'exercices et se terminait sans prévenir personne : l'élève retombait sur
 // ses 3 séances par jour, et le parent, qui est celui qui paie, n'avait
 // jamais su que l'essai existait. La veille de la fin, le cron quotidien de
-// api/send-parental-consent.js écrit au parent : ce que l'élève a fait
+// api/_tacheSoir.js écrit au parent : ce que l'élève a fait
 // pendant l'essai, ce qui reste gratuit, et le lien pour offrir Réviz+ sans
 // compte (api/_demandePlus.js). Ni compte à rebours ni pression.
 // Règles :
@@ -25,6 +25,7 @@ import { C, POLICE, escapeHtml, prenomPropre } from './_rappels.js'
 import { lienDesaboParent, REPONDRE_A } from './_bilanParent.js'
 import { prixDe } from './_prix.js'
 import { finEssaiPlus, LIMITE_EXERCICES_GRATUIT } from './_essaiPlus.js'
+import { lireProfils, profilDe } from './_lireProfils.js'
 
 const APP = 'https://app.revizapp.fr'
 const EXPEDITEUR = 'Réviz <noreply@revizapp.fr>'
@@ -152,15 +153,21 @@ export function mailFinEssai({ prenom = null, fin, activite, lien = null, desabo
  */
 export async function envoyerFinsEssai({ db, envoyer, auth = null, lienOffrir = null, maintenant = Date.now(), secret = process.env.CRON_SECRET, journal = m => console.error(m) }) {
   const demandes = await db.collectionGroup('parentalConsent').get()
+  // Filtres sur l'accord seul d'abord (adresse écartée comprise : inutile de lire le profil),
+  // puis les profils de ceux qui restent, lus par paquets (api/_lireProfils.js).
+  const candidats = demandes.docs.filter(doc => {
+    const d = doc.data()
+    return d.parentEmail && d.status === 'approved' && !envoyer.ecartee?.(d.parentEmail)
+  })
+  const profils = await lireProfils(db, candidats.map(doc => doc.ref.parent.parent.id))
   let finsEssaiParent = 0
-  for (const doc of demandes.docs) {
+  for (const doc of candidats) {
     if (envoyer.epuise?.()) break
     const d = doc.data()
-    if (!d.parentEmail || d.status !== 'approved') continue
     const uid = doc.ref.parent.parent.id
     try {
       const ref = db.collection('users').doc(uid)
-      const profil = await ref.get()
+      const profil = await profilDe(profils, uid, ref)
       if (!profil.exists) continue
       const u = profil.data() ?? {}
       if (!essaiFinitBientot(u, maintenant)) continue
@@ -178,6 +185,7 @@ export async function envoyerFinsEssai({ db, envoyer, auth = null, lienOffrir = 
         ...(desabo ? { headers: { 'List-Unsubscribe': `<${desabo}>`, 'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click' } } : {}),
       })
       if (r?.error) throw new Error(r.error.message || 'envoi refusé')
+      profils.delete(uid)
       await ref.update({ finEssaiParentLe: maintenant })
       finsEssaiParent++
     } catch (err) {

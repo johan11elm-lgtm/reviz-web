@@ -48,22 +48,44 @@ export async function adressesRejetees({ cle = process.env.RESEND_API_KEY, fetch
   return rejetees
 }
 
-/** Un `envoyer` borné : budget par passage, adresses rejetées écartées, refus de Resend levés. */
-export function envoiBorne(envoyer, { budget = BUDGET_PAR_DEFAUT, rejetees = new Set() } = {}) {
+/**
+ * Un `envoyer` borné : budget par passage, adresses rejetées écartées, refus de Resend levés.
+ * `echeance` (ms, facultative) : passé ce moment, plus rien ne part et epuise() rend vrai, pour que
+ * chaque boucle s'arrête d'elle-même avant que Vercel ne coupe la fonction (api/_tacheSoir.js).
+ */
+export function envoiBorne(envoyer, { budget = BUDGET_PAR_DEFAUT, rejetees = new Set(), echeance = null, horloge = Date.now } = {}) {
   let envoyes = 0
+  const ecartee = adresse => rejetees.has(String(adresse ?? '').toLowerCase())
+  // tempsArrete : une boucle (ou un envoi) a vu le temps écoulé, donc s'est arrêtée avant la fin.
+  let tempsArrete = false
+  const tempsEpuise = () => {
+    const fini = echeance != null && horloge() >= echeance
+    if (fini) tempsArrete = true
+    return fini
+  }
   const borne = async message => {
-    const to = [].concat(message.to ?? []).map(a => String(a).toLowerCase())
-    if (to.some(a => rejetees.has(a))) throw new Error('ADRESSE_REJETEE')
+    const to = [].concat(message.to ?? [])
+    if (to.some(ecartee)) throw new Error('ADRESSE_REJETEE')
     if (envoyes >= budget) throw new Error('BUDGET_ATTEINT')
+    if (tempsEpuise()) throw new Error('TEMPS_ECOULE')
     envoyes++
     const r = await envoyer(message)
     if (r?.error) throw new Error(r.error.message || 'envoi refusé')
     return r
   }
   borne.compte = () => envoyes
+  borne.budgetEpuise = () => envoyes >= budget
+  borne.tempsEpuise = tempsEpuise
+  borne.tempsArrete = () => tempsArrete
   // Budget épuisé : les boucles s'arrêtent au lieu de tenter chaque élève (le 13/11, ces essais
   // vains faisaient dépasser les 60 s de la tâche, et rien après le rappel J+1 ne partait).
-  borne.epuise = () => envoyes >= budget
+  // Le temps écoulé arrête les boucles de la même façon.
+  borne.epuise = () => envoyes >= budget || tempsEpuise()
+  /**
+   * Adresse qu'on n'écrira pas (rebond, blocage) : les boucles la sautent AVANT de lire le profil de
+   * l'élève, au lieu de tout préparer pour que l'envoi lève ADRESSE_REJETEE.
+   */
+  borne.ecartee = ecartee
   /**
    * Une part du même budget, plafonnée à `max` envois : une boucle volumineuse (les relances) ne peut
    * plus priver les envois qui viennent après elle. Seuls les vrais envois comptent (une adresse
@@ -82,6 +104,8 @@ export function envoiBorne(envoyer, { budget = BUDGET_PAR_DEFAUT, rejetees = new
     }
     part.compte = () => pris
     part.epuise = () => pris >= max || borne.epuise()
+    part.tempsEpuise = tempsEpuise
+    part.ecartee = ecartee
     return part
   }
   return borne

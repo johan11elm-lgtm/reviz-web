@@ -8,8 +8,13 @@
 // création. Purge aussi les essais sans révision depuis 13 mois (essais/,
 // voir api/track.js). Seul Vercel peut l'appeler : il envoie CRON_SECRET dans
 // l'en-tête Authorization de ses appels de cron.
+// Laisse son battement dans taches/battle-nettoyage (api/_battement.js), même quand tout va
+// bien : avant le 12/12, un passage réussi ne laissait aucune trace. Pas de verrou : la
+// rejouer le même jour ne fait rien de mal.
 // -------------------------------------------------------
 import { getDb, getRtdb } from './_firebaseAdmin.js'
+import { debutTache, finTache } from './_battement.js'
+import { signalerErreur } from './_sentry.js'
 
 export const config = { maxDuration: 60 }
 
@@ -45,11 +50,18 @@ export async function nettoyer({ rtdb, db, maintenant = Date.now() }) {
 export default async function handler(req, res) {
   const secret = process.env.CRON_SECRET
   if (!secret || req.headers.authorization !== `Bearer ${secret}`) return res.status(401).json({ error: 'UNAUTHORIZED' })
+  const debut = Date.now()
+  let db = null
   try {
-    const resultat = await nettoyer({ rtdb: await getRtdb(), db: getDb() })
+    db = getDb()
+    await debutTache(db, 'battle-nettoyage', { maintenant: debut, verrou: false })
+    const resultat = await nettoyer({ rtdb: await getRtdb(), db })
+    await finTache(db, 'battle-nettoyage', { debut, ok: true, compteurs: resultat })
     return res.status(200).json(resultat)
   } catch (err) {
     console.error('[battle-nettoyage]', err)
+    await signalerErreur(err, 'tache:battle-nettoyage')
+    if (db) await finTache(db, 'battle-nettoyage', { debut, ok: false, erreursEtapes: ['nettoyer'] })
     return res.status(500).json({ error: 'CLEANUP_FAILED' })
   }
 }

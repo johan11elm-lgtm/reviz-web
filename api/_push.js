@@ -5,7 +5,7 @@
 //    l'abonnement du navigateur dans users/{uid}/push/{id} ; { idToken,
 //    endpoint, retirer: true } (ou DELETE) le retire. L'uid vient du jeton vérifié.
 //    Greffé sur api/track.js (limite de 12 fonctions du plan Vercel Hobby).
-// 2. Envoi : appelé par le cron quotidien de api/send-parental-consent.js
+// 2. Envoi : appelé par le cron du soir (api/_tacheSoir.js)
 //    (16 h UTC, 17 h à Paris), après les e-mails. Au plus une notification par
 //    jour et par élève, à tous ses appareils abonnés. Jamais :
 //    - s'il a déjà révisé ou ouvert l'app aujourd'hui ;
@@ -120,11 +120,12 @@ function dernierPassage(p) {
 /**
  * @param {{
  *   db, envoyer: (abonnement, charge: string, options: object) => Promise,
- *   maintenant?: number, journal?: (m: string) => void,
- * }} p  envoyer = webpush.sendNotification déjà configuré (VAPID)
+ *   maintenant?: number, journal?: (m: string) => void, arreter?: () => boolean,
+ * }} p  envoyer = webpush.sendNotification déjà configuré (VAPID) ;
+ *   arreter : vrai quand le temps de la tâche est écoulé (api/_tacheSoir.js) : la boucle s'arrête.
  * @returns {Promise<{ notifs: number, abonnesPush: number }>}
  */
-export async function envoyerNotifs({ db, envoyer, maintenant = Date.now(), journal = m => console.error(m) }) {
+export async function envoyerNotifs({ db, envoyer, maintenant = Date.now(), journal = m => console.error(m), arreter = () => false }) {
   const aujourdhui = jourParis(new Date(maintenant))
   const hier = jourParis(new Date(maintenant - JOUR_MS))
   const demain = jourParis(new Date(maintenant + JOUR_MS))
@@ -141,6 +142,7 @@ export async function envoyerNotifs({ db, envoyer, maintenant = Date.now(), jour
 
   let notifs = 0
   for (const [uid, abonnements] of parUid) {
+    if (arreter()) break
     try {
       const ref = db.collection('users').doc(uid)
       const profil = await ref.get()

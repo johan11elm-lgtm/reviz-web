@@ -29,8 +29,12 @@ let marques
 let essais
 const supprimees = []
 const essaisSupprimes = []
+// Battement : taches/{nom}, écrit par set(…, { merge: true }).
+let taches = {}
 const fauxDb = {
-  collection: nom => ({
+  collection: nom => nom === 'taches' ? ({
+    doc: id => ({ set: async (m, o) => { taches[id] = o?.merge ? { ...taches[id], ...m } : { ...m } } }),
+  }) : ({
     where: (_champ, _op, limite) => {
       const source = nom === 'essais' ? essais : marques
       const cle = nom === 'essais' ? 'derniereRevisionAt' : 'compteLe'
@@ -70,6 +74,7 @@ beforeEach(() => {
   }
   supprimees.length = 0
   essaisSupprimes.length = 0
+  taches = {}
   update.mockClear()
   vi.stubEnv('CRON_SECRET', 'secret-test')
 })
@@ -110,5 +115,28 @@ describe('nettoyage des Battles', () => {
     vi.useRealTimers()
     expect(res.statusCode).toBe(200)
     expect(res.body).toEqual({ salons: 2, marques: 1, essais: 1 })
+  })
+
+  it('laisse son battement, même quand tout va bien (début, fin, compteurs, dernier succès)', async () => {
+    vi.useFakeTimers({ toFake: ['Date'] })
+    vi.setSystemTime(MAINTENANT)
+    await appel({ authorization: 'Bearer secret-test' })
+    vi.useRealTimers()
+    expect(taches['battle-nettoyage']).toMatchObject({
+      jour: '2026-10-08', debut: MAINTENANT, fin: MAINTENANT, enCours: false, ok: true, dernierSucces: MAINTENANT,
+      compteurs: { salons: 2, marques: 1, essais: 1 }, erreursEtapes: [],
+    })
+  })
+
+  it('en échec : 500, battement ok:false, sans dernier succès', async () => {
+    salons = null // forEach sur null : la Realtime Database « plante »
+    const erreur = vi.spyOn(console, 'error').mockImplementation(() => {})
+    const res = await appel({ authorization: 'Bearer secret-test' })
+    erreur.mockRestore()
+    expect(res.statusCode).toBe(500)
+    expect(taches['battle-nettoyage']).toMatchObject({ enCours: false, ok: false, erreursEtapes: ['nettoyer'] })
+    expect(taches['battle-nettoyage'].dernierSucces).toBeUndefined()
+    // L'échec ne remplace pas l'étape notée par « fin ».
+    expect(taches['battle-nettoyage'].etape).not.toBe('fin')
   })
 })

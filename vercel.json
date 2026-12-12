@@ -2,14 +2,19 @@
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "framework": "vite",
+  "regions": ["cdg1"],
   "functions": {
     "api/battle-fin.js": { "includeFiles": "public/programme/**" },
     "api/chat.js": { "includeFiles": "public/programme/**" },
-    "api/send-parental-consent.js": { "maxDuration": 300 }
+    "api/tache-soir-debut.js": { "maxDuration": 300 },
+    "api/tache-soir-relances.js": { "maxDuration": 300 },
+    "api/tache-soir-parents.js": { "maxDuration": 300 }
   },
   "crons": [
     { "path": "/api/battle-nettoyage", "schedule": "0 3 * * *" },
-    { "path": "/api/send-parental-consent", "schedule": "0 16 * * *" }
+    { "path": "/api/tache-soir-debut", "schedule": "0 16 * * *" },
+    { "path": "/api/tache-soir-relances", "schedule": "10 16 * * *" },
+    { "path": "/api/tache-soir-parents", "schedule": "20 16 * * *" }
   ],
   "headers": [
     {

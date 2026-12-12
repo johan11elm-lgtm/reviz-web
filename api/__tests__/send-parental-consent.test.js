@@ -336,6 +336,17 @@ describe('send-parental-consent — relance quotidienne (cron)', () => {
     expect(envoyer).not.toHaveBeenCalled()
   })
 
+  it('adresse rejetée : sautée avant toute lecture du profil (12/12)', async () => {
+    const db = fakeDb({ u1: enAttente(8 * DAY, { parentEmail: 'mort@f.fr' }), u2: enAttente(8 * DAY) }, { u1: { prenom: 'A' }, u2: { prenom: 'B' } })
+    const lus = []
+    const collection = db.collection
+    db.collection = () => ({ doc: uid => { lus.push(uid); return collection().doc(uid) } })
+    const envoyer = Object.assign(vi.fn(async () => {}), { ecartee: a => a === 'mort@f.fr' })
+    expect(await relancerParents({ db, envoyer, maintenant: now })).toEqual({ relances: 1 })
+    expect(lus).toEqual(['u2'])
+    expect(envoyer.mock.calls.map(c => c[0].to)).toEqual(['p@f.fr'])
+  })
+
   it('un envoi en échec n\'est pas marqué relancé (réessayé le lendemain)', async () => {
     const db = fakeDb({ u1: enAttente(8 * DAY) })
     const envoyer = vi.fn(async () => { throw new Error('resend down') })
@@ -343,11 +354,15 @@ describe('send-parental-consent — relance quotidienne (cron)', () => {
     expect(db.docs[0].ref.update).not.toHaveBeenCalled()
   })
 
-  it('GET sans le secret du cron → 401', async () => {
+  it('GET ne lance plus la tâche du soir (découpée en lots, api/_tacheSoir.js) : 405, même avec le secret', async () => {
     process.env.CRON_SECRET = 'cron-secret'
-    const res = mockRes()
-    await handler({ method: 'GET', headers: { authorization: 'Bearer faux' } }, res)
-    expect(res.statusCode).toBe(401)
+    for (const authorization of ['Bearer faux', 'Bearer cron-secret']) {
+      const res = mockRes()
+      await handler({ method: 'GET', headers: { authorization } }, res)
+      expect(res.statusCode).toBe(405)
+    }
+    expect(emailsSend).not.toHaveBeenCalled()
+    expect(docGet).not.toHaveBeenCalled()
     delete process.env.CRON_SECRET
   })
 

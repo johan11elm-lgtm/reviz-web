@@ -11,37 +11,16 @@
 // pas son adresse (api/_accordParent.js) : le parent la saisit lui-même sur la
 // page de api/approve-consent.js, puis reçoit le même e-mail d'autorisation.
 //
-// GET /api/send-parental-consent (cron Vercel quotidien, voir vercel.json)
-// Relance une fois les parents qui n'ont pas répondu au bout de 2 jours, et
-// relance les élèves qui n'ont pas encore donné l'email d'un parent (« Plus
-// tard ») à J+3, J+10 et J+14 avant la mise en pause du compte (J+3 sauté si
-// le rappel du lendemain l'a déjà demandée). Envoie aussi
-// le rappel du lendemain : première session ou compte créé la veille
-// (api/_rappels.js), et le bilan des premiers jours au parent, à J+3
-// (api/_bilanParent.js). Greffé
-// ici plutôt que dans une 13e fonction (limite du plan Vercel Hobby). Seul
-// Vercel peut l'appeler : il envoie CRON_SECRET dans l'en-tête Authorization.
+// La tâche du soir (relances, rappel du lendemain, bilans…) qui passait par GET ici est
+// découpée en trois lots depuis le 12/12 : api/_tacheSoir.js et api/tache-soir-*.js. Elle
+// importe d'ici relancerParents, relancerEleves et lienAutorisation. GET répond désormais 405.
 
-import { finirPassExpires } from './_passFin.js';
-import { envoyerBlackFridayParents } from './_blackFridayParent.js';
-// Mails du Black Friday par passage du cron (le quota quotidien est partagé, voir BUDGET_*).
-const PLAFOND_BLACK_FRIDAY = 60;
 import { envoyeurMail } from './_fournisseurMail.js';
-import { envoiBorne, adressesRejetees, adressesBloqueesBrevo, BUDGET_PAR_DEFAUT, BUDGET_AVEC_BREVO, PLAFOND_RELANCES_PARENTS, PLAFOND_RELANCES_ELEVES, PART_RELANCES_SANS_BREVO } from './_envoiMails.js';
 import { getDb, getAuthAdmin } from './_firebaseAdmin.js';
 import { verifierAdresseParent } from './_adresseParent.js';
 import { nouvelleDemande, demandeEnCours, jetonDe, lienPartage, scorePartage, MAX_ENVOIS_LIEN } from './_accordParent.js';
 import { DELAI_ADRESSE_MS, DELAI_REPONSE_MS } from '../src/utils/consent.js';
-import { relancerLendemain } from './_rappels.js';
-import { envoyerBilansParent } from './_bilanParent.js';
-import { envoyerLimitesParent } from './_limiteParent.js';
-import { envoyerFinsEssai } from './_finEssai.js';
-import { lienEspaceParent, versionLiens } from './_espaceParent.js';
-import { envoyerNotifs, preparerEnvoi } from './_push.js';
-import { lienOffrir } from './_demandePlus.js'
-import { VENTES_OUVERTES } from './_lancement.js'
-
-export const config = { maxDuration: 60 };
+import { signalerErreur } from './_sentry.js';
 
 // Un envoi d'email par minute maximum (anti-spam / quota Resend).
 const RESEND_THROTTLE_MS = 60 * 1000;
@@ -181,6 +160,8 @@ export async function relancerParents({ db, envoyer, maintenant = Date.now() }) 
     if (d.status !== 'pending' || !demandeEnCours(d) || !d.parentEmail || d.relanceLe) continue;
     const age = maintenant - (d.firstRequestedAt ?? d.createdAt ?? maintenant);
     if (age < RELANCE_APRES_MS || age >= DELAI_REPONSE_MS) continue;
+    // Adresse rejetée (rebond, blocage) : rien ne partira, inutile de lire le profil.
+    if (envoyer.ecartee?.(d.parentEmail)) continue;
 
     const uid = doc.ref.parent.parent.id;
     const profil = await db.collection('users').doc(uid).get().catch(() => null);
@@ -348,63 +329,6 @@ export async function enregistrerDemande({ db, uid, email, prenom = null, result
 const REFUS_ADRESSE = new Set(['validation_error', 'invalid_to_address']);
 
 export default async function handler(req, res) {
-  if (req.method === 'GET') {
-    const secret = process.env.CRON_SECRET;
-    if (!secret || req.headers?.authorization !== `Bearer ${secret}`) return res.status(401).json({ error: 'UNAUTHORIZED' });
-    try {
-      // Borné (api/_envoiMails.js) : le quota de Resend doit laisser passer les e-mails de la soirée.
-      // Avec Brevo (api/_fournisseurMail.js), le lot part chez Brevo (300/jour) et Resend reste libre.
-      const avecBrevo = Boolean(process.env.BREVO_API_KEY);
-      const budget = Number(process.env.BUDGET_MAILS_CRON) || (avecBrevo ? BUDGET_AVEC_BREVO : BUDGET_PAR_DEFAUT);
-      const [rejeteesResend, bloqueesBrevo] = await Promise.all([adressesRejetees(), adressesBloqueesBrevo()]);
-      const envoyer = envoiBorne(envoyeurMail({ lot: true }), {
-        budget,
-        rejetees: new Set([...rejeteesResend, ...bloqueesBrevo]),
-      });
-      // Priorités (18/11) : les relances de l'accord parental sont nombreuses (jusqu'à ~200 par jour)
-      // et passaient en premier sans limite. Chacune a désormais son plafond, et le reste du budget
-      // revient aux envois rares qui suivent.
-      const partRelances = n => avecBrevo ? n : Math.floor(budget * PART_RELANCES_SANS_BREVO);
-      const db = getDb();
-      // Les notifications d'abord : elles ne coûtent rien et ne dépendent pas du quota de Resend.
-      // Jusqu'au 15/11 elles venaient en dernier et la tâche, coupée à 60 s, ne les atteignait
-      // jamais. Le rappel J+1 par e-mail saute ensuite qui a été notifié aujourd'hui.
-      // Pass brevet arrivés à leur fin (api/_passFin.js) : avant le reste, sans e-mail.
-      const passFin = await finirPassExpires({ db }).catch(err => { console.error('[pass]', err?.message || err); return { passFinis: 0 }; });
-      const pousser = await preparerEnvoi();
-      const push = pousser
-        ? await envoyerNotifs({ db, envoyer: pousser }).catch(err => { console.error('[push]', err?.message || err); return { notifs: 0 }; })
-        : { notifs: 0, pushSansCle: true };
-      // Fin de l'essai Réviz+ en tête des e-mails : c'est le seul jour possible pour ce mot (quelques
-      // envois par jour), et il ne touche que des parents ayant donné leur accord, jamais relancés.
-      // Le bilan et la limite, plus bas, se taisent le jour où il part.
-      const finsEssai = await envoyerFinsEssai({ db, envoyer, auth: getAuthAdmin(), lienOffrir: VENTES_OUVERTES ? uid => lienOffrir(uid) : null })
-        .catch(err => { console.error('[fin-essai]', err?.message || err); return { finsEssaiParent: 0 }; });
-      const parents = await relancerParents({ db, envoyer: envoyer.plafond(partRelances(PLAFOND_RELANCES_PARENTS)) });
-      const emailDe = uid => getAuthAdmin().getUser(uid).then(u => u.email || null, () => null);
-      const eleves = await relancerEleves({ db, envoyer: envoyer.plafond(partRelances(PLAFOND_RELANCES_ELEVES)), emailDe });
-      // Un échec du rappel J+1 ne doit pas masquer les relances déjà faites.
-      const lendemain = await relancerLendemain({ db, envoyer, emailDe, auth: getAuthAdmin() })
-        .catch(err => { console.error('[rappel-j1]', err?.message || err); return { rappelsJ1: 0 }; });
-      // Après les relances : un parent relancé aujourd'hui n'a pas son bilan le même jour.
-      const bilans = await envoyerBilansParent({ db, envoyer, lienAutorisation, lienEspace: (uid, u) => lienEspaceParent(uid, { version: versionLiens(u) }), lienOffrir: VENTES_OUVERTES ? uid => lienOffrir(uid) : null, auth: getAuthAdmin() })
-        .catch(err => { console.error('[bilan-parent]', err?.message || err); return { bilansParent: 0 }; });
-      // Après le bilan : un parent qui l'a reçu aujourd'hui n'a pas ce mot le même jour.
-      const limites = await envoyerLimitesParent({ db, envoyer, auth: getAuthAdmin() })
-        .catch(err => { console.error('[limite-parent]', err?.message || err); return { limitesParent: 0 }; });
-      // Black Friday (27-30/11, api/_blackFridayParent.js) : une fois par parent, en dernier (après les
-      // mails attendus : relances, bilans, limites) et plafonné ; le reste part les jours suivants.
-      const blackFriday = await envoyerBlackFridayParents({ db, envoyer: envoyer.plafond(PLAFOND_BLACK_FRIDAY), auth: getAuthAdmin(), lienOffrir: VENTES_OUVERTES ? uid => lienOffrir(uid) : null })
-        .catch(err => { console.error('[black-friday]', err?.message || err); return { blackFridayParents: 0 }; });
-      const bilan = { ...passFin, ...blackFriday, ...parents, ...eleves, ...lendemain, ...finsEssai, ...bilans, ...limites, ...push, emails: envoyer.compte(), budget, budgetEpuise: envoyer.epuise(), adressesEcartees: rejeteesResend.size + bloqueesBrevo.size };
-      // Une ligne par passage dans les journaux de Vercel : jusqu'ici, un budget épuisé coupait la suite sans laisser de trace.
-      console.log('[tache-17h]', JSON.stringify(bilan));
-      return res.status(200).json(bilan);
-    } catch (err) {
-      console.error('[relance-parent]', err?.message || err);
-      return res.status(500).json({ error: 'RELANCE_FAILED' });
-    }
-  }
   if (req.method !== 'POST') return res.status(405).json({ error: 'METHOD_NOT_ALLOWED' });
 
   const { idToken, parentEmail, childName, resultat: resultatBrut, op } = req.body ?? {};
@@ -445,6 +369,7 @@ export default async function handler(req, res) {
       return res.status(200).json({ ok: true, lien: url });
     } catch (err) {
       console.error('[send-parental-consent:lien]', err?.message || err);
+      await signalerErreur(err, 'send-parental-consent:lien');
       return res.status(500).json({ error: 'INTERNAL' });
     }
   }
@@ -470,6 +395,7 @@ export default async function handler(req, res) {
     return res.status(200).json({ ok: true });
   } catch (err) {
     console.error('[send-parental-consent]', err?.message || err);
+    await signalerErreur(err, 'send-parental-consent');
     return res.status(500).json({ error: 'INTERNAL' });
   }
 }
