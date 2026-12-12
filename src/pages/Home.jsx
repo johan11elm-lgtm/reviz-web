@@ -9,7 +9,7 @@ import { PushBanner } from '../components/PushBanner';
 import { ParrainageBanner } from '../components/ParrainageBanner';
 import { RappelOuverture } from '../components/RappelDemain';
 import { RetourAbsence } from '../components/RetourAbsence';
-import { FinEssaiPlus, finEssaiVue, CarteOffreDuMoment, AnnonceBlackFriday, blackFridayVu } from '../components/revizplus/RevizPlusOffre';
+import { FinEssaiPlus, finEssaiVue, veilleFinEssaiVue, CarteOffreDuMoment, AnnonceBlackFriday, blackFridayVu } from '../components/revizplus/RevizPlusOffre';
 import { blackFridayEnCours } from '../../api/_offres.js';
 import { LancerConcentration } from '../components/Concentration';
 import { LigneLigue } from '../components/LigneLigue';
@@ -130,11 +130,19 @@ export default function Home() {
   const [concentration, setConcentration] = useState(false);
   // Fin de l'essai de 7 jours (17/11) : un écran, une fois, avant toute autre annonce du jour.
   // essaiPlusPris arrive avec le profil (après le premier rendu) : décidé dans un effet.
-  const [finEssai, setFinEssai] = useState(false);
+  // 12/12 : la veille aussi (Réviz+ offert finit dans 2 à 24 h), une fois par appareil, pour
+  // les mêmes élèves : null | { moment: 'fin'|'veille', fin }. Sous 2 h, rien : la fenêtre de
+  // fin suit de près. fin : la fin de l'essai, gardée de son vivant (essaiPlusFin repasse à
+  // null quand il finit) pour dater l'offre de 48 h si le profil a été lu avant la fin.
+  const finConnue = useRef(essaiPlusFin);
+  useEffect(() => { if (essaiPlusFin != null) finConnue.current = essaiPlusFin; }, [essaiPlusFin]);
+  const [finEssai, setFinEssai] = useState(null);
   useEffect(() => {
-    if (essaiPlusPris && !hasRevizPlus && !isGuest && currentUser?.uid && !annonceBF && !annonceRevizPlus && !annonceJeux
-      && !finEssaiVue(currentUser.uid)) setFinEssai(true);
-  }, [essaiPlusPris, hasRevizPlus, isGuest, currentUser?.uid, annonceBF, annonceRevizPlus, annonceJeux]);
+    if (!essaiPlusPris || isGuest || !currentUser?.uid || annonceBF || annonceRevizPlus || annonceJeux) return;
+    const reste = essaiPlusFin != null ? essaiPlusFin - Date.now() : null;
+    if (!hasRevizPlus && !finEssaiVue(currentUser.uid)) setFinEssai({ moment: 'fin', fin: finConnue.current });
+    else if (reste != null && reste > 2 * 3_600_000 && reste <= 86_400_000 && !veilleFinEssaiVue(currentUser.uid)) setFinEssai({ moment: 'veille', fin: essaiPlusFin });
+  }, [essaiPlusPris, hasRevizPlus, essaiPlusFin, isGuest, currentUser?.uid, annonceBF, annonceRevizPlus, annonceJeux]);
   const [rappelOuverture, setRappelOuverture] = useState(() => !annonceBF && !annonceRevizPlus && !annonceJeux && !retour && loadRevisions().length > 0);
   // Les thèmes Réviz+ sont des thèmes clairs : pas d'invitation à les essayer en sombre.
   const montrerEssai = essaiTheme && hasRevizPlus && !isGuest && !isDark && !themeById(theme)?.premium;
@@ -618,7 +626,7 @@ export default function Home() {
       {annonceBF && <AnnonceBlackFriday uid={currentUser.uid} classe={getUserLevel()?.classe} onClose={() => setAnnonceBF(false)} />}
       {annonceRevizPlus && <RevizPlusAnnonce uid={currentUser.uid} onClose={() => setAnnonceRevizPlus(false)} />}
       {annonceJeux && <JeuxAnnonce uid={currentUser.uid} onClose={() => setAnnonceJeux(false)} />}
-      {finEssai && <FinEssaiPlus uid={currentUser.uid} onClose={() => setFinEssai(false)} />}
+      {finEssai && <FinEssaiPlus key={finEssai.moment} uid={currentUser.uid} moment={finEssai.moment} fin={finEssai.fin} onClose={() => setFinEssai(null)} />}
       {retour && !finEssai && (
         <RetourAbsence uid={currentUser.uid} prenom={currentUser.displayName?.split(' ')[0]} jours={retour.jours} repere={retour.repere}
           aControle={!!controle} onReprendre={lancerExercices} onClose={() => setRetour(null)} />

@@ -9,8 +9,11 @@ const PRODUITS = [
     discounts: [{ identifier: 'fin_essai_299', priceString: '2,99 €', price: 2.99 }] },
   { identifier: 'com.reviz.app.passbrevet', priceString: '29,00 €', price: 29, currencyCode: 'EUR' },
 ]
+const signature = { ok: true }
 const natif = { configure: async () => {}, logIn: async () => {},
-  getProducts: async ({ productIdentifiers }) => ({ products: PRODUITS.filter(p => productIdentifiers.includes(p.identifier)) }) }
+  getProducts: async ({ productIdentifiers }) => ({ products: PRODUITS.filter(p => productIdentifiers.includes(p.identifier)) }),
+  getPromotionalOffer: async () => { if (!signature.ok) throw new Error('signature'); return { signee: true } },
+  purchaseDiscountedProduct: async () => ({}), purchaseStoreProduct: async () => ({}) }
 // Comme registerPlugin : toute propriété est une méthode, y compris `then` (qui ne répond jamais).
 const Purchases = new Proxy({}, { get: (_, prop) => (...a) => { appels.push(prop); return prop in natif ? natif[prop](...a) : new Promise(() => {}) } })
 
@@ -20,7 +23,7 @@ vi.mock('../firebaseConfig', () => ({ auth: { currentUser: { uid: 'u1', getIdTok
 vi.mock('../apiClient.js', () => ({ apiFetch: vi.fn() }))
 vi.stubEnv('VITE_REVENUECAT_IOS', 'appl_test')
 
-const { formulesApple } = await import('../achatApple.js')
+const { formulesApple, acheterApple, formulesAppleEnCache, formulesAppleDejaLues } = await import('../achatApple.js')
 
 describe('achatApple', () => {
   it('lit les prix sans prendre le plugin pour une promesse', async () => {
@@ -36,5 +39,32 @@ describe('achatApple', () => {
     expect(f.annuel.intro).toEqual({ prix: '29,00 €', centimes: 2900 })
     expect(f.mensuel.promo).toMatchObject({ identifier: 'fin_essai_299', priceString: '2,99 €' })
     expect(f.mensuel.intro).toBeNull()
+  })
+
+  // 12/12 : avant, une signature en échec faisait acheter au prix plein sans rien dire.
+  it('offre promo pas signée : PROMO_INDISPONIBLE, rien n’est acheté', async () => {
+    const f = await formulesApple()
+    appels.length = 0
+    signature.ok = false
+    await expect(acheterApple('mensuel', f, { promo: true })).rejects.toThrow('PROMO_INDISPONIBLE')
+    expect(appels).not.toContain('purchaseStoreProduct')
+    expect(appels).not.toContain('purchaseDiscountedProduct')
+    signature.ok = true
+  })
+
+  it('offre promo signée : achat au prix remisé', async () => {
+    const f = await formulesApple()
+    appels.length = 0
+    await expect(acheterApple('mensuel', f, { promo: true })).resolves.toBe('achete')
+    expect(appels).toContain('purchaseDiscountedProduct')
+    expect(appels).not.toContain('purchaseStoreProduct')
+  })
+
+  // 12/12 : la fenêtre de fin d'essai affiche le prix dès l'ouverture s'il a déjà été lu.
+  it('formules déjà lues : null avant la réponse de l’App Store, puis sans attente', async () => {
+    expect(formulesAppleDejaLues()).toBeNull()
+    const f = await formulesAppleEnCache()
+    expect(formulesAppleDejaLues()).toBe(f)
+    expect(formulesAppleDejaLues().mensuel.prix).toBe('6,99 €')
   })
 })

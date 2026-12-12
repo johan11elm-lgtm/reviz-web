@@ -22,7 +22,7 @@ vi.mock('../../services/historyService', () => ({ loadLessons: () => histoire.le
 vi.mock('../../utils/downscaleImage', () => ({ downscaleDataUrl: async d => d }))
 vi.mock('../../components/revizplus/RevizPlusOffre', () => ({
   DecouvrirRevizPlus: ({ lieu }) => <div role="dialog" aria-label={`offre ${lieu}`} />,
-  PaiementPasAbouti: () => null,
+  PaiementPasAbouti: ({ lieu }) => <div role="dialog" aria-label={`paiement pas abouti ${lieu ?? 'sans lieu'}`} />,
 }))
 vi.mock('../../services/aiService', () => ai)
 // happy-dom fait 1024 px de large : on choisit explicitement mobile ou ordinateur par test.
@@ -232,5 +232,16 @@ describe('<Scan /> — Scanner une leçon', () => {
   it('?completer avec une leçon inconnue : le scan ordinaire', () => {
     renderAt('/scan?completer=nulle')
     expect(screen.getByRole('heading', { name: 'Scanner une leçon' })).toBeInTheDocument()
+  })
+
+  // 12/12 : Stripe rend le bouton d'origine dans l'adresse d'annulation (api/_checkout.js).
+  it('retour de Stripe sans payer : le lieu de l’adresse va jusqu’à « paiement pas abouti »', () => {
+    renderAt('/scan?revizplus=annule&lieu=fin_essai')
+    expect(screen.getByRole('dialog', { name: 'paiement pas abouti fin_essai' })).toBeInTheDocument()
+  })
+
+  it('retour de Stripe avec un lieu inconnu : ignoré', () => {
+    renderAt('/scan?revizplus=annule&lieu=nimporte')
+    expect(screen.getByRole('dialog', { name: 'paiement pas abouti sans lieu' })).toBeInTheDocument()
   })
 })

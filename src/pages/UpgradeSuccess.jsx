@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { FORMULES, prixDe } from '../../api/_prix.js';
 import { PASS_BREVET } from '../../api/_offres.js';
+import { lieuOffre } from '../../api/_lieuxOffre.js';
 import { PREMIER_PRELEVEMENT } from '../../api/_lancement.js';
 import { useAuth } from '../context/AuthContext';
 import { useIsDesktop } from '../hooks/useMediaQuery';
@@ -43,6 +44,8 @@ export default function UpgradeSuccess() {
   const restaure = params.get('restaure') === '1';
   const fondateur = !apple && params.get('fondateur') === '1';
   const formule = [...FORMULES, 'pass'].includes(params.get('formule')) ? params.get('formule') : null;
+  // Le bouton d'où est parti le paiement (12/12), rendu par Stripe dans l'adresse (api/_checkout.js).
+  const lieu = lieuOffre(params.get('lieu'));
   const { currentUser, refreshPremium, isPremium, abonnement } = useAuth();
   const [retriesExhausted, setRetriesExhausted] = useState(false);
   const [verification, setVerification] = useState(false);
@@ -51,7 +54,7 @@ export default function UpgradeSuccess() {
 
   // Dernière étape du tunnel de vente (voir RevizPlusOffre) : une fois par arrivée.
   // (L'achat App Store est déjà compté par AchatApple.)
-  useEffect(() => { if (!apple) mesurer('offre', { etape: 'payee', formule: formule ?? 'inconnue' }); }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { if (!apple) mesurer('offre', { etape: 'payee', formule: formule ?? 'inconnue', ...(lieu && { lieu }) }); }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   // Retry refreshPremium si le webhook Stripe n'a pas encore écrit dans
   // Firestore : backoff 2s/4s/8s/16s (~30s couverts) au lieu d'un seul essai —

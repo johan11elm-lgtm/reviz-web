@@ -188,6 +188,37 @@ describe('create-checkout — Pass brevet et remises (26/11)', () => {
     expect(envoyee().metadata.remise).toBe('fin_essai')
   })
 
+  it('lieu (12/12) : gardé par Stripe (session, abonnement, retours) s’il est dans la liste', async () => {
+    const t = Date.parse('2026-12-12T12:00:00+01:00')
+    vi.useFakeTimers({ now: t, toFake: ['Date'] })
+    profilFirestore.valeur = { essaiPlus: { fin: t - 2 * H } }
+    await handler({ method: 'POST', body: { idToken: 'good', formule: 'mensuel', lieu: 'fin_essai' } }, mockRes())
+    expect(envoyee().metadata).toMatchObject({ lieu: 'fin_essai', remise: 'fin_essai' })
+    expect(envoyee().subscription_data.metadata.lieu).toBe('fin_essai')
+    expect(envoyee().success_url).toBe('https://app.revizapp.fr/upgrade-success?formule=mensuel&prix=2%2C99%20%E2%82%AC&lieu=fin_essai')
+    expect(envoyee().cancel_url).toBe('https://app.revizapp.fr/scan?revizplus=annule&lieu=fin_essai')
+  })
+
+  it('lieu hors liste : ignoré sans erreur, rien dans Stripe', async () => {
+    vi.useFakeTimers({ now: Date.parse('2026-12-12T12:00:00+01:00'), toFake: ['Date'] })
+    const res = mockRes()
+    await handler({ method: 'POST', body: { idToken: 'good', formule: 'mensuel', lieu: '<script>' } }, res)
+    expect(res.statusCode).toBe(200)
+    expect(envoyee().metadata.lieu).toBeUndefined()
+    expect(envoyee().subscription_data.metadata.lieu).toBeUndefined()
+    expect(envoyee().success_url).not.toContain('lieu=')
+    expect(envoyee().cancel_url).toBe('https://app.revizapp.fr/scan?revizplus=annule')
+  })
+
+  it('lieu sur le Pass brevet : metadata du paiement et retours', async () => {
+    vi.useFakeTimers({ now: Date.parse('2026-12-12T12:00:00+01:00'), toFake: ['Date'] })
+    await handler({ method: 'POST', body: { idToken: 'good', formule: 'pass', lieu: 'limite_exercices' } }, mockRes())
+    expect(envoyee().metadata.lieu).toBe('limite_exercices')
+    expect(envoyee().payment_intent_data.metadata.lieu).toBe('limite_exercices')
+    expect(envoyee().success_url).toContain('formule=pass&lieu=limite_exercices')
+    expect(envoyee().cancel_url).toContain('&lieu=limite_exercices')
+  })
+
   it('après le brevet, le Pass ne se vend plus (410)', async () => {
     vi.useFakeTimers({ now: Date.parse('2027-07-11T12:00:00+02:00'), toFake: ['Date'] })
     const res = mockRes()

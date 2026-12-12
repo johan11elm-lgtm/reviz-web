@@ -7,6 +7,7 @@ import { compteVerifie } from './_compteVerifie.js'
 import { FORMULES, FORMULE_PAR_DEFAUT, prixDe } from './_prix.js'
 import { VENTES_OUVERTES, FIN_LANCEMENT, tarifFondateurOuvert } from './_lancement.js'
 import { PASS_BREVET, passActif, remiseDe } from './_offres.js'
+import { lieuOffre } from './_lieuxOffre.js'
 
 export const stripe = new Stripe(process.env.STRIPE_SECRET_KEY)
 
@@ -24,11 +25,14 @@ async function stripePriceId(lookupKey) {
  * des pages sans connexion, texte au « vous ».
  * cadeau : un parent paie sur /parents sans élève rattaché (api/_cadeau.js) ; le code de son enfant
  * rattachera l'abonnement à un compte.
+ * lieu : le bouton d'où part le paiement (api/_lieuxOffre.js), recopié dans les metadata et
+ * les adresses de retour ; une valeur hors liste est ignorée.
  * @returns {Promise<string>} l'URL de paiement
  */
-export async function creerSessionReviz({ uid, email = null, formule, profil = null, successUrl = null, cancelUrl = null, parent = false, cadeau = false, maintenant = Date.now() }) {
+export async function creerSessionReviz({ uid, email = null, formule, profil = null, successUrl = null, cancelUrl = null, parent = false, cadeau = false, lieu: lieuDemande = null, maintenant = Date.now() }) {
+  const lieu = lieuOffre(lieuDemande)
   // Pass brevet (26/11) : paiement unique, Réviz+ jusqu'au brevet (api/_offres.js).
-  if (formule === PASS_BREVET.formule) return creerSessionPass({ uid, email, profil, successUrl, cancelUrl, parent, cadeau, maintenant })
+  if (formule === PASS_BREVET.formule) return creerSessionPass({ uid, email, profil, successUrl, cancelUrl, parent, cadeau, lieu, maintenant })
   // Tarif fondateur : abonnement pris avant la bascule, décidé ici d'après
   // l'heure du serveur, jamais d'après ce que le client envoie.
   const fondateur = tarifFondateurOuvert()
@@ -46,9 +50,9 @@ export async function creerSessionReviz({ uid, email = null, formule, profil = n
     customer_email: email || undefined,
     // formule et fondateur aussi sur la session : le webhook les recopie
     // dans le profil (récapitulatif de l'abonnement dans les Réglages).
-    metadata: { ...(uid && { firebaseUid: uid }), formule, fondateur: String(fondateur), ...(parent && { payeur: 'parent' }), ...(cadeau && { cadeau: '1' }), ...(remise && { remise: remise.raison }) },
+    metadata: { ...(uid && { firebaseUid: uid }), formule, fondateur: String(fondateur), ...(parent && { payeur: 'parent' }), ...(cadeau && { cadeau: '1' }), ...(remise && { remise: remise.raison }), ...(lieu && { lieu }) },
     subscription_data: {
-      metadata: { ...(uid && { firebaseUid: uid }), formule, fondateur: String(fondateur), ...(parent && { payeur: 'parent' }), ...(cadeau && { cadeau: '1' }) },
+      metadata: { ...(uid && { firebaseUid: uid }), formule, fondateur: String(fondateur), ...(parent && { payeur: 'parent' }), ...(cadeau && { cadeau: '1' }), ...(lieu && { lieu }) },
       // Avant la bascule : carte enregistrée, rien de prélevé avant le
       // 26 octobre (période d'ici là non facturée), puis à chaque échéance.
       ...(fondateur && {
@@ -59,7 +63,7 @@ export async function creerSessionReviz({ uid, email = null, formule, profil = n
     line_items: [{ price, quantity: 1 }],
     // Stripe refuse une remise ET la saisie d'un code promo : la remise du moment l'emporte.
     ...(remise ? { discounts: [{ coupon: remise.coupon }] } : { allow_promotion_codes: true }),
-    success_url: successUrl ?? `${BASE_URL}/upgrade-success?formule=${formule}${fondateur ? '&fondateur=1' : ''}${remise ? `&prix=${encodeURIComponent(remise.montant)}` : ''}`,
+    success_url: successUrl ?? `${BASE_URL}/upgrade-success?formule=${formule}${fondateur ? '&fondateur=1' : ''}${remise ? `&prix=${encodeURIComponent(remise.montant)}` : ''}${lieu ? `&lieu=${lieu}` : ''}`,
     payment_method_collection: 'always',
     // Rappel des CGV au-dessus du bouton de paiement.
     custom_text: {
@@ -69,14 +73,14 @@ export async function creerSessionReviz({ uid, email = null, formule, profil = n
           : `Renouvellement automatique, résiliable à tout moment${tu ? ' depuis les Réglages' : ''}. En validant, ${tu ? 'tu acceptes' : 'vous acceptez'} les CGV : ${BASE_URL}/legal/cgv`,
       },
     },
-    cancel_url: cancelUrl ?? `${BASE_URL}/scan?revizplus=annule`,
+    cancel_url: cancelUrl ?? `${BASE_URL}/scan?revizplus=annule${lieu ? `&lieu=${lieu}` : ''}`,
     locale: 'fr',
   })
   return session.url
 }
 
 /** Le Pass brevet : un paiement unique, Réviz+ jusqu'au brevet, rien à résilier. */
-async function creerSessionPass({ uid, email, successUrl, cancelUrl, parent, cadeau, maintenant }) {
+async function creerSessionPass({ uid, email, successUrl, cancelUrl, parent, cadeau, lieu, maintenant }) {
   if (!passActif(maintenant)) throw new Error('PASS_FINI')
   const price = await stripePriceId(PASS_BREVET.lookupKey)
   if (!price) {
@@ -85,7 +89,7 @@ async function creerSessionPass({ uid, email, successUrl, cancelUrl, parent, cad
   }
   const remise = remiseDe(PASS_BREVET.formule, { maintenant })
   const tu = !parent
-  const metadata = { ...(uid && { firebaseUid: uid }), formule: PASS_BREVET.formule, ...(parent && { payeur: 'parent' }), ...(cadeau && { cadeau: '1' }), ...(remise && { remise: remise.raison }) }
+  const metadata = { ...(uid && { firebaseUid: uid }), formule: PASS_BREVET.formule, ...(parent && { payeur: 'parent' }), ...(cadeau && { cadeau: '1' }), ...(remise && { remise: remise.raison }), ...(lieu && { lieu }) }
   const session = await stripe.checkout.sessions.create({
     mode: 'payment',
     payment_method_types: ['card'],
@@ -95,13 +99,13 @@ async function creerSessionPass({ uid, email, successUrl, cancelUrl, parent, cad
     payment_intent_data: { metadata },
     line_items: [{ price, quantity: 1 }],
     ...(remise ? { discounts: [{ coupon: remise.coupon }] } : { allow_promotion_codes: true }),
-    success_url: successUrl ?? `${BASE_URL}/upgrade-success?formule=pass${remise ? `&prix=${encodeURIComponent(remise.montant)}` : ''}`,
+    success_url: successUrl ?? `${BASE_URL}/upgrade-success?formule=pass${remise ? `&prix=${encodeURIComponent(remise.montant)}` : ''}${lieu ? `&lieu=${lieu}` : ''}`,
     custom_text: {
       submit: {
         message: `Paiement unique : Réviz+ jusqu'au ${PASS_BREVET.finTexte}, sans abonnement ni renouvellement. En validant, ${tu ? 'tu acceptes' : 'vous acceptez'} les CGV : ${BASE_URL}/legal/cgv`,
       },
     },
-    cancel_url: cancelUrl ?? `${BASE_URL}/scan?revizplus=annule`,
+    cancel_url: cancelUrl ?? `${BASE_URL}/scan?revizplus=annule${lieu ? `&lieu=${lieu}` : ''}`,
     locale: 'fr',
   })
   return session.url
@@ -125,7 +129,7 @@ export default async function handler(req, res) {
 
   // Authentification obligatoire : l'uid/email viennent du token vérifié,
   // JAMAIS du body (sinon on peut créer une session sur le compte d'autrui).
-  const { idToken, formule: formuleDemandee } = req.body ?? {}
+  const { idToken, formule: formuleDemandee, lieu } = req.body ?? {}
   const formule = [...FORMULES, PASS_BREVET.formule].includes(formuleDemandee) ? formuleDemandee : FORMULE_PAR_DEFAUT
   if (!idToken) return res.status(401).json({ error: 'Unauthorized' })
 
@@ -144,7 +148,8 @@ export default async function handler(req, res) {
 
   try {
     const profil = await lireProfil(uid)
-    const url = await creerSessionReviz({ uid, email, formule, profil })
+    // Le lieu (bouton d'origine) est filtré par liste blanche dans creerSessionReviz.
+    const url = await creerSessionReviz({ uid, email, formule, profil, lieu })
     return res.status(200).json({ url })
   } catch (err) {
     if (err?.message === 'PRICE_NOT_FOUND') return res.status(500).json({ error: 'PRICE_NOT_FOUND' })
