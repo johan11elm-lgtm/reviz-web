@@ -16,7 +16,12 @@ export default defineConfig({
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 2 : 0,
   workers: 1,
-  reporter: process.env.CI ? 'github' : 'list',
+  // En CI : « list » écrit une ligne par test dans le journal (sans elle, un
+  // lancement coupé par le délai ne dit pas où il en était), « github » annote
+  // la PR, « html » alimente le rapport téléversé en cas d'échec.
+  reporter: process.env.CI
+    ? [['list'], ['github'], ['html', { open: 'never' }]]
+    : 'list',
   use: {
     baseURL: `http://localhost:${PORT}`,
     trace: 'on-first-retry',
