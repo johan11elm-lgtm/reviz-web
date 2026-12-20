@@ -9,8 +9,12 @@ on:
 jobs:
   test:
     name: Build + tests
+    # Épinglé : Playwright 1.60 ne sait pas installer Chromium sur Ubuntu 26.04
+    # (ubuntu-latest depuis l'automne 2026). À relâcher quand Playwright le gère.
     runs-on: ubuntu-24.04
-    timeout-minutes: 45
+    # Le lancement complet prend ~22 min, dont ~20 min de e2e (174 tests, un seul
+    # worker). L'ancienne limite de 15 min coupait les e2e avant la fin.
+    timeout-minutes: 35
 
     steps:
       - uses: actions/checkout@v4
@@ -52,5 +56,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: playwright-report
-          path: playwright-report/
+          path: |
+            playwright-report/
+            test-results/
           retention-days: 7
