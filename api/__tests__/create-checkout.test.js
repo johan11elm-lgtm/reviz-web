@@ -55,8 +55,17 @@ describe('create-checkout — authentification', () => {
     expect(sessionsCreate).not.toHaveBeenCalled()
   })
 
-  it('refuse (403 EMAIL_NOT_VERIFIED) si l’email n’est pas vérifié', async () => {
-    verifyIdToken.mockResolvedValue({ uid: 'u1', email: 'eleve@test.fr', email_verified: false })
+  it('e-mail pas confirmé : la caisse s’ouvre quand même (22/12)', async () => {
+    verifyIdToken.mockResolvedValue({ uid: 'u1', email: 'eleve@test.fr', email_verified: false, firebase: { sign_in_provider: 'password' } })
+    sessionsCreate.mockResolvedValue({ url: 'https://stripe.test/session' })
+    const res = mockRes()
+    await handler({ method: 'POST', body: { idToken: 'good' } }, res)
+    expect(res.statusCode).toBe(200)
+    expect(res.payload.url).toBe('https://stripe.test/session')
+  })
+
+  it('refuse (403) un compte anonyme (invité de la Battle)', async () => {
+    verifyIdToken.mockResolvedValue({ uid: 'u1', firebase: { sign_in_provider: 'anonymous' } })
     const res = mockRes()
     await handler({ method: 'POST', body: { idToken: 'good' } }, res)
     expect(res.statusCode).toBe(403)

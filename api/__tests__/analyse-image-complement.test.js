@@ -81,11 +81,10 @@ describe('analyse-image — pages ajoutées à une leçon', () => {
     expect(anthropicFetch).not.toHaveBeenCalled()
   })
 
-  it('e-mail non confirmé : il faut confirmer avant de compléter', async () => {
+  it('e-mail non confirmé : on peut compléter sa leçon quand même (22/12)', async () => {
     verifyIdToken.mockResolvedValue({ uid: 'u1', email_verified: false, firebase: { sign_in_provider: 'password' } })
     const res = await appel({ images: pages(1), complement: { pages: 1, contexte } })
-    expect(res.statusCode).toBe(403)
-    expect(res.payload).toBe('EMAIL_NOT_VERIFIED')
+    expect(res.statusCode).toBe(200)
   })
 
   it('page refusée (illisible) ou IA en panne : l’ajout est rendu', async () => {

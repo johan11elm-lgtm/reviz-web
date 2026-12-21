@@ -1,6 +1,6 @@
 import { buildSystemPrompt, LESSON_IMAGE_INSTRUCTION, MODEL, MODEL_RELECTURE } from './_systemPrompt.js'
 import { getDb, getAuthAdmin } from './_firebaseAdmin.js'
-import { compteVerifie } from './_compteVerifie.js'
+import { limiteSansEmail } from './_compteVerifie.js'
 import { consumeQuota, refundQuota, consumeAjout, refundAjout, FREE_LIMIT } from './_quota.js'
 import { LANCEMENT_SCAN_LIMIT } from './_lancement.js'
 import { revizPlusOffertServeur } from './_offert.js'
@@ -69,9 +69,9 @@ export default async function handler(req, res) {
   // chacun aurait son scan d'essai → appels IA gratuits illimités.
   if (decoded.firebase?.sign_in_provider === 'anonymous') return res.status(401).send('Unauthorized')
 
-  // Email pas encore confirmé (cf. _compteVerifie.js) : un scan d'essai,
-  // ensuite EMAIL_NOT_VERIFIED (_quota.js, SCANS_SANS_EMAIL).
-  const sansEmail = !compteVerifie(decoded)
+  // Email pas encore confirmé : plus de limite à part depuis le 22/12 (cf. _compteVerifie.js).
+  // Si elle revient : un scan d'essai, ensuite EMAIL_NOT_VERIFIED (_quota.js, SCANS_SANS_EMAIL).
+  const sansEmail = limiteSansEmail(decoded)
 
   // 2. Quota serveur (source de vérité)
   const db = getDb()
@@ -96,7 +96,7 @@ export default async function handler(req, res) {
     if (ajoutCompte) await refundAjout({ db, uid }).catch(() => {})
   }
   if (complement) {
-    // Compléter une leçon demande un compte confirmé : le scan d'essai sans e-mail ne se prolonge pas.
+    // Quand la confirmation est exigée, le scan d'essai sans e-mail ne se prolonge pas.
     if (sansEmail) return res.status(403).send('EMAIL_NOT_VERIFIED')
     if (!isPremium) {
       const a = await consumeAjout({ db, uid, limit: AJOUTS_GRATUITS_SEMAINE * (offert ? 3 : 1) })

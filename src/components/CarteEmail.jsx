@@ -4,6 +4,7 @@ import { emailEnAttente, oublierEmailEnAttente } from '../services/emailEnAttent
 import { auth } from '../services/firebaseConfig';
 import { mesurer } from '../services/mesure';
 import { suggererEmail, adresseExemple, boiteMail } from '../utils/adresseEmail';
+import { CONFIRMATION_EXIGEE } from '../utils/essaiIA';
 import { MailIcon } from './Icons';
 import './CarteEmail.css';
 
@@ -16,17 +17,18 @@ const RAISONS = {
   'ia-essai': { titre: 'Confirme ton e-mail pour continuer avec Réviz IA', sous: 'Tes questions d’essai sont faites. Un clic sur le lien reçu, et tu continues.' },
   scan: { titre: 'Confirme ton e-mail pour scanner la suite', sous: 'Ta leçon d’essai est faite. Un clic sur le lien reçu, et tu scannes les suivantes.' },
   revizplus: { titre: 'Confirme ton e-mail pour prendre Réviz+', sous: 'Un clic sur le lien reçu, et tu peux continuer.' },
-  general: { titre: 'Confirme ton e-mail', sous: 'Il débloque Réviz IA et le scan de tes leçons.' },
+  general: { titre: 'Confirme ton e-mail', sous: 'Pour retrouver ton compte si tu oublies ton mot de passe.' },
 };
 
 /**
  * Vrai pour un compte e-mail + mot de passe pas encore confirmé : Réviz IA, le scan (après
  * l'essai) et Réviz+ l'attendent (api/_compteVerifie.js). Google, Apple, Microsoft et TikTok
- * sont confirmés d'office.
+ * sont confirmés d'office. Toujours faux depuis le 22/12 : la confirmation n'est plus exigée
+ * (CONFIRMATION_EXIGEE, utils/essaiIA.js), l'accueil la rappelle seulement (EmailBanner).
  */
 export function useEmailAConfirmer() {
   const { currentUser, isGuest } = useAuth() ?? {};
-  return !!currentUser && !isGuest && !currentUser.emailVerified
+  return CONFIRMATION_EXIGEE && !!currentUser && !isGuest && !currentUser.emailVerified
     && !!currentUser.providerData?.some(p => p.providerId === 'password');
 }
 

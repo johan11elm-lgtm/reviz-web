@@ -1,6 +1,6 @@
 import { buildSystemPrompt, buildLessonUserMessage, MODEL } from './_systemPrompt.js'
 import { getDb, getAuthAdmin } from './_firebaseAdmin.js'
-import { compteVerifie } from './_compteVerifie.js'
+import { limiteSansEmail } from './_compteVerifie.js'
 import { consumeQuota, refundQuota, FREE_LIMIT } from './_quota.js'
 import { LANCEMENT_SCAN_LIMIT } from './_lancement.js'
 import { revizPlusOffertServeur } from './_offert.js'
@@ -33,9 +33,9 @@ export default async function handler(req, res) {
   // chacun aurait son scan d'essai → appels IA gratuits illimités.
   if (decoded.firebase?.sign_in_provider === 'anonymous') return res.status(401).send('Unauthorized')
 
-  // Email pas encore confirmé (cf. _compteVerifie.js) : un scan d'essai,
-  // ensuite EMAIL_NOT_VERIFIED (_quota.js, SCANS_SANS_EMAIL).
-  const sansEmail = !compteVerifie(decoded)
+  // Email pas encore confirmé : plus de limite à part depuis le 22/12 (cf. _compteVerifie.js).
+  // Si elle revient : un scan d'essai, ensuite EMAIL_NOT_VERIFIED (_quota.js, SCANS_SANS_EMAIL).
+  const sansEmail = limiteSansEmail(decoded)
 
   // 2. Quota serveur = SOURCE DE VÉRITÉ (le localStorage client n'est qu'un affichage).
   const db = getDb()

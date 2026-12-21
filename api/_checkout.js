@@ -3,7 +3,7 @@
 // -------------------------------------------------------
 import Stripe from 'stripe'
 import { getAuthAdmin, getDb } from './_firebaseAdmin.js'
-import { compteVerifie } from './_compteVerifie.js'
+import { limiteSansEmail } from './_compteVerifie.js'
 import { FORMULES, FORMULE_PAR_DEFAUT, prixDe } from './_prix.js'
 import { VENTES_OUVERTES, FIN_LANCEMENT, tarifFondateurOuvert } from './_lancement.js'
 import { PASS_BREVET, passActif, remiseDe } from './_offres.js'
@@ -134,8 +134,9 @@ export default async function handler(req, res) {
     const decoded = await getAuthAdmin().verifyIdToken(idToken)
     uid = decoded.uid
     email = decoded.email
-    // Pas de paiement sans compte vérifié (claim signé du token, pas le client).
-    if (!compteVerifie(decoded)) {
+    // Pas de paiement depuis un compte anonyme (invité de la Battle) ; un e-mail pas confirmé
+    // ne bloque plus la caisse (limiteSansEmail) : Stripe demande l'adresse du payeur.
+    if (limiteSansEmail(decoded)) {
       return res.status(403).json({ error: 'EMAIL_NOT_VERIFIED' })
     }
   } catch {
