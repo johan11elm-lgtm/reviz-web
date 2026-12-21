@@ -50,8 +50,9 @@ export const EVENTS = [
   // Installation de la web app : tutoriel ouvert, installation confirmée par le navigateur.
   'installer_ouvert', 'app_installee',
   // Autorisation parentale : email du parent envoyé, ou « Plus tard » (15 jours pour le donner),
-  // ou lien envoyé au parent par message (il y saisit lui-même son adresse).
-  'consent_envoye', 'consent_plus_tard', 'consent_lien',
+  // ou lien envoyé au parent par message (il y saisit lui-même son adresse), ou case
+  // « Un de mes parents est d'accord » cochée (22/12).
+  'consent_declare', 'consent_envoye', 'consent_plus_tard', 'consent_lien',
   // Format mené jusqu'au bout (dernière question du quiz, dernière carte).
   'revision_terminee',
   // Lancement : clic « Scanner une leçon » dans la popup « Réviz+ offert ».

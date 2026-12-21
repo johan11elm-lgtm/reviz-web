@@ -18,6 +18,7 @@
 // -------------------------------------------------------
 import { createHash } from 'node:crypto'
 import { isUnder15 } from '../src/utils/levels.js'
+import { accordDonne } from '../src/utils/consent.js'
 import { jourParis } from '../src/utils/retour.js'
 import { VAPID_PUBLIC_KEY, MAX_SANS_RETOUR, notifDuJour } from '../src/utils/push.js'
 import { essaiFinitBientot } from './_finEssai.js'
@@ -102,12 +103,12 @@ export async function routeAbonnement(req, res, { db, auth, maintenant = Date.no
   return res.status(200).json({ ok: true })
 }
 
-/** Un élève de moins de 15 ans ne reçoit rien sans l'autorisation d'un parent. */
+/** Un élève de moins de 15 ans ne reçoit rien sans l'accord d'un parent (donné, ou coché par l'élève). */
 async function peutRecevoir(db, uid, profil) {
   if (!profil.birthDate) return false
   if (!isUnder15(profil.birthDate)) return true
   const c = await db.collection('users').doc(uid).collection('parentalConsent').doc('consent').get().catch(() => null)
-  return c?.exists === true && c.data()?.status === 'approved'
+  return c?.exists === true && accordDonne(c.data())
 }
 
 /** Dernier passage connu dans l'app (révision ou jour d'ouverture), en ms. */

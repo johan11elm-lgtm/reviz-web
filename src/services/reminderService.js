@@ -220,7 +220,7 @@ export async function noterRevisionDuJour(maintenant = new Date()) {
   await refreshReminder()
 }
 
-// --- Email d'un parent pas encore donné (<15 ans, « Plus tard ») ---
+// --- Accord d'un parent pas encore coché (<15 ans, « Plus tard ») ---
 // Identifiants 3000-3009 : rappels à 18 h 30, 12, 5 et 1 jour(s) avant la
 // mise en pause du compte. Tous annulés puis replanifiés à chaque passage ;
 // jamais de demande de permission ici (seulement si déjà accordée).
@@ -229,8 +229,8 @@ const PARENT_JOURS_AVANT = [12, 5, 1]
 
 export function rappelParent(joursAvant) {
   return joursAvant <= 1
-    ? { title: 'Dernier jour pour ton compte Réviz', body: "Donne l'email d'un de tes parents, sinon ton compte sera mis en pause demain." }
-    : { title: `Plus que ${joursAvant} jours`, body: "Donne l'email d'un de tes parents pour garder ton compte Réviz. 30 secondes." }
+    ? { title: 'Dernier jour pour ton compte Réviz', body: "Un de tes parents est d'accord ? Confirme-le, sinon ton compte sera mis en pause demain." }
+    : { title: `Plus que ${joursAvant} jours`, body: "Un de tes parents est d'accord ? Confirme-le pour garder ton compte Réviz. Dix secondes." }
 }
 
 /**

@@ -107,6 +107,16 @@ describe('bilan au parent (J+3) — qui le reçoit', () => {
     expect(html).toContain('après le jeudi 29 octobre')
   })
 
+  it('accord coché par l’élève : le bilan, sans demande d’accord ni date limite, et sans Réviz+ à offrir', async () => {
+    eleve('zoe', { profil: { prenom: 'Zoé' }, consent: { status: 'pending', token: 'tok', approvedAt: undefined, declareLe: DEMANDE } })
+    eleve('max', { profil: { prenom: 'Max' } })
+    expect(await lancer({ lienOffrir: uid => `https://x/offrir?uid=${uid}` })).toEqual({ bilansParent: 2 })
+    const [zoe, max] = ['parent-zoe@test.fr', 'parent-max@test.fr'].map(a => envoyer.mock.calls.find(c => c[0].to === a)[0].html)
+    expect(zoe).not.toContain('Il manque votre accord')
+    expect(zoe).not.toContain('Offrir Réviz+')
+    expect(max).toContain('Offrir Réviz+')
+  })
+
   it('jamais après un refus, un accès suspendu, ni sans lien ou sans adresse', async () => {
     eleve('refus', { consent: { status: 'refused' } })
     eleve('expire', { consent: { status: 'pending', token: 't', createdAt: MAINTENANT - 11 * J, firstRequestedAt: MAINTENANT - 11 * J } })

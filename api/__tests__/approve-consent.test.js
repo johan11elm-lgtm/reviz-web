@@ -97,12 +97,25 @@ describe('approve-consent — POST approuve', () => {
   })
 })
 
-describe('approve-consent — refus (plus proposé, toujours géré)', () => {
-  it('la page de confirmation ne propose pas de refus', async () => {
+describe('approve-consent — refus', () => {
+  it('la page de confirmation propose aussi de refuser (l’élève coche l’accord lui-même, 22/12)', async () => {
     const res = mockRes()
     await handler({ method: 'GET', query: { token: 't', uid: 'u' } }, res)
     expect(res.body).toContain('Donner mon autorisation')
-    expect(res.body).not.toContain('value="refuser"')
+    expect(res.body).toContain('value="refuser"')
+  })
+
+  it('un refus passe encore après 10 jours ; un accord, non', async () => {
+    const vieux = { status: 'pending', token: 'good', createdAt: Date.now() - 20 * 24 * 60 * 60 * 1000, declareLe: Date.now() }
+    docGet.mockResolvedValue({ exists: true, data: () => vieux })
+    const accord = mockRes()
+    await handler({ method: 'POST', body: { token: 'good', uid: 'u' } }, accord)
+    expect(accord.statusCode).toBe(410)
+    expect(docUpdate).not.toHaveBeenCalled()
+    const refus = mockRes()
+    await handler({ method: 'POST', body: { token: 'good', uid: 'u', decision: 'refuser' } }, refus)
+    expect(refus.statusCode).toBe(200)
+    expect(docUpdate).toHaveBeenCalledWith(expect.objectContaining({ status: 'refused' }))
   })
 
   it('POST decision=refuser → statut refusé + token invalidé', async () => {

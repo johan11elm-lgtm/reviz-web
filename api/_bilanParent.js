@@ -22,7 +22,7 @@
 // Le parent voit les chapitres et les formats, pas les scores : le bilan
 // montre l'effort, il ne sert pas à surveiller les notes.
 // -------------------------------------------------------
-import { consentGate, JOUR_MS, DELAI_REPONSE_MS } from '../src/utils/consent.js'
+import { consentGate, accordDeclare, JOUR_MS, DELAI_REPONSE_MS } from '../src/utils/consent.js'
 import { jourParis } from '../src/utils/retour.js'
 import { C, POLICE, escapeHtml, prenomPropre, titrePropre, signatureDesabo } from './_rappels.js'
 import { demandeEnCours, jetonDe } from './_accordParent.js'
@@ -298,7 +298,7 @@ export async function envoyerBilansParent({ db, envoyer, lienAutorisation, lienE
     if (d.relanceLe && maintenant - d.relanceLe < JOUR_MS) return false
     const gate = consentGate({ under15: true, consent: d, now: maintenant })
     if (gate.blocked) return false
-    if (d.status === 'pending' && !demandeEnCours(d)) return false
+    if (d.status === 'pending' && !accordDeclare(d) && !demandeEnCours(d)) return false
     return !envoyer.ecartee?.(d.parentEmail)
   })
   const profils = await lireProfils(db, candidats.map(doc => doc.ref.parent.parent.id))
@@ -306,7 +306,8 @@ export async function envoyerBilansParent({ db, envoyer, lienAutorisation, lienE
   for (const doc of candidats) {
     if (envoyer.epuise?.()) break
     const d = doc.data()
-    const enAttente = d.status === 'pending'
+    // Accord coché par l'élève : le compte ne sera pas suspendu, le bilan ne le demande donc pas.
+    const enAttente = d.status === 'pending' && !accordDeclare(d)
 
     const uid = doc.ref.parent.parent.id
     try {
@@ -335,8 +336,8 @@ export async function envoyerBilansParent({ db, envoyer, lienAutorisation, lienE
       const mail = mailBilanParent({
         prenom: u.prenom, classe: u.level?.classe ?? null, depuis, maintenant, resume, desabo,
         espace: lienEspace && u.espaceParent !== false ? lienEspace(uid, u) : null,
-        // Rien à offrir à un abonné.
-        offrir: lienOffrir && u.plan !== 'premium' ? lienOffrir(uid) : null,
+        // Rien à offrir à un abonné, ni à un parent qui n'a pas répondu lui-même (accord coché par l'élève).
+        offrir: lienOffrir && d.status === 'approved' && u.plan !== 'premium' ? lienOffrir(uid) : null,
         autorisation: enAttente
           ? { lien: lienAutorisation(jetonDe(uid, d, { secret }), uid), jusquau: (d.firstRequestedAt ?? d.createdAt) + DELAI_REPONSE_MS }
           : null,

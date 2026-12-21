@@ -293,6 +293,67 @@ describe('send-parental-consent — lien à partager (op: lien)', () => {
   })
 })
 
+describe('send-parental-consent — accord coché par l’élève (op: declarer, 22/12)', () => {
+  const declarer = async (d, decoded = { uid: 'u1', email: 'kid@test.fr' }) => {
+    verifyIdToken.mockResolvedValue(decoded)
+    docGet.mockResolvedValue(d ? { exists: true, data: () => d } : { exists: false })
+    const res = mockRes()
+    await handler({ method: 'POST', body: { idToken: 'ok', op: 'declarer' } }, res)
+    return res
+  }
+
+  it('garde la date et la version de la phrase, sans adresse ni e-mail', async () => {
+    const res = await declarer({ status: 'pending', createdAt: 1 })
+    expect(res.statusCode).toBe(200)
+    expect(docUpdate).toHaveBeenCalledWith({ declareLe: expect.any(Number), declareVersion: 1 })
+    expect(emailsSend).not.toHaveBeenCalled()
+  })
+
+  it('déjà coché ou déjà autorisé : rien n’est réécrit', async () => {
+    expect((await declarer({ status: 'pending', createdAt: 1, declareLe: 5 })).statusCode).toBe(200)
+    expect((await declarer({ status: 'approved' })).statusCode).toBe(200)
+    expect(docUpdate).not.toHaveBeenCalled()
+  })
+
+  it('un parent a refusé : la case ne passe pas outre, même après une nouvelle demande', async () => {
+    for (const d of [{ status: 'refused', refusedAt: 5 }, { status: 'pending', parentEmail: 'p@f.fr', refusedAt: 5 }]) {
+      const res = await declarer(d)
+      expect(res.statusCode).toBe(403)
+      expect(res.payload.error).toBe('PARENT_A_REFUSE')
+    }
+    expect(docUpdate).not.toHaveBeenCalled()
+  })
+
+  it('refuse sans jeton (401) et un compte anonyme (403)', async () => {
+    const res = mockRes()
+    await handler({ method: 'POST', body: { op: 'declarer' } }, res)
+    expect(res.statusCode).toBe(401)
+    expect((await declarer(null, { uid: 'anon', firebase: { sign_in_provider: 'anonymous' } })).statusCode).toBe(403)
+    expect(docUpdate).not.toHaveBeenCalled()
+  })
+
+  it('puis l’adresse du parent : l’accord coché est gardé, le mail le dit et n’annonce pas de suspension faute de réponse', async () => {
+    verifyIdToken.mockResolvedValue({ uid: 'u1', email: 'kid@test.fr' })
+    docGet.mockResolvedValue({ exists: true, data: () => ({ status: 'pending', createdAt: 1, declareLe: 5, declareVersion: 1 }) })
+    const res = mockRes()
+    await handler({ method: 'POST', body: { idToken: 'ok', parentEmail: 'parent@test.fr', childName: 'Léa' } }, res)
+    expect(res.statusCode).toBe(200)
+    expect(docSet).toHaveBeenCalledWith(expect.objectContaining({ status: 'pending', parentEmail: 'parent@test.fr', declareLe: 5, declareVersion: 1 }))
+    const { html } = emailsSend.mock.calls[0][0]
+    expect(html).toContain('que vous étiez d\'accord')
+    expect(html).toContain('Donner mon autorisation')
+    expect(html).not.toContain('Sans votre autorisation sous 10 jours')
+  })
+
+  it('demande renvoyée après un refus : le refus reste noté, l’accord coché tombe', async () => {
+    verifyIdToken.mockResolvedValue({ uid: 'u1', email: 'kid@test.fr' })
+    docGet.mockResolvedValue({ exists: true, data: () => ({ status: 'refused', refusedAt: 7, createdAt: 1, declareLe: 5 }) })
+    await handler({ method: 'POST', body: { idToken: 'ok', parentEmail: 'parent@test.fr', childName: 'Léa' } }, mockRes())
+    expect(docSet.mock.calls[0][0]).toMatchObject({ status: 'pending', refusedAt: 7 })
+    expect(docSet.mock.calls[0][0]).not.toHaveProperty('declareLe')
+  })
+})
+
 describe('send-parental-consent — relance quotidienne (cron)', () => {
   const DAY = 24 * 60 * 60 * 1000
   const now = 1_800_000_000_000
@@ -330,6 +391,8 @@ describe('send-parental-consent — relance quotidienne (cron)', () => {
       tard: enAttente(10 * DAY),
       ok: { ...enAttente(8 * DAY), status: 'approved' },
       vide: { status: 'pending', createdAt: now - 8 * DAY },
+      coche: enAttente(3 * DAY, { declareLe: now - 3 * DAY }),
+      dejaNon: enAttente(3 * DAY, { refusedAt: now - 5 * DAY }),
     })
     const envoyer = vi.fn(async () => {})
     expect(await relancerParents({ db, envoyer, maintenant: now })).toEqual({ relances: 0 })
@@ -419,6 +482,7 @@ describe('send-parental-consent — relance des élèves sans email parent (cron
       tard: sansAdresse(15 * DAY),
       parent: sansAdresse(4 * DAY, { parentEmail: 'p@f.fr', token: 't' }),
       ok: sansAdresse(4 * DAY, { status: 'approved' }),
+      coche: sansAdresse(4 * DAY, { declareLe: now - DAY }),
       anonyme: sansAdresse(4 * DAY),
     })
     const envoyer = vi.fn(async () => {})

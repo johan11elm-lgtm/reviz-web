@@ -53,7 +53,7 @@ const PAGES = {
   'confidentialite': {
     title: 'Politique de confidentialité',
     court: 'Confidentialité',
-    maj: '25 octobre 2026',
+    maj: '22 décembre 2026',
     content: () => (
       <>
         <Section title="Données collectées">
@@ -61,6 +61,7 @@ const PAGES = {
             <li><strong>Compte utilisateur</strong> — prénom, adresse email, classe (optionnel), via Firebase Authentication.</li>
             <li><strong>Connexion avec Google, Apple, Microsoft ou TikTok</strong> — si tu choisis de te connecter avec l'un de ces services, il nous transmet ton nom ou ton pseudo, ton adresse email quand il la fournit (Apple peut la remplacer par une adresse masquée, TikTok ne la fournit pas) et un identifiant technique propre à Réviz. Nous ne recevons jamais ton mot de passe, ni tes contacts, vidéos, publications ou abonnés.</li>
             <li><strong>Date de naissance</strong> — collectée à l'inscription, uniquement pour déterminer si le consentement parental est requis (moins de 15 ans, art. 45 de la loi Informatique et Libertés).</li>
+            <li><strong>Accord d'un parent (moins de 15 ans)</strong> — la date à laquelle tu as confirmé qu'un de tes parents est d'accord et, si tu choisis de la donner, son adresse email, avec sa réponse (accord ou refus) et sa date.</li>
             <li><strong>Leçons scannées</strong> — le texte ou l'image de tes leçons, envoyé à l'IA pour générer les contenus de révision. Ces données ne sont pas conservées côté serveur après traitement.</li>
             <li><strong>Historique</strong> — tes leçons et révisions (format, chapitre, date, score d'un quiz terminé) sont stockées localement sur ton appareil (localStorage) et synchronisées dans ta collection Firestore personnelle. La date de ta première et de ta dernière révision est notée sur ton profil.</li>
             <li><strong>Jours d'ouverture</strong> — avec un compte, les dates (le jour, sans l'heure) où tu ouvres Réviz sont ajoutées à ton profil, pour savoir si les élèves reviennent réviser. Dans ton navigateur, l'app garde seulement la date de ta dernière ouverture, pour ne la compter qu'une fois par jour.</li>
@@ -78,8 +79,8 @@ const PAGES = {
           <ul>
             <li>Fournir le service de révision (génération IA, suivi de progression).</li>
             <li>Authentifier les utilisateurs.</li>
-            <li>T'envoyer, le lendemain de ta première révision, un seul email de rappel qui te ramène sur ton chapitre (et une notification sur l'application mobile, si tu les as autorisées). Avant 15 ans, tant qu'un parent n'a pas donné son autorisation, cet email sert d'abord à la demander : il t'invite à donner l'adresse d'un parent, ou te rappelle que ton parent a reçu la demande. Après un refus du parent, aucun email de rappel. Tu peux t'en désinscrire d'un clic depuis l'email.</li>
-            <li>Si tu l'as activé, t'envoyer au plus une notification par jour, à 17 h, et seulement les jours où tu n'as pas encore révisé : un contrôle du lendemain, ta série de parties du jour, ou ton dernier chapitre. Le samedi et le dimanche, seulement la veille d'un contrôle. Après trois rappels restés sans réponse, Réviz se tait jusqu'à ton prochain passage. Pas de notification avant 15 ans sans l'autorisation d'un parent. Tu les coupes à tout moment dans Réglages.</li>
+            <li>T'envoyer, le lendemain de ta première révision, un seul email de rappel qui te ramène sur ton chapitre (et une notification sur l'application mobile, si tu les as autorisées). Avant 15 ans, tant que l'accord d'un parent n'est pas confirmé, cet email te rappelle aussi de le faire. Après un refus du parent, aucun email de rappel. Tu peux t'en désinscrire d'un clic depuis l'email.</li>
+            <li>Si tu l'as activé, t'envoyer au plus une notification par jour, à 17 h, et seulement les jours où tu n'as pas encore révisé : un contrôle du lendemain, ta série de parties du jour, ou ton dernier chapitre. Le samedi et le dimanche, seulement la veille d'un contrôle. Après trois rappels restés sans réponse, Réviz se tait jusqu'à ton prochain passage. Pas de notification avant 15 ans sans l'accord d'un parent. Tu les coupes à tout moment dans Réglages.</li>
             <li>Envoyer au parent dont tu as donné l'adresse, ou qui l'a donnée lui-même depuis le lien que tu lui as envoyé (moins de 15 ans), quelques jours après ton arrivée, un seul email de bilan : les chapitres et les formats que tu as révisés, sans tes scores et sans publicité. Il peut s'en désinscrire d'un clic depuis l'email.</li>
             <li>Améliorer l'application.</li>
           </ul>
@@ -90,7 +91,7 @@ const PAGES = {
         </Section>
 
         <Section title="Mineurs">
-          <p>Réviz s'adresse aux élèves du système scolaire français, du collège au lycée. Conformément à la réglementation française, l'utilisation de Réviz par un mineur de moins de 15 ans nécessite l'autorisation d'un parent ou représentant légal, quelle que soit la façon dont il se connecte (email, Google, Apple, Microsoft ou TikTok). L'élève indique l'adresse email d'un parent à l'inscription ou, s'il ne l'a pas sous la main, dans les 15 jours qui suivent ; il peut aussi envoyer à son parent, par message, un lien où celui-ci indique lui-même son adresse. Dans les deux cas, un email est alors envoyé à ce parent pour qu'il donne son autorisation, valable 10 jours. Un parent qui paie lui-même Réviz+ pour son enfant (page « Offrir Réviz+ » ou code cadeau) donne aussi son autorisation par ce paiement : la page de paiement le précise, et un refus déjà donné reste valable. L'élève peut utiliser l'application pendant ces délais, et reçoit des rappels par email (et par notification sur l'application mobile, s'il les a autorisées) tant que l'adresse n'est pas donnée. Sans adresse sous 15 jours, ou sans autorisation sous 10 jours après l'envoi, son accès est suspendu jusqu'à ce que le parent la donne.</p>
+          <p>Réviz s'adresse aux élèves du système scolaire français, du collège au lycée. Conformément à la réglementation française, l'utilisation de Réviz par un mineur de moins de 15 ans nécessite l'autorisation d'un parent ou représentant légal, quelle que soit la façon dont il se connecte (email, Google, Apple, Microsoft ou TikTok). L'élève confirme à l'inscription, en cochant une case, qu'un de ses parents est d'accord ; si son parent n'est pas là, il a 15 jours pour le faire. Il peut aussi donner l'adresse email de ce parent : c'est facultatif. Le parent reçoit alors un email qui lui permet de confirmer son autorisation ou de la refuser. L'élève peut également envoyer à son parent, par message, un lien où celui-ci indique lui-même son adresse. Un parent qui paie lui-même Réviz+ pour son enfant (page « Offrir Réviz+ » ou code cadeau) donne aussi son autorisation par ce paiement : la page de paiement le précise. L'élève peut utiliser l'application pendant les 15 jours, et reçoit des rappels par email (et par notification sur l'application mobile, s'il les a autorisées) tant que l'accord n'est pas confirmé. Sans confirmation sous 15 jours, son accès est suspendu jusqu'à ce qu'il la donne. <strong>Le refus d'un parent l'emporte toujours</strong> : l'accès de l'élève est suspendu, et seul le parent peut revenir sur sa décision. Un parent peut refuser, retirer son accord ou demander la suppression du compte à tout moment, même s'il n'a reçu aucun email, en écrivant à <a href={`mailto:${CONTACT}`}>{CONTACT}</a>.</p>
           <p>Chaque service de connexion applique aussi ses propres règles d'âge : par exemple, TikTok est réservé aux 13 ans et plus.</p>
         </Section>
 
@@ -198,7 +199,7 @@ const PAGES = {
   'cgu': {
     title: "Conditions Générales d'Utilisation",
     court: 'CGU',
-    maj: '16 octobre 2026',
+    maj: '22 décembre 2026',
     content: () => (
       <>
         <Section title="Objet">
@@ -206,7 +207,7 @@ const PAGES = {
         </Section>
 
         <Section title="Inscription">
-          <p>L'inscription est gratuite. Tu peux créer ton compte avec un prénom, une adresse email et un mot de passe, ou te connecter avec un compte Google, Apple, Microsoft ou TikTok. Dans tous les cas, ta date de naissance et ta classe te sont demandées. Les utilisateurs de moins de 15 ans doivent disposer de l'autorisation d'un parent ou représentant légal, demandée par email au parent dont tu donnes l'adresse, à l'inscription ou dans les 15 jours qui suivent. Ton accès est suspendu si l'adresse n'est pas donnée sous 15 jours, ou si ton parent n'a pas donné son autorisation dans les 10 jours suivant l'envoi.</p>
+          <p>L'inscription est gratuite. Tu peux créer ton compte avec un prénom, une adresse email et un mot de passe, ou te connecter avec un compte Google, Apple, Microsoft ou TikTok. Dans tous les cas, ta date de naissance et ta classe te sont demandées. Les utilisateurs de moins de 15 ans doivent disposer de l'autorisation d'un parent ou représentant légal, que tu confirmes en cochant une case à l'inscription ou dans les 15 jours qui suivent. Ne coche cette case que si un de tes parents est vraiment d'accord. Tu peux aussi donner son adresse email, pour qu'il confirme lui-même. Ton accès est suspendu si l'accord n'est pas confirmé sous 15 jours, ou si ton parent refuse.</p>
           <p>Si tu te connectes avec un autre service, ce sont aussi ses conditions d'utilisation qui s'appliquent à ce compte (par exemple l'âge minimum de TikTok).</p>
           <p>Tu es responsable de la confidentialité de tes identifiants de connexion, y compris ceux du compte Google, Apple, Microsoft ou TikTok que tu utilises pour te connecter.</p>
         </Section>

@@ -5,6 +5,7 @@ import { Mascot } from '../Mascot';
 import { LogoReviz } from '../skin/Skin';
 import { useIsDesktop } from '../../hooks/useMediaQuery';
 import { fournisseursVisibles } from '../SocialLogin';
+import { TEXTE_ACCORD_DECLARE } from '../../utils/consent';
 import '../reviz/HerosMatiere.css';
 import './Entree.css';
 
@@ -294,19 +295,40 @@ export function ChoixClasse({ valeur, onChange, erreur, label = 'Ta classe' }) {
   );
 }
 
-/** Case « J'accepte les CGU et la politique de confidentialité ». */
-export function CaseCGU({ checked, onChange, erreur }) {
+function Case({ checked, onChange, erreur, idErreur, children }) {
   return (
     <div className={`en-champ${erreur ? ' is-erreur' : ''}`}>
       <label className="en-case">
-        <input type="checkbox" checked={checked} onChange={e => onChange(e.target.checked)} />
+        <input type="checkbox" checked={checked} onChange={e => onChange(e.target.checked)}
+          aria-invalid={erreur ? true : undefined} aria-describedby={erreur ? idErreur : undefined} />
         <span className="en-case-boite" aria-hidden="true"><Coche /></span>
-        <span>J’accepte les <a href="/legal/cgu" target="_blank" rel="noreferrer">CGU</a> et la <a href="/legal/confidentialite" target="_blank" rel="noreferrer">politique de confidentialité</a></span>
+        <span>{children}</span>
       </label>
-      <Erreur id="cgu-erreur">{erreur}</Erreur>
+      <Erreur id={idErreur}>{erreur}</Erreur>
     </div>
   );
 }
+
+/** Case « J'accepte les CGU et la politique de confidentialité ». */
+export function CaseCGU({ checked, onChange, erreur }) {
+  return (
+    <Case checked={checked} onChange={onChange} erreur={erreur} idErreur="cgu-erreur">
+      J’accepte les <a href="/legal/cgu" target="_blank" rel="noreferrer">CGU</a> et la <a href="/legal/confidentialite" target="_blank" rel="noreferrer">politique de confidentialité</a>
+    </Case>
+  );
+}
+
+/** Moins de 15 ans : la case de l'accord d'un parent (la phrase est versionnée, utils/consent.js). */
+export function CaseAccordParent({ checked, onChange, erreur }) {
+  return (
+    <Case checked={checked} onChange={onChange} erreur={erreur} idErreur="accord-erreur">
+      <b>{TEXTE_ACCORD_DECLARE}</b>
+    </Case>
+  );
+}
+
+/** Message quand la case n'est pas cochée. */
+export const ERREUR_ACCORD = 'Demande à un parent, puis coche la case.';
 
 const ICONES = {
   horloge: <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round"><circle cx="12" cy="12" r="8.5" /><path d="M12 7.5V12l3 2" /></svg>,

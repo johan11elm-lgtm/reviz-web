@@ -54,6 +54,16 @@ describe('<MontreParent />', () => {
     expect(auth.refreshGate).toHaveBeenCalled()
   })
 
+  it('accord coché sans adresse : la carte reste proposée ; parent déjà prévenu : non', () => {
+    auth.consent = { status: 'ok', declare: true, aPrevenir: true }
+    const { unmount } = render(<MontreParent score={6} total={7} lecon={LECON} />)
+    expect(screen.getByText('Montre ça à tes parents')).toBeInTheDocument()
+    unmount()
+    auth.consent = { status: 'ok', declare: true, aPrevenir: false }
+    const { container } = render(<MontreParent score={6} total={7} lecon={LECON} />)
+    expect(container).toBeEmptyDOMElement()
+  })
+
   it('refuse une adresse mal tapée, et affiche l’erreur du serveur', async () => {
     render(<MontreParent score={6} total={7} lecon={LECON} />)
     fireEvent.click(screen.getByRole('button', { name: 'Envoyer' }))

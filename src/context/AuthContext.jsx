@@ -576,8 +576,8 @@ export function AuthProvider({ children }) {
       appliquerCadeauEnAttente();
     }
 
-    // Mineur <15 ans : accès ouvert le temps de donner l'email d'un parent
-    // puis d'attendre sa réponse ; suspendu à l'issue d'un délai ou en cas de refus.
+    // Mineur <15 ans : accès ouvert dès l'accord d'un parent coché, ou le temps de le
+    // demander ; suspendu à l'issue du délai ou en cas de refus (utils/consent.js).
     // Naissance perdue (essais devenus comptes, 26-29/10) : la trace de consentement, posée à
     // l'inscription seulement pour un moins de 15 ans, suffit à le savoir mineur.
     const { blocked, ...detail } = consentGate({

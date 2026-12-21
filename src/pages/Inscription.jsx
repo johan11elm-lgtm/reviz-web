@@ -5,13 +5,12 @@ import { erreurConnexionSociale } from '../components/SocialLogin';
 import { isUnder15 } from '../utils/levels';
 import { readGuest } from '../services/guestService';
 import { lireEntree, niveauDeLEntree } from '../utils/entreeAttente';
-import { sendParentalConsent, consentErrorMessage } from '../services/consentService';
-import { LienParent } from '../components/LienParent';
+import { donnerAccord, consentErrorMessage } from '../services/consentService';
 import { track } from '../services/statsService';
 import { suggererEmail, adresseExemple, controlerAdresseParent } from '../utils/adresseEmail';
 import {
-  EntreeEcran, Champ, ChampMotDePasse, ChampDate, ChoixClasse, CaseCGU,
-  Encart, Ou, BoutonsSociaux, LienTexte, Erreur,
+  EntreeEcran, Champ, ChampMotDePasse, ChampDate, ChoixClasse, CaseCGU, CaseAccordParent, ERREUR_ACCORD,
+  Ou, BoutonsSociaux, LienTexte, Erreur,
 } from '../components/entree/Entree';
 
 // Erreur Firebase → champ concerné et message.
@@ -62,6 +61,8 @@ export default function Inscription() {
   const [email, setEmail]                 = useState('');
   const [password, setPassword]           = useState('');
   const [acceptCgu, setAcceptCgu]         = useState(false);
+  // Moins de 15 ans : « Un de mes parents est d'accord », et son adresse s'il veut la donner (22/12).
+  const [accordParent, setAccordParent]   = useState(false);
   const [parentEmail, setParentEmail]     = useState('');
   // L'adresse du parent pour laquelle une correction a déjà été montrée.
   const avertiParent = useRef(null);
@@ -70,8 +71,6 @@ export default function Inscription() {
   const [loading, setLoading]             = useState(false);
   const [compteCree, setCompteCree]       = useState(false);
   const [plusTardEnCours, setPlusTardEnCours] = useState(false);
-  // Lien envoyé au parent par message (LienParent) : il reste à entrer dans l'app.
-  const [lienEnvoye, setLienEnvoye] = useState(false);
 
   const { signup, loginWithProvider, refreshGate, currentUser, isGuest } = useAuth();
   // Compte déjà ouvert en arrivant ici (page rechargée en plein tunnel,
@@ -90,7 +89,7 @@ export default function Inscription() {
   }
 
   // Une question par écran : prénom, naissance, classe (sauf si connue),
-  // compte, puis l'e-mail d'un parent pour les moins de 15 ans.
+  // compte, puis l'accord d'un parent pour les moins de 15 ans.
   const steps = useMemo(() => {
     // Le prénom donné à l'entrée n'est pas redemandé.
     const base = entree ? ['birthdate'] : ['prenom', 'birthdate'];
@@ -170,9 +169,11 @@ export default function Inscription() {
         if (!acceptCgu) e.cgu = 'Tu dois accepter les CGU pour continuer.';
         break;
       case 'parent':
-        if (!parentEmail.trim()) e.parent = 'Entre l’e-mail de ton parent.';
+        if (!accordParent) e.accord = ERREUR_ACCORD;
+        // L'adresse est facultative : vide, rien à contrôler.
+        if (!parentEmail.trim()) break;
         // Forme impossible (« gmail..com »), adresse d'exemple, ou faute probable pas encore vue (09/12).
-        else if (controlerAdresseParent(parentEmail, avertiParent.current)) {
+        if (controlerAdresseParent(parentEmail, avertiParent.current)) {
           e.parent = controlerAdresseParent(parentEmail, avertiParent.current).erreur;
         }
         // Le serveur refuse aussi (PARENT_EMAIL_IS_CHILD) — on échoue tôt ici
@@ -207,8 +208,6 @@ export default function Inscription() {
   }
 
   async function handlePrimary() {
-    // Étape 'parent', lien déjà envoyé par message et pas d'adresse saisie : on entre.
-    if (stepId === 'parent' && lienEnvoye && !parentEmail.trim()) { await entrerApresLien(); return; }
     const e = erreursEtape(stepId);
     // La correction proposée a été vue : la même adresse renvoyée passera (domaine rare mais réel).
     if (e.parent) avertiParent.current = parentEmail.trim();
@@ -234,17 +233,16 @@ export default function Inscription() {
       return;
     }
 
-    // Étape 'parent' : on prévient le parent, l'élève entre aussitôt dans
-    // l'app (le parent accepte ou refuse depuis l'e-mail).
+    // Étape 'parent' : case cochée, l'élève entre dans l'app. S'il a donné l'adresse
+    // de son parent, celui-ci est prévenu (il confirme ou refuse depuis l'e-mail).
     if (stepId === 'parent') {
       setLoading(true);
       try {
-        await sendParentalConsent(parentEmail.trim(), prenom);
-        track('consent_envoye');
+        await donnerAccord(parentEmail, prenom, 'inscription');
         await rafraichirGate();
         navigate('/', { replace: true });
       } catch (err) {
-        setErreurs({ parent: consentErrorMessage(err.message).replace(/\bemail\b/g, 'e-mail') });
+        setErreurs({ [err.adresse ? 'parent' : 'general']: err.adresse ? consentErrorMessage(err.message) : 'Ça n’a pas marché. Réessaie dans un instant.' });
       } finally {
         setLoading(false);
       }
@@ -255,22 +253,12 @@ export default function Inscription() {
   }
 
   // « Plus tard » : le compte existe déjà, l'élève entre dans l'app et a
-  // 15 jours pour donner l'e-mail d'un parent (bandeau, relances par e-mail).
+  // 15 jours pour demander à un parent et cocher la case (bandeau, relances par e-mail).
   async function plusTard() {
     setErreurs({});
     setLoading(true);
     setPlusTardEnCours(true);
     track('consent_plus_tard');
-    await rafraichirGate();
-    navigate('/', { replace: true });
-  }
-
-  // Le lien est parti chez le parent : l'élève entre, comme après « Plus tard » (le délai des
-  // 15 jours court tant que le parent n'a pas répondu), mais ce n'est pas compté comme un report.
-  async function entrerApresLien() {
-    setErreurs({});
-    setLoading(true);
-    setPlusTardEnCours(true);
     await rafraichirGate();
     navigate('/', { replace: true });
   }
@@ -300,14 +288,11 @@ export default function Inscription() {
     return <Navigate to="/" replace />;
   }
 
-  // Lien parti chez le parent et champ laissé vide : le bouton principal fait entrer l'élève.
-  const lienSeul = stepId === 'parent' && lienEnvoye && !parentEmail.trim();
-
   const primaryLabel = (() => {
     if (loading && stepId === 'account') return 'Création…';
-    if (loading && stepId === 'parent' && !plusTardEnCours) return 'Envoi…';
+    if (loading && stepId === 'parent' && !plusTardEnCours) return 'Un instant…';
     if (stepId === 'account') return 'Créer mon compte';
-    if (stepId === 'parent')  return lienSeul ? 'Commencer à réviser' : 'Envoyer et commencer';
+    if (stepId === 'parent')  return 'Commencer à réviser';
     return 'Continuer';
   })();
 
@@ -352,7 +337,7 @@ export default function Inscription() {
         corps: <ChoixClasse valeur={level.classe} onChange={choisirClasse} erreur={erreurs.classe} />,
       };
       case 'account': return {
-        bulle: ['Crée ton compte', `Dernière étape, ${prenom.trim()}.`],
+        bulle: ['Crée ton compte', `${isUnder15(birthDate) ? 'Presque fini' : 'Dernière étape'}, ${prenom.trim()}.`],
         corps: (
           <>
             <Champ id="signup-email" label="E-mail" type="email" placeholder="ton adresse e-mail" value={email}
@@ -371,16 +356,7 @@ export default function Inscription() {
               onChange={v => { setAcceptCgu(v); effacer('cgu'); }} />
           </>
         ),
-        dessous: (isUnder15(birthDate) || erreurs.emailPris) && (
-          <>
-            {isUnder15(birthDate) && (
-              <Encart icone="horloge">
-                Tu pourras réviser tout de suite. <b>Il faudra juste l’e-mail d’un de tes parents</b>, maintenant ou dans les 15 jours.
-              </Encart>
-            )}
-            {erreurs.emailPris && lienConnexion}
-          </>
-        ),
+        dessous: erreurs.emailPris && lienConnexion,
       };
       // Un élève sur cinq s'arrêtait ici (25/10) : le champ prenait le focus, le clavier d'Android
       // cachait « Plus tard » et il ne voyait qu'une demande d'e-mail de ses parents. Plus de focus
@@ -389,25 +365,18 @@ export default function Inscription() {
         bulle: ['Ton compte est prêt.', 'Tu peux réviser tout de suite.'],
         corps: (
           <>
-            <p className="en-texte">
-              Comme tu as moins de 15 ans, un parent doit dire oui par e-mail. Donne son adresse maintenant,
-              ou <b>dans les 15 jours</b>.
-            </p>
-            <Champ id="signup-parent-email" label="E-mail de ton parent" type="email" placeholder="l’adresse de ton parent"
+            <p className="en-texte">Comme tu as moins de 15 ans, il faut l’accord d’un parent.</p>
+            <CaseAccordParent checked={accordParent} erreur={erreurs.accord}
+              onChange={v => { setAccordParent(v); effacer('accord'); }} />
+            <Champ id="signup-parent-email" label="E-mail de ton parent (facultatif)" type="email" placeholder="l’adresse de ton parent"
               value={parentEmail} erreur={erreurs.parent}
-              aide={suggestion(parentEmail, v => { setParentEmail(v); effacer('parent'); })}
+              aide={suggestion(parentEmail, v => { setParentEmail(v); effacer('parent'); }) ?? 'On lui écrit pour le prévenir. Il peut confirmer, ou dire non.'}
               onChange={e => { setParentEmail(e.target.value); effacer('parent'); }}
-              autoComplete="email" autoCapitalize="none" enterKeyHint="send" />
-            {/* 10/11 : près de deux élèves sur trois choisissaient « Plus tard » et ne donnaient
-                jamais l'adresse (ils ne la connaissent pas). Sous le champ : envoyer un lien au
-                parent par message ; il y saisit lui-même son adresse. */}
-            <LienParent lieu="inscription" classeBouton="lp-lien-btn" aide=""
-              libelle="Pas son adresse ? Envoie-lui un lien" onEnvoye={() => setLienEnvoye(true)} />
+              autoComplete="email" autoCapitalize="none" enterKeyHint="go" />
           </>
         ),
-        // « Plus tard » disparaît une fois le lien parti chez le parent : le bouton principal
-        // devient « Commencer à réviser ».
-        apres: !lienEnvoye && (
+        // Le parent n'est pas là : l'élève n'a pas à cocher pour rien.
+        apres: (
           <button type="button" className="en-btn-second" onClick={plusTard} disabled={loading}>
             {plusTardEnCours ? 'Un instant…' : 'Plus tard, je révise d’abord'}
             <small>Il te reste 15 jours</small>

@@ -12,7 +12,7 @@ import { EntreeEcran, Champ, ChampDate, ChoixClasse, CaseCGU, Erreur, LienTexte 
 // Apple, Microsoft, TikTok) : seulement ce que le fournisseur ne donne pas.
 // Étape 1 : date de naissance (et le prénom quand il manque : Apple, e-mail
 // masqué). Étape 2 : classe (collège) et CGU. Les moins de 15 ans passent
-// ensuite par /consent-pending : e-mail d'un parent maintenant, ou « Plus tard » (15 jours).
+// ensuite par /consent-pending : accord d'un parent à cocher, ou « Plus tard » (15 jours).
 // Aussi pour un compte e-mail dont le profil n'a pas été enregistré (essais devenus comptes,
 // 26-29/10) : il a déjà accepté les CGU, et sa classe est souvent connue (essai, ce
 // navigateur) ; on ne redemande que ce qui manque, en une étape quand c'est possible.
@@ -81,7 +81,7 @@ export default function FinishSetup() {
       });
       const mineur = isUnder15(birthDate);
       // Même trace 'pending' que l'inscription par e-mail : date le début des
-      // 15 jours pour donner l'e-mail du parent, et sert aux relances.
+      // 15 jours pour cocher l'accord d'un parent, et sert aux relances.
       if (mineur) {
         await setDoc(doc(db, 'users', currentUser.uid, 'parentalConsent', 'consent'), {
           status: 'pending',

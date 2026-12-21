@@ -82,15 +82,19 @@ describe('notifications web — qui les reçoit', () => {
     expect(envoyer).not.toHaveBeenCalled()
   })
 
-  it('moins de 15 ans : seulement avec l’autorisation d’un parent ; sans date de naissance : jamais', async () => {
+  it('moins de 15 ans : seulement avec l’accord d’un parent (donné, ou coché par l’élève) ; sans date de naissance : jamais', async () => {
     users.attente = { birthDate: ENFANT }
     users.ok = { birthDate: ENFANT }
+    users.coche = { birthDate: ENFANT }
+    users.refus = { birthDate: ENFANT }
     users.inconnu = {}
     consents.attente = { status: 'pending', parentEmail: 'p@test.fr' }
     consents.ok = { status: 'approved' }
+    consents.coche = { status: 'pending', declareLe: 1 }
+    consents.refus = { status: 'refused', declareLe: 1 }
     for (const u of Object.keys(users)) pushs[u] = [ABO]
-    expect((await lancer()).notifs).toBe(1)
-    expect(sets.filter(s => s.m?.push).map(s => s.uid)).toEqual(['ok'])
+    expect((await lancer()).notifs).toBe(2)
+    expect(sets.filter(s => s.m?.push).map(s => s.uid)).toEqual(['ok', 'coche'])
   })
 
   it('se tait après trois notifications sans retour, et reprend quand l’élève revient', async () => {

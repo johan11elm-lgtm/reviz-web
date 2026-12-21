@@ -18,6 +18,7 @@
 // -------------------------------------------------------
 import { createHmac, timingSafeEqual } from 'node:crypto'
 import { isUnder15 } from '../src/utils/levels.js'
+import { accordDonne } from '../src/utils/consent.js'
 import { jourParis, lienChapitre } from '../src/utils/retour.js'
 
 const HEURE_MS = 60 * 60 * 1000
@@ -154,10 +155,10 @@ export function mailRappelJ1({ prenom, titre = null, matiere = null, source = nu
               <img src="${EMOTE}" width="50" height="50" alt="" style="display:block; width:50px; height:auto; border:0;">
             </td>
             <td style="background:${DA.lavande}; border-radius:0 18px 18px 0; padding:14px 16px 14px 10px; font-family:${POPPINS}; font-size:15px; line-height:1.55; color:${DA.encre};">
-              <strong>Et après :</strong> comme tu as moins de 15 ans, un parent doit dire oui pour que tu gardes ton compte. Tu tapes son adresse, il reçoit un mail avec un bouton. Trente secondes, et tout ce que tu as révisé reste à toi.
+              <strong>Et après :</strong> comme tu as moins de 15 ans, un parent doit être d'accord pour que tu gardes ton compte. Demande-lui, puis confirme-le dans Réviz. Dix secondes, et tout ce que tu as révisé reste à toi.
             </td>
           </tr></table>
-          ${p(`<a href="${lienAccord}" style="color:${DA.orangeTexte}; font-weight:700; text-decoration:underline;">Prévenir un parent</a>`, ' text-align:center; font-size:15px;')}`
+          ${p(`<a href="${lienAccord}" style="color:${DA.orangeTexte}; font-weight:700; text-decoration:underline;">Confirmer l'accord d'un parent</a>`, ' text-align:center; font-size:15px;')}`
     : `
           ${p(detail)}
           ${gros(lien, bouton)}
@@ -212,8 +213,8 @@ export function mailRappelJ1({ prenom, titre = null, matiere = null, source = nu
 }
 
 /**
- * Quel rappel pour cet élève : 'libre' (15 ans et plus, ou accord donné),
- * 'adresse' (moins de 15 ans sans adresse de parent : le mail la demande),
+ * Quel rappel pour cet élève : 'libre' (15 ans et plus, accord donné ou coché),
+ * 'adresse' (moins de 15 ans, accord pas encore coché : le mail le demande),
  * 'attente' (parent prévenu, pas encore d'accord : le mail le rappelle), ou
  * null : sans date de naissance on ne sait pas, après un refus on se tait,
  * et une lecture ratée de l'accord ne vaut pas un « pas encore ».
@@ -225,7 +226,7 @@ async function formuleRappel(db, uid, profil) {
   const consent = await db.collection('users').doc(uid).collection('parentalConsent').doc('consent').get().catch(() => undefined)
   if (consent === undefined) return null
   const c = consent?.exists ? consent.data() ?? {} : {}
-  if (c.status === 'approved') return 'libre'
+  if (accordDonne(c)) return 'libre'
   if (c.status && c.status !== 'pending') return null
   return c.parentEmail ? 'attente' : 'adresse'
 }

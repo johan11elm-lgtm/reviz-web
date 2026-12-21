@@ -4,11 +4,11 @@ import { MemoryRouter, Routes, Route, useLocation } from 'react-router-dom'
 
 const auth = { current: null }
 vi.mock('../../context/AuthContext', () => ({ useAuth: () => auth.current }))
+const service = vi.hoisted(() => ({ donner: vi.fn(), envoyer: vi.fn() }))
 vi.mock('../../services/consentService', () => ({
-  sendParentalConsent: vi.fn(async () => ({ ok: true })),
-  consentErrorMessage: () => 'erreur',
-  lienPourParent: vi.fn(async () => ({ ok: true, lien: 'https://app.revizapp.fr/api/approve-consent?uid=u1&e=1&s=x' })),
-  messagePourParent: () => 'Coucou',
+  donnerAccord: (...a) => service.donner(...a),
+  sendParentalConsent: (...a) => service.envoyer(...a),
+  consentErrorMessage: c => `erreur ${c}`,
 }))
 vi.mock('../../services/statsService', () => ({ track: vi.fn() }))
 vi.mock('../../services/mesure', () => ({ mesurer: vi.fn() }))
@@ -39,9 +39,14 @@ const connecte = (consent, consentBlocked = false) => ({
   consentBlocked, consent, refreshGate: vi.fn(async () => {}), logout: vi.fn(),
 })
 
-beforeEach(() => { auth.current = null })
+beforeEach(() => {
+  auth.current = null
+  service.donner.mockReset().mockResolvedValue({ prevenu: false })
+  service.envoyer.mockReset().mockResolvedValue({ ok: true })
+})
+const cocher = () => fireEvent.click(screen.getByRole('checkbox', { name: /Un de mes parents est d’accord/ }))
 
-describe('Écran de l\'email du parent', () => {
+describe('Écran de l\'accord d\'un parent', () => {
   it('pendant les 15 jours : reste affiché et propose « Plus tard »', () => {
     auth.current = connecte({ status: 'a-fournir', parentEmail: null, joursRestants: 12 })
     monter(<ConsentPending />)
@@ -51,35 +56,61 @@ describe('Écran de l\'email du parent', () => {
     expect(screen.getByText('Accueil')).toBeInTheDocument()
   })
 
-  it('pas l’adresse en tête : le lien part par message, puis « Continuer à réviser »', async () => {
-    const partage = vi.fn(async () => {})
-    Object.defineProperty(navigator, 'share', { value: partage, configurable: true, writable: true })
-    try {
-      auth.current = connecte({ status: 'a-fournir', parentEmail: null, joursRestants: 12 })
-      monter(<ConsentPending />)
-      fireEvent.click(screen.getByRole('button', { name: /Pas son adresse \? Envoie-lui un lien/ }))
-      await waitFor(() => expect(partage).toHaveBeenCalledWith({ text: 'Coucou', url: expect.stringContaining('approve-consent?uid=u1') }))
-      await waitFor(() => expect(screen.getByRole('status')).toHaveTextContent('Ton parent n’a plus qu’à ouvrir le lien'))
-      // Le lien est parti : plus de « Plus tard », on continue.
-      expect(screen.queryByRole('button', { name: /plus tard/i })).toBeNull()
-      fireEvent.click(screen.getByRole('button', { name: 'Continuer à réviser' }))
-      expect(screen.getByText('Accueil')).toBeInTheDocument()
-    } finally { delete navigator.share }
+  it('case cochée, sans adresse : l’élève entre', async () => {
+    auth.current = connecte({ status: 'a-fournir', parentEmail: null, joursRestants: 12 })
+    monter(<ConsentPending />)
+    cocher()
+    fireEvent.click(screen.getByRole('button', { name: 'Commencer à réviser' }))
+    await waitFor(() => expect(screen.getByText('Accueil')).toBeInTheDocument())
+    expect(service.donner).toHaveBeenCalledWith('', 'Léa', 'accord')
+    expect(auth.current.refreshGate).toHaveBeenCalled()
   })
 
-  it('compte en pause : le lien part, puis « vérifier » quand le parent a répondu', async () => {
-    const partage = vi.fn(async () => {})
-    Object.defineProperty(navigator, 'share', { value: partage, configurable: true, writable: true })
-    try {
-      auth.current = connecte({ status: 'a-demander', parentEmail: null, joursRestants: null }, true)
-      monter(<ConsentPending />)
-      fireEvent.click(screen.getByRole('button', { name: /Pas son adresse \? Envoie-lui un lien/ }))
-      await waitFor(() => expect(partage).toHaveBeenCalled())
-      const verifier = await screen.findByRole('button', { name: /Il a accepté : vérifier/ })
-      fireEvent.click(verifier)
-      await waitFor(() => expect(auth.current.refreshGate).toHaveBeenCalled())
-      expect(screen.queryByRole('button', { name: 'Continuer à réviser' })).toBeNull()
-    } finally { delete navigator.share }
+  it('case pas cochée : rien ne part, on le dit', () => {
+    auth.current = connecte({ status: 'a-fournir', parentEmail: null, joursRestants: 12 })
+    monter(<ConsentPending />)
+    fireEvent.click(screen.getByRole('button', { name: 'Commencer à réviser' }))
+    expect(screen.getByRole('alert')).toHaveTextContent('Demande à un parent, puis coche la case.')
+    expect(service.donner).not.toHaveBeenCalled()
+  })
+
+  it('avec l’adresse du parent : elle part avec l’accord ; refusée, elle se corrige ou se vide', async () => {
+    service.donner.mockRejectedValueOnce(Object.assign(new Error('PARENT_EMAIL_IS_CHILD'), { adresse: true }))
+    auth.current = connecte({ status: 'a-fournir', parentEmail: null, joursRestants: 12 })
+    monter(<ConsentPending />)
+    cocher()
+    const champ = screen.getByLabelText('E-mail de ton parent (facultatif)')
+    fireEvent.change(champ, { target: { value: 'lea@famille.fr' } })
+    fireEvent.click(screen.getByRole('button', { name: 'Commencer à réviser' }))
+    await waitFor(() => expect(screen.getByRole('alert')).toHaveTextContent('erreur PARENT_EMAIL_IS_CHILD'))
+    expect(service.donner).toHaveBeenCalledWith('lea@famille.fr', 'Léa', 'accord')
+    fireEvent.change(champ, { target: { value: '' } })
+    fireEvent.click(screen.getByRole('button', { name: 'Commencer à réviser' }))
+    await waitFor(() => expect(screen.getByText('Accueil')).toBeInTheDocument())
+  })
+
+  it('compte en pause : la case le rouvre tout de suite', async () => {
+    auth.current = connecte({ status: 'a-demander', parentEmail: null, joursRestants: null }, true)
+    monter(<ConsentPending />)
+    cocher()
+    fireEvent.click(screen.getByRole('button', { name: 'Reprendre mes révisions' }))
+    await waitFor(() => expect(screen.getByText('Accueil')).toBeInTheDocument())
+  })
+
+  it('ancienne demande restée sans réponse : la case aussi, l’adresse déjà remplie', () => {
+    auth.current = connecte({ status: 'sans-reponse', parentEmail: 'p@f.fr', joursRestants: null }, true)
+    monter(<ConsentPending />)
+    expect(screen.getByRole('checkbox')).not.toBeChecked()
+    expect(screen.getByLabelText('E-mail de ton parent (facultatif)')).toHaveValue('p@f.fr')
+  })
+
+  it('refus du parent : pas de case, seulement renvoyer la demande', async () => {
+    auth.current = connecte({ status: 'refuse', parentEmail: 'p@f.fr', joursRestants: null }, true)
+    monter(<ConsentPending />)
+    expect(screen.queryByRole('checkbox')).toBeNull()
+    fireEvent.click(screen.getByRole('button', { name: 'Renvoyer la demande' }))
+    await waitFor(() => expect(service.envoyer).toHaveBeenCalledWith('p@f.fr', 'Léa'))
+    expect(service.donner).not.toHaveBeenCalled()
   })
 
   it('délai écoulé : compte en pause, sans « Plus tard »', () => {

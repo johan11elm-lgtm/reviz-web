@@ -10,12 +10,12 @@ import './RappelDemain.css';
 /**
  * Fin de séance réussie (11/11) : « Révise avec un ami de ta classe », le lien de parrainage en un
  * geste (partage du téléphone, sinon copié). Une carte à la fois : rien quand « Montre ça à tes
- * parents » s'affiche (accord parental à fournir). Avec un compte seulement, pas dans l'app iOS.
+ * parents » s'affiche (accord à confirmer, ou parent pas encore prévenu). Avec un compte seulement, pas dans l'app iOS.
  * @param {{ score: number, total: number }} p
  */
 export function InviterFin({ score, total }) {
   const { currentUser, isGuest, isPremium, consent, chargerParrainage } = useAuth() ?? {};
-  const masque = consent?.status === 'a-fournir';
+  const masque = consent?.status === 'a-fournir' || !!consent?.aPrevenir;
   const uid = currentUser?.uid;
   const [proposee] = useState(() => !masque && !isGuest && !IS_NATIVE && peutProposerInvitation(uid, score, total));
   const [etat, setEtat] = useState(''); // '' | 'creation' | 'partage' | 'copie' | 'erreur'

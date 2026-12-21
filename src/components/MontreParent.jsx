@@ -10,8 +10,8 @@ import { LienParent } from './LienParent';
 const masquer = e => e.replace(/^(.)[^@]*(@.*)$/, '$1•••$2');
 
 /**
- * Fin de quiz, pour un moins de 15 ans qui n'a pas encore donné l'adresse
- * d'un parent (« Plus tard ») : « Montre ça à tes parents ». L'élève tape
+ * Fin de quiz, pour un moins de 15 ans dont aucun parent n'est prévenu (« Plus tard », ou
+ * accord coché sans donner d'adresse, pendant 15 jours : `aPrevenir`, utils/consent.js) : « Montre ça à tes parents ». L'élève tape
  * l'adresse, le parent reçoit son score et, dans le même mail, le bouton
  * d'autorisation. Seulement après un quiz réussi à moitié au moins : on
  * montre ce dont on est fier. Ne rend rien hors de cet état.
@@ -29,7 +29,7 @@ export function MontreParent({ score, total, lecon = null }) {
   const averti = useRef(null);
 
   const proposee = !isGuest && !!currentUser && total > 0 && score / total >= 0.5
-    && (consent?.status === 'a-fournir' || etat === 'envoye');
+    && (consent?.status === 'a-fournir' || !!consent?.aPrevenir || etat === 'envoye');
 
   useEffect(() => {
     if (!proposee || vu.current) return;
@@ -70,7 +70,7 @@ export function MontreParent({ score, total, lecon = null }) {
     return (
       <section className="qz-carte qz-parent qz-parent--fait" aria-live="polite">
         <h2 className="qz-titre2">C'est parti</h2>
-        <p className="qz-parent-texte">Ton parent va recevoir ton {score}/{total} à {envoyeA}. Le même mail lui demande son accord pour que tu gardes ton compte.</p>
+        <p className="qz-parent-texte">Ton parent va recevoir ton {score}/{total} à {envoyeA}. Le même mail lui demande de confirmer son accord.</p>
       </section>
     );
   }
@@ -79,7 +79,7 @@ export function MontreParent({ score, total, lecon = null }) {
     <section className="qz-carte qz-parent" aria-labelledby="qz-titre-parent">
       <h2 id="qz-titre-parent" className="qz-titre2">Montre ça à tes parents</h2>
       <p className="qz-parent-texte">
-        Envoie ton {score}/{total} à un parent. Il le reçoit par mail, avec le bouton pour accepter que tu gardes ton compte Réviz.
+        Envoie ton {score}/{total} à un parent. Il le reçoit par mail, avec un bouton pour confirmer son accord.
       </p>
       <form className="qz-parent-form" onSubmit={envoyer} noValidate>
         <input id="qz-parent-email" aria-label="Adresse e-mail d'un parent" className="qz-parent-input" type="email" inputMode="email" autoComplete="off"
