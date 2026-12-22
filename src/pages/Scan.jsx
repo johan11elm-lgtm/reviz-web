@@ -63,6 +63,10 @@ const CONSEILS = [
   { titre: 'Une leçon à la fois.', texte: 'Pas plusieurs énoncés sur la même photo.', court: 'Pas plusieurs énoncés.' },
 ];
 
+// Sans taille demandée, un iPhone filme en 640 × 480 : le texte d'une page devient illisible et l'IA
+// devine (22/12). 4:3 comme le viseur ; `ideal` ne fait jamais échouer l'ouverture de la caméra.
+const PHOTO_NETTE = { facingMode: 'environment', width: { ideal: 1920 }, height: { ideal: 1440 } };
+
 /** Le quota de la semaine : segments, ou Réviz+ et scans illimités. */
 function Quota({ statut, plus, onOffre, grand }) {
   if (plus || !Number.isFinite(statut.remaining)) {
@@ -152,7 +156,7 @@ export default function Scan() {
     (async () => {
       try {
         let s;
-        try { s = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } }); }
+        try { s = await navigator.mediaDevices.getUserMedia({ video: PHOTO_NETTE }); }
         catch (e) { if (e?.name === 'NotAllowedError' || e?.name === 'PermissionDeniedError') throw e; s = await navigator.mediaDevices.getUserMedia({ video: true }); }
         if (annule) { s.getTracks().forEach(t => t.stop()); return; }
         flux.current = s;

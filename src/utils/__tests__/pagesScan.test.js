@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest'
-import { pagesMax, PAGES_GRATUIT, PAGES_PLUS, reglagePages, consignePages } from '../pagesScan.js'
-import { LESSON_IMAGE_INSTRUCTION } from '../aiPrompts.js'
+import { pagesMax, PAGES_GRATUIT, PAGES_PLUS, reglagePages, consignePages, consigneComplement } from '../pagesScan.js'
+import { LESSON_IMAGE_INSTRUCTION, REGLE_LISIBLE } from '../aiPrompts.js'
 
 describe('pagesScan — leçon en plusieurs pages', () => {
   it('3 pages en gratuit, 10 avec Réviz+', () => {
@@ -25,5 +25,7 @@ describe('pagesScan — leçon en plusieurs pages', () => {
     expect(c).toContain('UN SEUL cours')
     expect(c).toContain('ILLISIBLE')
     expect(c).toContain('NON_SCOLAIRE')
+    expect(c).toContain(REGLE_LISIBLE)
+    expect(consigneComplement(1, {})).toContain(REGLE_LISIBLE)
   })
 })
