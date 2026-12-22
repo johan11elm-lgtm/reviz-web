@@ -73,7 +73,7 @@ export function RevizPlusAnnonce({ uid, onClose }) {
     marquerVue(uid);
     track('revizplus_reserver_cta');
     try {
-      await startCheckout('annuel'); // redirection pleine page en cas de succès
+      await startCheckout('annuel', { lieu: 'annonce_revizplus' }); // redirection pleine page en cas de succès
     } catch (err) {
       setPaiement(false);
       if (err.message === 'EMAIL_NOT_VERIFIED') navigate('/verify-email', { state: { raison: 'revizplus' } });

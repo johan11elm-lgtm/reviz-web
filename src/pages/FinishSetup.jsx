@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { Navigate, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { isUnder15 } from '../utils/levels';
@@ -6,6 +6,7 @@ import { niveauDeLEntree } from '../utils/entreeAttente';
 import { doc, setDoc } from 'firebase/firestore';
 import { db } from '../services/firebaseConfig';
 import { createUserProfile } from '../services/userProfileService';
+import { track } from '../services/statsService';
 import { EntreeEcran, Champ, ChampDate, ChoixClasse, CaseCGU, Erreur, LienTexte } from '../components/entree/Entree';
 
 // Fin d'inscription pour les nouveaux comptes sans mot de passe (Google,
@@ -27,6 +28,8 @@ export default function FinishSetup() {
   // Erreurs sur place, champ par champ ; effacées dès que l'élève corrige.
   const [erreurs, setErreurs] = useState({});
   const [loading, setLoading] = useState(false);
+  // compte_cree_social une seule fois par montage, même si l'élève renvoie après une erreur.
+  const compteCompte = useRef(false);
 
   if (!currentUser) return <Navigate to="/welcome" replace />;
 
@@ -79,6 +82,12 @@ export default function FinishSetup() {
         birthDate,
         level: niveau,
       });
+      // Nouveau compte Google, Apple… compté à part (« compte_cree » ne compte que l'e-mail, et un
+      // compte e-mail qui complète son profil ici l'a déjà été à l'inscription).
+      if (!compteEmail && !compteCompte.current) {
+        compteCompte.current = true;
+        track('compte_cree_social', { classe: niveau?.classe });
+      }
       const mineur = isUnder15(birthDate);
       // Même trace 'pending' que l'inscription par e-mail : date le début des
       // 15 jours pour cocher l'accord d'un parent, et sert aux relances.

@@ -13,6 +13,7 @@ import { noterArrivee } from '../utils/arriveeFiche';
 import { readGuest } from '../services/guestService';
 import { loadCatalogue } from '../services/programmeService';
 import { mesurer } from '../services/mesure';
+import { decouperVia } from '../utils/codesVideo';
 import { nbsp } from '../utils/typography';
 import { revenir } from '../utils/navigation';
 import './Onboarding.entree.css';
@@ -98,7 +99,8 @@ export default function Commencer() {
   useEffect(() => {
     if (!etape || vu.current.has(etape)) return;
     vu.current.add(etape);
-    mesurer('entree_vue', { etape, via, fiche: !!chapitreLien });
+    // « tiktok-astuces » : via « tiktok » + le compte (utils/codesVideo.js) ; le reste tel quel.
+    mesurer('entree_vue', { etape, ...decouperVia(via), fiche: !!chapitreLien });
   }, [etape, via, chapitreLien]);
 
   // Le chargement se déroule ligne à ligne, puis « C'est prêt ».

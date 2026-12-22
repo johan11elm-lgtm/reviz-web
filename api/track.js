@@ -28,7 +28,7 @@
 // -------------------------------------------------------
 import { FieldValue } from 'firebase-admin/firestore'
 import { getDb, getAuthAdmin } from './_firebaseAdmin.js'
-import { CODES_VIDEO } from '../src/utils/codesVideo.js'
+import { CODES_VIDEO, COMPTES_TIKTOK, decouperVia } from '../src/utils/codesVideo.js'
 import { RAISONS_ILLISIBLE, RAISONS_NON_SCOLAIRE } from '../src/utils/aiPrompts.js'
 import { signatureValide } from './_rappels.js'
 import { PORTEE_DESABO } from './_bilanParent.js'
@@ -44,6 +44,10 @@ import { envoyeurMail } from './_fournisseurMail.js'
 
 export const EVENTS = [
   'essai_demarre', 'compte_cree', 'programme_ouvert', 'chapitre_ouvert', 'revision', 'quiz_termine',
+  // Compte créé par Google, Apple, Microsoft ou TikTok (fin d'inscription, pages/FinishSetup.jsx).
+  // À part de « compte_cree » (inscription par e-mail seulement), pour ne pas faire sauter cette
+  // série au pilotage ni dans PostHog ; sert au tableau des arrivées par compte TikTok.
+  'compte_cree_social',
   // Battle : salon ouvert, partie rejointe et terminée, revanche, clic « Créer mon
   // compte » en fin de partie, clic « Lancer une battle » dans la popup de lancement.
   'battle_creee', 'battle_rejointe', 'battle_terminee', 'battle_revanche', 'battle_compte_propose', 'battle_annonce_cta',
@@ -85,6 +89,9 @@ const ALLOWED = {
   // identifier. « reseaux » : vidéo publiée à la fois sur TikTok et Instagram ;
   // « rappel » : e-mail du lendemain de la première session.
   via: ['tiktok', 'instagram', 'reseaux', 'pinterest', 'youtube', 'affiche', 'landing', 'fiche', 'rappel', 'push'],
+  // Compte TikTok d'origine (lien ?via=tiktok-<clé>, clé de reviz-medias/publications.json),
+  // seulement avec via « tiktok » : voir decouperVia dans src/utils/codesVideo.js.
+  tiktok: COMPTES_TIKTOK,
   // Vidéo d'origine (adresse courte revizapp.fr/<code>) : seulement les codes
   // du tableau src/utils/codesVideo.js.
   v: Object.keys(CODES_VIDEO),
@@ -114,6 +121,10 @@ export function parisDay(now = new Date()) {
  */
 export function buildUpdate(event, props = {}, increment = n => n) {
   if (!EVENTS.includes(event)) return null
+  // « tiktok-lecons » (valeur brute, d'un client d'avant le découpage) devient via « tiktok »
+  // + tiktok « lecons » ; un compte TikTok sans via « tiktok » est ignoré.
+  if (props?.via != null) props = { ...props, ...decouperVia(props.via) }
+  if (props?.tiktok != null && props.via !== 'tiktok') props = { ...props, tiktok: null }
   const entry = { total: increment(1) }
   for (const [key, values] of Object.entries(ALLOWED)) {
     let v = props?.[key]

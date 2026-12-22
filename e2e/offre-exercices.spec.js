@@ -108,19 +108,34 @@ test.describe('Limite d\'exercices et essai Réviz+', () => {
     await page.screenshot({ path: test.info().outputPath('05-offre.png'), fullPage: true, animations: 'disabled' })
   })
 
-  test('fin de l’essai : un écran sur l’accueil, une fois, puis l’offre', async ({ page }) => {
+  // 12/12 (A2-01) : le bouton plein ouvre la caisse du mensuel en un geste, le prix écrit dessus ;
+  // le Pass brevet et l'annuel restent dans « Autres formules ».
+  test('fin de l’essai : un écran sur l’accueil, une fois, le prix sur le bouton, puis les autres formules', async ({ page }) => {
     await page.setViewportSize(TELEPHONE)
     await mockApiRoutes(page)
     await mockProgramme(page)
-    const passe = Date.now() - 8 * 864e5
-    await compteRapide(page, { prenom: 'Ethan', birthDate: '2011-03-01', profil: { essaiPlus: { debut: passe, fin: passe + 7 * 864e5 } } })
+    let caisses = 0
+    await page.route('**/api/create-checkout', route => { caisses += 1; return route.fulfill({ status: 500, contentType: 'application/json', body: '{}' }) })
+    // Essai ouvert il y a 15 jours, fini depuis 8 jours (l'offre de 48 h est passée).
+    const debut = Date.now() - 15 * 864e5
+    await compteRapide(page, { prenom: 'Ethan', birthDate: '2011-03-01', profil: { essaiPlus: { debut, fin: debut + 7 * 864e5 } } })
     const fin = page.getByRole('dialog', { name: 'Fin de Réviz+ offert' })
     await expect(fin.getByRole('heading', { name: 'Ta semaine de Réviz+ est finie' })).toBeVisible()
     await expect(fin).toContainText('3 séances d’exercices')
+    // Essai fini depuis 8 jours : plus d'offre de 48 h, le mensuel au prix normal.
+    const garder = fin.getByRole('button', { name: /^Garder\sRéviz\+\s·\s6,99\s€\spar\smois$/ })
+    await expect(garder).toBeVisible()
+    await expect(fin).toContainText('Sans engagement, résiliable à tout moment.')
+    await expect(fin.getByRole('button', { name: 'Demander à un parent de me l’offrir' })).toHaveClass(/rpo-btn--second/)
     await sansDebordement(page, 'fin d’essai')
+    // Le libellé tient dans le bouton (deux lignes au plus), sans dépasser de l'écran.
+    const b = await garder.boundingBox()
+    expect(b.x).toBeGreaterThanOrEqual(0)
+    expect(b.x + b.width).toBeLessThanOrEqual(390)
+    expect(await garder.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true)
     await page.waitForTimeout(2500) // la bulle de Réviz s'écrit lettre à lettre
     if (process.env.CAPTURES_DIR) await page.screenshot({ path: `${process.env.CAPTURES_DIR}/01-fin-essai-390.png`, animations: 'disabled' })
-    await fin.getByRole('button', { name: 'Garder Réviz+' }).click()
+    await fin.getByRole('button', { name: 'Autres formules' }).click()
     const offre = page.getByRole('dialog', { name: 'Réviz+' })
     await expect(offre.getByRole('heading', { name: 'Garde Réviz+' })).toBeVisible()
     await expect(offre).toContainText(/Pour Ethan · Brevet dans \d+ jours/i)
@@ -128,8 +143,8 @@ test.describe('Limite d\'exercices et essai Réviz+', () => {
     // Sur téléphone, la feuille défile jusqu'au bouton de paiement (sinon il est hors de l'écran).
     const payer = offre.getByRole('button', { name: 'Passer à Réviz+' })
     await payer.scrollIntoViewIfNeeded()
-    const boite = await payer.boundingBox()
-    expect(boite.y + boite.height).toBeLessThanOrEqual(844)
+    // La feuille monte en glissant : on attend la fin du mouvement avant de mesurer.
+    await expect.poll(async () => { const boite = await payer.boundingBox(); return boite.y + boite.height }).toBeLessThanOrEqual(844)
     await sansDebordement(page, 'offre fin d’essai')
     if (process.env.CAPTURES_DIR) {
       await page.screenshot({ path: `${process.env.CAPTURES_DIR}/02-offre-haut-390.png`, animations: 'disabled' })
@@ -137,10 +152,72 @@ test.describe('Limite d\'exercices et essai Réviz+', () => {
       await offre.evaluate(f => { const d = f.querySelector('details'); d.open = true; d.scrollIntoView({ block: 'end' }) })
       await page.screenshot({ path: `${process.env.CAPTURES_DIR}/03-offre-bas-390.png`, animations: 'disabled' })
     }
+    expect(caisses).toBe(0)
     // Une seule fois : au retour sur l'accueil, plus d'écran de fin.
     await page.goto('/')
     await expect(page.getByRole('heading', { level: 1 }).first()).toBeVisible()
     await expect(fin).toHaveCount(0)
+  })
+
+  test('essai fini depuis 2 h : « 2,99 € le 1er mois » sur le bouton, la caisse s’ouvre d’un toucher', async ({ page }) => {
+    await page.setViewportSize(TELEPHONE)
+    await mockApiRoutes(page)
+    await mockProgramme(page)
+    const demandes = []
+    await page.route('**/api/create-checkout', route => {
+      demandes.push(route.request().postDataJSON())
+      return route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ url: '/upgrade-success?formule=mensuel&prix=2%2C99%20%E2%82%AC&lieu=fin_essai' }) })
+    })
+    const finEssai = Date.now() - 2 * 3_600_000
+    await compteRapide(page, { prenom: 'Ethan', birthDate: '2011-03-01', profil: { essaiPlus: { debut: finEssai - 7 * 864e5, fin: finEssai } } })
+    const fin = page.getByRole('dialog', { name: 'Fin de Réviz+ offert' })
+    await expect(fin.getByRole('heading', { name: 'Ta semaine de Réviz+ est finie' })).toBeVisible()
+    const garder = fin.getByRole('button', { name: /^Garder\sRéviz\+\s·\s2,99\s€\sle\s1er\smois$/ })
+    await expect(garder).toBeVisible()
+    await expect(fin).toContainText('Puis 6,99 € par mois, sans engagement, résiliable à tout moment.')
+    await sansDebordement(page, 'fin d’essai, offre de 48 h')
+    const b = await garder.boundingBox()
+    expect(b.x + b.width).toBeLessThanOrEqual(390)
+    expect(await garder.evaluate(el => el.scrollWidth <= el.clientWidth && el.scrollHeight <= el.clientHeight)).toBe(true)
+    await page.screenshot({ path: test.info().outputPath('fin-essai-offre-48h.png'), animations: 'disabled' })
+    await garder.click()
+    await expect(page).toHaveURL(/\/upgrade-success\?formule=mensuel.*lieu=fin_essai/)
+    // Un toucher, une caisse : le mensuel, et le lieu pour la mesure (la remise est décidée par le serveur).
+    expect(demandes).toHaveLength(1)
+    expect(demandes[0]).toMatchObject({ formule: 'mensuel', lieu: 'fin_essai' })
+    expect(demandes[0].remise).toBeUndefined()
+  })
+
+  // 12/12 : la veille prévient seulement (l'offre du 1er mois réduit ne commence qu'à la fin) :
+  // l'heure réelle de la fin, « aujourd’hui » ou « demain » selon le jour à Paris, puis « Compris ».
+  test('la veille de la fin : prévient une fois, l’heure de la fin, aucun chemin de paiement', async ({ page }) => {
+    await page.setViewportSize(TELEPHONE)
+    await mockApiRoutes(page)
+    await mockProgramme(page)
+    let caisses = 0
+    await page.route('**/api/create-checkout', route => { caisses += 1; return route.fulfill({ status: 500, contentType: 'application/json', body: '{}' }) })
+    const finEssai = Date.now() + 12 * 3_600_000
+    const jourAParis = t => new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Paris' }).format(t)
+    const heureAParis = t => Number(new Intl.DateTimeFormat('fr-FR', { timeZone: 'Europe/Paris', hour: '2-digit', hourCycle: 'h23' }).format(t).replace(/\D/g, ''))
+    // Fin avant 5 h vue l'après-midi ou le soir : « cette nuit », pas « demain ».
+    const quand = jourAParis(finEssai) === jourAParis(Date.now()) ? 'aujourd’hui'
+      : heureAParis(finEssai) < 5 && heureAParis(Date.now()) >= 12 ? 'cette nuit' : 'demain'
+    await compteRapide(page, { prenom: 'Ethan', birthDate: '2011-03-01', profil: { essaiPlus: { debut: finEssai - 7 * 864e5, fin: finEssai } } })
+    const veille = page.getByRole('dialog', { name: 'Dernier jour de Réviz+ offert' })
+    await expect(veille.getByRole('heading', { name: new RegExp(`^Ton essai se termine ${quand} à\\s(minuit|\\d{1,2}\\sh(\\s\\d{2})?)$`) })).toBeVisible()
+    await expect(veille).toContainText('Ensuite, la version gratuite reprend ses limites')
+    await expect(veille).not.toContainText('€')
+    await expect(veille.getByRole('button', { name: /Garder|Demander à un parent|formules/ })).toHaveCount(0)
+    await sansDebordement(page, 'veille de la fin d’essai')
+    await page.screenshot({ path: test.info().outputPath('veille-fin-essai.png'), animations: 'disabled' })
+    await veille.getByRole('button', { name: 'Compris', exact: true }).click()
+    await expect(veille).toHaveCount(0)
+    await expect(page.getByRole('dialog', { name: 'Réviz+' })).toHaveCount(0)
+    expect(caisses).toBe(0)
+    // Une seule fois par appareil.
+    await page.goto('/')
+    await expect(page.getByRole('heading', { level: 1 }).first()).toBeVisible()
+    await expect(veille).toHaveCount(0)
   })
 })
 

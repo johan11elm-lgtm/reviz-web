@@ -27,3 +27,15 @@ describe('UpgradeSuccess — achat App Store', () => {
     expect(mesurer).not.toHaveBeenCalled()
   })
 })
+
+describe('UpgradeSuccess — paiement sur le site (12/12)', () => {
+  it('le paiement compté reprend le lieu rendu par Stripe ; un lieu inconnu est ignoré', () => {
+    mesurer.mockClear()
+    const { unmount } = render(<MemoryRouter initialEntries={['/upgrade-success?formule=mensuel&prix=2%2C99%20%E2%82%AC&lieu=fin_essai']}><UpgradeSuccess /></MemoryRouter>)
+    expect(mesurer).toHaveBeenCalledWith('offre', { etape: 'payee', formule: 'mensuel', lieu: 'fin_essai' })
+    unmount()
+    mesurer.mockClear()
+    render(<MemoryRouter initialEntries={['/upgrade-success?formule=mensuel&lieu=n_importe_quoi']}><UpgradeSuccess /></MemoryRouter>)
+    expect(mesurer).toHaveBeenCalledWith('offre', { etape: 'payee', formule: 'mensuel' })
+  })
+})

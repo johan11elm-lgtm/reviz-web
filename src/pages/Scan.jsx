@@ -5,6 +5,7 @@ import { useIsDesktop } from '../hooks/useMediaQuery';
 import { useModalA11y } from '../hooks/useModalA11y';
 import { Mascot } from '../components/Mascot';
 import { DecouvrirRevizPlus, PaiementPasAbouti } from '../components/revizplus/RevizPlusOffre';
+import { lieuOffre as lieuConnu } from '../../api/_lieuxOffre.js';
 import { RevizPlusBadge } from '../components/RevizPlus';
 import { BottomNav } from '../components/BottomNav';
 import { startAnalysis, startAnalysisFromImages, startComplement } from '../services/aiService';
@@ -124,6 +125,7 @@ export default function Scan() {
   const [offre, setOffre] = useState(false);
   // Retour de Stripe sans payer (api/_checkout.js) : réessayer ou envoyer le lien à un parent, puis l'adresse redevient propre.
   const [annule, setAnnule] = useState(() => params.get('revizplus') === 'annule');
+  const [lieuAnnule] = useState(() => lieuConnu(params.get('lieu'))); // bouton d'origine (12/12)
   const fermerAnnule = useCallback(() => setAnnule(false), []);
   useEffect(() => {
     if (params.get('revizplus') === 'annule') window.history.replaceState(window.history.state, '', window.location.pathname);
@@ -263,7 +265,7 @@ export default function Scan() {
   const fenetres = (
     <>
       {offre && <DecouvrirRevizPlus lieu={lieuOffre} onClose={() => { setOffre(false); setLieuOffre('scan'); }} />}
-      {annule && <PaiementPasAbouti onClose={fermerAnnule} />}
+      {annule && <PaiementPasAbouti lieu={lieuAnnule} onClose={fermerAnnule} />}
       {niveauManquant && <NiveauManquant onClose={() => setNiveauManquant(false)} onProfil={() => navigate('/profil')} />}
     </>
   );
