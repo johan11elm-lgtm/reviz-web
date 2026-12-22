@@ -830,7 +830,7 @@ function FinEssaiCaisse({ uid, fin, onClose }) {
   if (enAttente) return <DemandeEnvoyee onClose={onClose} />;
   return (
     <Fenetre label="Fin de Réviz+ offert" onClose={onClose}>
-      <div className={`rpo-panneau rpo-panneau--peche rpo-panneau--fin${ACHAT_DANS_L_APP && remise ? ' rpo-panneau--dense' : ''}`}>
+      <div className={`rpo-panneau rpo-panneau--peche rpo-panneau--fin${ACHAT_DANS_L_APP ? ' rpo-panneau--dense' : ''}`}>
         <span className="ch-grain" aria-hidden="true" />
         <BulleReviz lignes={['Belle semaine avec toi.', 'On continue ensemble ?']} pointe="droite" className="rpo-bulle" />
         <Mascot pose="hello" size={150} alt="" aria-hidden="true" />
