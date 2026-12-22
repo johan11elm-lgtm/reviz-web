@@ -1,4 +1,4 @@
-import { buildSystemPrompt, LESSON_IMAGE_INSTRUCTION, MODEL, MODEL_RELECTURE } from './_systemPrompt.js'
+import { buildSystemPrompt, LESSON_IMAGE_INSTRUCTION, MODEL_PHOTO, MODEL_RELECTURE } from './_systemPrompt.js'
 import { getDb, getAuthAdmin } from './_firebaseAdmin.js'
 import { limiteSansEmail } from './_compteVerifie.js'
 import { consumeQuota, refundQuota, consumeAjout, refundAjout, FREE_LIMIT } from './_quota.js'
@@ -118,7 +118,7 @@ export default async function handler(req, res) {
   // avant la fin de la fonction (maxDuration) et avant le client (ANALYSE_TIMEOUT_MS),
   // le scan est alors remboursé et l'élève voit TIMEOUT.
   const echeance = Date.now() + ANTHROPIC_TIMEOUT_MS
-  const lire = (model, extra = {}) => fetch('https://api.anthropic.com/v1/messages', {
+  const lire = model => fetch('https://api.anthropic.com/v1/messages', {
     method: 'POST',
     signal: AbortSignal.timeout(Math.max(1000, echeance - Date.now())),
     headers: {
@@ -128,7 +128,9 @@ export default async function handler(req, res) {
     },
     body: JSON.stringify({
       model,
-      max_tokens: 8192,
+      max_tokens: 12000, // la courte réflexion du modèle compte dedans
+      // Effort bas : la consigne est fixe, il s'agit surtout de lire la photo.
+      output_config: { effort: 'low' },
       stream: false,
       system: buildSystemPrompt(level),
       messages: [
@@ -140,13 +142,12 @@ export default async function handler(req, res) {
           ],
         },
       ],
-      ...extra,
     }),
   })
 
   let anthropicResp
   try {
-    anthropicResp = await lire(MODEL)
+    anthropicResp = await lire(MODEL_PHOTO)
   } catch (err) {
     await rembourser()
     if (err?.name === 'TimeoutError') return res.status(504).send('TIMEOUT')
@@ -169,8 +170,7 @@ export default async function handler(req, res) {
     const premier = text_content.match(REFUS)[1]
     let issue = 'echec'
     try {
-      // Effort bas : la consigne est fixe, il s'agit surtout de lire la photo.
-      const r = await lire(MODEL_RELECTURE, { output_config: { effort: 'low' } })
+      const r = await lire(MODEL_RELECTURE)
       if (r.ok) {
         const data = await r.json()
         const relu = data.stop_reason === 'refusal' ? '' : texteDe(data)
@@ -181,8 +181,8 @@ export default async function handler(req, res) {
     console.info('scan relecture', JSON.stringify({ premier, issue, pages: pages.length, ajout: !!complement }))
   }
 
-  // Refus (contenu non scolaire, ou photo d'une leçon trop difficile à lire) : on ne facture pas un scan à l'élève.
-  if (REFUS.test(text_content)) await rembourser()
+  // Refus (contenu non scolaire, ou photo d'une leçon trop difficile à lire) ou réponse vide : on ne facture pas un scan à l'élève.
+  if (!text_content || REFUS.test(text_content)) await rembourser()
 
   res.setHeader('Content-Type', 'text/plain; charset=utf-8')
   return res.status(200).send(text_content)

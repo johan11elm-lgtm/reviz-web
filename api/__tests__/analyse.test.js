@@ -22,6 +22,7 @@ vi.mock('../_quota.js', () => ({
 }))
 vi.mock('../_systemPrompt.js', () => ({
   MODEL: 'test-model',
+  MODEL_PHOTO: 'photo-model',
   buildSystemPrompt: () => 'sys',
   buildLessonUserMessage: (t) => t,
   LESSON_IMAGE_INSTRUCTION: 'img',

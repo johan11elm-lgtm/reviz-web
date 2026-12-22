@@ -5,7 +5,10 @@
 // -------------------------------------------------------
 
 export const MODEL = 'claude-haiku-4-5-20251001';
-// Seconde lecture d'une photo que MODEL a refusée (NON_SCOLAIRE ou ILLISIBLE) :
+// Première lecture des photos. Sur des photos trop petites ou floues, MODEL lisait le titre et inventait
+// le reste ; celui-ci refuse, et lit juste les photos nettes (essais du 22/12, effort bas).
+export const MODEL_PHOTO = 'claude-haiku-5-5';
+// Seconde lecture d'une photo que MODEL_PHOTO a refusée (NON_SCOLAIRE ou ILLISIBLE) :
 // un modèle qui lit mieux l'écriture manuscrite, payé seulement sur les refus.
 export const MODEL_RELECTURE = 'claude-sonnet-5-5';
 
