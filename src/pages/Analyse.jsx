@@ -21,6 +21,7 @@ import { BulleReviz } from '../components/reviz/BulleReviz';
 import { TEINTES, varsTeinte as variablesTeinte } from '../utils/teinteMatiere';
 import { getScanStatus } from '../services/scanLimitService';
 import { track, scanErrorCode } from '../services/statsService';
+import { garderEcranAllume } from '../services/ecranAllume';
 import { jouerSon } from '../utils/sons';
 import { subjectInfo, subjectMascot } from '../utils/subjects';
 import { resumeReadingMinutes } from '../utils/resume';
@@ -164,6 +165,20 @@ export default function Analyse() {
   const { currentUser, getUserLevel, isGuest, hasRevizPlus, revizPlusOffert } = useAuth();
   const userLevel  = getUserLevel();
   const calledRef  = useRef(false);
+  const montee = useRef(false);
+  const veille = useRef({ vue: false, relancee: false }); // app passée en arrière-plan pendant l'analyse
+
+  useEffect(() => {
+    montee.current = true;
+    return () => { montee.current = false; };
+  }, []);
+  useEffect(() => {
+    if (!isLoading) return undefined;
+    const relacher = garderEcranAllume();
+    const noter = () => { if (document.visibilityState === 'hidden') veille.current.vue = true; };
+    document.addEventListener('visibilitychange', noter);
+    return () => { document.removeEventListener('visibilitychange', noter); relacher(); };
+  }, [isLoading]);
 
   useEffect(() => {
     if (calledRef.current) return;
@@ -236,6 +251,7 @@ export default function Analyse() {
         jouerSon('fiche');
       })
       .catch(err => {
+        if (repriseApresVeille(err)) return;
         setError(err.message);
         setIsLoading(false);
         track('scan_erreur', { code: scanErrorCode(err?.message), source: 'texte', ...(err?.raison ? { raison: err.raison } : {}) });
@@ -268,11 +284,28 @@ export default function Analyse() {
         jouerSon('fiche');
       })
       .catch(err => {
+        if (repriseApresVeille(err)) return;
         setError(err.message);
         setIsLoading(false);
         setRaison(err?.raison ?? null);
         track('scan_erreur', { code: scanErrorCode(err?.message), source: 'photo', ...(err?.raison ? { raison: err.raison } : {}) });
       });
+  }
+
+  // App mise en veille pendant l'analyse : iOS a coupé la requête, le réseau n'y est pour rien.
+  // On relance tout seul, une fois, quand l'élève revient sur l'app.
+  function repriseApresVeille(err) {
+    if (!['NETWORK_ERROR', 'TIMEOUT'].includes(err?.message)) return false;
+    if (!montee.current || !veille.current.vue || veille.current.relancee) return false;
+    veille.current.relancee = true;
+    const reprendre = () => {
+      if (document.visibilityState !== 'visible') return;
+      document.removeEventListener('visibilitychange', reprendre);
+      if (montee.current) relancer();
+    };
+    document.addEventListener('visibilitychange', reprendre);
+    reprendre();
+    return true;
   }
 
   // Relance l'analyse sur place. Recharger la page (avant le 22/12) perdait les photos au-delà de
@@ -281,6 +314,7 @@ export default function Analyse() {
     const texte = localStorage.getItem('reviz-lesson-text');
     const photo = localStorage.getItem('reviz-captured-image');
     if (!texte && !photo) { navigate('/scan', { replace: true }); return; }
+    veille.current.vue = false;
     setError(null);
     setRaison(null);
     setProgress(0);
