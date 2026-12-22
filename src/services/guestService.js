@@ -66,7 +66,7 @@ export function guestUser(guest) {
 // quand il crée son compte (même suffixe -{uid}).
 const MIGRATED_PREFIXES = [
   'reviz-lessons-', 'reviz-revisions-', 'reviz-srs-',
-  'reviz-challenges-', 'reviz-daily-goal-', 'reviz-seen-badges-', 'reviz-onboarded-',
+  'reviz-challenges-', 'reviz-daily-goal-', 'reviz-seance-', 'reviz-seen-badges-', 'reviz-onboarded-',
   'reviz-agenda-', 'reviz-jeux-jour-',
 ]
 

@@ -24,11 +24,14 @@ import { loadLessons, restoreLesson, syncFromFirestore } from '../services/histo
 import { loadRevisions } from '../services/revisionService';
 import { loadCatalogue } from '../services/programmeService';
 import { agendaLocal, chargerAgenda } from '../services/agendaService';
-import { controlesAVenir, compteARebours, matiereControle, intituleControle, joursEntre, jourIso } from '../utils/agenda';
+import { controlesAVenir, compteARebours, matiereControle, joursEntre, jourIso } from '../utils/agenda';
 import { planRevision } from '../utils/planRevision';
 import { marquerEtape } from '../services/agendaService';
 import { cibleRevision, cibleQuizErreurs } from '../services/controleChapitres';
-import { mesurer } from '../services/mesure';
+import { annonceDemain, lancerSeance, lancerSuite, lireSeance, noterSeanceVue, preparerSeance, suiteDuJour } from '../services/seanceDuJourService';
+import { useLancerSeance } from '../hooks/useLancerSeance';
+import { CarteSeance } from '../components/CarteSeance';
+import { DEPUIS_ACCUEIL } from '../utils/navigation';
 import { hasProgramme, PROGRAMME_FALLBACK } from '../utils/programme';
 import { useIsDesktop } from '../hooks/useMediaQuery';
 import { countDueCards } from '../services/srsService';
@@ -42,7 +45,6 @@ import { ThemeEssai, essaiThemeVu } from '../components/ThemeEssai';
 import { useTheme } from '../context/ThemeContext';
 import { themeById } from '../utils/themes';
 import { etatDuJour, synchroniserStats } from '../services/partieDuJourService';
-import { battleFaiteAujourdhui } from '../services/battleDuJour';
 import { BlocQuetes } from '../components/xp/Xp';
 import { xpQuetes, EVENEMENT_QUETES } from '../services/quetesService';
 import { RechercheAccueil } from '../components/RechercheAccueil';
@@ -93,11 +95,11 @@ function useProchainControle(currentUser) {
     return () => { vivant = false; window.removeEventListener('reviz-agenda', relire); };
   }, [uid, currentUser]);
   const prochain = controlesAVenir(agenda.controles)[0];
-  if (!prochain) return null;
+  if (!prochain) return { agenda, controle: null };
   // Au-delà de 14 jours, le contrôle reste dans l'Agenda, pas sur l'accueil.
   const jours = Math.round((new Date(`${prochain.date}T00:00`) - new Date(new Date().toDateString())) / 86_400_000);
-  if (jours > 14) return null;
-  return { ...prochain, jours, quand: compteARebours(prochain.date), m: matiereControle(prochain.matiere) };
+  if (jours > 14) return { agenda, controle: null };
+  return { agenda, controle: { ...prochain, jours, quand: compteARebours(prochain.date), m: matiereControle(prochain.matiere) } };
 }
 
 export default function Home() {
@@ -146,7 +148,7 @@ export default function Home() {
   const [caseChoisie, setCaseChoisie] = useState(null);
   const pantin = useRef(null);
   const hero = useRef(null);
-  const controle = useProchainControle(currentUser);
+  const { agenda, controle } = useProchainControle(currentUser);
 
   useEffect(() => {
     const onboardedKey = `reviz-onboarded-${currentUser?.uid}`;
@@ -197,10 +199,6 @@ export default function Home() {
     new Date(r.revisedAt).toDateString() === new Date().toDateString()
   ).length, [allLessons]);
   const goalReached = dailyGoal > 0 && todayRevisions >= dailyGoal;
-  const dueCards = useMemo(() => allLessons.reduce(
-    (sum, l) => sum + countDueCards(l.id, l.flashcardsCount ?? l.aiData?.flashcards?.length ?? 0),
-    0
-  ), [allLessons]);
 
   useEffect(() => {
     if (!currentUser) return;
@@ -219,61 +217,56 @@ export default function Home() {
 
   const classe = hasProgramme(getUserLevel()) ? getUserLevel().classe : PROGRAMME_FALLBACK;
   const [catalogue, setCatalogue] = useState(null);
+  const [horsLigne, setHorsLigne] = useState(false);
   useEffect(() => {
     let vivant = true;
-    loadCatalogue(classe).then(c => { if (vivant) setCatalogue(c); }).catch(() => {});
+    loadCatalogue(classe).then(c => { if (vivant) { setCatalogue(c); setHorsLigne(false); } }).catch(() => { if (vivant) setHorsLigne(true); });
     return () => { vivant = false; };
   }, [classe]);
+
+  // ── La séance du jour (22/12) : l'action principale de l'accueil (services/seanceDuJourService.js) ──
+  const faite = useMemo(() => { const s = lireSeance(uidJeux); return s?.faites ? s : null; }, [uidJeux, allLessons, jourJeux]); // jourJeux : relu au retour au premier plan
+  const seance = useMemo(() => {
+    if (faite) return null;
+    const s = preparerSeance({ uid: uidJeux, plus: hasRevizPlus, catalogue, classe, lecons: allLessons, agenda });
+    return s === undefined && horsLigne ? null : s;
+  }, [faite, uidJeux, hasRevizPlus, catalogue, horsLigne, classe, allLessons, agenda]);
+  const demain = useMemo(
+    () => (faite ? annonceDemain({ uid: uidJeux, plus: hasRevizPlus, catalogue, classe, lecons: allLessons, agenda }) : null),
+    [faite, uidJeux, hasRevizPlus, catalogue, classe, allLessons, agenda],
+  );
+  useEffect(() => { if (seance) noterSeanceVue(uidJeux, seance); }, [uidJeux, seance]);
+  const { partir, enCours: seanceEnCours } = useLancerSeance();
+  const ouvrirSeance = depuis => {
+    if (!seance) { navigate(seance === undefined ? '/seance' : '/programme'); return; } // catalogue en route : la page attend
+    partir(seance.etapes[0].type, () => lancerSeance(uidJeux, seance, depuis), { state: DEPUIS_ACCUEIL });
+  };
+  const ouvrirSuite = () => partir(faite.etapes[1].type, () => lancerSuite(uidJeux, 'accueil'), { state: DEPUIS_ACCUEIL });
 
   // ── L'humeur du jour ──
   const heure = new Date().getHours();
   // En développement, ?humeur=soir|fete|controle|normal force l'humeur du héros.
   const forcee = import.meta.env.DEV ? new URLSearchParams(window.location.search).get('humeur') : null;
   const humeurId = HUMEURS[forcee] && (forcee !== 'controle' || controle) ? forcee
-    : goalReached ? 'fete'
+    : goalReached || faite ? 'fete'
     : heure >= 20 && todayRevisions === 0 && streak > 0 ? 'soir'
     : controle ? 'controle'
     : 'normal';
   const h = HUMEURS[humeurId];
 
-  const fcLast = lastLesson ? countDueCards(lastLesson.id, lastLesson.flashcardsCount ?? 0) : 0;
-  const ouvrirCartes = () => {
-    if (lastLesson) { restoreLesson(lastLesson.id); navigate('/flashcards'); }
-    else navigate('/programme');
-  };
-  const cibleControle = controle && controle.matiere !== 'autre' ? `/programme?matiere=${controle.matiere}` : '/programme';
-
-
-  // ── Ton plan : trois étapes jusqu'au contrôle, ou les trois de la journée ──
+  // ── Ton plan jusqu'au contrôle : les étapes de son plan de révision (J-5 flashcards, J-3 quiz, J-1
+  // contrôle blanc), chacune à son jour ; une étape manquée revient aujourd'hui. Sans contrôle, pas
+  // de plan : la séance du jour suffit.
   const plan = useMemo(() => {
-    // Un contrôle noté : les étapes de son plan de révision (J-5 flashcards, J-3 quiz, J-1 contrôle
-    // blanc), chacune à son jour ; une étape manquée revient aujourd'hui.
-    if (controle) {
-      const auj = jourIso();
-      return planRevision(controle, auj).map((e, i) => {
-        const jour = jourDans(Math.max(0, joursEntre(auj, e.jour)));
-        return { id: e.id, quoi: e.quoi, meta: e.retard ? `À rattraper · ${e.detail}` : e.detail, done: Boolean(e.fait), pose: e.pose, jour, titre: `${jour} · ${e.quoi}`, ton: TONS_PLAN[i], etat: e.etat, faitLe: e.fait };
-      });
-    }
-    const ecart = controle ? Math.max(1, controle.jours) : 3;
-    const jour = i => (controle ? jourDans(Math.min(i, ecart - 1)) : ['Maintenant', 'Ensuite', 'Pour finir'][i]);
-    const cartes = dueCards > 0 ? `${dueCards} carte${dueCards > 1 ? 's' : ''}` : 'les flashcards';
-    const chapitre = controle?.titre ? `${controle.titre} · ` : '';
-    return [
-      { quoi: `Résumé + ${cartes}`, meta: `${chapitre}Environ 6 min`, done: todayRevisions > 0, pose: 'flashcard' },
-      // Depuis le 29/10, la séance d'exercices remplace le quiz (elle en reprend les questions).
-      { quoi: 'Exercices en jeu', meta: '10 exercices pour te tester', done: goalReached, pose: 'muscu' },
-      { quoi: "Battle d'entraînement", meta: 'Contre un ami', done: battleFaiteAujourdhui(), pose: 'fire' },
-    ].map((p, i) => ({ ...p, jour: jour(i), titre: `${jour(i)} · ${p.quoi}`, ton: TONS_PLAN[i] }));
-  }, [controle, dueCards, lastLesson, todayRevisions, goalReached]);
+    if (!controle) return [];
+    const auj = jourIso();
+    return planRevision(controle, auj).map((e, i) => ({
+      id: e.id, quoi: e.quoi, meta: e.retard ? `À rattraper · ${e.detail}` : e.detail, done: Boolean(e.fait), pose: e.pose,
+      jour: jourDans(Math.max(0, joursEntre(auj, e.jour))), ton: TONS_PLAN[i],
+    }));
+  }, [controle]);
   // L'étape à faire maintenant : la première pas encore faite.
   const enCours = Math.max(0, plan.findIndex(p => !p.done));
-  // Un contrôle noté : son programme d'abord ; sinon les cartes de la dernière leçon, ou le programme.
-  const lancerCartes = () => (controle || !lastLesson ? navigate(cibleControle) : ouvrirCartes());
-  const lancerExercices = () => {
-    if (lastLesson) { restoreLesson(lastLesson.id); navigate('/exercices'); }
-    else navigate(cibleControle);
-  };
   // Une étape du plan lancée compte comme faite aujourd'hui, puis on va réviser la matière.
   const lancerEtape = async id => {
     // J-1 : le contrôle blanc (mode contrôle) ; il coche l'étape une fois la copie rendue.
@@ -284,20 +277,17 @@ export default function Home() {
     else navigate(await cibleRevision(controle));
   };
   // Le chemin (téléphone) : les trois étapes, puis le contrôle au bout s'il y en a un.
-  const cases = [
-    // Chaque étape fait ce qu'elle annonce (pas l'action du héros, qui peut être « Scanner une leçon ») :
-    // les cartes de la dernière leçon (ou le programme du contrôle), le quiz, la Battle.
-    ...plan.map((p, i) => ({ ...p, go: controle ? () => lancerEtape(p.id) : [lancerCartes, lancerExercices, () => navigate('/battle')][i] })),
-    controle && {
+  const cases = controle ? [
+    // L'étape du jour est déjà dans la séance du jour, juste au-dessus : pas de second bouton pour elle.
+    ...plan.map(p => ({ ...p, go: () => lancerEtape(p.id), dansSeance: seance?.controle?.id === controle.id && seance.controle.etape === p.id })),
+    {
       jour: jourDans(controle.jours), quoi: `Contrôle de ${controle.m.label.toLowerCase()}`, meta: controle.titre || 'Le jour J',
       pose: 'examen', arrivee: true, go: () => navigate('/agenda'), label: "Voir l'agenda",
     },
-  ].filter(Boolean);
+  ] : [];
   const choisie = caseChoisie ?? enCours;
   const detail = cases[choisie];
-  const titrePlan = controle
-    ? `Ton plan pour ${controle.jours <= 1 ? controle.quand : jourDans(controle.jours).toLowerCase()}`
-    : 'Ton plan du jour';
+  const titrePlan = controle && `Ton plan pour ${controle.jours <= 1 ? controle.quand : jourDans(controle.jours).toLowerCase()}`;
 
   const matieres = (catalogue?.matieres ?? []).slice(0, 6).map((m, i) => ({
     slug: m.slug, nom: m.matiere, pose: subjectMascot(m.matiere), bg: PASTELS[i % PASTELS.length],
@@ -308,8 +298,6 @@ export default function Home() {
   const sauter = () => pantin.current?.geste('saut');
   const style = { '--hm-bg': h.bg, '--hm-tint': h.tint, '--hm-dot': h.dot, '--hm-btn': h.btn, '--hm-soft': h.soft, '--hm-btn-texte': h.btnTexte, '--rv-accent': h.btn };
   const court = (t, max = 24) => (t.length > max ? `${t.slice(0, max - 1).trimEnd()}…` : t);
-  const lancerProgramme = () => navigate('/programme');
-  const lancerScan = () => navigate('/scan');
   const prenom = String(currentUser?.displayName ?? '').trim().split(/\s+/)[0];
 
   // « Bats ton toi d'hier » (étape 4 de docs/plan-reviz-ia-agent.md) : des questions ratées hier sur
@@ -320,48 +308,18 @@ export default function Home() {
   }, [uidJeux, allLessons]);
   const lancerDefi = () => { restoreLesson(defi.lessonId); navigate('/quiz?erreurs=1&defi=1&depuis=accueil'); };
 
-  // Un contrôle noté (11/11) : sa tâche du jour passe devant, « Ton contrôle de maths · Dans 3 jours ·
-  // 5 minutes maintenant ». Elle lance l'étape du plan prévue aujourd'hui ; sans étape ce jour-là
-  // (contrôle encore loin, ou étape déjà faite), le chapitre à travailler ; plan terminé, l'agenda.
-  const tacheControle = useMemo(() => {
-    if (!controle) return null;
-    const duJour = plan.find(p => p.etat === 'aujourdhui') ?? null;
-    const fini = plan.every(p => p.done);
-    const faiteAujourdhui = plan.some(p => p.faitLe === jourIso());
-    const intitule = intituleControle(controle);
-    const quoi = fini ? 'plan terminé, tu es prêt'
-      : duJour?.id === 'blanc' ? 'ton contrôle blanc'
-      : duJour?.id === 'quiz' ? 'le quiz du jour'
-      : faiteAujourdhui ? 'étape du jour faite'
-      : '5 minutes maintenant';
-    return { etape: fini ? 'fini' : duJour?.id ?? 'avance', titre: `Ton ${intitule.charAt(0).toLowerCase()}${intitule.slice(1)}`, sous: `${majuscule(controle.quand)} · ${quoi}` };
-  }, [controle, plan]);
-  const lancerControle = async () => {
-    mesurer('controle_tache', { etape: tacheControle.etape, jours: controle.jours });
-    if (tacheControle.etape === 'fini') navigate('/agenda');
-    else if (tacheControle.etape === 'avance') navigate(await cibleRevision(controle));
-    else lancerEtape(tacheControle.etape);
-  };
-
-  // « On fait quoi aujourd'hui ? Démarre en un clic » (comme l'accueil de l'app Nomad) : une séance d'exercices,
-  // préparer un contrôle (le plan de révision de l'agenda), réviser avec son cours.
-  const exercicesOuDefi = defi
-    ? { id: 'defi', pose: 'quiz', titre: 'Bats ton toi d’hier', sous: `${defi.questions.length} question${defi.questions.length > 1 ? 's ratées' : ' ratée'} hier · ${court(defi.titre, 28)}`, go: lancerDefi }
-    : { id: 'quiz', pose: 'muscu', titre: 'Fais tes exercices', sous: lastLesson?.metadata?.title ? court(lastLesson.metadata.title, 36) : 'Sur un chapitre de ton programme', go: lancerExercices };
+  // Sous la séance du jour, seulement ce qu'elle ne fait pas (scanner et réviser sont dans les ronds
+  // du dessus) : le défi quand il y en a un, noter un contrôle s'il n'y en a pas, la concentration.
   const raccourcis = [
-    ...(tacheControle
-      ? [{ id: 'controle', pose: 'examen', titre: tacheControle.titre, sous: tacheControle.sous, go: lancerControle }, exercicesOuDefi]
-      : [exercicesOuDefi, { id: 'plan', pose: 'examen', titre: 'Prépare un contrôle', sous: 'Ton plan jusqu’au jour J', go: () => navigate('/agenda') }]),
-    isGuest
-      ? { id: 'programme', pose: 'reading', titre: 'Révise ton programme', sous: `Tout le programme de ${classe}`, go: lancerProgramme }
-      : { id: 'scan', pose: 'scanphone', titre: 'Révise avec ton cours', sous: 'Prends ta leçon en photo', go: lancerScan },
+    defi && { id: 'defi', pose: 'quiz', titre: 'Bats ton toi d’hier', sous: `${defi.questions.length} question${defi.questions.length > 1 ? 's ratées' : ' ratée'} hier · ${court(defi.titre, 28)}`, go: lancerDefi },
+    !controle && { id: 'plan', pose: 'examen', titre: 'Prépare un contrôle', sous: 'Ton plan jusqu’au jour J', go: () => navigate('/agenda') },
     // Mode concentration (11/11) : un minuteur, puis le bilan de la séance. Avec un compte.
-    ...(isGuest ? [] : [{ id: 'concentration', pose: 'thinking', titre: 'Mode concentration', sous: '15 à 45 minutes, puis ton bilan', go: () => setConcentration(true) }]),
-  ];
+    !isGuest && { id: 'concentration', pose: 'thinking', titre: 'Mode concentration', sous: '15 à 45 minutes, puis ton bilan', go: () => setConcentration(true) },
+  ].filter(Boolean);
   const Fleche = () => (
     <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
   );
-  const blocRaccourcis = (
+  const blocRaccourcis = raccourcis.length > 0 && (
     <div className="nm-lignes" role="group" aria-label="Démarre en un clic">
       {raccourcis.map(r => (
         <button key={r.id} type="button" className="nm-ligne" onClick={r.go}>
@@ -386,9 +344,9 @@ export default function Home() {
 
   // Le plan en chemin, façon plateau de jeu. Une case par jour, la case du jour
   // en grand ; toucher une case montre son détail en dessous, avec de quoi la lancer.
-  const chemin = (
+  const chemin = controle && (
     <section className="hm-chemin-bloc" aria-labelledby="hm-chemin">
-      <h2 id="hm-chemin" className="hm-titre">{goalReached ? 'Bravo, étape 1 faite' : titrePlan}</h2>
+      <h2 id="hm-chemin" className="hm-titre">{titrePlan}</h2>
       <ol className="hm-chemin" style={{ '--n': cases.length }}>
         {cases.map((c, i) => (
           <li key={i}>
@@ -415,7 +373,8 @@ export default function Home() {
         </span>
         {detail.done
           ? <span className="hm-chemin-fait">Fait</span>
-          : <button type="button" className="hm-chemin-go" onClick={detail.go}>{detail.label || (choisie === enCours ? "C'est parti" : 'Lancer')}</button>}
+          : detail.dansSeance ? <span className="hm-chemin-fait hm-chemin-seance">Dans ta séance du jour</span>
+          : <button type="button" className="hm-chemin-go" onClick={detail.go}>{detail.label || 'Lancer'}</button>}
       </div>
     </section>
   );
@@ -553,11 +512,13 @@ export default function Home() {
     <section className="nm-bloc" aria-labelledby="nm-bloc-titre" ref={hero}>
       <div className="nm-bloc-tete">
         <h2 id="nm-bloc-titre" className="nm-bloc-titre">On fait quoi aujourd’hui ?</h2>
-        <p className="nm-bloc-sous">Démarre en un clic</p>
+        <p className="nm-bloc-sous">{faite ? 'Ta séance est faite' : 'Ta séance est prête'}</p>
       </div>
       <div className="nm-bloc-reviz">
         <Pantin ref={pantin} size={isDesktop ? 190 : 118} expression={h.expression} entree="coucou" repli={null} onClick={sauter} label="Réviz, ta mascotte" />
       </div>
+      <CarteSeance seance={seance} faite={faite} reste={suiteDuJour(faite, { uid: uidJeux, plus: hasRevizPlus })} demain={demain} classe={classe} enCours={seanceEnCours}
+        onLancer={() => ouvrirSeance('accueil')} onSuite={ouvrirSuite} onProgramme={() => navigate('/programme')} />
       {blocRaccourcis}
     </section>
   );
@@ -624,7 +585,7 @@ export default function Home() {
       {finEssai && <FinEssaiPlus key={finEssai.moment} uid={currentUser.uid} moment={finEssai.moment} fin={finEssai.fin} onClose={() => setFinEssai(null)} />}
       {retour && !finEssai && (
         <RetourAbsence uid={currentUser.uid} prenom={currentUser.displayName?.split(' ')[0]} jours={retour.jours} repere={retour.repere}
-          aControle={!!controle} onReprendre={lancerExercices} onClose={() => setRetour(null)} />
+          aControle={!!controle} onReprendre={() => ouvrirSeance('retour')} onClose={() => setRetour(null)} />
       )}
       {rappelOuverture && !finEssai && !retour && <RappelOuverture onClose={() => setRappelOuverture(false)} />}
       {concentration && <LancerConcentration onClose={() => setConcentration(false)} />}
@@ -635,16 +596,17 @@ export default function Home() {
           <div className="nm-principal">
             {rappels}
             {salut}
-            {/* Black Friday, 48 h après la fin de l'essai, ou le Pass en 3e (26/11) : en haut du fil, visible sans défiler. */}
-            <CarteOffreDuMoment classe={getUserLevel()?.classe} />
+            {/* La séance du jour d'abord, visible sans défiler (22/12) : elle était sous l'offre, la recherche et les ronds. */}
+            {blocDuJour}
+            {/* 3e : le plan brevet reste haut (11/11, il était tout en bas, dans « À la une »). */}
+            {!isDesktop && <LignePlanBrevet catalogue={catalogue} classe={classe} />}
             {recherche}
             {ronds}
-            {blocDuJour}
-            {/* 3e : le plan brevet juste sous le bloc du jour (11/11, il était tout en bas, dans « À la une »). */}
-            {!isDesktop && <LignePlanBrevet catalogue={catalogue} classe={classe} />}
+            {/* Black Friday, 48 h après la fin de l'essai, ou le Pass en 3e (26/11). */}
+            <CarteOffreDuMoment classe={getUserLevel()?.classe} />
             <BlocQuetes uid={uidJeux} />
             {montrerEssai && <ThemeEssai onClose={() => setEssaiTheme(false)} />}
-            <div className="nm-carte">{chemin}</div>
+            {chemin && <div className="nm-carte">{chemin}</div>}
             <div className="nm-carte">{carteMatieres}</div>
             {aLaUne}
           </div>

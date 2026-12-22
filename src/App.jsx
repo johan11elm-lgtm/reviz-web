@@ -1,10 +1,11 @@
-import { BrowserRouter, Routes, Route, Navigate, useLocation, useParams } from 'react-router-dom'
+import { BrowserRouter, Routes, Route, Navigate, useLocation, useNavigate, useParams } from 'react-router-dom'
 import { useEffect, lazy, Suspense } from 'react'
 import { ThemeProvider, useTheme } from './context/ThemeContext'
 import { AuthProvider, useAuth } from './context/AuthContext'
 import { resolveTheme } from './utils/themes'
 import { entreeSansSession } from './utils/retour'
 import { emailEnAttente } from './services/emailEnAttente';
+import { ecouterRappels } from './services/reminderService';
 import { ErrorBoundary } from './components/ErrorBoundary'
 import { SplashHider } from './components/SplashHider'
 import { AccordIA } from './components/AccordIA'
@@ -28,13 +29,22 @@ function QuizOuExercices() {
 }
 
 function ScrollToTop() {
-  const { pathname } = useLocation();
+  const { pathname, search } = useLocation();
+  // De la première à la deuxième étape de la séance du jour, la page peut rester la même.
+  const etape = new URLSearchParams(search).get('seance');
   useEffect(() => {
     window.scrollTo(0, 0);
     ['.content', '.pg-content'].forEach(sel => {
       document.querySelector(sel)?.scrollTo(0, 0);
     });
-  }, [pathname]);
+  }, [pathname, etape]);
+  return null;
+}
+
+// App iPhone : toucher le rappel du soir ouvre directement la séance du jour.
+function RappelTouche() {
+  const navigate = useNavigate();
+  useEffect(() => ecouterRappels(adresse => navigate(adresse)), []); // eslint-disable-line react-hooks/exhaustive-deps
   return null;
 }
 
@@ -73,6 +83,7 @@ const Programme      = lazy(() => import('./pages/Programme'))
 const Jeux           = lazy(() => import('./pages/Jeux'))
 const Essai          = lazy(() => import('./pages/Essai'))
 const Commencer      = lazy(() => import('./pages/Commencer'))
+const Seance         = lazy(() => import('./pages/Seance'))
 const ControleBlanc  = lazy(() => import('./pages/ControleBlanc'))
 const Avis           = lazy(() => import('./pages/Avis'))
 const Profs          = lazy(() => import('./pages/Profs'))
@@ -121,6 +132,7 @@ function AuthRoutes() {
   return (
     <>
     <SplashHider />
+    <RappelTouche />
     <NavHaut />
     {/* Mode concentration (11/11) : le minuteur suit l'élève dans toutes les pages. */}
     <ConcentrationFlottante />
@@ -144,6 +156,8 @@ function AuthRoutes() {
       <Route path="/flashcards"  element={<PrivateRoute><Flashcards /></PrivateRoute>} />
       <Route path="/quiz"        element={<PrivateRoute><QuizOuExercices /></PrivateRoute>} />
       <Route path="/exercices"   element={<PrivateRoute><Exercices /></PrivateRoute>} />
+      {/* La séance du jour, ouverte par les rappels du soir (notification web et app iPhone) */}
+      <Route path="/seance"      element={<PrivateRoute><Seance /></PrivateRoute>} />
       <Route path="/controle"    element={<PrivateRoute><ControleBlanc /></PrivateRoute>} />
       <Route path="/resume"      element={<PrivateRoute><Resume /></PrivateRoute>} />
       <Route path="/mindmap"     element={<PrivateRoute><Mindmap /></PrivateRoute>} />

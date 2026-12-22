@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { useNavigate, useSearchParams } from 'react-router-dom';
+import { useLocation, useNavigate, useSearchParams } from 'react-router-dom';
+import { FinSeance, useSeanceDuJour } from '../components/FinSeance';
+import { fermerVersAccueil } from '../utils/navigation';
 import { useAuth } from '../context/AuthContext';
 import { useIsDesktop } from '../hooks/useMediaQuery';
 import { Mascot } from '../components/Mascot';
@@ -107,6 +109,8 @@ function Cadre({ onFermer, haut, children, large }) {
 
 function Session({ controle, uid, onRefaire }) {
   const navigate = useNavigate();
+  const location = useLocation();
+  const duJour = useSeanceDuJour(); // l'étape J-1 du plan, lancée par la séance du jour de l'accueil
   const { currentUser } = useAuth();
   const isDesktop = useIsDesktop();
   const m = matiereControle(controle.matiere);
@@ -217,7 +221,7 @@ function Session({ controle, uid, onRefaire }) {
     return () => window.removeEventListener('keydown', onKey);
   });
 
-  const fermer = () => navigate('/agenda');
+  const fermer = () => (duJour ? fermerVersAccueil(navigate, location) : navigate('/agenda'));
 
   // ── Le sujet ──
   if (phase === 'sujet' && !lecons) {
@@ -286,11 +290,11 @@ function Session({ controle, uid, onRefaire }) {
             <span className="cb-note-chiffre" aria-hidden="true">{noteEnClair(note)}<small>/20</small></span>
             <p className="cb-note-detail">{justes} {justes > 1 ? 'bonnes réponses' : 'bonne réponse'} sur {questions.length} · {dureeEnClair(tempsPasse)}</p>
             <p className="cb-txt">{message}</p>
-            <div className="cb-actions">
+            {duJour ? <FinSeance n={duJour.n} score={justes} total={questions.length} /> : <div className="cb-actions">
               {erreurs > 0 && <button type="button" className="cb-btn" onClick={refaireErreurs}>Refaire mes erreurs</button>}
               <button type="button" className="cb-btn cb-btn--second" onClick={onRefaire}>Refaire un contrôle blanc</button>
               <button type="button" className="cb-lien" onClick={fermer}>Retour à l’agenda</button>
-            </div>
+            </div>}
           </section>
           <section className="cb-corrige" aria-labelledby="cb-corrige-titre">
             <h2 id="cb-corrige-titre" className="cb-h2">Le corrigé</h2>

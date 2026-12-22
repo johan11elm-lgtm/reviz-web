@@ -128,7 +128,6 @@ function dernierPassage(p) {
  */
 export async function envoyerNotifs({ db, envoyer, maintenant = Date.now(), journal = m => console.error(m), arreter = () => false }) {
   const aujourdhui = jourParis(new Date(maintenant))
-  const hier = jourParis(new Date(maintenant - JOUR_MS))
   const demain = jourParis(new Date(maintenant + JOUR_MS))
 
   // Les abonnements se comptent en dizaines : pas de requête filtrée (index à publier).
@@ -161,10 +160,8 @@ export async function envoyerNotifs({ db, envoyer, maintenant = Date.now(), jour
       if (sansRetour >= MAX_SANS_RETOUR) continue
       if (!(await peutRecevoir(db, uid, p))) continue
 
-      const lecons = await ref.collection('lessons').orderBy('scannedAt', 'desc').limit(1).get().catch(() => null)
-      const lecon = lecons?.docs?.[0]?.data() ?? null
       const essaiFinit = p.plan !== 'premium' && essaiFinitBientot(p, maintenant)
-      const notif = notifBlackFriday(p, aujourdhui, maintenant) ?? notifDuJour({ agenda: p.agenda, jeux: p.jeux, lecon, hier, demain, aujourdhui, essaiFinit })
+      const notif = notifBlackFriday(p, aujourdhui, maintenant) ?? notifDuJour({ agenda: p.agenda, demain, aujourdhui, essaiFinit })
       // Le week-end, sans contrôle le lendemain : rien (les week-ends ne comptent pas dans la série).
       if (!notif) continue
       const charge = JSON.stringify(notif)

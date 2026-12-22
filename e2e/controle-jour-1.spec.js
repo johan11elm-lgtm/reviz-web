@@ -1,11 +1,11 @@
 // Le prochain contrôle dès le premier jour (11/11) : à la fin de la première séance, « Ton prochain
 // contrôle, c'est en quoi ? ». L'élève touche sa matière, la feuille de l'agenda s'ouvre déjà
 // remplie, et son plan commence tout de suite. Une demande à la fois : le rappel de 17 h ne vient
-// que si l'élève n'a pas de contrôle prévu. Sur l'accueil, la tâche du jour du contrôle passe devant.
+// que si l'élève n'a pas de contrôle prévu. Le lendemain, la séance du jour prépare ce contrôle.
 import { test, expect } from '@playwright/test'
 import { mockApiRoutes, compteRapide, sansDebordement, lireProfilEmulateur } from './helpers'
 import { SEANCE_ACCUEIL } from '../src/utils/seanceAccueil.js'
-import { jouerSeance } from './exercices-aides'
+import { arreterLa, jouerSeance } from './exercices-aides'
 
 const CAPTURES = process.env.CAPTURES_DIR
 const QUESTION = 'Ton prochain contrôle, c’est en quoi\u00a0?' // espace insécable avant « ? »
@@ -23,11 +23,12 @@ test.beforeEach(async ({ page }) => {
 })
 
 test.describe('Le prochain contrôle dès le premier jour', () => {
-  test('téléphone : fin de la première séance → contrôle noté → premier pas du plan → tâche du jour sur l’accueil', async ({ page }) => {
+  test('téléphone : fin de la première séance → contrôle noté → premier pas du plan → séance du jour sur l’accueil', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 })
     await mockApiRoutes(page)
     const { uid } = await compteRapide(page, { birthDate: '2009-03-01', rappelVu: false, controleVu: false, aller: '/exercices?premiere=1' })
     await jouerSeance(page, SEANCE_ACCUEIL)
+    await arreterLa(page)
 
     const carte = page.getByRole('region', { name: QUESTION })
     await expect(carte).toBeVisible()
@@ -73,18 +74,21 @@ test.describe('Le prochain contrôle dès le premier jour', () => {
     await expect(page).toHaveURL(/\/analyse/, { timeout: 15_000 })
     await expect(page.getByRole('heading', { name: titre }).first()).toBeVisible({ timeout: 15_000 })
 
-    // Sur l'accueil, la tâche du jour du contrôle est le premier raccourci.
+    // Sur l'accueil, la journée est faite ; demain parle du contrôle (la séance d'hier effacée : le lendemain).
     await page.goto('/')
-    const premier = page.getByRole('group', { name: 'Démarre en un clic' }).getByRole('button').first()
-    await expect(premier).toContainText('Ton contrôle de maths')
-    await expect(premier).toContainText(/Demain|Dans \d+ jours/)
-    await premier.scrollIntoViewIfNeeded()
+    const seance = page.getByRole('region', { name: 'Ta séance du jour' })
+    await expect(seance).toContainText('C’est fait pour aujourd’hui')
+    await page.evaluate(u => localStorage.removeItem(`reviz-seance-${u}`), uid)
+    await page.reload()
+    await expect(seance).toContainText(/Contrôle de maths · (demain|dans)/, { timeout: 15_000 })
+    await expect(seance).toContainText(titre.slice(0, 20))
     await sansDebordement(page, 'accueil avec contrôle')
     await capture(page, '04-accueil-390')
 
     // Un contrôle à venir : la question ne revient pas à la séance suivante.
     await page.goto('/exercices?premiere=1')
     await jouerSeance(page, SEANCE_ACCUEIL)
+    await arreterLa(page)
     await expect(page.getByRole('region', { name: QUESTION })).toHaveCount(0)
   })
 
@@ -93,6 +97,7 @@ test.describe('Le prochain contrôle dès le premier jour', () => {
     await mockApiRoutes(page)
     const { uid } = await compteRapide(page, { birthDate: '2009-03-01', rappelVu: false, controleVu: false, aller: '/exercices?premiere=1' })
     await jouerSeance(page, SEANCE_ACCUEIL)
+    await arreterLa(page)
 
     const carte = page.getByRole('region', { name: QUESTION })
     await expect(carte).toBeVisible()
@@ -118,6 +123,7 @@ test.describe('Le prochain contrôle dès le premier jour', () => {
     // Demandé il y a moins de 3 jours : pas de nouvelle question à la séance suivante.
     await page.goto('/exercices?premiere=1')
     await jouerSeance(page, SEANCE_ACCUEIL)
+    await arreterLa(page)
     await expect(page.getByRole('region', { name: QUESTION })).toHaveCount(0)
   })
 

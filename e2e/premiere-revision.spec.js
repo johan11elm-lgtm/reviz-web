@@ -1,5 +1,5 @@
 // Première révision guidée : la découverte finit sur la séance d'accueil (3 exercices
-// faciles écrits à la main, sans chapitre, depuis le 04/11), puis le programme.
+// faciles écrits à la main, sans chapitre, depuis le 04/11), puis un vrai chapitre.
 // La révision est notée dès la première réponse.
 import { test, expect } from '@playwright/test'
 import { mockApiRoutes, compteRapide, sansDebordement, fermerAnnonceRevizPlus, fermerAnnonceJeux, estOrdinateur } from './helpers'
@@ -11,7 +11,7 @@ const CAPTURES = process.env.CAPTURES_DIR
 test.describe('Première révision après la découverte', () => {
   test.use({ viewport: { width: 390, height: 844 } })
 
-  test('découverte (contrôle, blocage, note visée) → séance d’accueil de 3 exercices → programme', async ({ page }) => {
+  test('découverte (contrôle, blocage, note visée) → séance d’accueil de 3 exercices → son contrôle', async ({ page }) => {
     // Cinq écrans de découverte, la feuille de l'agenda, puis la séance : plus long que les 30 s par défaut.
     test.setTimeout(90_000)
     await mockApiRoutes(page)
@@ -109,8 +109,10 @@ test.describe('Première révision après la découverte', () => {
     if (CAPTURES) await page.waitForTimeout(6000)
     if (CAPTURES) await page.screenshot({ path: `${CAPTURES}/3-fin-390.png`, fullPage: true })
 
-    await page.getByRole('button', { name: 'Choisir ma matière' }).click()
-    await expect(page).toHaveURL(/\/programme/, { timeout: 10_000 })
+    // La suite, c'est le contrôle qu'il vient de noter : un bouton, et la séance s'enchaîne (22/12).
+    await expect(page.getByRole('heading', { name: 'Et maintenant, un vrai chapitre' })).toBeVisible()
+    await page.getByRole('button', { name: /^Continuer : 5 exercices|^Continuer : 6 cartes/ }).click()
+    await expect(page).toHaveURL(/\/(exercices|flashcards)\?seance=2$/, { timeout: 15_000 })
     await page.goto('/')
     // La découverte ne revient pas.
     await fermerAnnonceRevizPlus(page)

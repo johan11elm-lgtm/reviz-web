@@ -11,6 +11,7 @@ const { mockIsNative, mockNotif } = vi.hoisted(() => ({
     schedule:           vi.fn(async () => {}),
     cancel:             vi.fn(async () => {}),
     getPending:         vi.fn(async () => ({ notifications: [] })),
+    addListener:        vi.fn(async () => ({ remove: () => {} })),
   },
 }))
 
@@ -228,5 +229,25 @@ describe('rappel de fin de Réviz+ offert (16/11)', () => {
     await planifierRappelFinEssai(new Date(2026, 10, 19, 14, 0).getTime())
     expect(mockNotif.requestPermissions).not.toHaveBeenCalled()
     expect(mockNotif.schedule).not.toHaveBeenCalled()
+  })
+})
+
+describe('toucher un rappel (22/12)', () => {
+  it('ouvre la séance du jour, sauf le rappel de l’accord d’un parent', async () => {
+    const svc = await loadService()
+    const ouvrir = vi.fn()
+    svc.ecouterRappels(ouvrir)
+    const [evenement, toucher] = mockNotif.addListener.mock.calls[0]
+    expect(evenement).toBe('localNotificationActionPerformed')
+    for (const id of [1001, 2001, 4000, 5000]) toucher({ notification: { id } })
+    expect(ouvrir.mock.calls).toEqual(Array(4).fill(['/seance?depuis=iphone']))
+    toucher({ notification: { id: 3001 } })
+    expect(ouvrir).toHaveBeenCalledTimes(4)
+  })
+  it('sur le site, rien à écouter', async () => {
+    mockIsNative.mockReturnValue(false)
+    const svc = await loadService()
+    svc.ecouterRappels(vi.fn())()
+    expect(mockNotif.addListener).not.toHaveBeenCalled()
   })
 })

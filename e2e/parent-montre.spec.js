@@ -4,7 +4,7 @@
 import { test, expect } from '@playwright/test'
 import { mockApiRoutes, compteRapide, sansDebordement, traverserDecouverte } from './helpers'
 import { SEANCE_ACCUEIL } from '../src/utils/seanceAccueil.js'
-import { jouerSeance } from './exercices-aides'
+import { arreterLa, jouerSeance } from './exercices-aides'
 
 const CAPTURES = process.env.CAPTURES_DIR
 const plat = s => String(s).replace(/[\s  ]+/g, ' ').trim()
@@ -27,6 +27,7 @@ test.describe('Montre ça à tes parents', () => {
     await expect(page).toHaveURL(/\/exercices\?premiere=1/, { timeout: 10_000 })
     // Tout juste, sur la séance d'accueil (3 exercices écrits à la main).
     await jouerSeance(page, SEANCE_ACCUEIL)
+    await arreterLa(page)
 
     const carte = page.locator('.qz-parent')
     await expect(carte.getByText('Montre ça à tes parents')).toBeVisible()
@@ -50,9 +51,8 @@ test.describe('Montre ça à tes parents', () => {
     expect(parMail[0].resultat.chapitre).toBeUndefined()
 
     // L'accueil ne réclame plus l'adresse : la demande est partie.
-    await page.getByRole('button', { name: 'Choisir ma matière' }).click()
-    await expect(page).toHaveURL(/\/programme/, { timeout: 10_000 })
-    await page.goto('/')
+    await page.getByRole('button', { name: 'Retour à l’accueil' }).click()
+    await expect(page).toHaveURL(/\/$/)
     await expect(page.getByText('Montre tes révisions à un parent')).toHaveCount(0)
   })
 
@@ -74,6 +74,7 @@ test.describe('Montre ça à tes parents', () => {
     await traverserDecouverte(page)
     await expect(page).toHaveURL(/\/exercices\?premiere=1/, { timeout: 10_000 })
     await jouerSeance(page, SEANCE_ACCUEIL)
+    await arreterLa(page)
 
     const carte = page.locator('.qz-parent')
     const lien = carte.getByRole('button', { name: /Tu ne connais pas son adresse \? Envoie-lui par message/ })

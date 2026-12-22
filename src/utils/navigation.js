@@ -32,3 +32,12 @@ export function revenir(navigate, parent) {
   if (window.history.state?.idx > 0) navigate(-1)
   else navigate(parent, { replace: true })
 }
+
+/** L'accueil lance la séance du jour avec cet état : la fermer revient d'un cran, sans empiler d'accueil. */
+export const DEPUIS_ACCUEIL = { depuisAccueil: true }
+
+/** Ferme une étape de la séance du jour : retour à l'accueil (qui remplace l'écran si on vient d'un rappel). */
+export function fermerVersAccueil(navigate, location) {
+  if (location.state?.depuisAccueil && window.history.state?.idx > 0) navigate(-1)
+  else navigate('/', { replace: true })
+}

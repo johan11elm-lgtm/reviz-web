@@ -1,6 +1,6 @@
 // Chapitre d'arrivée (11/11, repris de Knowunity) : un élève lit la fiche publique de Thalès et clique
 // vers l'app. L'entrée garde ce chapitre (sa classe est connue, pas d'écran de classe), l'annonce sur
-// « C'est prêt », et juste après la création du compte, la séance s'ouvre sur Thalès.
+// « C'est prêt », et juste après la création du compte, la séance du jour s'ouvre sur Thalès.
 import { test, expect } from '@playwright/test'
 import { mockApiRoutes, mockProgramme, uniqueEmail, remplirNaissance, sansDebordement } from './helpers'
 
@@ -38,8 +38,8 @@ test('venu d’une fiche, l’entrée reprend son chapitre après le compte', as
   await page.getByRole('checkbox').check({ force: true })
   await page.getByRole('button', { name: 'Créer mon compte' }).click()
 
-  await expect(page).toHaveURL(/\/exercices$/, { timeout: 20_000 })
+  await expect(page).toHaveURL(/\/exercices\?seance=1$/, { timeout: 20_000 })
   await expect(page.getByText(/Thalès/).first()).toBeVisible()
-  await expect(page.getByText(/· 1 sur 10$/)).toBeVisible()
+  await expect(page.getByText(/· 1 sur 8$/)).toBeVisible()
   expect(await page.evaluate(() => localStorage.getItem('reviz-arrivee'))).toBeNull()
 })

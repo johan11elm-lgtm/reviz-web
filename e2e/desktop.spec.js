@@ -159,7 +159,7 @@ test.describe('Accueil avec un compte', () => {
       }
       await expect(page.getByRole('status').getByText('Mode essai')).toHaveCount(0)
       await expect(page.getByRole('heading', { level: 1 }).first()).toBeAttached() // la phrase du jour (lue par les lecteurs d'écran)
-      await expect(page.getByRole('heading', { name: 'Ton plan du jour' })).toBeVisible()
+      await expect(page.getByRole('region', { name: 'Ta séance du jour' })).toBeVisible()
 
       // Réviz Games : la partie du jour est une carte de l'accueil, qui mène au hub
       const jeux = page.getByRole('link', { name: /Réviz Games.*La partie du jour/ })
@@ -221,7 +221,7 @@ test.describe('Ordinateur (1280 px) — avec un compte', () => {
     await page.goto('/programme?matiere=maths')
     await ouvrirChapitreDuProgramme(page)
     await page.goto('/')
-    await expect(page.getByRole('heading', { name: 'Ton plan du jour' })).toBeVisible()
+    await expect(page.getByRole('region', { name: 'Ta séance du jour' })).toBeVisible()
     await page.screenshot({ path: test.info().outputPath('desktop-compte-home-lecon.png') })
     await page.goto('/cours')
     await expect(page.getByRole('heading', { name: 'Mes cours scannés' })).toBeVisible()
