@@ -251,7 +251,7 @@ export default function Scan() {
       return;
     }
     startAnalysisFromImages(pages, niveau); // l'appel part tout de suite ; la fiche affiche la préparation
-    // La fiche remplace le scan : « Mes leçons » de la fiche ne retombe pas sur le viseur.
+    // La fiche remplace le scan : « Mes cours » de la fiche ne retombe pas sur le viseur.
     navigate('/analyse', { replace: true, state: { depuisScan: true, ensuite } });
   }
   const long = isLessonTextTooLong(texte);
@@ -280,7 +280,7 @@ export default function Scan() {
     return (
       <div className={`${racine} sc-page--carte`} style={varsTeinte(TEINTES.peche)}>
         <header className="sn-entete">
-          <div className="ch-haut"><button type="button" className="ch-retour" onClick={retour}><Chevron />Mes leçons</button></div>
+          <div className="ch-haut"><button type="button" className="ch-retour" onClick={retour}><Chevron />Mes cours</button></div>
         </header>
         <Reviz expression="endormi" lignes={['Belle semaine de travail.', 'Je fais une pause jusqu’à lundi.']} grand={isDesktop} />
         <div className="sc-carte sc-carte--etat">
@@ -462,7 +462,7 @@ export default function Scan() {
       <div className={racine} style={varsTeinte(TEINTES.peche)}>
         <div className="content sc-defile">
           <header className="sn-entete sn-entete--large">
-            <div className="ch-haut"><button type="button" className="ch-retour" onClick={retour}><Chevron />Mes leçons</button></div>
+            <div className="ch-haut"><button type="button" className="ch-retour" onClick={retour}><Chevron />Mes cours</button></div>
             <div className="sn-entete-grille">
               <div>
                 <span className="sn-sur">{lecon ? lecon.metadata?.title : 'Nouvelle leçon'}</span>
@@ -517,7 +517,7 @@ export default function Scan() {
     <div className={racine} style={varsTeinte(TEINTES.peche)}>
       <div className="content sc-defile">
         <header className="sn-entete">
-          <div className="ch-haut"><button type="button" className="ch-retour" onClick={retour}><Chevron />Mes leçons</button></div>
+          <div className="ch-haut"><button type="button" className="ch-retour" onClick={retour}><Chevron />Mes cours</button></div>
           <span className="sn-sur">{lecon ? lecon.metadata?.title : 'Nouvelle leçon'}</span>
           <h1 className="sn-titre">{lecon ? 'Ajouter des pages' : 'Scanner une leçon'}</h1>
         </header>
@@ -566,7 +566,7 @@ function Reviz({ expression, lignes, grand }) {
 function PetitReviz({ expression, lignes }) {
   return (
     <div className="sn-petit">
-      <span className="sn-petit-reviz" aria-hidden="true"><Mascot pose={EMOTE[expression] ?? 'hello'} size={44} alt="" /></span>
+      <span className="sn-petit-reviz" aria-hidden="true"><Mascot pose={EMOTE[expression] ?? 'hello'} size={44} icone={false} alt="" /></span>
       <p className="sn-petit-txt">{lignes.join(' ')}</p>
     </div>
   );

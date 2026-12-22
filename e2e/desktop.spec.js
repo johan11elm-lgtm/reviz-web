@@ -83,9 +83,9 @@ test.describe('Ordinateur (1280 px)', () => {
     await sansDebordement(page, 'accueil')
     await page.screenshot({ path: test.info().outputPath('desktop-home.png') })
 
-    // Mes leçons : le mode essai propose de créer un compte pour scanner
+    // Mes cours : le mode essai propose de créer un compte pour scanner
     await page.goto('/cours')
-    await expect(page.getByText('Garde tes leçons')).toBeVisible()
+    await expect(page.getByText('Garde tes cours')).toBeVisible()
     await sansDebordement(page, 'cours')
     await page.screenshot({ path: test.info().outputPath('desktop-cours.png') })
 
@@ -224,7 +224,7 @@ test.describe('Ordinateur (1280 px) — avec un compte', () => {
     await expect(page.getByRole('heading', { name: 'Ton plan du jour' })).toBeVisible()
     await page.screenshot({ path: test.info().outputPath('desktop-compte-home-lecon.png') })
     await page.goto('/cours')
-    await expect(page.getByRole('heading', { name: 'Mes leçons scannées' })).toBeVisible()
+    await expect(page.getByRole('heading', { name: 'Mes cours scannés' })).toBeVisible()
     await sansDebordement(page, 'cours')
     await page.screenshot({ path: test.info().outputPath('desktop-compte-cours.png') })
 

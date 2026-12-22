@@ -281,7 +281,7 @@ function Session({ controle, uid, onRefaire }) {
       <Cadre onFermer={fermer} large>
         <div className="cb-fin">
           <section className="cb-carte cb-note" aria-label={`Ta note : ${noteEnClair(note)} sur 20`}>
-            <span className="cb-emote" aria-hidden="true"><Mascot pose={note >= 16 ? 'trophy' : note >= 10 ? 'pointing' : 'confused'} size={isDesktop ? 88 : 72} alt="" /></span>
+            <span className="cb-emote" aria-hidden="true"><Mascot pose={note >= 16 ? 'trophy' : note >= 10 ? 'pointing' : 'confused'} size={isDesktop ? 76 : 64} alt="" /></span>
             <span className="cb-sur">Contrôle blanc terminé</span>
             <span className="cb-note-chiffre" aria-hidden="true">{noteEnClair(note)}<small>/20</small></span>
             <p className="cb-note-detail">{justes} {justes > 1 ? 'bonnes réponses' : 'bonne réponse'} sur {questions.length} · {dureeEnClair(tempsPasse)}</p>

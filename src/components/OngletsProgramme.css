@@ -1,0 +1,8 @@
+/* Programme / Mes cours : deux moitiés d'une même pilule, la page ouverte en marine. */
+.op-onglets { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; border-radius: 16px; background: #fff; box-shadow: 0 1px 3px rgba(4,42,101,.1), 0 1px 2px rgba(4,42,101,.06); }
+.op-onglet { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 14px; border-radius: 12px; font-size: 15px; font-weight: 700; color: var(--rv-encre); text-decoration: none; white-space: nowrap; }
+.op-onglet.is-actif { background: var(--rv-encre); color: #fff; }
+.op-onglet:focus-visible { outline: 3px solid var(--rv-vif); outline-offset: 2px; }
+.op-nb { min-width: 22px; height: 22px; padding: 0 6px; box-sizing: border-box; border-radius: 11px; background: #FFE9DF; color: var(--rv-vif-plein); font-size: 12.5px; line-height: 22px; text-align: center; }
+@media (hover: hover) and (pointer: fine) { .op-onglet:not(.is-actif):hover { background: var(--rv-fond); } }
+.app--large .op-onglets { width: 340px; }

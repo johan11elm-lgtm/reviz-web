@@ -34,7 +34,7 @@ export function CadreExercice({ ex, children, peutValider, onValider, verdict, s
     <section className={`ex-cadre ex-cadre--${ex.type}`} aria-labelledby={`ex-consigne-${ex.id}`}>
       <h1 id={`ex-consigne-${ex.id}`} className="ex-consigne">{nbsp(ex.consigne)}</h1>
       <div className="ex-reviz">
-        <span className="ex-reviz-emote" aria-hidden="true"><Mascot pose={ex.pose} size={grand ? 64 : 52} alt="" /></span>
+        <span className="ex-reviz-emote" aria-hidden="true"><Mascot icone={false} pose={ex.pose} size={grand ? 64 : 52} alt="" /></span>
         <p className="ex-bulle">{nbsp(ex.bulle)}</p>
       </div>
       <div className="ex-zone">{children}</div>

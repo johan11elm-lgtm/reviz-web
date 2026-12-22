@@ -513,7 +513,7 @@ export default function Coach() {
     <div className="ia-accueil">
       {isDesktop ? <EtoileIA id="rv-ia-accueil" size={44} /> : (
         <div className="ia-accueil-reviz">
-          <Mascot pose="coach" size={78} alt="" aria-hidden="true" />
+          <Mascot pose="coach" size={78} icone={false} alt="" aria-hidden="true" />
           <BulleReviz lignes={['Pose-moi ta question.', lecon ? 'Je connais ta leçon.' : 'Je connais tes contrôles.']} pointe="gauche" className="ia-bulle" />
         </div>
       )}

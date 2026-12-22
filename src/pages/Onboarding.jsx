@@ -153,7 +153,7 @@ export default function Onboarding() {
     if (uid) localStorage.setItem(`reviz-onboarded-${uid}`, '1');
     garderReponses(uid, { controle: noteControle?.id ?? (controle === 'aucun' ? 'aucun' : null), blocage, objectif });
     mesurer('entree_fin', { raison, etape, controle: noteControle ? 'note' : (controle ?? 'sans'), blocage, objectif });
-    // La présentation ne reste pas dans l'historique : « Mes leçons » ou un retour ne la rouvrent pas.
+    // La présentation ne reste pas dans l'historique : « Mes cours » ou un retour ne la rouvrent pas.
     navigate(to, { replace: true });
   }
   // La séance d'accueil ne dépend d'aucun chapitre : rien à charger, pas d'échec possible.

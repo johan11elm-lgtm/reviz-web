@@ -411,7 +411,7 @@ function QuizSession() {
     <div className={`qz-correction${juste ? ' is-juste' : ' is-faux'}`} role="status">
       <div className="qz-correction-haut">
         <span className="qz-correction-perso" aria-hidden="true">
-          <span className={`qz-correction-reviz ${juste ? 'rv-saut' : 'rv-secousse'}`}><Mascot pose={juste ? 'celebration' : 'confused'} size={isDesktop ? 60 : 52} alt="" /></span>
+          <span className={`qz-correction-reviz ${juste ? 'rv-saut' : 'rv-secousse'}`}><Mascot icone={false} pose={juste ? 'celebration' : 'confused'} size={isDesktop ? 60 : 52} alt="" /></span>
           {juste && <Etincelles r0={32} r1={46} />}
         </span>
         <span className="qz-verdict">{juste ? 'Bonne réponse' : 'Pas tout à fait'}</span>

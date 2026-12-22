@@ -451,7 +451,7 @@ export default function Analyse() {
   const nbFaites = etapes.filter(e => e.statut === 'fait').length;
   const carteMentaleVue = aOuvert('mindmap');
 
-  // Juste après un scan, la fiche a remplacé le scan : « Mes leçons » mène aux leçons scannées.
+  // Juste après un scan, la fiche a remplacé le scan : « Mes cours » mène aux leçons scannées.
   const retour = () => (location.state?.depuisScan ? navigate('/cours', { replace: true })
     : window.history.state?.idx > 0 ? navigate(-1) : navigate(fromProgramme ? '/programme' : '/cours'));
   const points = displayLesson.keyPoints?.length ? displayLesson.keyPoints : (displayLesson.excerpt ? [displayLesson.excerpt] : []);
@@ -475,7 +475,7 @@ export default function Analyse() {
   const boutonRetour = (
     <button type="button" className="ch-retour" onClick={retour}>
       <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
-      {fromProgramme ? 'Programme' : 'Mes leçons'}
+      {fromProgramme || location.state?.depuisProgramme ? 'Programme' : 'Mes cours'}
     </button>
   );
   const entete = (
@@ -484,7 +484,7 @@ export default function Analyse() {
       <div className="nf-titre-ligne">
         <span className="nf-emote" aria-hidden="true"><Mascot pose={subjectMascot(displayLesson.subject)} size={isDesktop ? 60 : 50} alt="" /></span>
         <div className="nf-titres">
-          <span className="nf-surtitre">{displayLesson.subject} · {fromProgramme ? 'Programme' : 'Leçon scannée'}</span>
+          <span className="nf-surtitre">{displayLesson.subject} · {fromProgramme ? 'Programme' : 'Cours scanné'}</span>
           <h1 className="nf-titre">{displayLesson.title}</h1>
         </div>
       </div>

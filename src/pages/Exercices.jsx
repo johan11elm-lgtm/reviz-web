@@ -322,7 +322,7 @@ function Seance({ ai, seance, premiere, nouvelle }) {
     <div className={`qz-correction ex-correction${verdict === 'juste' ? ' is-juste' : ' is-faux'}`} role="status">
       <div className="qz-correction-haut">
         <span className="qz-correction-perso" aria-hidden="true">
-          <span className={`qz-correction-reviz ${verdict === 'juste' ? 'rv-saut' : 'rv-secousse'}`}><Mascot pose={verdict === 'juste' ? 'celebration' : 'confused'} size={isDesktop ? 60 : 52} alt="" /></span>
+          <span className={`qz-correction-reviz ${verdict === 'juste' ? 'rv-saut' : 'rv-secousse'}`}><Mascot icone={false} pose={verdict === 'juste' ? 'celebration' : 'confused'} size={isDesktop ? 60 : 52} alt="" /></span>
           {verdict === 'juste' && <Etincelles r0={32} r1={46} />}
         </span>
         <span className="qz-verdict">{verdictTexte}</span>

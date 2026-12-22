@@ -136,7 +136,7 @@ export function EntreeEcran({ teinte = 'peche', bulle, expression = 'content', g
               </span>
             )}
             {titre}
-            {!pantin && <span className="en-titre-emote" aria-hidden="true" key={expression}><Mascot pose={POSE[expression] ?? 'hello'} size={isDesktop ? 64 : 56} alt="" /></span>}
+            {!pantin && <span className="en-titre-emote" aria-hidden="true" key={expression}><Mascot icone={false} pose={POSE[expression] ?? 'hello'} size={isDesktop ? 64 : 56} alt="" /></span>}
           </div>
           {children}
           {dessous && <div className="en-dessous">{dessous}</div>}
