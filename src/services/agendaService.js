@@ -12,7 +12,8 @@
 // Les cours ne sont jamais stockés en ligne : relus depuis Pronote, mis en
 // cache sur l'appareil.
 // -------------------------------------------------------
-import { doc, getDoc, setDoc } from 'firebase/firestore'
+import { doc, setDoc } from 'firebase/firestore'
+import { getUserProfile } from './userProfileService.js'
 import { auth, db } from './firebaseConfig'
 import { apiFetch } from './apiClient'
 import { planifierRappelsControles } from './reminderService'
@@ -50,8 +51,8 @@ export async function chargerAgenda(user) {
   const local = agendaLocal(user?.uid)
   if (!user || user.isGuest) return local
   try {
-    const snap = await getDoc(doc(db, 'users', user.uid))
-    const distant = snap.exists() ? snap.data()?.agenda : null
+    // Fiche relue en cas de doute : la croire vide remplacerait l'agenda du compte par celui d'ici.
+    const distant = (await getUserProfile(user.uid))?.agenda
     // Contrôles saisis en mode essai, compte tout juste créé : on les garde.
     const agenda = distant ? normaliser(distant) : local
     if (!distant && (local.controles.length || local.pronote)) await enregistrer(user, agenda)

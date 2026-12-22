@@ -18,7 +18,7 @@ import { EntreeEcran, Champ, ChampDate, ChoixClasse, CaseCGU, Erreur, LienTexte 
 // 26-29/10) : il a déjà accepté les CGU, et sa classe est souvent connue (essai, ce
 // navigateur) ; on ne redemande que ce qui manque, en une étape quand c'est possible.
 export default function FinishSetup() {
-  const { currentUser, setUserLevel, getUserLevel, refreshGate, updateDisplayName, logout } = useAuth();
+  const { currentUser, needsProfileSetup, setUserLevel, getUserLevel, refreshGate, updateDisplayName, logout } = useAuth();
   const navigate = useNavigate();
   const [etape, setEtape] = useState(1);
   const [birthDate, setBirthDate] = useState('');
@@ -30,8 +30,12 @@ export default function FinishSetup() {
   const [loading, setLoading] = useState(false);
   // compte_cree_social une seule fois par montage, même si l'élève renvoie après une erreur.
   const compteCompte = useRef(false);
+  // Formulaire envoyé : handleSubmit choisit la suite lui-même.
+  const envoye = useRef(false);
 
   if (!currentUser) return <Navigate to="/welcome" replace />;
+  // Ouvert sur la foi de la session gardée, puis la fiche lue est complète : rien à demander.
+  if (needsProfileSetup === false && !envoye.current) return <Navigate to="/" replace />;
 
   const prenom = currentUser.displayName?.split(' ')[0] ?? '';
   const demanderPrenom = !currentUser.displayName;
@@ -74,6 +78,7 @@ export default function FinishSetup() {
 
     const niveau = demanderClasse ? level : levelConnu;
     setLoading(true); setErreurs({});
+    envoye.current = true;
     try {
       if (demanderPrenom) await updateDisplayName(prenomSaisi.trim());
       await createUserProfile(currentUser.uid, {

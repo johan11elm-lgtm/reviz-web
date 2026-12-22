@@ -24,7 +24,7 @@ vi.mock('firebase/firestore', () => ({
   getDoc: (...a) => fb.getDoc(...a),
   doc: (db, ...path) => path.join('/'),
   collection: vi.fn(), getDocs: vi.fn(), deleteDoc: vi.fn(), setDoc: (...a) => fb.setDoc(...a),
-  serverTimestamp: () => 'maintenant',
+  serverTimestamp: () => 'maintenant', waitForPendingWrites: async () => {},
 }))
 vi.mock('../../services/firebaseConfig', () => ({ auth: fb.auth, db: {} }))
 vi.mock('@capacitor/core', () => ({ Capacitor: { isNativePlatform: () => false } }))
@@ -193,6 +193,22 @@ describe('<AuthProvider /> — démarrage optimiste', () => {
     await resolveAuth(johan)
     await waitFor(() => expect(cacheOf().uid).toBe('u1'))
     expect(cacheOf().needsProfileSetup).toBe(false)
+  })
+
+  // Firestore lit parfois la fiche au moment où l'app y écrit (jour d'ouverture, quêtes, agenda).
+  it.each([
+    ['inexistante', null],
+    ['réduite au champ en cours d’écriture', { joursActifs: ['2026-12-22'] }],
+  ])('fiche complète, première lecture %s → relue, date de naissance pas redemandée', async (_, premiere) => {
+    const complete = { prenom: 'Johan', birthDate: '2011-05-01', level: { cycle: 'college', classe: '4ème' } }
+    const lectures = [premiere, complete]
+    fb.getDoc.mockImplementation((path) =>
+      Promise.resolve(snap(path.endsWith('/consent') ? null : lectures.shift())))
+    renderProvider()
+    await resolveAuth(johan)
+    await waitFor(() => expect(cacheOf().uid).toBe('u1'))
+    expect(cacheOf().needsProfileSetup).toBe(false)
+    expect(fb.setDoc).not.toHaveBeenCalled()
   })
 
   it('pendant l’inscription par e-mail → pas de fin d’inscription, même si la fiche est encore vide', async () => {

@@ -26,7 +26,7 @@ import { Capacitor } from '@capacitor/core';
 import { auth, db } from '../services/firebaseConfig';
 import { parseLevel, serializeLevel, migrateLegacyClasse, isUnder15 } from '../utils/levels';
 import { consentGate } from '../utils/consent';
-import { createUserProfile } from '../services/userProfileService';
+import { createUserProfile, getUserProfile, lireFiche } from '../services/userProfileService';
 import { setActiveUser, pushLessonsToFirestore } from '../services/historyService';
 import { setActiveUser as setRevisionUser, pushRevisionsToFirestore, lierEssai } from '../services/revisionService';
 import { readGuest, startGuest, clearGuest, guestUser, isGuestUid, migrateGuestLocalData } from '../services/guestService';
@@ -519,8 +519,8 @@ export function AuthProvider({ children }) {
     // au lieu de deux enchaînés. Lecture impossible → on n'élève pas le
     // blocage (fail-open UX). Profil : null = pas de fiche, undefined = lecture ratée.
     const [profile, consentDoc] = await Promise.all([
-      getDoc(doc(db, 'users', user.uid))
-        .then(snap => (snap.exists() ? snap.data() : null))
+      // Pendant l'inscription (fiche pas encore écrite) et pour un invité de Battle, une lecture simple.
+      (pendantInscription || user.isAnonymous ? lireFiche : getUserProfile)(user.uid)
         .catch(() => undefined),
       getDoc(doc(db, 'users', user.uid, 'parentalConsent', 'consent'))
         .then(c => (c.exists() ? c.data() : null))
@@ -657,12 +657,11 @@ export function AuthProvider({ children }) {
   async function refreshPremium() {
     if (!auth.currentUser) return;
     try {
-      const userDoc = await getDoc(doc(db, 'users', auth.currentUser.uid));
-      const premium = userDoc.exists() && premiumDuProfil(userDoc.data());
+      const profil = await getUserProfile(auth.currentUser.uid);
+      const premium = !!profil && premiumDuProfil(profil);
       setIsPremium(premium);
       setPremiumStatus(premium);
-      setAbonnement(lireAbonnement(userDoc.exists() ? userDoc.data() : null));
-      const profil = userDoc.exists() ? userDoc.data() : null;
+      setAbonnement(lireAbonnement(profil));
       setEssaiFin(finEssaiConnue(auth.currentUser.uid, profil));
       setEssaiPris(essaiPlusDejaPris(profil));
       setFinEssaiOffre(offreFinEssaiJusquau(profil));
