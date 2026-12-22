@@ -4,10 +4,11 @@ import { MemoryRouter } from 'react-router-dom'
 
 // La carte « Réviz Games » de l'accueil : état du jour, synchro au montage, minuit.
 let compte = null
-const getDoc = vi.fn(async () => ({ data: () => compte }))
+const getDoc = vi.fn(async () => ({ exists: () => true, data: () => compte }))
 vi.mock('../../services/firebaseConfig', () => ({ db: {}, auth: {} }))
 vi.mock('firebase/firestore', () => ({
   doc: (_db, ...c) => c.join('/'), updateDoc: async () => {}, getDoc: (...a) => getDoc(...a), arrayUnion: (...j) => ({ j }),
+  waitForPendingWrites: async () => {}, setDoc: async () => {}, serverTimestamp: () => null,
 }))
 vi.mock('../../services/statsService', () => ({ track: () => {} }))
 vi.mock('../../context/AuthContext', () => ({

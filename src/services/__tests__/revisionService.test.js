@@ -5,6 +5,7 @@ const getDoc = vi.fn(async () => ({ exists: () => false, data: () => null }))
 vi.mock('firebase/firestore', () => ({
   setDoc: (...a) => setDoc(...a),
   getDoc: (...a) => getDoc(...a),
+  waitForPendingWrites: async () => {}, serverTimestamp: vi.fn(),
   doc: (db, ...path) => ({ path: path.join('/') }),
   collection: vi.fn(), getDocs: vi.fn(async () => ({ docs: [] })), query: vi.fn(), orderBy: vi.fn(),
 }))
@@ -52,9 +53,20 @@ describe('recordRevision — compte', () => {
     expect(planifierRappelLendemain).toHaveBeenCalledWith({ titre: 'Le théorème de Pythagore' })
   })
 
+  it('fiche lue vide pendant une écriture : relue, la première session n’est pas remplacée par aujourd’hui', async () => {
+    utilisateur('u2b')
+    getDoc.mockImplementationOnce(async () => ({ exists: () => false, data: () => null }))
+      .mockImplementationOnce(async () => ({ exists: () => true, data: () => ({ birthDate: '2012-05-04', premiereSession: { jour: '2026-10-01' } }) }))
+    recordRevision('flashcards')
+    await flush()
+    const [profil] = ecrit('users/u2b')
+    expect(profil.derniereRevisionAt).toBeTruthy()
+    expect(profil.premiereSession).toBeUndefined()
+  })
+
   it('ne réécrit pas la première session déjà notée (autre appareil)', async () => {
     utilisateur('u2')
-    getDoc.mockImplementation(async () => ({ exists: () => true, data: () => ({ premiereSession: { jour: '2026-10-01' } }) }))
+    getDoc.mockImplementation(async () => ({ exists: () => true, data: () => ({ birthDate: '2012-05-04', premiereSession: { jour: '2026-10-01' } }) }))
     recordRevision('flashcards')
     await flush()
     const [profil] = ecrit('users/u2')

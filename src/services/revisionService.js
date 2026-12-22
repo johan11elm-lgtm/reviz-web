@@ -2,7 +2,8 @@
 // Réviz — Service de tracking des révisions
 // -------------------------------------------------------
 import { db } from './firebaseConfig'
-import { doc, setDoc, getDoc, collection, getDocs, query, orderBy } from 'firebase/firestore'
+import { doc, setDoc, collection, getDocs, query, orderBy } from 'firebase/firestore'
+import { getUserProfile } from './userProfileService.js'
 import { updateChallengeProgress } from './challengeService'
 import { isGuestUid } from './guestService'
 import { isDecouverte } from './decouverteService'
@@ -72,8 +73,8 @@ async function noterActivite(entry) {
   let premiere = null
   try { premiere = localStorage.getItem(premiereKey()) } catch { /* stockage indispo */ }
   if (!premiere) {
-    const snap = await getDoc(ref)
-    const deja = snap.exists() ? snap.data()?.premiereSession : null
+    // Fiche relue en cas de doute : la croire vide ferait repartir la première session à aujourd'hui.
+    const deja = (await getUserProfile(_uid))?.premiereSession
     if (deja?.jour) premiere = deja.jour
     else {
       premiere = jourParis(new Date(entry.revisedAt))

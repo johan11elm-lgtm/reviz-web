@@ -6,13 +6,13 @@
 // (les nouveaux portent la nouvelle version). Les règles Firestore laissent le
 // propriétaire écrire ces champs.
 // -------------------------------------------------------
-import { doc, getDoc, setDoc, increment } from 'firebase/firestore'
+import { doc, setDoc, increment } from 'firebase/firestore'
 import { db } from './firebaseConfig'
+import { getUserProfile } from './userProfileService.js'
 
 /** L'espace parent est-il ouvert ? (oui tant que l'élève ne l'a pas coupé) */
 export async function lireEspaceParent(uid) {
-  const snap = await getDoc(doc(db, 'users', uid))
-  return snap.data()?.espaceParent !== false
+  return (await getUserProfile(uid))?.espaceParent !== false
 }
 
 export async function reglerEspaceParent(uid, actif) {
