@@ -45,7 +45,7 @@ beforeEach(() => {
 afterEach(() => vi.useRealTimers())
 
 describe('<Commencer /> — les questions avant le compte', () => {
-  it('bonjour, prénom (Réviz répond pendant la frappe), classe, contrôle, blocage, note visée, puis le plan et le compte', () => {
+  it('bonjour, prénom (Réviz répond pendant la frappe), classe, contrôle, puis le plan et le compte', () => {
     ecrire()
     expect(titre()).toContain('Salut, moi c’est Réviz.')
     fireEvent.click(bouton('C’est parti'))
@@ -66,10 +66,6 @@ describe('<Commencer /> — les questions avant le compte', () => {
     fireEvent.click(bouton('Ajouter'))
     expect(titre()).toContain('Noté : contrôle de maths')
     fireEvent.click(bouton('Continuer'))
-    fireEvent.click(screen.getByRole('radio', { name: 'Retenir mes leçons' }))
-    fireEvent.click(bouton('Continuer'))
-    fireEvent.click(screen.getByRole('radio', { name: /Gagner 2 ou 3 points/ }))
-    fireEvent.click(bouton('Continuer'))
 
     // Le chargement, ligne à ligne, puis « C'est prêt ».
     expect(titre()).toContain('Je prépare ton plan, Léa.')
@@ -77,7 +73,7 @@ describe('<Commencer /> — les questions avant le compte', () => {
     act(() => { vi.advanceTimersByTime(5000) })
     expect(titre()).toContain('C’est prêt, Léa.')
     expect(screen.getByRole('list', { name: 'Ton plan de départ' })).toHaveTextContent('Contrôle de maths')
-    expect(lireEntree()).toMatchObject({ prenom: 'Léa', classe: '3ème', blocage: 'retenir', objectif: 'progresser', fini: true, controle: { matiere: 'maths', date: dans3jours } })
+    expect(lireEntree()).toMatchObject({ prenom: 'Léa', classe: '3ème', fini: true, controle: { matiere: 'maths', date: dans3jours } })
 
     fireEvent.click(bouton('Créer mon compte'))
     expect(nav).toHaveBeenCalledWith('/inscription')
@@ -93,10 +89,6 @@ describe('<Commencer /> — les questions avant le compte', () => {
     fireEvent.click(bouton('Continuer'))
     expect(titre()).toContain('Ton prochain contrôle, c’est en quoi ?')
     fireEvent.click(bouton('Pas de contrôle prévu'))
-    fireEvent.click(screen.getByRole('radio', { name: 'M’y mettre' }))
-    fireEvent.click(bouton('Continuer'))
-    fireEvent.click(screen.getByRole('radio', { name: /Avoir la moyenne/ }))
-    fireEvent.click(bouton('Continuer'))
     act(() => { vi.advanceTimersByTime(5000) })
     expect(await screen.findByText('Théorème de Thalès')).toBeInTheDocument()
     expect(JSON.parse(localStorage.getItem('reviz-arrivee'))).toMatchObject({ classe: '3ème', matiere: 'maths', chapitre: 'thales' })
@@ -110,7 +102,7 @@ describe('<Commencer /> — les questions avant le compte', () => {
   })
 
   it('plan déjà prêt (retour depuis l’inscription) : « C’est prêt » directement', () => {
-    localStorage.setItem('reviz-entree-attente', JSON.stringify({ le: Date.now(), prenom: 'Léa', classe: '4ème', controle: 'aucun', blocage: 'quoi', objectif: 'haut', fini: true }))
+    localStorage.setItem('reviz-entree-attente', JSON.stringify({ le: Date.now(), prenom: 'Léa', classe: '4ème', controle: 'aucun', fini: true }))
     ecrire()
     expect(titre()).toContain('C’est prêt, Léa.')
   })

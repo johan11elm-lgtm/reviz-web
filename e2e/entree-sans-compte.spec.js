@@ -1,5 +1,5 @@
 // Entrée de Réviz (11/11, façon app Knowunity) : plus d'essai sans compte. Réviz pose ses questions
-// d'abord (prénom, classe, prochain contrôle, ce qui bloque, note visée), le compte vient à la fin
+// d'abord (prénom, classe, prochain contrôle), le compte vient à la fin
 // « pour garder ton plan », et la séance d'accueil s'ouvre aussitôt, sans reposer les questions.
 import { test, expect } from '@playwright/test'
 import { mockApiRoutes, uniqueEmail, remplirNaissance, sansDebordement } from './helpers'
@@ -47,17 +47,11 @@ async function repondre(page, { prenom, classe = '3e', largeur, controle = true 
     await page.getByRole('button', { name: 'Pas de contrôle prévu' }).click()
   }
 
-  await page.getByRole('radio', { name: 'Retenir mes leçons' }).click()
-  await capture(page, '5-blocage', largeur)
-  await page.getByRole('button', { name: 'Continuer', exact: true }).click()
-  await page.getByRole('radio', { name: /Gagner 2 ou 3 points/ }).click()
-  await page.getByRole('button', { name: 'Continuer', exact: true }).click()
-
   await expect(titre(page)).toContainText(`Je prépare ton plan, ${prenom}`)
-  await capture(page, '6-chargement', largeur)
+  await capture(page, '5-chargement', largeur)
   await expect(titre(page)).toContainText(`C’est prêt, ${prenom}`, { timeout: 10_000 })
   await sansDebordement(page, 'entrée : c’est prêt')
-  await capture(page, '7-pret', largeur)
+  await capture(page, '6-pret', largeur)
 }
 
 /** L'inscription après l'entrée : la naissance d'abord (prénom et classe déjà connus), puis le compte. */
@@ -67,7 +61,7 @@ async function creerCompte(page, { naissance, prenom, largeur }) {
   await expect(titre(page)).toContainText(`On garde ton plan, ${prenom}`)
   // Pas de prénom ni de classe à redonner ; Google et Apple sont là, dès le premier écran.
   await expect(page.getByLabel('Ton prénom')).toHaveCount(0)
-  await capture(page, '8-naissance', largeur)
+  await capture(page, '7-naissance', largeur)
   await remplirNaissance(page, naissance)
   await page.getByRole('button', { name: 'Continuer', exact: true }).click()
   await page.getByLabel('E-mail', { exact: true }).fill(uniqueEmail())
@@ -101,11 +95,11 @@ test.describe('Entrée sans compte → compte à la fin', () => {
       }
     })
     expect(etat.attente).toBeNull()
-    expect(etat.reponses).toEqual({ controle: 'note', blocage: 'retenir', objectif: 'progresser' })
+    expect(etat.reponses).toEqual({ controle: 'note', objectif: null })
     expect(etat.agenda.controles).toHaveLength(1)
     expect(etat.agenda.controles[0]).toMatchObject({ matiere: 'maths' })
     expect(etat.niveau).toMatchObject({ classe: '3ème' })
-    await capture(page, '9-seance', 390)
+    await capture(page, '8-seance', 390)
   })
 
   test('moins de 15 ans : l’étape parent, puis la séance d’accueil', async ({ page }) => {

@@ -1,7 +1,7 @@
 // -------------------------------------------------------
 // Réviz — Réponses de l'entrée données avant le compte (pages/Commencer.jsx, 11/11)
 // Depuis le 11/11, plus d'essai sans compte : Réviz pose ses questions d'abord (prénom, classe,
-// prochain contrôle, blocage, note visée), puis l'élève crée son compte pour garder son plan,
+// prochain contrôle), puis l'élève crée son compte pour garder son plan,
 // comme dans l'app Knowunity. Les réponses attendent ici, sur l'appareil, jusqu'à la création du
 // compte ; la découverte (pages/Onboarding.jsx) les range alors sur le compte (agenda, réponses)
 // et lance la séance d'accueil. Rien ne part au serveur avant le compte. Oubliées après 7 jours.
@@ -36,7 +36,7 @@ export function lireEntree(maintenant = Date.now()) {
       prenom,
       classe,
       controle: controlePropre(e.controle),
-      blocage: typeof e.blocage === 'string' ? e.blocage : null,
+      // Demandée ici jusqu'au 24/12 : une réponse encore en attente est gardée.
       objectif: typeof e.objectif === 'string' ? e.objectif : null,
       fini: e.fini === true,
       le: e.le,

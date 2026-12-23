@@ -21,10 +21,6 @@ test('venu d’une fiche, l’entrée reprend son chapitre après le compte', as
   await page.getByRole('button', { name: 'Continuer', exact: true }).click()
   // La classe vient de la fiche : on passe directement au contrôle.
   await page.getByRole('button', { name: 'Pas de contrôle prévu' }).click()
-  await page.getByRole('radio', { name: 'Savoir quoi réviser' }).click()
-  await page.getByRole('button', { name: 'Continuer', exact: true }).click()
-  await page.getByRole('radio', { name: /Avoir la moyenne/ }).click()
-  await page.getByRole('button', { name: 'Continuer', exact: true }).click()
 
   await expect(page.getByText(/Juste après, on reprend/)).toContainText('Thalès', { timeout: 10_000 })
   await sansDebordement(page, 'entrée : reprendre le chapitre')
