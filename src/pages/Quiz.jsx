@@ -297,7 +297,8 @@ function QuizSession() {
     )
     const comprendre = (
       <ComprendreErreurs erreurs={erreurs.map(({ qq, r }) => ({ question: qq.question, bonne: qq.choices[qq.correct], prise: r === null ? null : qq.choices[r] }))}
-        lessonId={coachLessonId} titre={lessonTitle} format="quiz" />
+        lessonId={coachLessonId} titre={lessonTitle} format="quiz"
+        suite={duJour || premiere ? { nom: 'Continuer ma séance' } : { nom: 'Refaire mes erreurs', action: () => navigate('/quiz?erreurs=1', { replace: true, state: location.state }) }} />
     )
     const pastilles = (
       <div className="qz-pastilles">

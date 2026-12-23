@@ -392,7 +392,13 @@ html.native .ia-page--tel[data-clavier] .ia-pied--tel { padding-bottom: 8px; }
 .ia-action-btn--blanc { background: var(--rv-carte); border: 1px solid var(--ia-bord); color: var(--rv-encre); }
 .ia-action-fait { margin-left: auto; font-size: 14px; font-weight: 700; color: var(--rv-encre); text-decoration: underline; text-underline-offset: 3px; }
 /* Réviz IA parle la première (questions ratées hier, étape du jour), entre le salut et les raccourcis. */
-.ia-accueil .ia-ouverture { margin-top: 20px; text-align: left; }
+.ia-accueil .ia-ouverture { margin-top: 20px; text-align: left; animation: iaArrive .35s cubic-bezier(.2,.8,.2,1) both; }
+/* La séance du jour se prépare : sa place est gardée et les raccourcis attendent (0,7 s au plus). */
+.ia-ouverture-place { height: 216px; margin-top: 20px; }
+.ia-page--grand .ia-ouverture-place { height: 128px; }
+.ia-accueil .ia-cartes.is-attente { visibility: hidden; }
+@keyframes iaArrive { from { opacity: 0; transform: translateY(8px); } }
+@media (prefers-reduced-motion: reduce) { .ia-accueil .ia-ouverture { animation: none; } }
 /* « Je regarde ton agenda… » sous le texte déjà écrit, pendant qu'un outil tourne. */
 .ia-reflechit--suite { display: block; margin-top: 10px; font-size: 14px; }
 

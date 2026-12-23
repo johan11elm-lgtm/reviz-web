@@ -240,7 +240,8 @@ function Seance({ ai, seance, premiere, duJour = null, nouvelle }) {
       </div>
     )
     const bilan = <BilanXp gain={gain} uid={uid} />
-    const comprendre = <ComprendreErreurs erreurs={erreurs.map(({ e }) => e.aRetenir)} lessonId={lessonId} titre={titre} format="exercices" />
+    const comprendre = <ComprendreErreurs erreurs={erreurs.map(({ e }) => e.aRetenir)} lessonId={lessonId} titre={titre} format="exercices"
+      suite={premiere || duJour ? { nom: 'Continuer ma séance' } : { nom: 'Nouvelle séance', action: nouvelle }} />
     // Le prochain contrôle d'abord (11/11) ; le rappel de 17 h seulement s'il n'y a rien à demander
     // de ce côté-là, ou après « Pas de contrôle prévu » (une demande à la fois) ; puis
     // « Montre ça à tes parents » (moins de 15 ans sans adresse de parent), comme à la fin du quiz.

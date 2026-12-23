@@ -49,6 +49,35 @@ describe('<ComprendreErreurs />', () => {
     expect(chat.send).toHaveBeenCalledTimes(1)
   })
 
+  it('l’élève voit une phrase courte, Réviz IA reçoit le détail ; puis relances et suite', async () => {
+    const action = vi.fn()
+    rendre({ suite: { nom: 'Refaire mes erreurs', action } })
+    fireEvent.click(screen.getByRole('button', { name: 'Comprendre mes erreurs' }))
+    expect(await screen.findByText('Explique-moi mes 2 erreurs')).toBeInTheDocument()
+    expect(screen.queryByText(/J’ai raté ces 2 questions/)).not.toBeInTheDocument()
+    expect(screen.queryByText(/Pose-moi ta question, je/)).not.toBeInTheDocument()
+
+    // Deux erreurs : « Erreur suivante » une fois, puis la suite prend sa place.
+    fireEvent.click(await screen.findByRole('button', { name: 'J’ai pas compris' }))
+    await waitFor(() => expect(chat.send).toHaveBeenCalledTimes(2))
+    expect(chat.send.mock.calls[1][0].history.at(-1).content).toMatch(/Explique-moi autrement/)
+    fireEvent.click(await screen.findByRole('button', { name: 'Erreur suivante' }))
+    await waitFor(() => expect(chat.send).toHaveBeenCalledTimes(3))
+    fireEvent.click(await screen.findByRole('button', { name: 'Refaire mes erreurs' }))
+    expect(screen.queryByRole('button', { name: 'Erreur suivante' })).not.toBeInTheDocument()
+    expect(action).toHaveBeenCalledTimes(1)
+  })
+
+  it('pas de réseau : « Réessayer » renvoie la demande, le champ reste vide', async () => {
+    chat.send.mockRejectedValueOnce(new Error('NETWORK_ERROR'))
+    rendre()
+    fireEvent.click(screen.getByRole('button', { name: 'Comprendre mes erreurs' }))
+    fireEvent.click(await screen.findByRole('button', { name: 'Réessayer' }))
+    expect(await screen.findByText('Tout nombre à la puissance 0 vaut 1.')).toBeInTheDocument()
+    expect(screen.getByLabelText('Ta question sur la leçon')).toHaveValue('')
+    expect(chat.send).toHaveBeenCalledTimes(2)
+  })
+
   it('rien sans erreur, sans leçon ou en mode essai', () => {
     for (const p of [{ erreurs: [] }, { lessonId: null }]) {
       const { container, unmount } = rendre(p)

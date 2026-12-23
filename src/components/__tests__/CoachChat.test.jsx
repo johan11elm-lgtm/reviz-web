@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest'
-import { render, screen, fireEvent } from '@testing-library/react'
+import { render, screen, fireEvent, waitFor } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 
 const sendCoachMessage = vi.fn()
@@ -66,10 +66,11 @@ describe('<CoachChat />', () => {
     expect(screen.getByLabelText('Ta question sur la leçon')).toBeInTheDocument()
   })
 
-  it('Échap déclenche onClose', () => {
+  it('Échap déclenche onClose, une fois le panneau redescendu', async () => {
     const { onClose } = setup()
     fireEvent.keyDown(document, { key: 'Escape' })
-    expect(onClose).toHaveBeenCalledTimes(1)
+    fireEvent.keyDown(document, { key: 'Escape' })
+    await waitFor(() => expect(onClose).toHaveBeenCalledTimes(1))
   })
 
   it('envoie la question et affiche la réponse streamée', async () => {

@@ -11,7 +11,8 @@ const capture = async (page, nom) => {
   await page.waitForTimeout(1200)
   await page.screenshot({ path: `${CAPTURES}/${nom}-${page.viewportSize().width}.png` })
 }
-const REPONSE = 'Regarde d’abord quelles droites sont **parallèles**.\n\nÀ toi : si AM = 2 et AB = 6, combien vaut AM / AB ?'
+// Longue exprès : son début doit rester à l'écran.
+const REPONSE = 'Regarde d’abord quelles droites sont **parallèles**.\n\n' + 'Thalès compare des longueurs dans deux triangles emboîtés, toujours dans le même ordre.\n\n'.repeat(6) + 'À toi : si AM = 2 et AB = 6, combien vaut AM / AB ?'
 
 async function brancherIA(page) {
   const envois = []
@@ -47,15 +48,26 @@ for (const viewport of [{ width: 375, height: 812 }, { width: 390, height: 844 }
       await capture(page, 'quiz-fin')
       await bouton.click()
       await expect(page.getByText('combien vaut AM / AB ?')).toBeVisible({ timeout: 10_000 })
+      // La question courte et le début de la réponse sont à l'écran, même si la réponse est longue.
+      await expect(page.getByText('Explique-moi mes 2 erreurs')).toBeInViewport()
+      await expect(page.getByText('Regarde d’abord quelles droites')).toBeInViewport()
+      for (const nom of ['J’ai pas compris', 'Erreur suivante']) await expect(page.getByRole('button', { name: nom })).toBeInViewport()
+      await sansDebordement(page, 'panneau Réviz IA')
       await capture(page, 'quiz-ia')
       expect(envois).toHaveLength(1)
       expect(envois[0].lessonId).toBe('prog-theoreme-de-thales')
       expect(envois[0].messages.at(-1).content).toContain('J’ai raté ces 2 questions')
       expect(envois[0].messages.at(-1).content.length).toBeLessThanOrEqual(1000)
       await page.keyboard.press('Escape')
+      await expect(page.getByRole('dialog')).toHaveCount(0)
       await bouton.click()
       await expect(page.getByText('combien vaut AM / AB ?')).toBeVisible()
       expect(envois).toHaveLength(1)
+      // Dernière erreur : le bouton mène à « Refaire mes erreurs ».
+      await page.getByRole('button', { name: 'Erreur suivante' }).click()
+      await page.getByRole('dialog').getByRole('button', { name: 'Refaire mes erreurs' }).click()
+      await expect(page).toHaveURL(/\/quiz\?erreurs=1$/)
+      await expect(page.getByText('Question 1 sur 2')).toBeVisible()
     })
 
     test('Réviz IA propose la séance du jour, la lance, et la fin d’étape propose de comprendre l’erreur', async ({ page }) => {
@@ -65,6 +77,8 @@ for (const viewport of [{ width: 375, height: 812 }, { width: 390, height: 844 }
       await compteRapide(page)
       await page.goto('/coach')
       await expect(page.getByText(/Ta séance du jour est prête/)).toBeVisible({ timeout: 15_000 })
+      // L'accueil s'ouvre en haut : la mascotte et sa bulle ne passent pas sous la barre.
+      expect(await page.locator('.ia-fil').evaluate(el => el.scrollTop)).toBe(0)
       await sansDebordement(page, 'Réviz IA, séance proposée')
       await capture(page, 'ia-ouverture')
       await page.getByRole('button', { name: /^Commencer : Ta séance du jour/ }).click()
@@ -82,6 +96,10 @@ for (const viewport of [{ width: 375, height: 812 }, { width: 390, height: 844 }
       await page.getByRole('button', { name: 'Comprendre mon erreur' }).click()
       await expect(page.getByText('combien vaut AM / AB ?')).toBeVisible({ timeout: 10_000 })
       expect(envois.at(-1).messages.at(-1).content).toContain('J’ai raté cette question')
+      // Une seule erreur : le panneau rend la main à la séance.
+      await page.getByRole('button', { name: 'Continuer ma séance' }).click()
+      await expect(page.getByRole('dialog')).toHaveCount(0)
+      await expect(page.getByRole('button', { name: /^Continuer : / })).toBeVisible()
 
       // Après la première étape, Réviz IA connaît la suite.
       await page.goto('/coach')

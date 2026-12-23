@@ -22,9 +22,9 @@ vi.mock('../../services/controleChapitres', () => ({ ouvrirChapitreDuControle: a
 vi.mock('../../services/erreursService', () => ({ erreursRecentes: () => appli.erreurs }))
 vi.mock('../../services/statsService', () => ({ track: vi.fn() }))
 // La séance du jour : où elle en est, vue par Réviz IA (son contenu est testé dans seanceDuJourService).
-const jour = vi.hoisted(() => ({ seance: null, enCours: null, suite: null, lancerSuite: vi.fn() }))
+const jour = vi.hoisted(() => ({ catalogue: async () => ({ matieres: [] }), seance: null, enCours: null, suite: null, lancerSuite: vi.fn() }))
 vi.mock('../../services/seanceDuJourService', () => ({ seancePourIA: () => jour.seance, lireSeance: () => jour.enCours, suiteDuJour: () => jour.suite, lancerSuite: jour.lancerSuite }))
-vi.mock('../../services/programmeService', () => ({ loadCatalogue: async () => ({ matieres: [] }) }))
+vi.mock('../../services/programmeService', () => ({ loadCatalogue: () => jour.catalogue() }))
 // La confirmation de l'e-mail n'est plus exigée (22/12) ; l'interrupteur, lui, reste testé.
 const confirmation = vi.hoisted(() => ({ exigee: false }))
 vi.mock('../../utils/essaiIA', async original => ({ ...await original(), get CONFIRMATION_EXIGEE() { return confirmation.exigee } }))
@@ -318,6 +318,21 @@ describe('<Coach /> — Réviz IA', () => {
     expect(screen.getByText(/Ta séance du jour est prête/)).toBeInTheDocument()
     await act(async () => fireEvent.click(screen.getByRole('button', { name: 'Commencer : Ta séance du jour, 8 exercices · Pythagore · 5 min' })))
     expect(screen.getByText('Séance ?depuis=ia')).toBeInTheDocument()
+  })
+
+  it('programme lent : la séance n’arrive pas après coup pousser les raccourcis', async () => {
+    vi.useFakeTimers()
+    const avant = jour.catalogue
+    let arriver
+    jour.catalogue = () => new Promise(r => { arriver = r })
+    try {
+      await act(async () => { renderAt('/coach') })
+      await act(async () => { vi.advanceTimersByTime(800) })
+      jour.seance = SEANCE
+      await act(async () => arriver({ matieres: [] }))
+      expect(screen.queryByText(/Ta séance du jour est prête/)).not.toBeInTheDocument()
+      expect(screen.getByRole('button', { name: /Je fais quoi/ })).toBeInTheDocument()
+    } finally { jour.catalogue = avant; vi.useRealTimers() }
   })
 
   it('la séance et la note visée partent avec la question, même tapée dès l’accueil', async () => {
