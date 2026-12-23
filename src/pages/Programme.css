@@ -197,6 +197,12 @@
   .prg-page .pn-tuile-nom { font-size: 14px; }
 }
 
+/* ── Mes cours scannés de la matière, au-dessus des chapitres ── */
+.prg-page .pn-colonne { display: flex; flex-direction: column; gap: 26px; min-width: 0; }
+.prg-page .pn-chap .pn-cours-ico { border-radius: 12px; background: #F2EBFF; }
+.prg-page .pn-chap .pn-cours-etat { color: var(--prg-doux); }
+.prg-page .pn-cours-tout { font-size: 13px; font-weight: 700; color: var(--rv-vif-plein); white-space: nowrap; }
+
 /* ── Chapitres : lignes blanches, rond d'état, chevron ── */
 .prg-page .pn-liste { display: flex; flex-direction: column; gap: 10px; margin: 0; padding: 0; list-style: none; }
 .prg-page .pn-chap { border-radius: 16px; background: #fff; box-shadow: 0 1px 3px rgba(4,42,101,.1), 0 1px 2px rgba(4,42,101,.06); }
@@ -282,6 +288,7 @@
 /* ─── Ordinateur : en-tête sur une ligne, tuiles à gauche, chapitres à droite ─── */
 .prg-page--large .pn-cadre { max-width: 1240px; margin: 0 auto; padding: 12px 32px 64px; }
 .prg-page--large .pn-entete { display: grid; grid-template-columns: auto minmax(0, 1fr) minmax(0, 420px); align-items: center; gap: 24px; }
+.prg-page--large .op-onglets { grid-column: 1 / -1; }
 .prg-page--large .pn-titre-ligne { justify-content: flex-start; }
 .prg-page--large .pn-titre { font-size: 32px; }
 .prg-page--large .prg-classe { height: 46px; font-size: 26px; }

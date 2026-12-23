@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { BottomNav } from '../components/BottomNav';
 import { Mascot } from '../components/Mascot';
+import { OngletsProgramme } from '../components/OngletsProgramme';
 import { RevizPlusSheet, RevizPlusBadge } from '../components/RevizPlus';
 import { loadLessons, restoreLesson, deleteLesson, syncFromFirestore } from '../services/historyService';
 import { loadRevisions, syncRevisionsFromFirestore } from '../services/revisionService';
@@ -10,10 +11,10 @@ import { getScanStatus } from '../services/scanLimitService';
 import { SUBJECT_MAP, subjectKey, subjectMascot } from '../utils/subjects';
 import { TEINTES, teinteMatiere, varsTeinte } from '../utils/teinteMatiere';
 import { avancementLecon } from '../utils/avancementLecon';
+import { coursScannes } from '../utils/coursScannes';
 import { useIsDesktop } from '../hooks/useMediaQuery';
 import '../components/reviz/HerosMatiere.css';
 import './Cours.css';
-import { revenir } from '../utils/navigation';
 import { ACHAT_DANS_L_APP } from '../utils/achat';
 
 const pluriel = (n, mot) => `${n} ${mot}${n > 1 ? 's' : ''}`;
@@ -48,9 +49,6 @@ function trouver(titre, q) {
   return [chars.slice(0, i).join(''), chars.slice(i, i + n).join(''), chars.slice(i + n).join('')];
 }
 
-const Chevron = () => (
-  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
-);
 const Plus = ({ taille = 22 }) => (
   <svg viewBox="0 0 24 24" width={taille} height={taille} fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
 );
@@ -101,7 +99,7 @@ const FORMATS = [
 ];
 
 /**
- * Mes leçons scannées (handoff Claude Design du 21/10) : héros pêche avec Réviz, carte « Scanner
+ * « Mes cours », l'autre moitié de l'onglet Programme (handoff Claude Design du 21/10) : héros pêche avec Réviz, carte « Scanner
  * une leçon » et son quota, « À reprendre », puis les leçons par matière avec recherche, filtre,
  * état, parcours en 3 cases et suppression confirmée. État vide et mode essai.
  */
@@ -126,8 +124,7 @@ export default function Cours() {
 
   // Les leçons scannées (ou collées), de la plus récente à la plus ancienne ; chacune avec son avancement.
   const lecons = useMemo(() => {
-    return toutes
-      .filter(l => l.source !== 'programme')
+    return coursScannes(toutes)
       .sort((a, b) => new Date(b.scannedAt) - new Date(a.scannedAt))
       .map(l => ({ ...l, matiere: l.metadata.subject || 'Autre', titre: l.metadata.title, av: avancementLecon(l, revisions) }));
   }, [toutes, revisions]);
@@ -164,8 +161,8 @@ export default function Cours() {
 
   // Ce que dit Réviz.
   const lignes = isGuest ? ['Tes cours deviennent des révisions.', 'Il te faut juste un compte gratuit.']
-    : !aLecons ? ['Aucune leçon pour l’instant.', 'Scanne ton cours, je prépare le reste.']
-    : [`${pluriel(lecons.length, 'leçon')} ${lecons.length > 1 ? 'scannées' : 'scannée'}.`,
+    : !aLecons ? ['Aucun cours pour l’instant.', 'Scanne ton cours, je prépare le reste.']
+    : [`${lecons.length} cours ${lecons.length > 1 ? 'scannés' : 'scanné'}.`,
        aTravailler ? `${pluriel(aTravailler, 'carte')} ${aTravailler > 1 ? 't’attendent' : 't’attend'} aujourd’hui.` : 'Tout est à jour, bravo.'];
 
   function ouvrir(l) { restoreLesson(l.id); navigate('/analyse'); }
@@ -184,7 +181,7 @@ export default function Cours() {
   }, [aSupprimer, menu]);
 
   // ── Blocs ──
-  const surtitre = isGuest ? 'Mode essai' : aLecons ? `${pluriel(lecons.length, 'leçon')} · ${pluriel(matieres.length, 'matière')}` : 'Bibliothèque';
+  const surtitre = isGuest ? 'Mode essai' : aLecons ? `${lecons.length} cours · ${pluriel(matieres.length, 'matière')}` : 'Bibliothèque';
   // Façon app Nomad (28/10) : pas de mascotte qui parle, son message dans un bloc pêche avec une émote.
   const reviz = (
     <div className="lc-bloc">
@@ -209,9 +206,9 @@ export default function Cours() {
   const carteScan = isGuest ? (
     <div className="le-carte le-carte--scan le-carte--essai">
       <div className="le-scan-haut">
-        <span className="le-scan-rond" aria-hidden="true"><Mascot pose="scanphone" size={isDesktop ? 68 : 60} alt="" /></span>
+        <span className="le-scan-rond" aria-hidden="true"><Mascot pose="scanphone" size={40} alt="" /></span>
         <span className="le-scan-txt">
-          <b>Garde tes leçons</b>
+          <b>Garde tes cours</b>
           <span>Pour scanner, il faut un compte. Il est gratuit.</span>
         </span>
       </div>
@@ -221,9 +218,9 @@ export default function Cours() {
   ) : (
     <div className="le-carte le-carte--scan">
       <button type="button" className="le-scan-haut le-scan-bouton" onClick={() => navigate('/scan')}>
-        <span className="le-scan-rond" aria-hidden="true"><Mascot pose="scanphone" size={isDesktop ? 68 : 60} alt="" /></span>
+        <span className="le-scan-rond" aria-hidden="true"><Mascot pose="scanphone" size={40} alt="" /></span>
         <span className="le-scan-txt">
-          <b>Scanner une leçon</b>
+          <b>Scanner un cours</b>
           <span>Photo ou texte collé</span>
         </span>
         <span className="le-scan-plus" aria-hidden="true"><Plus taille={isDesktop ? 24 : 22} /></span>
@@ -233,11 +230,11 @@ export default function Cours() {
   );
   const carteReprendre = voirReprendre && (() => {
     const c = couleurs(reprendre.matiere);
-    const quand = reprendre.av.ouverteLe ? `ouverte ${ilYa(reprendre.av.ouverteLe)}` : `scannée ${ilYa(reprendre.scannedAt)}`;
+    const quand = reprendre.av.ouverteLe ? `ouvert ${ilYa(reprendre.av.ouverteLe)}` : `scanné ${ilYa(reprendre.scannedAt)}`;
     return (
       <div className="le-reprendre rv-ilot" style={{ '--le-pastel': c.pastel, '--le-fonce': c.fonce }}>
         <div className="le-reprendre-haut">
-          <span className="le-rond-matiere" aria-hidden="true"><Mascot pose={subjectMascot(reprendre.matiere)} size={isDesktop ? 56 : 48} alt="" /></span>
+          <span className="le-rond-matiere" aria-hidden="true"><Mascot pose={subjectMascot(reprendre.matiere)} size={isDesktop ? 44 : 38} alt="" /></span>
           <span className="le-reprendre-txt">
             <span className="le-reprendre-sur">{isDesktop ? 'À reprendre · ' : ''}{reprendre.matiere} · {quand}</span>
             <span className="le-reprendre-titre">{reprendre.titre}</span>
@@ -259,7 +256,7 @@ export default function Cours() {
   const champ = (
     <div className={`le-recherche${recherche ? ' is-rempli' : ''}`}>
       <Loupe />
-      <input type="search" value={q} onChange={e => setQ(e.target.value)} placeholder={isDesktop ? 'Chercher une leçon par son titre' : 'Chercher une leçon'} aria-label="Chercher une leçon" />
+      <input type="search" value={q} onChange={e => setQ(e.target.value)} placeholder={isDesktop ? 'Chercher un cours par son titre' : 'Chercher un cours'} aria-label="Chercher un cours" />
       {q && (isDesktop
         ? <button type="button" className="le-effacer-txt" onClick={() => setQ('')}>Effacer</button>
         : <button type="button" className="le-effacer" onClick={() => setQ('')} aria-label="Effacer la recherche"><Croix /></button>)}
@@ -275,7 +272,7 @@ export default function Cours() {
         onClick={e => { e.stopPropagation(); setMenu(m => (m === l.id ? null : l.id)); }}><Points /></button>
       {menu === l.id && (
         <button type="button" className="le-menu" onClick={e => { e.stopPropagation(); setMenu(null); setASupprimer(l); }}>
-          <Corbeille />{isDesktop ? 'Supprimer la leçon' : 'Supprimer'}
+          <Corbeille />{isDesktop ? 'Supprimer le cours' : 'Supprimer'}
         </button>
       )}
     </>
@@ -283,9 +280,9 @@ export default function Cours() {
   const listeGroupes = groupes.map(m => (
     <section key={m.id} className="le-groupe" style={{ '--le-pastel': m.pastel, '--le-fonce': m.fonce }}>
       <div className="le-groupe-tete">
-        <span className="le-rond-matiere le-rond-matiere--petit" aria-hidden="true"><Mascot pose={m.pose} size={isDesktop ? 40 : 36} alt="" /></span>
+        <span className="le-rond-matiere le-rond-matiere--petit" aria-hidden="true"><Mascot pose={m.pose} size={30} alt="" /></span>
         <h3>{m.nom}</h3>
-        <span className="le-groupe-nb">{pluriel(m.visibles.length, 'leçon')}</span>
+        <span className="le-groupe-nb">{m.visibles.length} cours</span>
       </div>
       {isDesktop ? (
         <ul className="le-grille">
@@ -295,7 +292,7 @@ export default function Cours() {
               <span className="le-miniature" style={{ transform: `rotate(${i % 2 ? 3 : -3}deg)` }} aria-hidden="true"><i /><i /><i /><i /></span>
               {menuLecon(l)}
               <span className="le-tuile-titre">{titreLecon(l)}</span>
-              <span className="le-date">Scannée le {dateCourte(l.scannedAt)}</span>
+              <span className="le-date">Scanné le {dateCourte(l.scannedAt)}</span>
               <span className="le-tuile-bas"><Pastille a={l.av} /><Cases etapes={l.av.etapes} /></span>
             </li>
           ))}
@@ -306,7 +303,7 @@ export default function Cours() {
             <li key={l.id} className="le-ligne">
               <button type="button" className="le-ligne-ouvrir" onClick={() => ouvrir(l)}>
                 <span className="le-ligne-titre">{titreLecon(l)}</span>
-                <span className="le-date">Scannée le {dateCourte(l.scannedAt)}</span>
+                <span className="le-date">Scanné le {dateCourte(l.scannedAt)}</span>
                 <span className="le-ligne-etat"><Pastille a={l.av} /><Cases etapes={l.av.etapes} /></span>
               </button>
               {menuLecon(l)}
@@ -318,14 +315,14 @@ export default function Cours() {
   ));
   const aucun = (
     <div className="le-aucun">
-      <b>Aucune leçon ne correspond.</b>
+      <b>Aucun cours ne correspond.</b>
       <span>Essaie un autre mot, ou change de matière.</span>
     </div>
   );
   const exemple = (
     <section className="le-exemple">
       <h2 className="le-h2">Ce que Réviz prépare</h2>
-      <p className="le-exemple-sous">Exemple avec une leçon de SVT, « Le cycle de l’eau ».</p>
+      <p className="le-exemple-sous">Exemple avec un cours de SVT, « Le cycle de l’eau ».</p>
       <div className="le-exemple-carte">
         <div className="le-exemple-haut">
           <span className="le-miniature le-miniature--exemple" aria-hidden="true"><i /><i /><i /><i /></span>
@@ -335,7 +332,7 @@ export default function Cours() {
         <ul className="le-formats">
           {FORMATS.map(f => (
             <li key={f.nom}>
-              <span className="le-format-rond" style={{ background: f.fond }} aria-hidden="true"><Mascot pose={f.pose} size={isDesktop ? 56 : 40} alt="" /></span>
+              <span className="le-format-rond" style={{ background: f.fond }} aria-hidden="true"><Mascot pose={f.pose} size={isDesktop ? 42 : 30} alt="" /></span>
               <span><b>{f.nom}</b><span>{f.meta}</span></span>
             </li>
           ))}
@@ -344,7 +341,7 @@ export default function Cours() {
     </section>
   );
   const squelette = (
-    <div className="le-squelette" role="status" aria-label="Synchronisation de tes leçons…">
+    <div className="le-squelette" role="status" aria-label="Synchronisation de tes cours…">
       <div className="rv-skeleton rv-skeleton--title" />
       <div className="le-squelette-carte" />
       <div className="le-squelette-carte" />
@@ -354,9 +351,9 @@ export default function Cours() {
     <>
       <div className="le-voile" onClick={() => setASupprimer(null)} aria-hidden="true" />
       <div className="le-dialogue" role="dialog" aria-modal="true" aria-labelledby="le-dialogue-titre">
-        <h2 id="le-dialogue-titre">Supprimer cette leçon ?</h2>
+        <h2 id="le-dialogue-titre">Supprimer ce cours ?</h2>
         <p className="le-dialogue-lecon">« {aSupprimer.titre} »</p>
-        <p className="le-dialogue-txt">Le résumé, les flashcards, le quiz et la carte mentale de cette leçon seront supprimés.</p>
+        <p className="le-dialogue-txt">Le résumé, les flashcards, le quiz et la carte mentale de ce cours seront supprimés.</p>
         <div className="le-dialogue-btns">
           <button type="button" className="le-btn le-btn--creme" onClick={() => setASupprimer(null)} autoFocus>Annuler</button>
           <button type="button" className="le-btn le-btn--orange" onClick={supprimer}>Supprimer</button>
@@ -365,7 +362,7 @@ export default function Cours() {
     </>
   );
   const fermeMenu = menu !== null && <div className="le-attrape" onClick={() => setMenu(null)} aria-hidden="true" />;
-  const retour = <button type="button" className="ch-retour" onClick={() => revenir(navigate, '/programme')}><Chevron />Programme</button>;
+  const onglets = <OngletsProgramme actif="cours" nbCours={lecons.length} />;
   const racine = `app app--no-halo ch-page le-page${isDesktop ? ' app--large ch-page--large le-page--large' : ''}`;
 
   // ── Ordinateur ──
@@ -374,11 +371,11 @@ export default function Cours() {
       <div className={racine} style={varsTeinte(TEINTES.peche)}>
         <div className="content le-defile">
           <header className="lc-entete lc-entete--large">
-            <div className="ch-haut">{retour}</div>
+            <div className="lc-onglets">{onglets}</div>
             <div className="lc-entete-grille">
               <div>
                 <span className="lc-sur">{surtitre}</span>
-                <h1 className="lc-titre">Mes leçons scannées</h1>
+                <h1 className="lc-titre">Mes cours scannés</h1>
               </div>
               {reviz}
             </div>
@@ -392,11 +389,11 @@ export default function Cours() {
               <aside className="le-matieres">
                 <h2 className="le-matieres-titre">Matières</h2>
                 <ul>
-                  {[{ id: 'all', nom: 'Toutes', n: lecons.length }, ...matieres.map(m => ({ ...m, n: m.lecons.length }))].map(m => (
+                  {[{ id: 'all', nom: 'Tous', n: lecons.length }, ...matieres.map(m => ({ ...m, n: m.lecons.length }))].map(m => (
                     <li key={m.id}>
                       <button type="button" className={`le-matiere${filtre === m.id ? ' is-active' : ''}`} aria-pressed={filtre === m.id} onClick={() => setFiltre(m.id)}>
                         <span className="le-matiere-rond" style={{ background: m.pastel ?? 'var(--rv-fond)' }} aria-hidden="true">
-                          {m.id === 'all' ? <Grille /> : <Mascot pose={m.pose} size={36} alt="" />}
+                          {m.id === 'all' ? <Grille /> : <Mascot pose={m.pose} size={26} alt="" />}
                         </span>
                         <span className="le-matiere-nom">{m.nom}</span>
                         <span className="le-matiere-n">{m.n}</span>
@@ -424,29 +421,20 @@ export default function Cours() {
     <div className={racine} style={varsTeinte(TEINTES.peche)}>
       <div className="content le-defile">
         <header className="lc-entete">
-          <div className="ch-haut">{retour}</div>
+          <div className="lc-onglets">{onglets}</div>
           <span className="lc-sur">{surtitre}</span>
-          <h1 className="lc-titre">Mes leçons</h1>
+          <h1 className="lc-titre">Mes cours scannés</h1>
         </header>
-        {reviz}
+        {!aLecons && reviz}
         {carteScan}
         {chargement ? squelette : aLecons ? (
           <>
-            {carteReprendre && (
-              <section className="le-section">
-                <h2 className="le-h2">À reprendre</h2>
-                {carteReprendre}
-              </section>
-            )}
-            <section className="le-section">
-              <div className="le-section-tete">
-                <h2 className="le-h2 le-h2--grand">Toutes mes leçons</h2>
-                <span>{pluriel(lecons.length, 'leçon')}</span>
-              </div>
+            {/* La liste tout de suite : c'est elle qu'on vient chercher (22/12). « À reprendre » est sur l'accueil. */}
+            <section className="le-section" aria-label="Tous mes cours">
               {champ}
               {matieres.length > 1 && (
                 <div className="le-filtres" role="group" aria-label="Filtrer par matière">
-                  {[{ id: 'all', nom: 'Toutes', n: lecons.length }, ...matieres.map(m => ({ ...m, n: m.lecons.length }))].map(m => (
+                  {[{ id: 'all', nom: 'Tous', n: lecons.length }, ...matieres.map(m => ({ ...m, n: m.lecons.length }))].map(m => (
                     <button key={m.id} type="button" className={`le-filtre${filtre === m.id ? ' is-active' : ''}${m.pastel ? ' le-filtre--rond' : ''}`}
                       aria-pressed={filtre === m.id} onClick={() => setFiltre(m.id)}>
                       {m.pastel && <i style={{ background: m.pastel }} />}{m.nom}<span>{m.n}</span>

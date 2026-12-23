@@ -36,13 +36,13 @@ for (const [appareil, viewport] of APPAREILS) {
       await expect(plan.getByText(/^Demain/)).toBeVisible()
       await sansDebordement(page, `agenda ${appareil}`)
 
-      // L'accueil suit le plan : « Ton plan pour … », et la tâche du jour du contrôle en premier
-      // raccourci (11/11). Pas d'étape prévue aujourd'hui : cinq minutes d'avance.
+      // L'accueil suit le plan : « Ton plan pour … », et la séance du jour prépare le contrôle
+      // (22/12). Pas d'étape prévue aujourd'hui : cinq minutes d'avance.
       await page.goto('/')
       await expect(page.getByRole('heading', { name: /^Ton plan pour/ })).toBeVisible()
-      const tache = page.getByRole('group', { name: 'Démarre en un clic' }).getByRole('button').first()
-      await expect(tache).toContainText('Ton contrôle de maths')
-      await expect(tache).toContainText('Dans 6 jours · 5 minutes maintenant')
+      const seance = page.getByRole('region', { name: 'Ta séance du jour' })
+      await expect(seance).toContainText(/Contrôle de maths · dans 6\sjours/)
+      await expect(seance).toContainText('8 exercices, puis 6 cartes')
       await sansDebordement(page, `accueil avec contrôle ${appareil}`)
     })
 

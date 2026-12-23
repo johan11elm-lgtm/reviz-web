@@ -66,10 +66,16 @@ export async function mockApiRoutes(page) {
         ok: true, lien: `https://app.revizapp.fr/api/approve-consent?uid=${jeton.user_id}&e=1900000000&s=${'a'.repeat(32)}${score}`,
       }) })
     }
+    // Case « Un de mes parents est d'accord » : le serveur ajoute la date, sans toucher au reste.
+    if (op === 'declarer') {
+      await declarerAccordEmulateur(jeton.user_id)
+      return route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ ok: true }) })
+    }
     // Comme enregistrerDemande (api/send-parental-consent.js) : un accord déjà donné n'est jamais
     // remis « en attente » (ex. : Réviz+ offert par un parent, activé pendant l'inscription).
     const existant = await fetch(`http://127.0.0.1:8080/v1/projects/demo-reviz/databases/(default)/documents/users/${jeton.user_id}/parentalConsent/consent`, { headers: { Authorization: 'Bearer owner' } })
-    if (existant.ok && (await existant.json())?.fields?.status?.stringValue === 'approved') {
+    const champs = existant.ok ? (await existant.json())?.fields : null
+    if (champs?.status?.stringValue === 'approved') {
       return route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ ok: true, alreadyApproved: true }) })
     }
     const maintenant = String(Date.now())
@@ -78,6 +84,8 @@ export async function mockApiRoutes(page) {
       parentEmail: { stringValue: parentEmail },
       createdAt: { integerValue: maintenant },
       firstRequestedAt: { integerValue: maintenant },
+      ...(champs?.declareLe ? { declareLe: champs.declareLe } : {}),
+      ...(champs?.refusedAt ? { refusedAt: champs.refusedAt } : {}),
     })
     return route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ ok: true }) })
   })
@@ -128,6 +136,21 @@ export async function ecrireConsentementEmulateur(uid, fields) {
   if (!res.ok) throw new Error(`émulateur Firestore : ${res.status} ${await res.text()}`)
 }
 
+// Accord coché par l'élève (declarerAccord, api/send-parental-consent.js) : seule la date est posée.
+async function declarerAccordEmulateur(uid) {
+  const res = await fetch(`http://127.0.0.1:8080/v1/projects/demo-reviz/databases/(default)/documents/users/${uid}/parentalConsent/consent?updateMask.fieldPaths=declareLe`, {
+    method: 'PATCH',
+    headers: { Authorization: 'Bearer owner', 'Content-Type': 'application/json' },
+    body: JSON.stringify({ fields: { declareLe: { integerValue: String(Date.now()) } } }),
+  })
+  if (!res.ok) throw new Error(`émulateur Firestore : ${res.status} ${await res.text()}`)
+}
+
+/** Coche « Un de mes parents est d'accord » (inscription, /consent-pending). */
+export async function cocherAccordParent(page) {
+  await page.getByRole('checkbox', { name: /Un de mes parents est d’accord/ }).check({ force: true })
+}
+
 let userCounter = 0
 /** Email unique par run pour ne pas collisionner dans l'émulateur Auth. */
 export function uniqueEmail(prefix = 'eleve') {
@@ -148,10 +171,10 @@ export const classeCourte = classe => classe.replace('ème', 'e')
 
 /**
  * Déroule le tunnel d'inscription email/mot de passe (/inscription, une question par écran :
- * prénom, naissance, classe, compte, puis e-mail d'un parent si moins de 15 ans).
+ * prénom, naissance, classe, compte, puis accord d'un parent si moins de 15 ans).
  * @param {object} opts
  * @param {string} opts.birthDate  format YYYY-MM-DD (pilote le tunnel <15 ans)
- * @param {string} [opts.parentEmail]  si <15 ans : l'e-mail du parent est saisi à l'étape parent.
+ * @param {string} [opts.parentEmail]  si <15 ans : accord coché, et e-mail du parent saisi à l'étape parent.
  *   Sans lui, le tunnel s'arrête sur l'écran parent (l'élève n'a pas encore choisi « Plus tard »).
  * @param {string} [opts.prenom='Testeur']
  * @param {string} [opts.classe='3ème']  6ème, 5ème, 4ème ou 3ème
@@ -164,8 +187,9 @@ export async function signup(page, { birthDate, parentEmail, prenom = 'Testeur',
 
   if (parentEmail) {
     // Tunnel mineur : étape parent
+    await cocherAccordParent(page)
     await page.getByLabel('E-mail de ton parent').fill(parentEmail)
-    await page.getByRole('button', { name: /Envoyer et commencer/ }).click()
+    await page.getByRole('button', { name: 'Commencer à réviser' }).click()
   }
 
   return email

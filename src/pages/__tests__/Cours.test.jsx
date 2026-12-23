@@ -39,11 +39,13 @@ beforeEach(() => {
   ]))
 })
 
-describe('<Cours /> — Mes leçons scannées', () => {
+describe('<Cours /> — Mes cours scannés', () => {
   it('liste les leçons scannées par matière, sans les chapitres du programme', () => {
     renderPage()
-    expect(screen.getByRole('heading', { level: 1, name: /^Mes leçons/ })).toBeInTheDocument()
-    expect(screen.getByText('3 leçons · 2 matières')).toBeInTheDocument()
+    expect(screen.getByRole('heading', { level: 1, name: 'Mes cours scannés' })).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'Mes cours 3' })).toHaveAttribute('aria-current', 'page')
+    expect(screen.getByRole('link', { name: 'Programme' })).toHaveAttribute('href', '/programme')
+    expect(screen.getByText('3 cours · 2 matières')).toBeInTheDocument()
     expect(screen.getByRole('heading', { name: 'Maths' })).toBeInTheDocument()
     expect(screen.getByRole('heading', { name: 'Histoire-géo' })).toBeInTheDocument()
     expect(screen.queryByText('Chapitre du programme')).not.toBeInTheDocument()
@@ -53,18 +55,18 @@ describe('<Cours /> — Mes leçons scannées', () => {
   it('montre le scan et son quota, et ouvre le scan', () => {
     renderPage()
     expect(screen.getByText('2 scans restants cette semaine')).toBeInTheDocument()
-    fireEvent.click(screen.getByRole('button', { name: /Scanner une leçon/ }))
+    fireEvent.click(screen.getByRole('button', { name: /Scanner un cours/ }))
     expect(nav).toHaveBeenCalledWith('/scan')
   })
 
   it('la recherche ignore les accents et surligne le passage trouvé', () => {
     renderPage()
-    fireEvent.change(screen.getByRole('searchbox', { name: 'Chercher une leçon' }), { target: { value: 'revo' } })
+    fireEvent.change(screen.getByRole('searchbox', { name: 'Chercher un cours' }), { target: { value: 'revo' } })
     expect(screen.getByText('1 résultat pour « revo »')).toBeInTheDocument()
     expect(screen.getByText('Révo').tagName).toBe('MARK')
     expect(screen.queryByText('Théorème de Pythagore')).not.toBeInTheDocument()
-    fireEvent.change(screen.getByRole('searchbox', { name: 'Chercher une leçon' }), { target: { value: 'zzz' } })
-    expect(screen.getByText('Aucune leçon ne correspond.')).toBeInTheDocument()
+    fireEvent.change(screen.getByRole('searchbox', { name: 'Chercher un cours' }), { target: { value: 'zzz' } })
+    expect(screen.getByText('Aucun cours ne correspond.')).toBeInTheDocument()
   })
 
   it('filtrer par matière', () => {
@@ -77,7 +79,7 @@ describe('<Cours /> — Mes leçons scannées', () => {
   it('supprimer demande confirmation, puis retire la leçon', () => {
     renderPage()
     fireEvent.click(screen.getByRole('button', { name: 'Options de Théorème de Pythagore' }))
-    fireEvent.click(screen.getByRole('button', { name: /Supprimer la leçon/ }))
+    fireEvent.click(screen.getByRole('button', { name: /Supprimer le cours/ }))
     const dialogue = screen.getByRole('dialog')
     expect(within(dialogue).getByText('« Théorème de Pythagore »')).toBeInTheDocument()
     fireEvent.click(within(dialogue).getByRole('button', { name: 'Supprimer' }))

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { auth } from '../services/firebaseConfig';
+import { jetonSession } from '../services/jetonSession';
 import { apiFetch } from '../services/apiClient';
 import { loadRevisions } from '../services/revisionService';
 import { xpDeLaSemaine } from '../utils/ligue';
@@ -22,7 +22,8 @@ const enCours = new Map();
 function demander(uid) {
   if (enCours.has(uid)) return enCours.get(uid);
   const p = (async () => {
-    const idToken = await auth.currentUser?.getIdToken();
+    // À l'ouverture de l'app, l'accueil demande la ligue avant que Firebase ait rendu la session.
+    const idToken = await jetonSession();
     const res = await apiFetch('/api/track?op=ligue', {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ idToken, xpSemaine: xpDeLaSemaine(loadRevisions()) }),

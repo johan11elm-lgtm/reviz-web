@@ -2,39 +2,40 @@ import { useState, useEffect, useRef } from 'react';
 import { Navigate, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { entreeSansSession } from '../utils/retour';
-import { sendParentalConsent, consentErrorMessage } from '../services/consentService';
+import { sendParentalConsent, donnerAccord, consentErrorMessage } from '../services/consentService';
+import { controlerAdresseParent } from '../utils/adresseEmail';
 import { track } from '../services/statsService';
-import { LienParent } from '../components/LienParent';
-import { EntreeEcran, Champ, Encart, RetourAction, LienTexte, Erreur } from '../components/entree/Entree';
+import { EntreeEcran, Champ, CaseAccordParent, ERREUR_ACCORD, Encart, RetourAction, LienTexte, Erreur } from '../components/entree/Entree';
 import './ConsentPending.entree.css';
 
-// Écran de l'e-mail du parent pour un <15 ans (handoff Claude Design du 22/10, écran 5).
-// Choisi librement pendant les 15 jours pour le donner (« a-fournir », avec « Plus tard ») ;
-// imposé quand l'accès est suspendu : délai d'adresse écoulé (« a-demander »), délai de réponse
-// écoulé (« sans-reponse »), ou refus du parent (« refuse »). Pendant l'attente de la réponse,
-// l'app reste ouverte. Trois familles d'écrans : à fournir (pêche), envoyé (menthe), en pause
+// Écran de l'accord d'un parent pour un <15 ans (handoff Claude Design du 22/10, écran 5).
+// Depuis le 22/12, l'élève coche « Un de mes parents est d'accord » ; l'e-mail du parent est
+// facultatif. Écran choisi librement pendant les 15 jours (« a-fournir », avec « Plus tard ») ;
+// imposé quand l'accès est suspendu : délai écoulé sans case (« a-demander »), demande d'avant
+// restée sans réponse (« sans-reponse »), ou refus du parent (« refuse » : pas de case, seul le
+// parent peut revenir dessus, par e-mail). Trois familles d'écrans : à fournir (pêche), envoyé (menthe), en pause
 // (lavande, jamais punitif).
 
 const jours = n => `${n} jour${n > 1 ? 's' : ''}`;
 
 const ECRANS = {
   'a-fournir': {
-    teinte: 'peche', expression: 'fier', geste: 'brasEnLair', champ: true,
+    teinte: 'peche', expression: 'fier', geste: 'brasEnLair', accord: true,
     bulle: ['Ton compte est prêt.', 'Plus qu’un petit oui de ton parent.'],
-    texte: n => <>Comme tu as moins de 15 ans, un de tes parents doit donner son accord par e-mail. Pas son adresse sous la main ? Commence quand même : <b>il te reste {jours(n)}</b>.</>,
-    bouton: 'Envoyer et commencer',
+    texte: n => <>Comme tu as moins de 15 ans, il faut l’accord d’un parent. Il n’est pas là ? Commence quand même : <b>il te reste {jours(n)}</b>.</>,
+    bouton: 'Commencer à réviser',
   },
   'a-demander': {
-    teinte: 'lavande', expression: 'endormi', champ: true,
-    bulle: ['Ton compte est en pause.', 'Tu retrouves tout dès l’envoi.'],
-    texte: () => <>Donne l’e-mail d’un de tes parents : <b>tu retrouves tout dès l’envoi</b>.</>,
-    bouton: 'Envoyer la demande',
+    teinte: 'lavande', expression: 'endormi', accord: true,
+    bulle: ['Ton compte est en pause.', 'Il manque l’accord d’un parent.'],
+    texte: () => <>Demande à un de tes parents, puis coche la case : <b>tu retrouves tout, tout de suite</b>.</>,
+    bouton: 'Reprendre mes révisions',
   },
   'sans-reponse': {
-    teinte: 'lavande', expression: 'inquiet',
-    bulle: ['Ton parent n’a pas encore répondu.', 'Demande-lui de regarder ses e-mails.'],
-    encart: email => <>Demande-lui de regarder ses e-mails (et ses spams), ou renvoie la demande à <b>{email}</b>.</>,
-    bouton: 'Renvoyer la demande',
+    teinte: 'lavande', expression: 'inquiet', accord: true,
+    bulle: ['Ton parent n’a pas encore répondu.', 'Pose-lui la question directement.'],
+    texte: () => <>S’il est d’accord, coche la case : <b>tu retrouves tout, tout de suite</b>.</>,
+    bouton: 'Reprendre mes révisions',
   },
   refuse: {
     teinte: 'lavande', expression: 'reflechit',
@@ -62,9 +63,12 @@ export default function ConsentPending() {
   const [checking, setChecking] = useState(false);
   const [erreur, setErreur]     = useState('');
   const [attente, setAttente]   = useState(false); // « Toujours en attente… » après vérification
-  const [lienParti, setLienParti] = useState(false); // lien envoyé au parent par message (LienParent)
+  const [accord, setAccord] = useState(false);       // « Un de mes parents est d'accord »
+  const [erreurAccord, setErreurAccord] = useState('');
   // Après un envoi, on montre la confirmation : l'élève entre en cliquant « Commencer à réviser ».
   const confirmer = useRef(false);
+  // L'adresse pour laquelle une correction a déjà été proposée : renvoyée telle quelle, elle passe.
+  const averti = useRef(null);
 
   const prenom = currentUser?.displayName ?? '';
   const statut = consent?.status ?? 'a-demander';
@@ -89,18 +93,50 @@ export default function ConsentPending() {
     navigate('/', { replace: true });
   }
 
+  // Erreur avec la correction probable à toucher (« Tu voulais dire lea@gmail.com ? »).
+  function erreurAdresse(message, suggestion) {
+    if (!suggestion) return message;
+    return <>{message} Tu voulais dire <button type="button" className="en-suggestion"
+      onClick={() => { setParentEmail(suggestion); setErreur(''); }}>{suggestion}</button> ?</>;
+  }
+
   async function handleSend() {
-    if (!/^\S+@\S+\.\S+$/.test(parentEmail.trim())) { setErreur('Adresse e-mail invalide.'); return; }
+    const adresse = parentEmail.trim();
+    const controle = controlerAdresseParent(adresse, averti.current);
+    if (controle) {
+      if (controle.suggestion) averti.current = adresse;
+      setErreur(erreurAdresse(controle.erreur, controle.suggestion));
+      return;
+    }
     setLoading(true); setErreur(''); setAttente(false);
     try {
-      await sendParentalConsent(parentEmail.trim(), prenom);
+      await sendParentalConsent(adresse, prenom);
       track('consent_envoye');
       confirmer.current = true;
       setSent(true); setChanger(false);
       // Premier envoi : l'accès s'ouvre (« Commencer à réviser » apparaît).
       await refreshGate?.();
     } catch (err) {
-      setErreur(consentErrorMessage(err.message));
+      setErreur(erreurAdresse(consentErrorMessage(err.message), err.suggestion));
+    } finally { setLoading(false); }
+  }
+
+  // Case cochée (et l'adresse du parent, si l'élève l'a donnée) : l'accès s'ouvre aussitôt.
+  async function handleAccord() {
+    const adresse = parentEmail.trim();
+    const controle = adresse ? controlerAdresseParent(adresse, averti.current) : null;
+    if (controle?.suggestion) averti.current = adresse;
+    setErreurAccord(accord ? '' : ERREUR_ACCORD);
+    setErreur(controle ? erreurAdresse(controle.erreur, controle.suggestion) : '');
+    if (!accord || controle) return;
+    setLoading(true);
+    try {
+      await donnerAccord(adresse, prenom, 'accord');
+      await refreshGate?.();
+      navigate('/', { replace: true });
+    } catch (err) {
+      if (err.adresse) setErreur(erreurAdresse(consentErrorMessage(err.message), err.suggestion));
+      else setErreurAccord(err.message === 'PARENT_A_REFUSE' ? consentErrorMessage(err.message) : 'Ça n’a pas marché. Réessaie dans un instant.');
     } finally { setLoading(false); }
   }
 
@@ -163,10 +199,10 @@ export default function ConsentPending() {
   // « en-attente » n'arrive ici qu'après « Changer d'adresse » (sinon l'accès ouvert redirige).
   const cle = statut !== 'changer' && ECRANS[statut] ? statut : statut === 'en-attente' ? 'changer' : 'a-demander';
   const ecran = ECRANS[cle];
-  // Sans adresse connue (ou pour la changer), le champ revient aussi sur « sans réponse » / « refus ».
-  const avecChamp = ecran.champ || changer || !parentEmail.trim();
+  // Sans adresse connue (ou pour la changer), le champ revient aussi sur « refus ».
+  const avecChamp = ecran.accord || ecran.champ || changer || !parentEmail.trim();
   const peutChanger = !avecChamp;
-  const relance = cle === 'sans-reponse' || cle === 'refuse';
+  const relance = cle === 'refuse';
 
   return (
     <EntreeEcran
@@ -174,38 +210,30 @@ export default function ConsentPending() {
       bulle={ecran.bulle} taille={avecChamp ? 'dense' : 'normal'}
       dessous={(
         <>
-          {plusTardPossible && !lienParti && (
+          {plusTardPossible && (
             <button type="button" className="en-btn-second" onClick={plusTard}>
               Plus tard, je révise d’abord
               <small>Il te reste {jours(joursRestants)}</small>
             </button>
-          )}
-          {/* Lien envoyé au parent par message : compte ouvert, on continue ; compte en pause,
-              « vérifier » dès qu'il a répondu (l'accès revient quand il a donné son adresse). */}
-          {lienParti && !accesOuvert && verifier('en-btn-second')}
-          {lienParti && accesOuvert && (
-            <button type="button" className="en-btn" onClick={() => navigate('/', { replace: true })}>Continuer à réviser</button>
           )}
           {peutChanger && <LienTexte onClick={changerAdresse}>Changer d’adresse</LienTexte>}
           {deconnexion}
         </>
       )}
     >
-      <form className="en-pile" noValidate onSubmit={e => { e.preventDefault(); handleSend(); }}>
+      <form className="en-pile" noValidate onSubmit={e => { e.preventDefault(); if (loading) return; if (ecran.accord) handleAccord(); else handleSend(); }}>
         {ecran.texte && <p className="en-texte cp-texte">{ecran.texte(joursRestants)}</p>}
-        {ecran.encart && !avecChamp && <Encart icone="enveloppe" teinte="lavande">{ecran.encart(parentEmail.trim())}</Encart>}
+        {ecran.accord && (
+          <CaseAccordParent checked={accord} erreur={erreurAccord} onChange={v => { setAccord(v); setErreurAccord(''); }} />
+        )}
         {avecChamp ? (
-          <Champ id="consent-parent-email" label="E-mail de ton parent" type="email" placeholder="parent@exemple.com"
+          <Champ id="consent-parent-email" label={`E-mail de ton parent${ecran.accord ? ' (facultatif)' : ''}`} type="email" placeholder="l’adresse de ton parent"
+            aide={ecran.accord ? 'On lui écrit pour le prévenir. Il peut confirmer, ou dire non.' : null}
             value={parentEmail} erreur={erreur} autoComplete="email"
             onChange={e => { setParentEmail(e.target.value); setErreur(''); }} />
         ) : <Erreur>{erreur}</Erreur>}
-        {/* Pas l'adresse en tête : le lien à envoyer au parent, qui la saisira lui-même. */}
-        {avecChamp && (
-          <LienParent lieu="accord" classeBouton="lp-lien-btn" aide=""
-            libelle="Pas son adresse ? Envoie-lui un lien" onEnvoye={() => setLienParti(true)} />
-        )}
-        <button className="en-btn" type="submit" disabled={loading || !parentEmail.trim()}>
-          {loading ? 'Envoi…' : ecran.bouton}
+        <button className="en-btn" type="submit" disabled={loading || (!ecran.accord && !parentEmail.trim())}>
+          {loading ? (ecran.accord ? 'Un instant…' : 'Envoi…') : ecran.bouton}
         </button>
         {relance && verifier('en-btn-second')}
         {attente && <RetourAction ok={false}>Toujours en attente de l’accord de ton parent.</RetourAction>}

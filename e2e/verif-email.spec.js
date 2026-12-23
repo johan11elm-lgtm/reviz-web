@@ -1,7 +1,7 @@
 // L'élève entre dans l'app dès l'inscription ; la confirmation de l'email
 // devient une ligne des rappels de l'accueil (avec l'adresse), qui disparaît d'elle-même quand
-// il revient de sa messagerie après avoir cliqué le lien. Là où l'e-mail bloque (Réviz IA,
-// scan, Réviz+), la carte d'activation dit pourquoi, à quelle adresse, et permet de la corriger.
+// il revient de sa messagerie après avoir cliqué le lien. Elle ne bloque plus rien (22/12) ; la
+// carte d'activation (/verify-email) dit à quelle adresse le lien est parti, et permet de la corriger.
 import { test, expect } from '@playwright/test'
 import { mockApiRoutes, signup, compteRapide, passerDecouverte, verifyEmailViaEmulator, fermerAnnonces, uniqueEmail, cliquerLienNouvelleAdresse, remplirNaissance } from './helpers'
 
@@ -53,36 +53,18 @@ test.describe('Carte d’activation, là où l’e-mail bloque (390 px)', () => 
   test.use({ viewport: { width: 390, height: 844 } })
   test.beforeEach(async ({ page }) => { await mockApiRoutes(page) })
 
-  // Depuis le 10/11 : trois questions d'essai avant la carte (utils/essaiIA.js). Avant, la carte
-  // arrivait avant toute question : 106 élèves refoulés en 10 jours, 20 confirmations.
-  test('Réviz IA, essai pas encore fait : le champ est là, la note compte les questions d’essai', async ({ page }) => {
-    await compteRapide(page, { emailVerifie: false, aller: '/coach' })
-    await expect(page.getByLabel('Ta question à Réviz IA')).toBeVisible()
-    await expect(page.getByText(/3 questions d’essai avant de confirmer ton e-mail/)).toBeVisible()
-    await expect(page.getByRole('region', { name: 'Confirmer ton e-mail' })).toHaveCount(0)
-    await page.screenshot({ path: test.info().outputPath('reviz-ia-essai.png'), animations: 'disabled' })
-  })
-
-  test('Réviz IA, questions d’essai utilisées : la carte à la place du champ, puis le champ revient', async ({ page }) => {
-    const { email, uid } = await compteRapide(page, { emailVerifie: false, stockage: {}, aller: '/' })
-    // Ce que l'appli retient quand le serveur a répondu « plus de question d'essai ».
+  // Depuis le 22/12, la confirmation n'est plus exigée (CONFIRMATION_EXIGEE, src/utils/essaiIA.js) :
+  // le champ est là comme pour tout le monde, même après d'anciennes questions d'essai.
+  test('Réviz IA, e-mail pas confirmé : le champ est là, rien ne parle de confirmer', async ({ page }) => {
+    const { uid } = await compteRapide(page, { emailVerifie: false, stockage: {}, aller: '/' })
     await page.evaluate(u => localStorage.setItem(`reviz-ia-essai-${u}`, '0'), uid)
     await page.goto('/coach')
-    const carte = page.getByRole('region', { name: 'Confirmer ton e-mail' })
-    await expect(carte).toContainText('Confirme ton e-mail pour continuer avec Réviz IA')
-    await expect(carte).toContainText('Tes questions d’essai sont faites.')
-    await expect(carte).toContainText(email)
-    await expect(page.getByLabel('Ta question à Réviz IA')).toHaveCount(0)
-    await page.screenshot({ path: test.info().outputPath('reviz-ia.png'), animations: 'disabled' })
-
-    await carte.getByRole('button', { name: 'Renvoyer l’e-mail' }).click()
-    await expect(carte.getByRole('button', { name: 'E-mail renvoyé' })).toBeVisible()
-    await verifyEmailViaEmulator(page, email)
-    await page.evaluate(() => document.dispatchEvent(new Event('visibilitychange')))
-    await expect(carte).toHaveCount(0, { timeout: 10_000 })
     await expect(page.getByLabel('Ta question à Réviz IA')).toBeVisible()
+    await expect(page.getByText(/avant de confirmer ton e-mail/)).toHaveCount(0)
+    await expect(page.getByRole('region', { name: 'Confirmer ton e-mail' })).toHaveCount(0)
   })
 
+  // Le serveur ne renvoie plus ce refus ; l'écran reste prêt si le blocage est remis.
   test('scan refusé : la carte dans l’écran de refus, puis « Analyser ma leçon »', async ({ page }) => {
     const { email } = await compteRapide(page, { emailVerifie: false, aller: null })
     await page.route('**/api/analyse-image', route => route.fulfill({ status: 403, contentType: 'text/plain', body: 'EMAIL_NOT_VERIFIED' }))

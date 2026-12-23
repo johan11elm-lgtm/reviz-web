@@ -3,13 +3,14 @@ import { describe, it, expect, vi, beforeEach } from 'vitest'
 const verifyIdToken = vi.fn()
 const consumeQuota = vi.fn()
 const refundQuota = vi.fn()
+const profil = { plan: 'premium' }
 
 vi.mock('../_firebaseAdmin.js', () => ({
   getAuthAdmin: () => ({ verifyIdToken }),
   getDb: () => ({
     collection: () => ({
       doc: () => ({
-        get: async () => ({ exists: true, data: () => ({ plan: 'premium' }) }),
+        get: async () => ({ exists: true, data: () => ({ ...profil }) }),
       }),
     }),
   }),
@@ -21,6 +22,7 @@ vi.mock('../_quota.js', () => ({
 }))
 vi.mock('../_systemPrompt.js', () => ({
   MODEL: 'test-model',
+  MODEL_PHOTO: 'photo-model',
   buildSystemPrompt: () => 'sys',
   buildLessonUserMessage: (t) => t,
   LESSON_IMAGE_INSTRUCTION: 'img',
@@ -54,13 +56,14 @@ const CASES = [
   },
 ]
 
-describe.each(CASES)('$name — email vérifié obligatoire', ({ handler, body }) => {
+describe.each(CASES)('$name — email pas confirmé', ({ handler, body }) => {
   beforeEach(() => {
     verifyIdToken.mockReset()
     consumeQuota.mockReset()
     refundQuota.mockReset()
     anthropicFetch.mockReset()
     vi.stubGlobal('fetch', anthropicFetch)
+    profil.plan = 'premium'
   })
 
   it('refuse (401) sans idToken', async () => {
@@ -87,8 +90,9 @@ describe.each(CASES)('$name — email vérifié obligatoire', ({ handler, body }
     expect(anthropicFetch).not.toHaveBeenCalled()
   })
 
-  it('email non vérifié : le scan d’essai passe, compté comme tel', async () => {
-    verifyIdToken.mockResolvedValue({ uid: 'u1', email_verified: false })
+  it('email non vérifié : le scan passe, avec les mêmes limites que les autres (22/12)', async () => {
+    profil.plan = 'free'
+    verifyIdToken.mockResolvedValue({ uid: 'u1', email_verified: false, firebase: { sign_in_provider: 'password' } })
     consumeQuota.mockResolvedValue({ allowed: true })
     anthropicFetch.mockResolvedValue({
       ok: true,
@@ -97,20 +101,22 @@ describe.each(CASES)('$name — email vérifié obligatoire', ({ handler, body }
     const res = mockRes()
     await handler({ method: 'POST', body: { ...body, idToken: 'good' } }, res)
     expect(res.statusCode).toBe(200)
-    expect(consumeQuota).toHaveBeenCalledWith(expect.objectContaining({ uid: 'u1', sansEmail: true }))
+    expect(consumeQuota).toHaveBeenCalledWith(expect.objectContaining({ uid: 'u1', sansEmail: false }))
   })
 
-  it('refuse (403 EMAIL_NOT_VERIFIED) une fois le scan d’essai utilisé', async () => {
-    verifyIdToken.mockResolvedValue({ uid: 'u1', email_verified: false })
-    consumeQuota.mockResolvedValue({ allowed: false, sansEmail: true })
+  it('email non vérifié, scans de la semaine utilisés : la limite habituelle (429)', async () => {
+    profil.plan = 'free'
+    verifyIdToken.mockResolvedValue({ uid: 'u1', email_verified: false, firebase: { sign_in_provider: 'password' } })
+    consumeQuota.mockResolvedValue({ allowed: false })
     const res = mockRes()
     await handler({ method: 'POST', body: { ...body, idToken: 'good' } }, res)
-    expect(res.statusCode).toBe(403)
-    expect(res.payload).toBe('EMAIL_NOT_VERIFIED')
+    expect(res.statusCode).toBe(429)
+    expect(res.payload).toBe('RATE_LIMIT')
     expect(anthropicFetch).not.toHaveBeenCalled()
   })
 
   it('rembourse et répond TIMEOUT (504) si l’IA dépasse le délai', async () => {
+    profil.plan = 'free'
     verifyIdToken.mockResolvedValue({ uid: 'u1', email_verified: false })
     consumeQuota.mockResolvedValue({ allowed: true })
     refundQuota.mockResolvedValue()
@@ -119,7 +125,7 @@ describe.each(CASES)('$name — email vérifié obligatoire', ({ handler, body }
     await handler({ method: 'POST', body: { ...body, idToken: 'good' } }, res)
     expect(res.statusCode).toBe(504)
     expect(res.payload).toBe('TIMEOUT')
-    expect(refundQuota).toHaveBeenCalledWith(expect.objectContaining({ uid: 'u1', sansEmail: true }))
+    expect(refundQuota).toHaveBeenCalledWith(expect.objectContaining({ uid: 'u1', sansEmail: false }))
   })
 
   it('laisse passer (200) quand l’email est vérifié', async () => {

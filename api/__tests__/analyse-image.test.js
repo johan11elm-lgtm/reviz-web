@@ -20,7 +20,7 @@ vi.mock('../_quota.js', () => ({
   refundQuota: (...a) => refundQuota(...a),
 }))
 vi.mock('../_systemPrompt.js', () => ({
-  MODEL: 'test-model',
+  MODEL_PHOTO: 'test-model',
   MODEL_RELECTURE: 'relecture-model',
   buildSystemPrompt: () => 'sys',
   buildLessonUserMessage: (t) => t,
@@ -125,6 +125,8 @@ describe('analyse-image — seconde lecture des refus', () => {
     const res = await scanner()
     expect(res.payload).toBe('LECON')
     expect(anthropicFetch).toHaveBeenCalledTimes(1)
+    expect(modeleAppele(0)).toBe('test-model')
+    expect(JSON.parse(anthropicFetch.mock.calls[0][1].body).output_config).toEqual({ effort: 'low' })
   })
 
   it('un refus est relu par le second modèle, qui rend la leçon (bloc de réflexion ignoré)', async () => {

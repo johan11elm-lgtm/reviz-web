@@ -106,3 +106,35 @@ describe('adresses bloquées chez Brevo', () => {
     expect((await adressesBloqueesBrevo({ cle: 'k', fetch: async () => ({ ok: false }) })).size).toBe(0)
   })
 })
+
+describe('échéance de la tâche du soir (12/12)', () => {
+  it('passé l’échéance : epuise() et tempsEpuise() rendent vrai, plus rien ne part', async () => {
+    let t = 1000
+    const envoyer = vi.fn(async () => ({}))
+    const e = envoiBorne(envoyer, { budget: 10, echeance: 2000, horloge: () => t })
+    await e({ to: 'a@x.fr' })
+    expect(e.epuise()).toBe(false)
+    expect(e.tempsEpuise()).toBe(false)
+    t = 2000
+    expect(e.epuise()).toBe(true)
+    expect(e.tempsEpuise()).toBe(true)
+    expect(e.budgetEpuise()).toBe(false)
+    await expect(e({ to: 'b@x.fr' })).rejects.toThrow('TEMPS_ECOULE')
+    expect(envoyer).toHaveBeenCalledTimes(1)
+    // Une part plafonnée voit la même échéance.
+    const part = e.plafond(5)
+    expect(part.epuise()).toBe(true)
+    expect(part.tempsEpuise()).toBe(true)
+  })
+  it('sans échéance : jamais de temps épuisé', () => {
+    const e = envoiBorne(async () => ({}), { budget: 1 })
+    expect(e.tempsEpuise()).toBe(false)
+  })
+  it('ecartee() dit si une adresse est rejetée, sans rien envoyer ni compter', () => {
+    const e = envoiBorne(async () => ({}), { rejetees: new Set(['mort@x.fr']) })
+    expect(e.ecartee('Mort@X.fr')).toBe(true)
+    expect(e.ecartee('vivant@x.fr')).toBe(false)
+    expect(e.plafond(3).ecartee('mort@x.fr')).toBe(true)
+    expect(e.compte()).toBe(0)
+  })
+})

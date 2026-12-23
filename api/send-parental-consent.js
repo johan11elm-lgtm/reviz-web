@@ -4,43 +4,30 @@
 // L'uid est dérivé du token Firebase vérifié — JAMAIS du body.
 // Génère un token, le stocke dans Firestore, envoie l'email au parent (Resend, Brevo en secours : api/_fournisseurMail.js).
 // L'élève utilise déjà l'app : le parent donne son autorisation depuis l'email.
-// Sans autorisation sous 10 jours (src/utils/consent.js), l'accès est suspendu.
+// Sans case cochée ni autorisation, l'accès finit par être suspendu (src/utils/consent.js).
 //
 // POST /api/send-parental-consent  Body: { idToken, op: 'lien', resultat? }
 // Rend le lien que l'élève envoie à son parent par message quand il ne connaît
 // pas son adresse (api/_accordParent.js) : le parent la saisit lui-même sur la
 // page de api/approve-consent.js, puis reçoit le même e-mail d'autorisation.
 //
-// GET /api/send-parental-consent (cron Vercel quotidien, voir vercel.json)
-// Relance une fois les parents qui n'ont pas répondu au bout de 2 jours, et
-// relance les élèves qui n'ont pas encore donné l'email d'un parent (« Plus
-// tard ») à J+3, J+10 et J+14 avant la mise en pause du compte (J+3 sauté si
-// le rappel du lendemain l'a déjà demandée). Envoie aussi
-// le rappel du lendemain : première session ou compte créé la veille
-// (api/_rappels.js), et le bilan des premiers jours au parent, à J+3
-// (api/_bilanParent.js). Greffé
-// ici plutôt que dans une 13e fonction (limite du plan Vercel Hobby). Seul
-// Vercel peut l'appeler : il envoie CRON_SECRET dans l'en-tête Authorization.
+// POST /api/send-parental-consent  Body: { idToken, op: 'declarer' }
+// L'élève a coché « Un de mes parents est d'accord » (22/12) : la date et la version de la
+// phrase sont gardées sur sa demande (declareLe, declareVersion). L'app ne peut pas l'écrire
+// elle-même (firestore.rules). L'e-mail du parent devient facultatif : s'il est donné, le
+// parent est prévenu et peut confirmer ou refuser ; son refus l'emporte sur la case.
+//
+// La tâche du soir (relances, rappel du lendemain, bilans…) qui passait par GET ici est
+// découpée en trois lots depuis le 12/12 : api/_tacheSoir.js et api/tache-soir-*.js. Elle
+// importe d'ici relancerParents, relancerEleves et lienAutorisation. GET répond désormais 405.
 
-import { finirPassExpires } from './_passFin.js';
-import { envoyerBlackFridayParents } from './_blackFridayParent.js';
-// Mails du Black Friday par passage du cron (le quota quotidien est partagé, voir BUDGET_*).
-const PLAFOND_BLACK_FRIDAY = 60;
 import { envoyeurMail } from './_fournisseurMail.js';
-import { envoiBorne, adressesRejetees, adressesBloqueesBrevo, BUDGET_PAR_DEFAUT, BUDGET_AVEC_BREVO, PLAFOND_RELANCES_PARENTS, PLAFOND_RELANCES_ELEVES, PART_RELANCES_SANS_BREVO } from './_envoiMails.js';
 import { getDb, getAuthAdmin } from './_firebaseAdmin.js';
+import { verifierAdresseParent } from './_adresseParent.js';
 import { nouvelleDemande, demandeEnCours, jetonDe, lienPartage, scorePartage, MAX_ENVOIS_LIEN } from './_accordParent.js';
-import { DELAI_ADRESSE_MS, DELAI_REPONSE_MS } from '../src/utils/consent.js';
-import { relancerLendemain } from './_rappels.js';
-import { envoyerBilansParent } from './_bilanParent.js';
-import { envoyerLimitesParent } from './_limiteParent.js';
-import { envoyerFinsEssai } from './_finEssai.js';
-import { lienEspaceParent, versionLiens } from './_espaceParent.js';
-import { envoyerNotifs, preparerEnvoi } from './_push.js';
-import { lienOffrir } from './_demandePlus.js'
-import { VENTES_OUVERTES } from './_lancement.js'
-
-export const config = { maxDuration: 60 };
+import { DELAI_ADRESSE_MS, DELAI_REPONSE_MS, VERSION_ACCORD_DECLARE, accordDeclare } from '../src/utils/consent.js';
+import { isUnder15 } from '../src/utils/levels.js';
+import { signalerErreur } from './_sentry.js';
 
 // Un envoi d'email par minute maximum (anti-spam / quota Resend).
 const RESEND_THROTTLE_MS = 60 * 1000;
@@ -108,9 +95,10 @@ export const lienAutorisation = (token, uid) => `https://app.revizapp.fr/api/app
  * Email au parent : première demande, ou relance (avec les jours restants).
  * Avec `resultat` ({ score, total, titre? }), l'élève envoie aussi son score de
  * quiz (carte « Montre ça à tes parents ») : il ouvre le mail, la demande
- * d'autorisation suit, inchangée.
+ * d'autorisation suit, inchangée. Avec `declare`, l'élève a coché l'accord de son parent :
+ * le mail le dit, demande de confirmer, et n'annonce aucune suspension faute de réponse.
  */
-export function mailParent({ prenom, lien, joursRestants = null, resultat = null }) {
+export function mailParent({ prenom, lien, joursRestants = null, resultat = null, declare = false }) {
   const prenomPropre = prenomPourEmail(prenom);
   const safeName = escapeHtml(prenomPropre || 'Votre enfant');
   const relance = joursRestants != null;
@@ -141,7 +129,11 @@ export function mailParent({ prenom, lien, joursRestants = null, resultat = null
           <p style="color: #444; font-size: 15px; line-height: 1.5;">
             ${relance
               ? `Sans votre autorisation d'ici ${jours}, son accès sera suspendu. Un clic suffit.`
-              : `Votre enfant a indiqué avoir moins de 15 ans. La réglementation française
+              : declare
+                ? `Votre enfant a indiqué avoir moins de 15 ans, et que vous étiez d'accord. La réglementation française
+            (RGPD et loi Informatique et Libertés) demande l'autorisation d'un parent :
+            confirmez-la d'un clic. Vous n'êtes pas d'accord ? Dites-le sur la même page, et son accès sera suspendu.`
+                : `Votre enfant a indiqué avoir moins de 15 ans. La réglementation française
             (RGPD et loi Informatique et Libertés) demande l'autorisation d'un parent.
             Un clic suffit.`}
           </p>
@@ -155,7 +147,9 @@ export function mailParent({ prenom, lien, joursRestants = null, resultat = null
           <p style="color: #888; font-size: 13px; margin-top: 24px;">
             ${relance
               ? 'Vous confirmerez sur la page qui s\'ouvre.<br/>'
-              : 'Vous confirmerez sur la page qui s\'ouvre. Ce lien est valable 10 jours.<br/>Sans votre autorisation sous 10 jours, l\'accès de votre enfant à Réviz est suspendu.<br/>'}<br/>
+              : declare
+                ? 'Vous confirmerez sur la page qui s\'ouvre. Ce lien est valable 10 jours.<br/>'
+                : 'Vous confirmerez sur la page qui s\'ouvre. Ce lien est valable 10 jours.<br/>Sans votre autorisation sous 10 jours, l\'accès de votre enfant à Réviz est suspendu.<br/>'}<br/>
             <a href="https://app.revizapp.fr/legal/confidentialite" style="color: #888;">Politique de confidentialité</a>
           </p>
         </div>
@@ -178,8 +172,13 @@ export async function relancerParents({ db, envoyer, maintenant = Date.now() }) 
     if (envoyer.epuise?.()) break;
     const d = doc.data();
     if (d.status !== 'pending' || !demandeEnCours(d) || !d.parentEmail || d.relanceLe) continue;
+    // Accord coché par l'élève : rien n'est suspendu sans réponse, donc pas de rappel au parent.
+    // Parent qui a déjà dit non (demande renvoyée depuis) : on n'insiste pas.
+    if (accordDeclare(d) || d.refusedAt) continue;
     const age = maintenant - (d.firstRequestedAt ?? d.createdAt ?? maintenant);
     if (age < RELANCE_APRES_MS || age >= DELAI_REPONSE_MS) continue;
+    // Adresse rejetée (rebond, blocage) : rien ne partira, inutile de lire le profil.
+    if (envoyer.ecartee?.(d.parentEmail)) continue;
 
     const uid = doc.ref.parent.parent.id;
     const profil = await db.collection('users').doc(uid).get().catch(() => null);
@@ -199,7 +198,7 @@ export async function relancerParents({ db, envoyer, maintenant = Date.now() }) 
   return { relances };
 }
 
-/** Email à l'élève qui n'a pas encore donné l'adresse d'un parent. */
+/** Email à l'élève qui n'a pas encore coché l'accord d'un parent. */
 export function mailEleve({ prenom, joursRestants }) {
   const safeName = escapeHtml(prenomPourEmail(prenom) || '');
   const dernier = joursRestants <= 1;
@@ -215,16 +214,15 @@ export function mailEleve({ prenom, joursRestants }) {
             ${safeName ? `Salut <strong>${safeName}</strong>,` : 'Salut,'}
           </p>
           <p style="color: #444; font-size: 16px; line-height: 1.5;">
-            Comme tu as moins de 15 ans, un de tes parents doit donner son accord pour que tu utilises Réviz.
+            Comme tu as moins de 15 ans, un de tes parents doit être d'accord pour que tu utilises Réviz.
             ${dernier
-              ? 'C\'est le <strong>dernier jour</strong> pour nous donner son email : sans lui, ton compte sera mis en pause demain.'
-              : `Il te reste <strong>${jours}</strong> pour nous donner son email. Sans lui, ton compte sera mis en pause.`}
+              ? 'C\'est le <strong>dernier jour</strong> pour nous le confirmer : sinon, ton compte sera mis en pause demain.'
+              : `Il te reste <strong>${jours}</strong> pour nous le confirmer. Sinon, ton compte sera mis en pause.`}
           </p>
           <p style="color: #444; font-size: 15px; line-height: 1.5;">
-            Ça prend 30 secondes : tu tapes son adresse, il reçoit un email avec un bouton pour accepter. Tu gardes tout ce que tu as révisé.
-            Tu ne connais pas son adresse ? Tu peux aussi lui envoyer un lien par message, depuis le même écran.
+            Demande-lui, puis confirme-le dans Réviz. Ça prend dix secondes, et tu gardes tout ce que tu as révisé.
           </p>
-          <a href="https://app.revizapp.fr/consent-pending" style="display: inline-block; background: #1A1A1A; color: white; padding: 14px 28px; border-radius: 10px; text-decoration: none; font-weight: 600; font-size: 15px;">Donner l'email de mon parent</a>
+          <a href="https://app.revizapp.fr/consent-pending" style="display: inline-block; background: #1A1A1A; color: white; padding: 14px 28px; border-radius: 10px; text-decoration: none; font-weight: 600; font-size: 15px;">Confirmer l'accord de mon parent</a>
           <p style="color: #888; font-size: 13px; margin-top: 24px;">
             <a href="https://app.revizapp.fr/legal/confidentialite" style="color: #888;">Politique de confidentialité</a>
           </p>
@@ -234,8 +232,8 @@ export function mailEleve({ prenom, joursRestants }) {
 }
 
 /**
- * Relance les élèves de moins de 15 ans qui n'ont pas encore donné l'email
- * d'un parent : un email par palier (PALIERS_ELEVE) atteint, jamais deux le
+ * Relance les élèves de moins de 15 ans qui n'ont pas encore coché l'accord
+ * d'un parent (ni donné son email) : un email par palier (PALIERS_ELEVE) atteint, jamais deux le
  * même jour (un palier manqué est rattrapé par le suivant, pas en double).
  * @param {{ db, envoyer, emailDe:(uid:string)=>Promise<string|null>, maintenant?:number }} p
  * @returns {Promise<{ relancesEleves: number }>}
@@ -246,7 +244,7 @@ export async function relancerEleves({ db, envoyer, emailDe, maintenant = Date.n
   for (const doc of demandes.docs) {
     if (envoyer.epuise?.()) break;
     const d = doc.data();
-    if (d.status !== 'pending' || d.parentEmail || !d.createdAt) continue;
+    if (d.status !== 'pending' || d.parentEmail || !d.createdAt || accordDeclare(d)) continue;
     const age = maintenant - d.createdAt;
     if (age >= DELAI_ADRESSE_MS) continue;
     const faits = Array.isArray(d.relancesEleve) ? d.relancesEleve : [];
@@ -285,7 +283,7 @@ export async function relancerEleves({ db, envoyer, emailDe, maintenant = Date.n
  * (le parent tape la sienne, api/approve-consent.js).
  * @param {{ db, uid:string, email:string, prenom?:string|null, resultat?:object|null,
  *   envoyer:(mail:object)=>Promise<any>, maintenant?:number, secret?:string, viaLien?:boolean }} p
- * @returns {Promise<{ ok?:true, alreadyApproved?:true, rateLimited?:true, tropDEnvois?:true }>}
+ * @returns {Promise<{ ok?:true, alreadyApproved?:true, rateLimited?:true, tropDEnvois?:true, echec?:'adresse'|'envoi' }>}
  */
 export async function enregistrerDemande({ db, uid, email, prenom = null, resultat = null, envoyer, maintenant = Date.now(), secret = process.env.CRON_SECRET, viaLien = false }) {
   const docRef = db.collection('users').doc(uid)
@@ -306,6 +304,8 @@ export async function enregistrerDemande({ db, uid, email, prenom = null, result
   }
 
   const { champs, jeton } = nouvelleDemande(uid, { secret });
+  // Accord coché par l'élève : gardé, sauf après un refus du parent (c'est lui qui décide alors).
+  const declare = accordDeclare(d);
   await docRef.set({
     parentEmail: email,
     status: 'pending',
@@ -319,83 +319,71 @@ export async function enregistrerDemande({ db, uid, email, prenom = null, result
     // Suivi du lien partagé : quand il a été préparé pour l'élève, combien d'e-mails en sont partis.
     ...(d?.lienCreeLe ? { lienCreeLe: d.lienCreeLe } : {}),
     ...(viaLien || d?.lienEnvois ? { lienEnvois: (d?.lienEnvois ?? 0) + (viaLien ? 1 : 0) } : {}),
+    ...(declare ? { declareLe: d.declareLe, declareVersion: d.declareVersion ?? null } : {}),
+    // Un parent a déjà dit non : gardé, pour que l'élève ne puisse plus répondre à sa place.
+    ...(d?.refusedAt ? { refusedAt: d.refusedAt } : {}),
   });
 
-  await envoyer({
-    from: EXPEDITEUR,
-    to: email,
-    ...mailParent({ prenom, lien: lienAutorisation(jeton, uid), resultat }),
-  });
+  // L'envoyeur ne lève pas d'exception : il rend { data, error } (api/_fournisseurMail.js).
+  // Avant le 09/12, une erreur passait inaperçue : l'élève lisait « e-mail envoyé » pour rien.
+  let envoi;
+  try {
+    envoi = await envoyer({
+      from: EXPEDITEUR,
+      to: email,
+      ...mailParent({ prenom, lien: lienAutorisation(jeton, uid), resultat, declare }),
+    });
+  } catch (err) {
+    envoi = { error: { name: 'exception', message: err?.message || String(err) } };
+  }
+  if (envoi?.error) {
+    console.error('[send-parental-consent:envoi]', uid, envoi.error.name, envoi.error.message);
+    // La demande redevient ce qu'elle était : sinon l'élève attendrait un e-mail jamais parti,
+    // et le délai de réponse courrait sans que le parent ait rien reçu.
+    await (d ? docRef.set(d) : docRef.delete()).catch(() => {});
+    return { echec: REFUS_ADRESSE.has(envoi.error.name) ? 'adresse' : 'envoi' };
+  }
   return { ok: true };
 }
 
-export default async function handler(req, res) {
-  if (req.method === 'GET') {
-    const secret = process.env.CRON_SECRET;
-    if (!secret || req.headers?.authorization !== `Bearer ${secret}`) return res.status(401).json({ error: 'UNAUTHORIZED' });
-    try {
-      // Borné (api/_envoiMails.js) : le quota de Resend doit laisser passer les e-mails de la soirée.
-      // Avec Brevo (api/_fournisseurMail.js), le lot part chez Brevo (300/jour) et Resend reste libre.
-      const avecBrevo = Boolean(process.env.BREVO_API_KEY);
-      const budget = Number(process.env.BUDGET_MAILS_CRON) || (avecBrevo ? BUDGET_AVEC_BREVO : BUDGET_PAR_DEFAUT);
-      const [rejeteesResend, bloqueesBrevo] = await Promise.all([adressesRejetees(), adressesBloqueesBrevo()]);
-      const envoyer = envoiBorne(envoyeurMail({ lot: true }), {
-        budget,
-        rejetees: new Set([...rejeteesResend, ...bloqueesBrevo]),
-      });
-      // Priorités (18/11) : les relances de l'accord parental sont nombreuses (jusqu'à ~200 par jour)
-      // et passaient en premier sans limite. Chacune a désormais son plafond, et le reste du budget
-      // revient aux envois rares qui suivent.
-      const partRelances = n => avecBrevo ? n : Math.floor(budget * PART_RELANCES_SANS_BREVO);
-      const db = getDb();
-      // Les notifications d'abord : elles ne coûtent rien et ne dépendent pas du quota de Resend.
-      // Jusqu'au 15/11 elles venaient en dernier et la tâche, coupée à 60 s, ne les atteignait
-      // jamais. Le rappel J+1 par e-mail saute ensuite qui a été notifié aujourd'hui.
-      // Pass brevet arrivés à leur fin (api/_passFin.js) : avant le reste, sans e-mail.
-      const passFin = await finirPassExpires({ db }).catch(err => { console.error('[pass]', err?.message || err); return { passFinis: 0 }; });
-      const pousser = await preparerEnvoi();
-      const push = pousser
-        ? await envoyerNotifs({ db, envoyer: pousser }).catch(err => { console.error('[push]', err?.message || err); return { notifs: 0 }; })
-        : { notifs: 0, pushSansCle: true };
-      // Fin de l'essai Réviz+ en tête des e-mails : c'est le seul jour possible pour ce mot (quelques
-      // envois par jour), et il ne touche que des parents ayant donné leur accord, jamais relancés.
-      // Le bilan et la limite, plus bas, se taisent le jour où il part.
-      const finsEssai = await envoyerFinsEssai({ db, envoyer, auth: getAuthAdmin(), lienOffrir: VENTES_OUVERTES ? uid => lienOffrir(uid) : null })
-        .catch(err => { console.error('[fin-essai]', err?.message || err); return { finsEssaiParent: 0 }; });
-      const parents = await relancerParents({ db, envoyer: envoyer.plafond(partRelances(PLAFOND_RELANCES_PARENTS)) });
-      const emailDe = uid => getAuthAdmin().getUser(uid).then(u => u.email || null, () => null);
-      const eleves = await relancerEleves({ db, envoyer: envoyer.plafond(partRelances(PLAFOND_RELANCES_ELEVES)), emailDe });
-      // Un échec du rappel J+1 ne doit pas masquer les relances déjà faites.
-      const lendemain = await relancerLendemain({ db, envoyer, emailDe, auth: getAuthAdmin() })
-        .catch(err => { console.error('[rappel-j1]', err?.message || err); return { rappelsJ1: 0 }; });
-      // Après les relances : un parent relancé aujourd'hui n'a pas son bilan le même jour.
-      const bilans = await envoyerBilansParent({ db, envoyer, lienAutorisation, lienEspace: (uid, u) => lienEspaceParent(uid, { version: versionLiens(u) }), lienOffrir: VENTES_OUVERTES ? uid => lienOffrir(uid) : null, auth: getAuthAdmin() })
-        .catch(err => { console.error('[bilan-parent]', err?.message || err); return { bilansParent: 0 }; });
-      // Après le bilan : un parent qui l'a reçu aujourd'hui n'a pas ce mot le même jour.
-      const limites = await envoyerLimitesParent({ db, envoyer, auth: getAuthAdmin() })
-        .catch(err => { console.error('[limite-parent]', err?.message || err); return { limitesParent: 0 }; });
-      // Black Friday (27-30/11, api/_blackFridayParent.js) : une fois par parent, en dernier (après les
-      // mails attendus : relances, bilans, limites) et plafonné ; le reste part les jours suivants.
-      const blackFriday = await envoyerBlackFridayParents({ db, envoyer: envoyer.plafond(PLAFOND_BLACK_FRIDAY), auth: getAuthAdmin(), lienOffrir: VENTES_OUVERTES ? uid => lienOffrir(uid) : null })
-        .catch(err => { console.error('[black-friday]', err?.message || err); return { blackFridayParents: 0 }; });
-      const bilan = { ...passFin, ...blackFriday, ...parents, ...eleves, ...lendemain, ...finsEssai, ...bilans, ...limites, ...push, emails: envoyer.compte(), budget, budgetEpuise: envoyer.epuise(), adressesEcartees: rejeteesResend.size + bloqueesBrevo.size };
-      // Une ligne par passage dans les journaux de Vercel : jusqu'ici, un budget épuisé coupait la suite sans laisser de trace.
-      console.log('[tache-17h]', JSON.stringify(bilan));
-      return res.status(200).json(bilan);
-    } catch (err) {
-      console.error('[relance-parent]', err?.message || err);
-      return res.status(500).json({ error: 'RELANCE_FAILED' });
-    }
+/**
+ * L'élève a coché « Un de mes parents est d'accord ». Jamais après un refus du parent : lui seul
+ * peut revenir dessus. La première déclaration est gardée, une nouvelle ne la réécrit pas.
+ * @returns {Promise<'declare'|'deja'|'refuse'|'sans-objet'>}
+ */
+export async function declarerAccord({ db, uid, maintenant = Date.now() }) {
+  const refEleve = db.collection('users').doc(uid);
+  const ref = refEleve.collection('parentalConsent').doc('consent');
+  const snap = await ref.get();
+  const declaration = { declareLe: maintenant, declareVersion: VERSION_ACCORD_DECLARE };
+  if (!snap.exists) {
+    // Pas de trace 'pending' (écriture ratée à l'inscription) : la date de naissance dit s'il en faut une.
+    const profil = await refEleve.get();
+    if (!isUnder15(profil.exists ? profil.data()?.birthDate : null)) return 'sans-objet';
+    await ref.set({ status: 'pending', createdAt: maintenant, ...declaration });
+    return 'declare';
   }
+  const d = snap.data() ?? {};
+  if (d.status === 'approved' || accordDeclare(d)) return 'deja';
+  if (d.status === 'refused' || d.refusedAt) return 'refuse';
+  await ref.update(declaration);
+  return 'declare';
+}
+
+// Refus des fournisseurs qui viennent de l'adresse elle-même.
+const REFUS_ADRESSE = new Set(['validation_error', 'invalid_to_address']);
+
+export default async function handler(req, res) {
   if (req.method !== 'POST') return res.status(405).json({ error: 'METHOD_NOT_ALLOWED' });
 
   const { idToken, parentEmail, childName, resultat: resultatBrut, op } = req.body ?? {};
   if (!idToken) return res.status(401).json({ error: 'UNAUTHORIZED' });
   const lien = op === 'lien';
-  if (!lien && (!parentEmail || !childName)) return res.status(400).json({ error: 'MISSING_FIELDS' });
+  const declarer = op === 'declarer';
+  if (!lien && !declarer && (!parentEmail || !childName)) return res.status(400).json({ error: 'MISSING_FIELDS' });
 
   const email = String(parentEmail ?? '').trim();
-  if (!lien && !/^\S+@\S+\.\S+$/.test(email)) return res.status(400).json({ error: 'INVALID_PARENT_EMAIL' });
+  if (!lien && !declarer && !/^\S+@\S+\.\S+$/.test(email)) return res.status(400).json({ error: 'INVALID_PARENT_EMAIL' });
 
   // 1. Authentification : l'uid provient du token vérifié, jamais du body.
   let decoded;
@@ -409,6 +397,19 @@ export default async function handler(req, res) {
   // doivent pas pouvoir envoyer d'e-mails.
   if (decoded.firebase?.sign_in_provider === 'anonymous') {
     return res.status(403).json({ error: 'ANONYMOUS' });
+  }
+
+  // Case « Un de mes parents est d'accord ».
+  if (declarer) {
+    try {
+      const r = await declarerAccord({ db: getDb(), uid });
+      if (r === 'refuse') return res.status(403).json({ error: 'PARENT_A_REFUSE' });
+      return res.status(200).json({ ok: true });
+    } catch (err) {
+      console.error('[send-parental-consent:declarer]', err?.message || err);
+      await signalerErreur(err, 'send-parental-consent:declarer');
+      return res.status(500).json({ error: 'INTERNAL' });
+    }
   }
 
   // Lien à partager : rien n'est envoyé ici, le parent saisira son adresse sur la page du lien.
@@ -427,6 +428,7 @@ export default async function handler(req, res) {
       return res.status(200).json({ ok: true, lien: url });
     } catch (err) {
       console.error('[send-parental-consent:lien]', err?.message || err);
+      await signalerErreur(err, 'send-parental-consent:lien');
       return res.status(500).json({ error: 'INTERNAL' });
     }
   }
@@ -436,6 +438,10 @@ export default async function handler(req, res) {
     return res.status(400).json({ error: 'PARENT_EMAIL_IS_CHILD' });
   }
 
+  // 3. Une adresse qui ne peut rien recevoir (« gmail..com », domaine inexistant) : refusée tout de suite.
+  const verif = await verifierAdresseParent(email);
+  if (!verif.ok) return res.status(400).json({ error: 'INVALID_PARENT_EMAIL', raison: verif.raison, suggestion: verif.suggestion });
+
   try {
     const r = await enregistrerDemande({
       db: getDb(), uid, email, prenom: childName, resultat: await resultatQuiz(resultatBrut),
@@ -443,9 +449,12 @@ export default async function handler(req, res) {
     });
     if (r.alreadyApproved) return res.status(200).json({ ok: true, alreadyApproved: true });
     if (r.rateLimited) return res.status(429).json({ error: 'RATE_LIMITED' });
+    if (r.echec === 'adresse') return res.status(400).json({ error: 'INVALID_PARENT_EMAIL', raison: 'refusee' });
+    if (r.echec) return res.status(502).json({ error: 'EMAIL_NOT_SENT' });
     return res.status(200).json({ ok: true });
   } catch (err) {
     console.error('[send-parental-consent]', err?.message || err);
+    await signalerErreur(err, 'send-parental-consent');
     return res.status(500).json({ error: 'INTERNAL' });
   }
 }

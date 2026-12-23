@@ -35,4 +35,17 @@ describe('mesurer', () => {
     expect(capture).toHaveBeenCalledTimes(50)
     vi.unstubAllEnvs()
   })
+
+  it("transmet les options (envoi immédiat avant la caisse Stripe), en file comme en direct", async () => {
+    vi.stubEnv('MODE', 'production')
+    const { mesurer, brancherPosthog } = await import('../mesure')
+    const capture = vi.fn()
+    mesurer('offre', { etape: 'caisse' }, { send_instantly: true })
+    brancherPosthog({ capture })
+    expect(capture).toHaveBeenCalledWith('offre', { etape: 'caisse' }, { send_instantly: true })
+    mesurer('offre', { etape: 'vue' })
+    expect(capture).toHaveBeenLastCalledWith('offre', { etape: 'vue' })
+    expect(capture.mock.lastCall).toHaveLength(2)
+    vi.unstubAllEnvs()
+  })
 })

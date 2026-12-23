@@ -91,6 +91,20 @@ describe('rappel du lendemain (J+1) — première session', () => {
     expect(borne).not.toHaveBeenCalled()
     expect(auth.listUsers).not.toHaveBeenCalled()
   })
+  it('temps de la tâche écoulé pendant la liste des comptes : plus aucune lecture de profil', async () => {
+    users.tom = { prenom: 'Tom', birthDate: ADULTE }
+    users.zoe = { prenom: 'Zoé', birthDate: ADULTE }
+    let fini = false
+    const lus = []
+    const dbEspion = { collection: nom => {
+      const c = db.collection(nom)
+      return { ...c, doc: uid => { const d = c.doc(uid); return { ...d, get: async () => { lus.push(uid); fini = true; return d.get() } } } }
+    } }
+    const borne = Object.assign(vi.fn(), { epuise: () => fini })
+    expect(await relancer({ db: dbEspion, envoyer: borne, auth: makeAuth([compte('tom'), compte('zoe')]) })).toEqual({ rappelsJ1: 0 })
+    expect(lus).toEqual(['tom'])
+    expect(borne).not.toHaveBeenCalled()
+  })
   it('écrit une fois à l’élève commencé hier, avec le lien du chapitre', async () => {
     users.lea = { prenom: 'Léa', birthDate: ADULTE, premiereSession: SESSION, derniereRevisionAt: HIER }
     expect(await relancer()).toEqual({ rappelsJ1: 1 })
@@ -118,16 +132,17 @@ describe('rappel du lendemain (J+1) — première session', () => {
   })
 
   it('moins de 15 ans sans accord : un mail tourné vers l’accord ; sans date de naissance, après un refus ou une panne : rien', async () => {
-    for (const uid of ['adresse', 'sansdoc', 'attente', 'autorise', 'refuse', 'panne']) users[uid] = { prenom: 'Léa', birthDate: ENFANT, premiereSession: SESSION }
+    for (const uid of ['adresse', 'sansdoc', 'attente', 'autorise', 'coche', 'refuse', 'panne']) users[uid] = { prenom: 'Léa', birthDate: ENFANT, premiereSession: SESSION }
     users.inconnu = { premiereSession: SESSION }
     consents.adresse = { status: 'pending', createdAt: HIER }
     consents.attente = { status: 'pending', parentEmail: 'p@test.fr', token: 't' }
     consents.autorise = { status: 'approved' }
+    consents.coche = { status: 'pending', createdAt: HIER, declareLe: HIER }
     consents.refuse = { status: 'refused' }
     consents.panne = 'panne'
-    expect(await relancer()).toEqual({ rappelsJ1: 4 })
+    expect(await relancer()).toEqual({ rappelsJ1: 5 })
     const mails = Object.fromEntries(envoyer.mock.calls.map(c => [c[0].to.split('@')[0], c[0]]))
-    expect(Object.keys(mails).sort()).toEqual(['adresse', 'attente', 'autorise', 'sansdoc'])
+    expect(Object.keys(mails).sort()).toEqual(['adresse', 'attente', 'autorise', 'coche', 'sansdoc'])
     // Sans adresse de parent (ou sans demande enregistrée) : les exercices d'abord,
     // l'écran de l'accord en lien secondaire, sous le bouton.
     for (const m of [mails.adresse, mails.sansdoc]) {
@@ -135,9 +150,8 @@ describe('rappel du lendemain (J+1) — première session', () => {
       expect(m.html).toContain(`href="${LIEN_PYTHAGORE}"`)
       expect(m.html).toContain('Faire mes exercices →')
       expect(m.html).toContain(`href="${LIEN_ACCORD}"`)
-      expect(m.html).toContain('>Prévenir un parent</a>')
-      expect(m.html).not.toContain('Prévenir un parent →')
-      expect(m.html).toContain('un parent doit dire oui')
+      expect(m.html).toContain('>Confirmer l\'accord d\'un parent</a>')
+      expect(m.html).toContain('un parent doit être d\'accord')
       expect(m.html.indexOf('Faire mes exercices →')).toBeLessThan(m.html.indexOf(LIEN_ACCORD))
     }
     // Parent prévenu, pas encore d'accord : le quiz, et le rappel de la demande.
@@ -148,7 +162,8 @@ describe('rappel du lendemain (J+1) — première session', () => {
     // Accord donné : le mail habituel.
     expect(mails.autorise.html).toContain('Faire mes exercices →')
     expect(mails.autorise.html).not.toContain('parent')
-    expect(updates.map(u => u.id).sort()).toEqual(['adresse', 'attente', 'autorise', 'sansdoc'])
+    expect(mails.coche.html).not.toContain('parent')
+    expect(updates.map(u => u.id).sort()).toEqual(['adresse', 'attente', 'autorise', 'coche', 'sansdoc'])
   })
 
   it('moins de 15 ans sans adresse de parent et adresse non confirmée : liens directs, sans détour par Firebase', async () => {

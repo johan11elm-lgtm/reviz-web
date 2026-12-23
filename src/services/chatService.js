@@ -13,16 +13,13 @@ import { traceCarte } from '../utils/agent.js'
 import { memoriserQuotaCoach } from '../utils/revizPlus.js'
 import { exigerAccordIA } from '../utils/accordIA.js'
 import { noterEssaiIA } from '../utils/essaiIA.js'
+import { jetonSession } from './jetonSession.js'
 
 export { CHAT_MAX_MESSAGE_LENGTH }
 
 const API_URL   = 'https://api.anthropic.com/v1/messages'
 const USE_PROXY = !import.meta.env.VITE_ANTHROPIC_API_KEY ||
                   import.meta.env.VITE_ANTHROPIC_API_KEY.includes('REMPLACER')
-
-async function getIdToken(neuf = false) {
-  try { return (await auth.currentUser?.getIdToken(neuf)) ?? null } catch { return null }
-}
 
 // E-mail confirmé depuis l'ouverture de l'appli (lien cliqué dans le mail, un autre onglet) : le
 // jeton en cache dit encore « pas vérifié » pendant une heure, et Réviz IA n'a pas le bandeau qui
@@ -110,11 +107,11 @@ async function _viaProxy({ lessonId, messages, level, onDelta, onOutil, onCarte,
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ idToken, ...(lessonId ? { lessonId } : { erreurs }), messages, level }),
   })
-  let response = await envoyer(await getIdToken())
+  let response = await envoyer(await jetonSession())
   // Refus « e-mail pas confirmé » alors qu'il vient de l'être : un jeton neuf, une seule nouvelle
   // tentative (le serveur refuse avant de compter la question dans le quota).
   if (response.status === 403 && (await response.clone().text().catch(() => '')) === 'EMAIL_NOT_VERIFIED' && await vientDEtreVerifie()) {
-    response = await envoyer(await getIdToken(true))
+    response = await envoyer(await jetonSession(true))
   }
 
   if (!response.ok) {

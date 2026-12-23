@@ -1,6 +1,7 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { envoyerFinsEssai, mailFinEssai, activiteEssai, essaiFinitBientot } from '../_finEssai.js'
 import { REPONDRE_A } from '../_bilanParent.js'
+import { habiller } from './paquets-profils.js'
 
 const H = 60 * 60 * 1000
 const J = 24 * H
@@ -113,5 +114,51 @@ describe('fin de l’essai — calculs', () => {
     const d = MAINTENANT - 3 * J
     const revs = Array.from({ length: 4 }, (_, i) => ({ revisedAt: d + i, type: 'exercices' }))
     expect(activiteEssai(revs, d, MAINTENANT)).toEqual({ jours: 1, exercices: 4, enPlus: 1 })
+  })
+})
+
+describe('profils lus par paquets (db.getAll, 12/12)', () => {
+  const scenario = () => { eleve('lea'); eleve('tom', { profil: { plan: 'premium' } }); eleve('max', { fin: MAINTENANT + 48 * H }); eleve('ugo') }
+  async function passage(options) {
+    users = {}; consents = {}; revisions = {}
+    envoyer.mockClear()
+    scenario()
+    const h = habiller(db, options)
+    const r = await lancer({ db: h.db })
+    return { r, envois: envoyer.mock.calls.map(c => [c[0].to, c[0].subject, c[0].html]), users: structuredClone(users), h }
+  }
+
+  it('même résultat qu’un profil lu à la fois : mêmes envois, mêmes marqueurs, même ordre (accords en double compris)', async () => {
+    for (const doublons of [false, true]) {
+      const avant = await passage({ doublons })
+      const apres = await passage({ getAll: true, doublons })
+      expect(avant.envois).toHaveLength(2)
+      expect(apres.r).toEqual(avant.r)
+      expect(apres.envois).toEqual(avant.envois)
+      expect(apres.users).toEqual(avant.users)
+      expect(apres.h.paquets).toEqual([['lea', 'tom', 'max', 'ugo']])
+      // Sans doublon, plus aucune lecture de profil une par une.
+      if (!doublons) expect(apres.h.lus).toEqual([])
+    }
+  })
+
+  it('adresse rejetée : écartée avant toute lecture du profil', async () => {
+    users = {}; consents = {}; revisions = {}
+    eleve('lea'); eleve('zoe')
+    const h = habiller(db, { getAll: true })
+    const e = Object.assign(vi.fn(async () => ({ data: { id: 'x' } })), { ecartee: a => a === 'parent-zoe@test.fr' })
+    expect(await lancer({ db: h.db, envoyer: e })).toEqual({ finsEssaiParent: 1 })
+    expect(e.mock.calls.map(c => c[0].to)).toEqual(['parent-lea@test.fr'])
+    expect(h.paquets).toEqual([['lea']])
+    expect(h.lus).toEqual([])
+  })
+
+  it('sans getAll (ou paquet en panne), chaque profil est relu un par un, comme avant', async () => {
+    users = {}; consents = {}; revisions = {}
+    eleve('lea')
+    const h = habiller(db, { getAll: true })
+    h.db.getAll = async () => { throw new Error('UNAVAILABLE') }
+    expect(await lancer({ db: h.db })).toEqual({ finsEssaiParent: 1 })
+    expect(h.lus).toEqual(['lea'])
   })
 })

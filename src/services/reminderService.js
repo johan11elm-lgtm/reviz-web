@@ -55,7 +55,7 @@ export function reminderBody(dueCount) {
       ? `${dueCount} cartes t'attendent pour garder ta série`
       : `1 carte t'attend pour garder ta série`
   }
-  return 'Cinq minutes de révision et ta série continue'
+  return 'Cinq minutes, déjà préparées sur tes cours, et ta série continue'
 }
 
 /**
@@ -100,7 +100,7 @@ async function scheduleDaily(dueCount, maintenant = new Date()) {
   await LocalNotifications.schedule({
     notifications: soirs.map((at, i) => ({
       id: DAILY_IDS[i],
-      title: "C'est l'heure de réviser",
+      title: 'Ta séance du jour est prête',
       body: reminderBody(dueCount),
       schedule: { at, allowWhileIdle: true },
     })),
@@ -220,7 +220,7 @@ export async function noterRevisionDuJour(maintenant = new Date()) {
   await refreshReminder()
 }
 
-// --- Email d'un parent pas encore donné (<15 ans, « Plus tard ») ---
+// --- Accord d'un parent pas encore coché (<15 ans, « Plus tard ») ---
 // Identifiants 3000-3009 : rappels à 18 h 30, 12, 5 et 1 jour(s) avant la
 // mise en pause du compte. Tous annulés puis replanifiés à chaque passage ;
 // jamais de demande de permission ici (seulement si déjà accordée).
@@ -229,8 +229,8 @@ const PARENT_JOURS_AVANT = [12, 5, 1]
 
 export function rappelParent(joursAvant) {
   return joursAvant <= 1
-    ? { title: 'Dernier jour pour ton compte Réviz', body: "Donne l'email d'un de tes parents, sinon ton compte sera mis en pause demain." }
-    : { title: `Plus que ${joursAvant} jours`, body: "Donne l'email d'un de tes parents pour garder ton compte Réviz. 30 secondes." }
+    ? { title: 'Dernier jour pour ton compte Réviz', body: "Un de tes parents est d'accord ? Confirme-le, sinon ton compte sera mis en pause demain." }
+    : { title: `Plus que ${joursAvant} jours`, body: "Un de tes parents est d'accord ? Confirme-le pour garder ton compte Réviz. Dix secondes." }
 }
 
 /**
@@ -264,8 +264,8 @@ const LENDEMAIN_ID = 4000
 
 export function rappelLendemain(titre) {
   return titre
-    ? { title: 'Ton chapitre d\'hier t\'attend', body: `${titre}. Cinq minutes de quiz pour vérifier que tu t'en souviens ?` }
-    : { title: 'Ta révision d\'hier t\'attend', body: 'Cinq minutes de quiz pour vérifier que tu t\'en souviens ?' }
+    ? { title: 'Ton chapitre d\'hier t\'attend', body: `${titre}. Cinq minutes pour vérifier que tu t'en souviens ?` }
+    : { title: 'Ta révision d\'hier t\'attend', body: 'Cinq minutes pour vérifier que tu t\'en souviens ?' }
 }
 
 /**
@@ -318,4 +318,24 @@ export async function planifierRappelFinEssai(fin, maintenant = new Date()) {
       notifications: [{ id: FIN_ESSAI_ID, ...rappelFinEssai(), schedule: { at, allowWhileIdle: true } }],
     })
   } catch { /* jamais bloquant */ }
+}
+
+// --- Toucher un rappel (22/12) ---
+/**
+ * Tous les rappels de révision ouvrent la séance du jour (pages/Seance.jsx). null : le rappel ne
+ * parle pas de révision (accord d'un parent), l'app s'ouvre comme d'habitude.
+ */
+export function adresseDuRappel(id) {
+  const n = Number(id)
+  return n >= PARENT_ID_MIN && n < PARENT_ID_MIN + 10 ? null : '/seance?depuis=iphone'
+}
+
+/** Écoute les rappels touchés ; iOS garde celui qui a ouvert l'app jusqu'à ce qu'on écoute. */
+export function ecouterRappels(ouvrir) {
+  if (!remindersAvailable()) return () => {}
+  const ecoute = Promise.resolve(LocalNotifications.addListener('localNotificationActionPerformed', ({ notification }) => {
+    const adresse = adresseDuRappel(notification?.id)
+    if (adresse) ouvrir(adresse)
+  })).catch(() => null)
+  return () => { ecoute.then(e => e?.remove()) }
 }

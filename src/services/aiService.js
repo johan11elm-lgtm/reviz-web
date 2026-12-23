@@ -4,7 +4,7 @@
 // En production (Vercel) : appel via le proxy /api/analyse.
 // -------------------------------------------------------
 
-import { auth } from './firebaseConfig.js'
+import { jetonSession } from './jetonSession.js'
 import { apiFetch } from './apiClient.js'
 import { MODEL, BRANCH_COLORS, BRANCH_POSITIONS, buildSystemPrompt, buildLessonUserMessage } from '../utils/aiPrompts.js'
 import { downscaleDataUrl } from '../utils/downscaleImage.js'
@@ -21,10 +21,6 @@ const API_URL   = 'https://api.anthropic.com/v1/messages'
 export const ANALYSE_TIMEOUT_MS = 110000
 const USE_PROXY = !import.meta.env.VITE_ANTHROPIC_API_KEY ||
                   import.meta.env.VITE_ANTHROPIC_API_KEY.includes('REMPLACER')
-
-async function getIdToken() {
-  try { return (await auth.currentUser?.getIdToken()) ?? null } catch { return null }
-}
 
 // --- Pré-lancement : démarre l'appel depuis Scan.jsx pour économiser le délai de navigation ---
 // Le streaming est activé dès le pré-lancement ; les events sont forwardés
@@ -145,8 +141,7 @@ export function _parseResult(raw) {
 async function _callProxy(endpoint, payload, onProgress) {
   // Rien ne part chez Anthropic sans l'accord de l'élève (app iOS, règle 5.1.2(i)).
   await exigerAccordIA()
-  let idToken = null
-  try { idToken = await getIdToken() } catch { /* non bloquant */ }
+  const idToken = await jetonSession()
 
   // Progression monotone : le ticker simulé et la valeur réelle de fin se
   // mélangent — sans garde, la barre peut régresser (ex. 80 % → 60 %).

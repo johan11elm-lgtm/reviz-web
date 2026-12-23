@@ -47,6 +47,46 @@ test.describe('Scan : leçon en plusieurs pages', () => {
     expect(envois[0].images).toHaveLength(3)
   })
 
+  // 22/12 : « Réessayer » rechargeait la page. Seule la première photo survivait, et l'envoi partait
+  // avant que Firebase ait rendu la session (401, « Connexion expirée »).
+  test('réseau coupé, puis « Réessayer » : toutes les pages repartent, avec la session', async ({ page }) => {
+    await mockApiRoutes(page)
+    const envois = []
+    await page.route('**/api/analyse-image', route => {
+      const corps = route.request().postDataJSON()
+      envois.push({ pages: corps.images?.length ?? 1, jeton: !!corps.idToken })
+      if (envois.length === 1) return route.abort('connectionreset')
+      if (!corps.idToken) return route.fulfill({ status: 401, body: 'Unauthorized' })
+      return route.fulfill({ status: 200, contentType: 'text/plain; charset=utf-8', body: JSON.stringify(MOCK_AI_RESPONSE) })
+    })
+    await compteRapide(page, { birthDate: '2011-05-01', aller: '/scan' })
+    await page.locator('input[type="file"]').first().setInputFiles(pages(3))
+    await page.getByRole('button', { name: 'Analyser les 3 pages' }).click()
+    await expect(page.getByText('On réessaie dans un instant ?')).toBeVisible()
+    await page.getByRole('button', { name: 'Réessayer' }).click()
+    await expect(page.getByText('La photosynthèse').first()).toBeVisible({ timeout: 20_000 })
+    expect(envois).toEqual([{ pages: 3, jeton: true }, { pages: 3, jeton: true }])
+  })
+
+  test('page rechargée pendant une analyse : l’envoi attend la session', async ({ page }) => {
+    await mockApiRoutes(page)
+    const jetons = []
+    await page.route('**/api/analyse-image', route => {
+      jetons.push(!!route.request().postDataJSON().idToken)
+      if (jetons.length === 1) return route.abort('connectionreset')
+      return route.fulfill({ status: 200, contentType: 'text/plain; charset=utf-8', body: JSON.stringify(MOCK_AI_RESPONSE) })
+    })
+    await compteRapide(page, { birthDate: '2011-05-01', aller: '/scan' })
+    await page.locator('input[type="file"]').first().setInputFiles(pages(1))
+    await page.getByRole('button', { name: 'C’est bon, analyse' }).click()
+    await expect(page.getByText('On réessaie dans un instant ?')).toBeVisible()
+    // Firebase met environ 1,2 s à rendre la session au démarrage ; l'émulateur, lui, est immédiat.
+    await page.route('**/accounts:lookup**', async route => { await new Promise(r => setTimeout(r, 1500)); return route.continue() })
+    await page.reload()
+    await expect(page.getByText('La photosynthèse').first()).toBeVisible({ timeout: 20_000 })
+    expect(jetons).toEqual([true, true])
+  })
+
   test('Réviz+ : au-delà de 3 pages, la bande défile', async ({ page }) => {
     await mockApiRoutes(page)
     await compteRapide(page, { birthDate: '2011-05-01', aller: '/scan', profil: { plan: 'premium' } })

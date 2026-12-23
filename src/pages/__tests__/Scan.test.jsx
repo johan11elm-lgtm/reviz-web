@@ -22,7 +22,7 @@ vi.mock('../../services/historyService', () => ({ loadLessons: () => histoire.le
 vi.mock('../../utils/downscaleImage', () => ({ downscaleDataUrl: async d => d }))
 vi.mock('../../components/revizplus/RevizPlusOffre', () => ({
   DecouvrirRevizPlus: ({ lieu }) => <div role="dialog" aria-label={`offre ${lieu}`} />,
-  PaiementPasAbouti: () => null,
+  PaiementPasAbouti: ({ lieu }) => <div role="dialog" aria-label={`paiement pas abouti ${lieu ?? 'sans lieu'}`} />,
 }))
 vi.mock('../../services/aiService', () => ai)
 // happy-dom fait 1024 px de large : on choisit explicitement mobile ou ordinateur par test.
@@ -59,6 +59,26 @@ describe('<Scan /> — Scanner une leçon', () => {
     expect(screen.getByRole('button', { name: /Prendre une photo/ })).toBeInTheDocument()
     expect(screen.getByRole('button', { name: /Importer une photo/ })).toBeInTheDocument()
     expect(screen.getByText('2 scans restants cette semaine')).toBeInTheDocument()
+  })
+
+  it('caméra : une photo nette est demandée (sinon l’iPhone filme en 640 × 480)', async () => {
+    // Refusée : seule la demande compte ici (happy-dom n'a pas de vrai flux vidéo).
+    const getUserMedia = vi.fn(async () => { throw Object.assign(new Error('refus'), { name: 'NotAllowedError' }) })
+    const avant = Object.getOwnPropertyDescriptor(navigator, 'mediaDevices')
+    Object.defineProperty(navigator, 'mediaDevices', { configurable: true, value: { getUserMedia } })
+    try {
+      renderAt()
+      fireEvent.click(screen.getByRole('button', { name: /Prendre une photo/ }))
+      await waitFor(() => expect(getUserMedia).toHaveBeenCalled())
+      const { video } = getUserMedia.mock.calls[0][0]
+      expect(video.facingMode).toBe('environment')
+      expect(video.width.ideal).toBeGreaterThanOrEqual(1568)
+      expect(video.height.ideal).toBeGreaterThanOrEqual(1080)
+      expect(await screen.findByText('Accès caméra refusé')).toBeInTheDocument()
+    } finally {
+      if (avant) Object.defineProperty(navigator, 'mediaDevices', avant)
+      else delete navigator.mediaDevices
+    }
   })
 
   it('texte trop court : le bouton attend 200 caractères', () => {
@@ -232,5 +252,16 @@ describe('<Scan /> — Scanner une leçon', () => {
   it('?completer avec une leçon inconnue : le scan ordinaire', () => {
     renderAt('/scan?completer=nulle')
     expect(screen.getByRole('heading', { name: 'Scanner une leçon' })).toBeInTheDocument()
+  })
+
+  // 12/12 : Stripe rend le bouton d'origine dans l'adresse d'annulation (api/_checkout.js).
+  it('retour de Stripe sans payer : le lieu de l’adresse va jusqu’à « paiement pas abouti »', () => {
+    renderAt('/scan?revizplus=annule&lieu=fin_essai')
+    expect(screen.getByRole('dialog', { name: 'paiement pas abouti fin_essai' })).toBeInTheDocument()
+  })
+
+  it('retour de Stripe avec un lieu inconnu : ignoré', () => {
+    renderAt('/scan?revizplus=annule&lieu=nimporte')
+    expect(screen.getByRole('dialog', { name: 'paiement pas abouti sans lieu' })).toBeInTheDocument()
   })
 })

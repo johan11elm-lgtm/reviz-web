@@ -11,11 +11,11 @@ import { FORMULE_PAR_DEFAUT, prixDe } from '../../../api/_prix.js';
 import { prochaineRemise, dansCombien, parSemaine } from '../../utils/remiseQuotas';
 import { tarifFondateurOuvert } from '../../../api/_lancement.js';
 import { ACHAT_DANS_L_APP, ACHAT_APPLE, ACHAT_STRIPE } from '../../utils/achat';
-import { formulesApple, formulesAppleEnCache, acheterApple, restaurerApple, introEligible } from '../../services/achatApple';
+import { formulesApple, formulesAppleEnCache, formulesAppleDejaLues, acheterApple, restaurerApple, introEligible } from '../../services/achatApple';
 import { mesurer } from '../../services/mesure';
 import { BoltIcon, CameraIcon, ChatIcon } from '../Icons';
 import { PREMIER_ECRIT } from '../../utils/planBrevet';
-import { PASS_BREVET, BLACK_FRIDAY, passPropose, remiseAffichee, tempsRestant, blackFridayEnCours } from '../../../api/_offres.js';
+import { PASS_BREVET, BLACK_FRIDAY, passPropose, remiseAffichee, tempsRestant, blackFridayEnCours, offreFinEssaiJusquau as offreFinEssaiDuProfil } from '../../../api/_offres.js';
 import '../RevizPlusAnnonce.css';
 import '../reviz/HerosMatiere.css';
 import './RevizPlusOffre.css';
@@ -68,6 +68,7 @@ const TITRES = {
   limite_scan: ['Scanne toutes tes leçons', 'Tes 3 scans de la semaine sont faits. Avec Réviz+, pas de limite.'],
   limite_ia: ['Pose toutes tes questions', 'Tes 10 questions de la semaine sont posées. Avec Réviz+, 50 par jour.'],
   fin_essai: ['Garde Réviz+', 'Ta semaine offerte est finie. Garde tes exercices sans limite.'],
+  carte_fin_essai: ['Garde Réviz+', 'Ta semaine offerte est finie. Garde tes exercices sans limite.'],
   black_friday: ['Black Friday', 'Réviz+ à prix réduit jusqu’au lundi 30 novembre.'],
   coach: ['Réviz IA, chaque jour', 'Avec Réviz+, 50 questions par jour au lieu de 10 par semaine.'],
   scan: ['Scanne sans compter', 'Avec Réviz+, tes scans sont illimités.'],
@@ -131,22 +132,30 @@ export function formulesProposees({ classe, annuel, mensuel, finEssaiJusquau, fo
   return options;
 }
 
-/** « Découvrir Réviz+ » : ce que ça change, la formule, le paiement. */
-export function DecouvrirRevizPlus({ onClose, lieu = 'autre' }) {
+/**
+ * « Découvrir Réviz+ » : ce que ça change, la formule, le paiement.
+ * erreur : message affiché d'emblée (la caisse ouverte en un geste n'a pas abouti, 12/12).
+ * formuleInitiale : la formule cochée d'emblée (repli de la fenêtre de fin d'essai : le mensuel).
+ * promoIndisponible : sur iPhone, l'offre promotionnelle n'a pas pu être signée (prix plein affiché).
+ */
+export function DecouvrirRevizPlus({ onClose, lieu = 'autre', erreur: erreurInitiale = '', formuleInitiale = null, promoIndisponible = false, finEssaiJusquau: finEssaiRecue = null }) {
   const navigate = useNavigate();
   // Tunnel de vente (PostHog) : offre vue → caisse ouverte → payée (UpgradeSuccess).
   useEffect(() => { mesurer('offre', { etape: 'vue', lieu, achat: ACHAT_DANS_L_APP }); }, [lieu]);
   const fondateur = tarifFondateurOuvert();
   const auth = useAuth() ?? {};
+  // La fenêtre de fin d'essai passe la date qu'elle a déduite (profil lu avant la fin de l'essai).
+  const finEssaiJusquau = finEssaiRecue ?? auth.offreFinEssaiJusquau;
   const classe = auth.getUserLevel?.()?.classe;
   // En 3e, le Pass brevet d'abord (26/11) : un paiement, rien à résilier, ce que préfère un parent.
-  const [formule, setFormule] = useState(() => (
+  const [formule, setFormule] = useState(() => formuleInitiale ?? (
     passPropose(classe) && !fondateur ? 'pass'
       // Fin d'essai : le 1er mois à 2,99 € est l'offre faite à l'élève, on la présente d'abord.
-      : remiseAffichee('mensuel', { finEssaiJusquau: auth.offreFinEssaiJusquau, fondateur })?.raison === 'fin_essai' ? 'mensuel'
+      : remiseAffichee('mensuel', { finEssaiJusquau, fondateur })?.raison === 'fin_essai' ? 'mensuel'
       : FORMULE_PAR_DEFAUT));
   const [paiement, setPaiement] = useState(false);
-  const [erreur, setErreur] = useState('');
+  const [erreur, setErreur] = useState(erreurInitiale);
+  useRetourDuCache(() => setPaiement(false));
   const annuel = prixDe('annuel', fondateur);
   const mensuel = prixDe('mensuel', fondateur);
   const [titre, sousTitre] = TITRES[lieu] ?? TITRE_PAR_DEFAUT;
@@ -170,9 +179,10 @@ export function DecouvrirRevizPlus({ onClose, lieu = 'autre' }) {
   async function payer() {
     if (paiement) return;
     setPaiement(true); setErreur('');
-    mesurer('offre', { etape: 'caisse', lieu, formule });
+    // Envoi immédiat : la redirection vers Stripe coupait l'envoi groupé de PostHog (12/12).
+    mesurer('offre', { etape: 'caisse', lieu, formule }, { send_instantly: true });
     try {
-      await startCheckout(formule); // redirection pleine page en cas de succès
+      await startCheckout(formule, { lieu }); // redirection pleine page en cas de succès
     } catch (err) {
       setPaiement(false);
       if (err.message === 'EMAIL_NOT_VERIFIED') navigate('/verify-email', { state: { raison: 'revizplus' } });
@@ -191,9 +201,9 @@ export function DecouvrirRevizPlus({ onClose, lieu = 'autre' }) {
     );
   }
 
-  if (ACHAT_APPLE) return <AchatApple onClose={onClose} lieu={lieu} titre={titre} sousTitre={sousTitre} pour={pour} comparatif={comparatif} classe={classe} finEssaiJusquau={auth.offreFinEssaiJusquau} />;
+  if (ACHAT_APPLE) return <AchatApple onClose={onClose} lieu={lieu} titre={titre} sousTitre={sousTitre} pour={pour} comparatif={comparatif} classe={classe} finEssaiJusquau={finEssaiJusquau} erreurInitiale={erreurInitiale} formuleInitiale={formuleInitiale} promoIndisponible={promoIndisponible} />;
 
-  const options = formulesProposees({ classe, annuel, mensuel, finEssaiJusquau: auth.offreFinEssaiJusquau, fondateur });
+  const options = formulesProposees({ classe, annuel, mensuel, finEssaiJusquau, fondateur });
   const remiseVue = options.find(o => o.id === formule)?.remise ?? options.find(o => o.remise)?.remise ?? null;
   return (
     <Fenetre label="Réviz+" pose="hello" onClose={onClose}>
@@ -247,16 +257,19 @@ export function DecouvrirRevizPlus({ onClose, lieu = 'autre' }) {
  * Black Friday (offre de lancement datée de l'annuel, appliquée par Apple), fin d'essai (offre
  * promotionnelle du mensuel). Les remises affichées viennent d'App Store Connect, jamais de l'app.
  */
-function AchatApple({ onClose, lieu, titre, sousTitre, pour, comparatif, classe, finEssaiJusquau }) {
+function AchatApple({ onClose, lieu, titre, sousTitre, pour, comparatif, classe, finEssaiJusquau, erreurInitiale = '', formuleInitiale = null, promoIndisponible: promoIndisponibleInitiale = false }) {
   const { refreshPremium } = useAuth() ?? {};
   const navigate = useNavigate();
   const [formules, setFormules] = useState(null); // null = chargement
   const [eligible, setEligible] = useState({}); // produit → offre de lancement encore possible
   const [formule, setFormule] = useState(FORMULE_PAR_DEFAUT);
   const [etat, setEtat] = useState(''); // '' | achat | restauration | en_attente | rien
-  const [erreur, setErreur] = useState('');
+  const [erreur, setErreur] = useState(erreurInitiale);
+  // L'offre promotionnelle n'a pas pu être signée (12/12) : plus proposée, sinon chaque toucher
+  // retomberait sur la même erreur. Le mensuel s'affiche alors au prix plein d'Apple.
+  const [promoIndisponible, setPromoIndisponible] = useState(promoIndisponibleInitiale);
   const occupe = etat === 'achat' || etat === 'restauration';
-  const finEssai = remiseAffichee('mensuel', { finEssaiJusquau })?.raison === 'fin_essai';
+  const finEssai = !promoIndisponible && remiseAffichee('mensuel', { finEssaiJusquau })?.raison === 'fin_essai';
 
   useEffect(() => {
     let vivant = true;
@@ -264,7 +277,8 @@ function AchatApple({ onClose, lieu, titre, sousTitre, pour, comparatif, classe,
       .then(f => {
         if (!vivant) return;
         setFormules(f);
-        const premiere = passPropose(classe) && f.pass ? 'pass' : finEssai && f.mensuel?.promo ? 'mensuel' : f[FORMULE_PAR_DEFAUT] ? FORMULE_PAR_DEFAUT : Object.keys(f)[0];
+        const premiere = formuleInitiale && f[formuleInitiale] ? formuleInitiale
+          : passPropose(classe) && f.pass ? 'pass' : finEssai && f.mensuel?.promo ? 'mensuel' : f[FORMULE_PAR_DEFAUT] ? FORMULE_PAR_DEFAUT : Object.keys(f)[0];
         setFormule(premiere);
         introEligible(f).then(e => { if (vivant) setEligible(e); });
       })
@@ -287,21 +301,17 @@ function AchatApple({ onClose, lieu, titre, sousTitre, pour, comparatif, classe,
     if (occupe) return;
     setEtat('achat'); setErreur('');
     const promo = remiseApple(formule)?.raison === 'fin_essai';
-    mesurer('offre', { etape: 'caisse', lieu, formule, magasin: 'apple', ...(promo && { remise: 'fin_essai' }) });
     try {
-      const r = await acheterApple(formule, formules, { promo });
+      const r = await achatAppleMesure({ formule, formules, promo, lieu });
       if (r === 'achete') {
         await refreshPremium?.();
-        mesurer('offre', { etape: 'payee', lieu, formule, magasin: 'apple' });
         bienvenue({ formule, prix: remiseApple(formule)?.prix ?? formules?.[formule]?.prix });
         return;
       }
-      // 26/11 : ce qui se passe après la caisse n'était pas mesuré (annulation ou attente du parent).
-      mesurer('offre', { etape: r === 'annule' ? 'caisse_annulee' : 'caisse_en_attente', lieu, formule, magasin: 'apple' });
       setEtat(r === 'annule' ? '' : r);
     } catch (err) {
-      mesurer('offre', { etape: 'caisse_echec', lieu, formule, magasin: 'apple', raison: err?.message ?? 'inconnue' });
       setEtat('');
+      if (err?.message === 'PROMO_INDISPONIBLE') { setPromoIndisponible(true); setErreur(MESSAGE_PROMO_INDISPONIBLE); return; }
       setErreur('L’achat n’a pas abouti. Rien n’a été prélevé : réessaie dans un moment.');
     }
   }
@@ -329,15 +339,7 @@ function AchatApple({ onClose, lieu, titre, sousTitre, pour, comparatif, classe,
     }
   }
 
-  if (etat === 'en_attente') {
-    return (
-      <Fenetre label="Réviz+" pose="hello" onClose={onClose}>
-        <h2 className="rpo-titre">Demande envoyée</h2>
-        <p className="rpo-sous">Ton parent reçoit la demande sur son téléphone. Dès qu’il l’accepte, Réviz+ s’ouvre ici tout seul.</p>
-        <button type="button" className="rpo-btn" onClick={onClose}>Compris</button>
-      </Fenetre>
-    );
-  }
+  if (etat === 'en_attente') return <DemandeEnvoyee onClose={onClose} />;
 
   const options = [
     ...(passPropose(classe) ? [{ id: 'pass', titre: 'Jusqu’au brevet', cadence: 'une fois', badge: 'Spécial 3e',
@@ -384,14 +386,7 @@ function AchatApple({ onClose, lieu, titre, sousTitre, pour, comparatif, classe,
         {etat === 'achat' ? <><span className="rpo-anneau" aria-hidden="true" />Ouverture de l’App Store…</> : 'Passer à Réviz+'}
       </button>
       <p className="rpo-note rpo-note--centre"><Cadenas />Paiement par l’App Store. Dans un Partage familial, ton parent valide l’achat sur son téléphone.</p>
-      <p className="rpo-note rpo-legal">
-        {!choisie ? 'Abonnement renouvelé automatiquement, '
-          : choisie.id === 'pass' ? `Pass brevet à ${remiseChoisie?.prix ?? formules.pass.prix}, payé une fois, sans renouvellement : Réviz+ jusqu’au ${PASS_BREVET.finTexte}, `
-          : remiseChoisie ? `${remiseChoisie.prix} ${remiseChoisie.detail}, puis abonnement de ${choisie.id === 'annuel' ? 'un an' : 'un mois'} à ${formules[choisie.id].prix}, renouvelé automatiquement, `
-          : `Abonnement de ${choisie.id === 'annuel' ? 'un an' : 'un mois'} à ${formules[choisie.id].prix}, renouvelé automatiquement au même prix, `}
-        payé avec le compte Apple.{choisie?.id !== 'pass' && ' Il se résilie dans Réglages, ton nom, Abonnements, au moins 24 heures avant la fin de la période.'}
-        {' '}<Link to="/legal/cgu" onClick={onClose}>Conditions d’utilisation</Link> · <Link to="/legal/confidentialite" onClick={onClose}>Confidentialité</Link>
-      </p>
+      <ConditionsApple formule={choisie?.id} formules={formules} remise={remiseChoisie} onClose={onClose} />
       <button type="button" className="rpo-lien" onClick={restaurer} disabled={occupe}>
         {etat === 'restauration' ? 'Recherche…' : 'Restaurer mes achats'}
       </button>
@@ -400,9 +395,73 @@ function AchatApple({ onClose, lieu, titre, sousTitre, pour, comparatif, classe,
   );
 }
 
+/**
+ * Achat App Store mesuré de bout en bout (26/11) : caisse, puis payée, annulée, en attente du
+ * parent ou échec. Partagé par la feuille d'offre et la fenêtre de fin d'essai (12/12).
+ * caisse : ce qu'on ajoute à l'événement « caisse » (geste, moment…).
+ * @returns {Promise<'achete'|'annule'|'en_attente'>}
+ */
+async function achatAppleMesure({ formule, formules, promo, lieu, caisse = {} }) {
+  const base = { lieu, formule, magasin: 'apple' };
+  mesurer('offre', { etape: 'caisse', ...base, ...(promo && { remise: 'fin_essai' }), ...caisse });
+  try {
+    const r = await acheterApple(formule, formules, { promo });
+    mesurer('offre', { etape: r === 'achete' ? 'payee' : r === 'annule' ? 'caisse_annulee' : 'caisse_en_attente', ...base });
+    return r;
+  } catch (err) {
+    mesurer('offre', { etape: 'caisse_echec', ...base, raison: err?.message ?? 'inconnue' });
+    throw err;
+  }
+}
+
+/**
+ * Sous un bouton d'achat App Store, ce qu'exige Apple (règle 3.1.2) : durée, prix, renouvellement
+ * automatique, résiliation, conditions d'utilisation et confidentialité.
+ * @param {{ formule?: string, formules: object, remise?: { prix: string, detail: string } | null, onClose?: Function }} p
+ */
+function ConditionsApple({ formule, formules, remise, onClose }) {
+  return (
+    <p className="rpo-note rpo-legal">
+      {!formule ? 'Abonnement renouvelé automatiquement, '
+        : formule === 'pass' ? `Pass brevet à ${remise?.prix ?? formules.pass.prix}, payé une fois, sans renouvellement : Réviz+ jusqu’au ${PASS_BREVET.finTexte}, `
+        : remise ? `${remise.prix} ${remise.detail}, puis abonnement d’${formule === 'annuel' ? 'un an' : 'un mois'} à ${formules[formule].prix}, renouvelé automatiquement, `
+        : `Abonnement d’${formule === 'annuel' ? 'un an' : 'un mois'} à ${formules[formule].prix}, renouvelé automatiquement au même prix, `}
+      payé avec le compte Apple.{formule !== 'pass' && ' Il se résilie dans Réglages, ton nom, Abonnements, au moins 24 heures avant la fin de la période.'}
+      {' '}<Link to="/legal/cgu" onClick={onClose}>Conditions d’utilisation</Link> · <Link to="/legal/confidentialite" onClick={onClose}>Confidentialité</Link>
+    </p>
+  );
+}
+
+/** « Demander l'achat » (Partage familial) : l'achat attend l'accord du parent. */
+function DemandeEnvoyee({ onClose }) {
+  return (
+    <Fenetre label="Réviz+" pose="hello" onClose={onClose}>
+      <h2 className="rpo-titre">Demande envoyée</h2>
+      <p className="rpo-sous">Ton parent reçoit la demande sur son téléphone. Dès qu’il l’accepte, Réviz+ s’ouvre ici tout seul.</p>
+      <button type="button" className="rpo-btn" onClick={onClose}>Compris</button>
+    </Fenetre>
+  );
+}
+
+const MESSAGE_PROMO_INDISPONIBLE = 'L’offre n’a pas pu être appliquée. Le prix normal est affiché, et rien n’a été prélevé.';
+
+/**
+ * Retour arrière depuis Stripe (12/12) : le navigateur peut rendre la page telle qu'on l'a
+ * quittée (cache « page précédente »), bouton figé sur « Un instant… ». On la remet à zéro.
+ * remettreAZero ne doit toucher qu'à des setters et des refs (stables d'un rendu à l'autre).
+ */
+function useRetourDuCache(remettreAZero) {
+  useEffect(() => {
+    const auRetour = e => { if (e.persisted) remettreAZero(); };
+    window.addEventListener('pageshow', auRetour);
+    return () => window.removeEventListener('pageshow', auRetour);
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+}
+
 /** Dans l'app iOS : les prix de l'App Store (null le temps de les lire, {} si l'App Store ne répond pas). */
 function usePrixApple() {
-  const [formules, setFormules] = useState(null);
+  // Déjà lus (carte de l'accueil) : affichés dès le premier rendu.
+  const [formules, setFormules] = useState(() => (ACHAT_APPLE ? formulesAppleDejaLues() : null));
   useEffect(() => {
     if (!ACHAT_APPLE) return undefined;
     let vivant = true;
@@ -485,7 +544,8 @@ export function CarteOffreDuMoment({ classe }) {
           <button type="button" className="rpo-btn" onClick={() => setOuverte(true)}>{offre.bouton}</button>
         </div>
       </section>
-      {ouverte && <DecouvrirRevizPlus lieu={offre.raison} onClose={() => setOuverte(false)} />}
+      {/* 12/12 : la carte a son propre lieu, pour la distinguer de la fenêtre de fin d'essai. */}
+      {ouverte && <DecouvrirRevizPlus lieu={offre.raison === 'fin_essai' ? 'carte_fin_essai' : offre.raison} onClose={() => setOuverte(false)} />}
     </>
   );
 }
@@ -535,7 +595,7 @@ export function AnnonceBlackFriday({ uid, classe, onClose }) {
     setPaiement(true); setErreur('');
     mesurer('offre', { etape: 'caisse', lieu: 'black_friday_annonce', formule });
     try {
-      await startCheckout(formule); // redirection pleine page en cas de succès
+      await startCheckout(formule, { lieu: 'black_friday_annonce' }); // redirection pleine page en cas de succès
     } catch (err) {
       setPaiement(false);
       if (err.message === 'EMAIL_NOT_VERIFIED') { onClose(); navigate('/verify-email', { state: { raison: 'revizplus' } }); }
@@ -573,46 +633,241 @@ export function AnnonceBlackFriday({ uid, classe, onClose }) {
 }
 
 const cleFinEssai = uid => `reviz-fin-essai-vue-${uid}`;
+const cleVeilleFinEssai = uid => `reviz-fin-essai-veille-${uid}`;
 
 /** L'écran de fin d'essai a-t-il déjà été montré sur cet appareil ? */
 export function finEssaiVue(uid) {
   try { return localStorage.getItem(cleFinEssai(uid)) === '1'; } catch { return true; }
 }
 
+/** L'écran de la veille de la fin de l'essai a-t-il déjà été montré sur cet appareil ? */
+export function veilleFinEssaiVue(uid) {
+  try { return localStorage.getItem(cleVeilleFinEssai(uid)) === '1'; } catch { return true; }
+}
+
+// Où Réviz+ s'achète ici (mesure de la fenêtre de fin d'essai).
+const MAGASIN = ACHAT_APPLE ? 'apple' : ACHAT_STRIPE ? 'web' : 'aucun';
+// Sur un bouton qui passe sur deux lignes (téléphone de 390 px), la coupure tombe après le point :
+// « Garder Réviz+ · » puis le prix, collé à sa durée.
+const insecable = t => t.replace(/ /g, ' ');
+
+/** Le jour (AAAA-MM-JJ) et l'heure (« 15 h », « 15 h 30 ») d'un instant, à Paris. */
+function heureDeParis(t) {
+  const p = Object.fromEntries(new Intl.DateTimeFormat('fr-FR', {
+    timeZone: 'Europe/Paris', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23',
+  }).formatToParts(t).map(x => [x.type, x.value]));
+  return { jour: `${p.year}-${p.month}-${p.day}`, h: Number(p.hour), min: Number(p.minute), heure: `${Number(p.hour)} h${p.minute === '00' ? '' : ` ${p.minute}`}` };
+}
+
+/**
+ * Quand finit l'essai, heure de Paris : « aujourd’hui à 15 h », « demain à 15 h », « cette nuit à minuit ».
+ * La veille n'est montrée qu'à moins de 24 h de la fin : ce n'est jamais plus loin que demain.
+ */
+export function quandFinitEssai(fin, maintenant = Date.now()) {
+  const f = heureDeParis(fin), m = heureDeParis(maintenant);
+  if (f.jour === m.jour) return `aujourd’hui à ${f.heure}`;
+  // Fin avant 5 h vue l'après-midi ou le soir : « demain » ferait croire à un jour de plus.
+  if (f.h < 5 && m.h >= 12) return f.h === 0 && f.min === 0 ? 'cette nuit à minuit' : `cette nuit à ${f.heure}`;
+  return `demain à ${f.heure}`;
+}
+
+/** Ce que la version gratuite permet (fin d'essai et veille). */
+function LimitesGratuites() {
+  return (
+    <ul className="rpa-liste">
+      <li><span className="rpa-rond rpa-rond--menthe" aria-hidden="true"><BoltIcon /></span><b>3 séances d’exercices</b><span>par jour</span></li>
+      <li><span className="rpa-rond rpa-rond--lavande" aria-hidden="true"><CameraIcon /></span><b>3 scans de leçons</b><span>par semaine</span></li>
+      <li><span className="rpa-rond rpa-rond--peche" aria-hidden="true"><ChatIcon /></span><b>10 questions à Réviz IA</b><span>par semaine</span></li>
+    </ul>
+  );
+}
+
 /**
  * Fin de l'essai de 7 jours (17/11) : jusqu'ici l'élève retombait sur la limite sans un mot.
  * Une fois par appareil, au retour sur l'accueil : ce qui revient en gratuit, puis l'offre.
+ * 12/12 (A2-01) : le bouton plein ouvre la caisse du mensuel en un geste, le prix écrit dessus
+ * (Stripe sur le site, App Store sur iPhone, au prix lu chez Apple). Si la caisse n'aboutit pas,
+ * on se replie sur la feuille d'offre. Le Pass brevet et l'annuel restent dans « Autres formules ». La veille de la fin (moment « veille »), une fenêtre qui prévient seulement, une
+ * fois par appareil : aucun paiement depuis elle, car l'offre du 1er mois réduit ne commence
+ * qu'à la fin de l'essai (la veille pousserait au prix plein).
+ * fin : la fin de l'essai (ms), connue par l'accueil.
+ * @param {{ uid: string, moment?: 'fin'|'veille', fin?: number|null, onClose: Function }} p
  */
-export function FinEssaiPlus({ uid, onClose }) {
-  const [offre, setOffre] = useState(false);
-  const { offreFinEssaiJusquau } = useAuth() ?? {};
-  // 48 h pour garder Réviz+ avec le 1er mois réduit (26/11, api/_offres.js), au prix du bon magasin.
+export function FinEssaiPlus({ uid, moment = 'fin', fin = null, onClose }) {
+  if (moment === 'veille') return <VeilleFinEssai uid={uid} fin={fin} onClose={onClose} />;
+  return <FinEssaiCaisse uid={uid} fin={fin} onClose={onClose} />;
+}
+
+/** La veille : l'heure réelle de la fin, ce qui revient en gratuit, « Compris ». Rien à payer ici. */
+function VeilleFinEssai({ uid, fin, onClose }) {
+  useEffect(() => {
+    try { localStorage.setItem(cleVeilleFinEssai(uid), '1'); } catch { /* stockage indisponible */ }
+    // Une étape à elle : la série « fin_essai » ne compte que les fenêtres de fin.
+    mesurer('offre', { etape: 'veille_fin_essai', lieu: 'veille_fin_essai', magasin: MAGASIN });
+  }, [uid]);
+  return (
+    <Fenetre label="Dernier jour de Réviz+ offert" onClose={onClose}>
+      <div className="rpo-panneau rpo-panneau--peche rpo-panneau--centre rpo-panneau--veille">
+        <span className="ch-grain" aria-hidden="true" />
+        <Mascot pose="hello" size={150} alt="" aria-hidden="true" />
+      </div>
+      <h2 className="rpa-titre">{Number.isFinite(fin) ? `Ton essai se termine ${quandFinitEssai(fin)}` : 'Ton essai se termine bientôt'}</h2>
+      <p className="rpa-texte">Tu gardes tout ce que tu as révisé. Ensuite, la version gratuite reprend ses limites{' '}:</p>
+      <LimitesGratuites />
+      <button type="button" className="rpo-btn" onClick={onClose}>Compris</button>
+    </Fenetre>
+  );
+}
+
+/** Le jour de la fin : la caisse du mensuel en un geste. */
+function FinEssaiCaisse({ uid, fin, onClose }) {
+  const navigate = useNavigate();
+  const { offreFinEssaiJusquau, refreshPremium, isPremium } = useAuth() ?? {};
+  const [offre, setOffre] = useState(null); // la feuille d'offre : null, ou { erreur, formuleInitiale, promoIndisponible }
+  const [paiement, setPaiement] = useState(false);
+  const [enAttente, setEnAttente] = useState(false);
+  const [, setRecalcul] = useState(0);
+  const [profilRelu, setProfilRelu] = useState(false);
+  const enCours = useRef(false); // pas de double caisse sur un double toucher
+  const mesuree = useRef(false);
   const apple = usePrixApple();
-  const offreDuJour = offreDuMoment({ finEssaiJusquau: offreFinEssaiJusquau, apple });
-  const remise = offreDuJour?.raison === 'fin_essai' ? offreDuJour : null;
+  useRetourDuCache(() => { enCours.current = false; setPaiement(false); });
+
+  // Jusqu'à quand vaut l'offre de 48 h. AuthContext la calcule à la lecture du profil : elle est
+  // nulle si le profil a été lu avant la fin de l'essai (app restée ouverte). On la déduit alors
+  // de la fin de l'essai, avec la règle du serveur (api/_offres.js), le temps de relire le profil
+  // (qui seul sait si l'élève a déjà été abonné) ; ensuite, le profil relu fait foi.
+  const deduite = maintenant => (offreFinEssaiJusquau == null && !profilRelu && !isPremium && Number.isFinite(fin)
+    ? offreFinEssaiDuProfil({ essaiPlus: { fin } }, maintenant) : null);
+  const jusquau = maintenant => offreFinEssaiJusquau ?? deduite(maintenant);
+  // 48 h pour garder Réviz+ avec le 1er mois réduit (26/11, api/_offres.js), au prix du bon magasin.
+  const remiseA = maintenant => {
+    const o = offreDuMoment({ finEssaiJusquau: jusquau(maintenant), apple, maintenant });
+    return o?.raison === 'fin_essai' ? o : null;
+  };
+  const remise = remiseA(Date.now());
+  const mensuelSite = prixDe('mensuel', tarifFondateurOuvert()).montant;
+  // Le geste unique : sur iPhone, seulement une fois le prix de l'App Store lu (sinon la feuille).
+  const direct = ACHAT_STRIPE || (ACHAT_APPLE && !!apple?.mensuel);
+  const bouton = !direct ? 'Garder Réviz+'
+    : `${insecable('Garder Réviz+ ·')} ${insecable(remise ? `${remise.prix} le 1er mois` : `${ACHAT_APPLE ? apple.mensuel.prix : mensuelSite} par mois`)}`;
+  const caisse = { geste: 'direct', moment: 'fin' };
+
   useEffect(() => {
     try { localStorage.setItem(cleFinEssai(uid), '1'); } catch { /* stockage indisponible */ }
-    mesurer('offre', { etape: 'fin_essai' });
-  }, [uid]);
-  if (offre) return <DecouvrirRevizPlus lieu="fin_essai" onClose={onClose} />;
+    // Une seule fois, au montage, sans attendre les prix d'Apple : la remise vient de l'offre de
+    // fin d'essai ; prix_lu dit si le prix d'Apple était déjà sur le bouton. etape « fin_essai »
+    // gardée : les analyses la lisent.
+    if (!mesuree.current) {
+      mesuree.current = true;
+      const avecRemise = remiseAffichee('mensuel', { finEssaiJusquau: jusquau(Date.now()) })?.raison === 'fin_essai';
+      mesurer('offre', { etape: 'fin_essai', lieu: 'fin_essai', moment: 'fin', ...(avecRemise && { remise: 'fin_essai' }), magasin: MAGASIN,
+        ...(ACHAT_APPLE && { prix_lu: !!apple?.mensuel }) });
+    }
+    // Remise déduite de la fin de l'essai : le profil est relu pour la confirmer.
+    if (deduite(Date.now()) == null) return undefined;
+    let vivant = true;
+    Promise.resolve(refreshPremium?.()).catch(() => {}).finally(() => { if (vivant) setProfilRelu(true); });
+    return () => { vivant = false; };
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+
+  /** La caisse n'a pas abouti : la feuille d'offre, mensuel coché, avec le message. */
+  function replier(feuille) {
+    enCours.current = false;
+    setPaiement(false);
+    setOffre({ formuleInitiale: 'mensuel', ...feuille });
+  }
+
+  async function garder() {
+    if (!direct) { setOffre({}); return; }
+    if (enCours.current) return;
+    // Le prix a pu changer depuis l'affichage (fin des 48 h, profil relu) : le libellé se met à
+    // jour, et ce toucher n'ouvre pas la caisse.
+    if ((remiseA(Date.now())?.prix ?? null) !== (remise?.prix ?? null)) { setRecalcul(n => n + 1); return; }
+    enCours.current = true;
+    setPaiement(true);
+    if (ACHAT_APPLE) { await acheterSurIphone(); return; }
+    const mesureCaisse = { lieu: 'fin_essai', formule: 'mensuel', ...caisse, ...(remise && { remise: 'fin_essai' }) };
+    // Envoi immédiat : la redirection pleine page vers Stripe coupe l'envoi groupé de PostHog.
+    mesurer('offre', { etape: 'caisse', ...mesureCaisse }, { send_instantly: true });
+    try {
+      await startCheckout('mensuel', { lieu: 'fin_essai' }); // redirection pleine page en cas de succès
+    } catch (err) {
+      mesurer('offre', { etape: 'caisse_echec', ...mesureCaisse, raison: err?.message ?? 'inconnue' });
+      if (err?.message === 'EMAIL_NOT_VERIFIED') {
+        enCours.current = false;
+        setPaiement(false);
+        onClose();
+        navigate('/verify-email', { state: { raison: 'revizplus' } });
+        return;
+      }
+      replier({ erreur: 'Impossible d’ouvrir le paiement. Réessaie dans un moment.' });
+    }
+  }
+
+  async function acheterSurIphone() {
+    try {
+      const r = await achatAppleMesure({ formule: 'mensuel', formules: apple, promo: !!remise, lieu: 'fin_essai', caisse });
+      if (r === 'achete') {
+        await refreshPremium?.();
+        onClose?.();
+        navigate(`/upgrade-success?${new URLSearchParams({ magasin: 'apple', formule: 'mensuel', prix: remise ? remise.prix : apple.mensuel.prix })}`);
+        return;
+      }
+      // Annulé : la fenêtre reste. En attente : le parent valide « Demander l'achat ».
+      enCours.current = false;
+      setPaiement(false);
+      if (r === 'en_attente') setEnAttente(true);
+    } catch (err) {
+      // Offre promo pas signée : jamais d'achat au prix plein quand le bouton annonçait la remise.
+      // La feuille s'ouvre sans la remise, au prix plein d'Apple, pour ne pas reboucler.
+      if (err?.message === 'PROMO_INDISPONIBLE') replier({ erreur: MESSAGE_PROMO_INDISPONIBLE, promoIndisponible: true });
+      else replier({ erreur: 'L’achat n’a pas abouti. Rien n’a été prélevé : réessaie dans un moment.' });
+    }
+  }
+
+  if (offre) return <DecouvrirRevizPlus lieu="fin_essai" erreur={offre.erreur} formuleInitiale={offre.formuleInitiale} promoIndisponible={offre.promoIndisponible} finEssaiJusquau={jusquau(Date.now())} onClose={onClose} />;
+  if (enAttente) return <DemandeEnvoyee onClose={onClose} />;
   return (
     <Fenetre label="Fin de Réviz+ offert" onClose={onClose}>
-      <div className="rpo-panneau rpo-panneau--peche">
+      <div className={`rpo-panneau rpo-panneau--peche rpo-panneau--fin${ACHAT_DANS_L_APP ? ' rpo-panneau--dense' : ''}`}>
         <span className="ch-grain" aria-hidden="true" />
         <BulleReviz lignes={['Belle semaine avec toi.', 'On continue ensemble ?']} pointe="droite" className="rpo-bulle" />
         <Mascot pose="hello" size={150} alt="" aria-hidden="true" />
       </div>
       <h2 className="rpa-titre">Ta semaine de Réviz+ est finie</h2>
-      <p className="rpa-texte">Tu gardes tout ce que tu as révisé. La version gratuite reprend ses limites :</p>
-      <ul className="rpa-liste">
-        <li><span className="rpa-rond rpa-rond--menthe" aria-hidden="true"><BoltIcon /></span><b>3 séances d’exercices</b><span>par jour</span></li>
-        <li><span className="rpa-rond rpa-rond--lavande" aria-hidden="true"><CameraIcon /></span><b>3 scans de leçons</b><span>par semaine</span></li>
-        <li><span className="rpa-rond rpa-rond--peche" aria-hidden="true"><ChatIcon /></span><b>10 questions à Réviz IA</b><span>par semaine</span></li>
-      </ul>
-      {ACHAT_DANS_L_APP && remise && <p className="rpa-texte"><b>Pour toi, {tempsRestant(remise.jusquau) ?? 'aujourd’hui'} :</b> le 1er mois de Réviz+ à {remise.prix} au lieu de {remise.base}.</p>}
-      {ACHAT_DANS_L_APP && <button type="button" className="rpo-btn" onClick={() => setOffre(true)}>{remise ? remise.bouton : 'Garder Réviz+'}</button>}
-      <DemanderParent lieu="fin_essai" />
-      <button type="button" className={ACHAT_DANS_L_APP ? 'rpo-lien' : 'rpo-btn'} onClick={onClose}>{ACHAT_DANS_L_APP ? 'Continuer en gratuit' : 'Compris'}</button>
+      <p className="rpa-texte">Tu gardes tout ce que tu as révisé. La version gratuite reprend ses limites{' '}:</p>
+      <LimitesGratuites />
+      {ACHAT_DANS_L_APP && remise && <p className="rpa-texte"><b>Pour toi, {tempsRestant(remise.jusquau) ?? 'aujourd’hui'}{' '}:</b> le 1er mois de Réviz+ à {insecable(remise.prix)} au lieu de {insecable(remise.base)}.</p>}
+      {ACHAT_DANS_L_APP && (
+        <button type="button" className={`rpo-btn${direct ? ' rpo-btn--prix' : ''}`} onClick={garder} disabled={paiement} aria-busy={paiement}>
+          {paiement ? <><span className="rpo-anneau" aria-hidden="true" />{ACHAT_APPLE ? 'Ouverture de l’App Store…' : 'Un instant…'}</> : bouton}
+        </button>
+      )}
+      {/* Pour un lecteur d'écran : l'attente est annoncée (invisible à l'écran). */}
+      {ACHAT_DANS_L_APP && <span className="rpo-lecteur" role="status">{paiement ? (ACHAT_APPLE ? 'Ouverture de l’App Store, un instant.' : 'Ouverture du paiement, un instant.') : ''}</span>}
+      {direct && ACHAT_STRIPE && (
+        <p className="rpo-note rpo-note--centre">{remise ? `Puis ${insecable(mensuelSite)} par mois, sans engagement, résiliable à tout moment.` : 'Sans engagement, résiliable à tout moment.'}</p>
+      )}
+      {direct && ACHAT_APPLE && (
+        <>
+          <p className="rpo-note rpo-note--centre"><Cadenas />Paiement par l’App Store. Dans un Partage familial, ton parent valide l’achat sur son téléphone.</p>
+          <ConditionsApple formule="mensuel" formules={apple} remise={remise && { prix: remise.prix, detail: 'le 1er mois' }} onClose={onClose} />
+        </>
+      )}
+      {/* Site seulement (DemanderParent ne s'affiche ni dans l'app iOS ni pour un invité). */}
+      <DemanderParent lieu="fin_essai" enBouton />
+      {/* Les deux sorties sur une ligne quand la largeur le permet : « Continuer en gratuit » reste à l'écran. */}
+      {direct ? (
+        <div className="rpo-liens">
+          <button type="button" className="rpo-lien" onClick={() => setOffre({})} disabled={paiement}>Autres formules</button>
+          <button type="button" className="rpo-lien" onClick={onClose}>Continuer en gratuit</button>
+        </div>
+      ) : (
+        <button type="button" className={ACHAT_DANS_L_APP ? 'rpo-lien' : 'rpo-btn'} onClick={onClose}>
+          {ACHAT_DANS_L_APP ? 'Continuer en gratuit' : 'Compris'}
+        </button>
+      )}
     </Fenetre>
   );
 }
@@ -688,10 +943,12 @@ export function LimiteAtteinte({ type = 'scan', limite, abonne = false, offertJu
  * paiement échoue. On ne devine pas qui tient le téléphone : réessayer (le parent est là) ou
  * envoyer le lien au parent (il paie de chez lui). Rien ne part sans un toucher.
  */
-export function PaiementPasAbouti({ onClose }) {
+export function PaiementPasAbouti({ lieu = null, onClose }) {
   const [offre, setOffre] = useState(false);
-  useEffect(() => { mesurer('offre', { etape: 'paiement_annule' }); }, []);
-  if (offre) return <DecouvrirRevizPlus lieu="paiement_annule" onClose={onClose} />;
+  // lieu : le bouton d'où était parti le paiement, rendu par Stripe dans l'adresse (12/12).
+  useEffect(() => { mesurer('offre', { etape: 'paiement_annule', ...(lieu && { lieu }) }); }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  // Le paiement repris reste attribué au bouton d'origine (fin d'essai…), s'il est connu.
+  if (offre) return <DecouvrirRevizPlus lieu={lieu ?? 'paiement_annule'} onClose={onClose} />;
   return (
     <Fenetre label="Paiement pas terminé" onClose={onClose}>
       <div className="rpo-panneau rpo-panneau--peche">

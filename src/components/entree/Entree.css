@@ -149,6 +149,8 @@
 /* Case CGU */
 .en-case { display: flex; align-items: flex-start; gap: 12px; font-size: 14px; font-weight: 500; line-height: 1.45; cursor: pointer; }
 .en-case input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+/* La première ligne au milieu de la case, que la phrase tienne sur une ligne ou deux. */
+.en-case > span:last-child { padding-top: 3px; }
 .en-case-boite { flex: none; display: flex; align-items: center; justify-content: center; width: 26px; height: 26px; box-sizing: border-box; border: 2px solid var(--en-bord); border-radius: 8px; background: var(--rv-carte); color: transparent; }
 .en-case input:checked + .en-case-boite { border-color: var(--en-vert); background: var(--en-vert); color: #fff; }
 .en-case input:focus-visible + .en-case-boite { outline: 3px solid var(--en-encre); outline-offset: 2px; }

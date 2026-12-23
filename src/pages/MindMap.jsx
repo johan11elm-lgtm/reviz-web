@@ -191,7 +191,7 @@ function MindmapSession() {
   // Façon app Nomad (29/10) : ce que dit Réviz dans le bloc pêche, avec son émote (plus de pantin).
   const reviz = () => (
     <div className="cm-bloc">
-      <span className="cm-bloc-reviz" aria-hidden="true"><Mascot pose={fin ? 'celebration' : 'thinking'} size={isDesktop ? 84 : 70} alt="" /></span>
+      <span className="cm-bloc-reviz" aria-hidden="true"><Mascot icone={false} pose={fin ? 'celebration' : 'thinking'} size={isDesktop ? 84 : 70} alt="" /></span>
       <p className="cm-bloc-txt">{lignes.join(' ').replace(/ ([?!:;])/g, '\u00a0$1')}</p>
     </div>
   )

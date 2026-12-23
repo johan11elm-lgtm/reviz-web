@@ -1,6 +1,7 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { envoyerBilansParent, mailBilanParent, resumeActivite, lienDesaboParent, PORTEE_DESABO, REPONDRE_A } from '../_bilanParent.js'
 import { signatureValide } from '../_rappels.js'
+import { habiller } from './paquets-profils.js'
 
 const J = 24 * 60 * 60 * 1000
 // Jeudi 22/10/2026 à 18 h, heure de Paris (16 h UTC, heure du cron).
@@ -104,6 +105,16 @@ describe('bilan au parent (J+3) — qui le reçoit', () => {
     expect(html).toContain('Donner mon autorisation')
     expect(html).toContain('https://app.revizapp.fr/api/approve-consent?token=tok123&amp;uid=tom')
     expect(html).toContain('après le jeudi 29 octobre')
+  })
+
+  it('accord coché par l’élève : le bilan, sans demande d’accord ni date limite, et sans Réviz+ à offrir', async () => {
+    eleve('zoe', { profil: { prenom: 'Zoé' }, consent: { status: 'pending', token: 'tok', approvedAt: undefined, declareLe: DEMANDE } })
+    eleve('max', { profil: { prenom: 'Max' } })
+    expect(await lancer({ lienOffrir: uid => `https://x/offrir?uid=${uid}` })).toEqual({ bilansParent: 2 })
+    const [zoe, max] = ['parent-zoe@test.fr', 'parent-max@test.fr'].map(a => envoyer.mock.calls.find(c => c[0].to === a)[0].html)
+    expect(zoe).not.toContain('Il manque votre accord')
+    expect(zoe).not.toContain('Offrir Réviz+')
+    expect(max).toContain('Offrir Réviz+')
   })
 
   it('jamais après un refus, un accès suspendu, ni sans lien ou sans adresse', async () => {
@@ -224,5 +235,51 @@ describe('bilan parent : Réviz+ à offrir (11/11)', () => {
     const m = mailBilanParent({ ...base, offrir: 'https://x/offrir', autorisation: { lien: 'https://x/accord', jusquau: Date.now() + 864e5 } })
     expect(m.html).not.toContain('Offrir Réviz+')
     expect(m.html).toContain('Donner mon autorisation')
+  })
+})
+
+describe('profils lus par paquets (db.getAll, 12/12)', () => {
+  const scenario = () => { eleve('lea'); eleve('tom', { profil: { bilansParent: false } }); eleve('max', { revs: [] }); eleve('ugo') }
+  async function passage(options) {
+    users = {}; consents = {}; revisions = {}; lecons = {}; majUsers.length = 0
+    envoyer.mockClear()
+    scenario()
+    const h = habiller(db, options)
+    const r = await lancer({ db: h.db })
+    return { r, envois: envoyer.mock.calls.map(c => [c[0].to, c[0].subject, c[0].html]), users: structuredClone(users), h }
+  }
+
+  it('même résultat qu’un profil lu à la fois : mêmes envois, mêmes marqueurs, même ordre (accords en double compris)', async () => {
+    for (const doublons of [false, true]) {
+      const avant = await passage({ doublons })
+      const apres = await passage({ getAll: true, doublons })
+      expect(avant.envois).toHaveLength(2)
+      expect(apres.r).toEqual(avant.r)
+      expect(apres.envois).toEqual(avant.envois)
+      expect(apres.users).toEqual(avant.users)
+      expect(apres.h.paquets).toEqual([['lea', 'tom', 'max', 'ugo']])
+      // Sans doublon, plus aucune lecture de profil une par une.
+      if (!doublons) expect(apres.h.lus).toEqual([])
+    }
+  })
+
+  it('adresse rejetée : écartée avant toute lecture du profil', async () => {
+    users = {}; consents = {}; revisions = {}; lecons = {}; majUsers.length = 0
+    eleve('lea'); eleve('zoe')
+    const h = habiller(db, { getAll: true })
+    const e = Object.assign(vi.fn(async () => ({ data: { id: 'x' } })), { ecartee: a => a === 'parent-zoe@test.fr' })
+    expect(await lancer({ db: h.db, envoyer: e })).toEqual({ bilansParent: 1 })
+    expect(e.mock.calls.map(c => c[0].to)).toEqual(['parent-lea@test.fr'])
+    expect(h.paquets).toEqual([['lea']])
+    expect(h.lus).toEqual([])
+  })
+
+  it('sans getAll (ou paquet en panne), chaque profil est relu un par un, comme avant', async () => {
+    users = {}; consents = {}; revisions = {}; lecons = {}; majUsers.length = 0
+    eleve('lea')
+    const h = habiller(db, { getAll: true })
+    h.db.getAll = async () => { throw new Error('UNAVAILABLE') }
+    expect(await lancer({ db: h.db })).toEqual({ bilansParent: 1 })
+    expect(h.lus).toEqual(['lea'])
   })
 })

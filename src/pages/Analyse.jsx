@@ -21,6 +21,7 @@ import { BulleReviz } from '../components/reviz/BulleReviz';
 import { TEINTES, varsTeinte as variablesTeinte } from '../utils/teinteMatiere';
 import { getScanStatus } from '../services/scanLimitService';
 import { track, scanErrorCode } from '../services/statsService';
+import { garderEcranAllume } from '../services/ecranAllume';
 import { jouerSon } from '../utils/sons';
 import { subjectInfo, subjectMascot } from '../utils/subjects';
 import { resumeReadingMinutes } from '../utils/resume';
@@ -164,6 +165,20 @@ export default function Analyse() {
   const { currentUser, getUserLevel, isGuest, hasRevizPlus, revizPlusOffert } = useAuth();
   const userLevel  = getUserLevel();
   const calledRef  = useRef(false);
+  const montee = useRef(false);
+  const veille = useRef({ vue: false, relancee: false }); // app passée en arrière-plan pendant l'analyse
+
+  useEffect(() => {
+    montee.current = true;
+    return () => { montee.current = false; };
+  }, []);
+  useEffect(() => {
+    if (!isLoading) return undefined;
+    const relacher = garderEcranAllume();
+    const noter = () => { if (document.visibilityState === 'hidden') veille.current.vue = true; };
+    document.addEventListener('visibilitychange', noter);
+    return () => { document.removeEventListener('visibilitychange', noter); relacher(); };
+  }, [isLoading]);
 
   useEffect(() => {
     if (calledRef.current) return;
@@ -236,6 +251,7 @@ export default function Analyse() {
         jouerSon('fiche');
       })
       .catch(err => {
+        if (repriseApresVeille(err)) return;
         setError(err.message);
         setIsLoading(false);
         track('scan_erreur', { code: scanErrorCode(err?.message), source: 'texte', ...(err?.raison ? { raison: err.raison } : {}) });
@@ -268,11 +284,43 @@ export default function Analyse() {
         jouerSon('fiche');
       })
       .catch(err => {
+        if (repriseApresVeille(err)) return;
         setError(err.message);
         setIsLoading(false);
         setRaison(err?.raison ?? null);
         track('scan_erreur', { code: scanErrorCode(err?.message), source: 'photo', ...(err?.raison ? { raison: err.raison } : {}) });
       });
+  }
+
+  // App mise en veille pendant l'analyse : iOS a coupé la requête, le réseau n'y est pour rien.
+  // On relance tout seul, une fois, quand l'élève revient sur l'app.
+  function repriseApresVeille(err) {
+    if (!['NETWORK_ERROR', 'TIMEOUT'].includes(err?.message)) return false;
+    if (!montee.current || !veille.current.vue || veille.current.relancee) return false;
+    veille.current.relancee = true;
+    const reprendre = () => {
+      if (document.visibilityState !== 'visible') return;
+      document.removeEventListener('visibilitychange', reprendre);
+      if (montee.current) relancer();
+    };
+    document.addEventListener('visibilitychange', reprendre);
+    reprendre();
+    return true;
+  }
+
+  // Relance l'analyse sur place. Recharger la page (avant le 22/12) perdait les photos au-delà de
+  // la première, et l'envoi repartait avant la session : « Connexion expirée ».
+  function relancer() {
+    const texte = localStorage.getItem('reviz-lesson-text');
+    const photo = localStorage.getItem('reviz-captured-image');
+    if (!texte && !photo) { navigate('/scan', { replace: true }); return; }
+    veille.current.vue = false;
+    setError(null);
+    setRaison(null);
+    setProgress(0);
+    setIsLoading(true);
+    if (texte) callApi(texte);
+    else callApiImage(photo);
   }
 
   function useMockFallback() {
@@ -334,22 +382,22 @@ export default function Analyse() {
     titre: emailConfirme ? 'E-mail confirmé' : errInfo.title,
     texte: emailConfirme ? 'Tu peux scanner toutes tes leçons.' : errInfo.sub,
     carteEmail: !emailConfirme,
-    action: emailConfirme ? ['Analyser ma leçon', () => window.location.reload()] : null,
+    action: emailConfirme ? ['Analyser ma leçon', relancer] : null,
     autre: ['Plus tard', () => navigate('/cours', { replace: true })],
   } : ['NETWORK_ERROR', 'TIMEOUT'].includes(error) ? {
     humeur: 'inquiet',
     lignes: ['La connexion s’est coupée.', parPhoto ? 'Ta photo n’est pas perdue.' : 'Ton texte n’est pas perdu.'],
     titre: 'On réessaie dans un instant ?',
     texte: 'Vérifie ton Wi-Fi ou tes données mobiles, puis relance l’envoi.',
-    action: ['Réessayer', () => window.location.reload()],
+    action: ['Réessayer', relancer],
     autre: ['Plus tard', () => navigate('/cours', { replace: true })],
   } : {
     humeur: 'inquiet', geste: 'gratterTete',
     lignes: [errInfo.title + (/[.!?]$/.test(errInfo.title) ? '' : '.'), 'Rien de grave, on recommence.'],
     titre: errInfo.title,
     texte: errInfo.sub,
-    // Accord refusé : la leçon est toujours là, recharger relance l'analyse (et redemande l'accord).
-    action: error === 'ACCORD_IA_REFUSE' ? ['Réessayer', () => window.location.reload()]
+    // Accord refusé : la leçon est toujours là, on relance l'analyse sur place (l'accord est redemandé).
+    action: error === 'ACCORD_IA_REFUSE' ? ['Réessayer', relancer]
       : errInfo.cta ? [errInfo.cta.label, () => navigate(errInfo.cta.to, { replace: true })] : ['Retour au scan', verScan],
     // Refus « pas une leçon » : la même leçon existe souvent déjà dans le programme, l'élève révise quand même.
     autre: error === 'NON_SCOLAIRE'
@@ -403,7 +451,7 @@ export default function Analyse() {
   const nbFaites = etapes.filter(e => e.statut === 'fait').length;
   const carteMentaleVue = aOuvert('mindmap');
 
-  // Juste après un scan, la fiche a remplacé le scan : « Mes leçons » mène aux leçons scannées.
+  // Juste après un scan, la fiche a remplacé le scan : « Mes cours » mène aux leçons scannées.
   const retour = () => (location.state?.depuisScan ? navigate('/cours', { replace: true })
     : window.history.state?.idx > 0 ? navigate(-1) : navigate(fromProgramme ? '/programme' : '/cours'));
   const points = displayLesson.keyPoints?.length ? displayLesson.keyPoints : (displayLesson.excerpt ? [displayLesson.excerpt] : []);
@@ -427,7 +475,7 @@ export default function Analyse() {
   const boutonRetour = (
     <button type="button" className="ch-retour" onClick={retour}>
       <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
-      {fromProgramme ? 'Programme' : 'Mes leçons'}
+      {fromProgramme || location.state?.depuisProgramme ? 'Programme' : 'Mes cours'}
     </button>
   );
   const entete = (
@@ -436,7 +484,7 @@ export default function Analyse() {
       <div className="nf-titre-ligne">
         <span className="nf-emote" aria-hidden="true"><Mascot pose={subjectMascot(displayLesson.subject)} size={isDesktop ? 60 : 50} alt="" /></span>
         <div className="nf-titres">
-          <span className="nf-surtitre">{displayLesson.subject} · {fromProgramme ? 'Programme' : 'Leçon scannée'}</span>
+          <span className="nf-surtitre">{displayLesson.subject} · {fromProgramme ? 'Programme' : 'Cours scanné'}</span>
           <h1 className="nf-titre">{displayLesson.title}</h1>
         </div>
       </div>

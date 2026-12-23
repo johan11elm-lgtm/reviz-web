@@ -1,6 +1,6 @@
 import { useState, useEffect, useMemo, useRef } from 'react'
 import { useNavigate, useLocation } from 'react-router-dom'
-import { fermerVersFiche, versExercice } from '../utils/navigation'
+import { fermerVersAccueil, fermerVersFiche, versExercice } from '../utils/navigation'
 import { recordRevision, markRevisionDone, loadRevisions } from '../services/revisionService'
 import { loadLessons } from '../services/historyService'
 import { getCardState, countDueCards } from '../services/srsService'
@@ -16,6 +16,7 @@ import { MontreParent } from '../components/MontreParent'
 import { InviterFin } from '../components/InviterFin'
 import { RappelDemain } from '../components/RappelDemain'
 import { ControleDemande } from '../components/ControleDemande'
+import { FinSeance, useSeanceDuJour } from '../components/FinSeance'
 import { CoachChat } from '../components/CoachChat'
 import { useAuth } from '../context/AuthContext'
 import { useIsDesktop } from '../hooks/useMediaQuery'
@@ -109,16 +110,18 @@ function QuizSession() {
     const le = erreursNoteesLe(uid, localStorage.getItem('reviz-current-lesson-id'))
     return le && jourParis(new Date(le)) === jourParis(new Date(Date.now() - 86_400_000)) ? 'Hier' : 'La dernière fois'
   })
+  // En séance du jour (?seance=1 ou 2) : le nombre de questions annoncé, puis la suite de la séance.
+  const duJour = useSeanceDuJour()
   const questions = useMemo(() => {
     const toutes = getQuestions()
     if (premiere) return questionsPremiere(toutes)
     if (modeErreurs) {
       const ratees = new Set(erreursDe(uid, localStorage.getItem('reviz-current-lesson-id')))
       const filtre = toutes.filter(q => ratees.has(q.question))
-      if (filtre.length) return modeDefi ? filtre.slice(0, 3) : filtre
+      if (filtre.length) return modeDefi ? filtre.slice(0, 3) : duJour ? filtre.slice(0, duJour.etape.nb) : filtre
     }
-    return toutes
-  }, [premiere, modeErreurs, modeDefi, uid])
+    return duJour ? toutes.slice(0, duJour.etape.nb) : toutes
+  }, [premiere, modeErreurs, modeDefi, uid, duJour])
   useEffect(() => { if (modeDefi) track('defi_ouvert', { depuis: new URLSearchParams(location.search).get('depuis') }) }, [])
   const ai = useMemo(() => lireAi(), [])
   const lessonTitle = useMemo(() => getLessonTitle(), [])
@@ -227,7 +230,7 @@ function QuizSession() {
     return () => clearTimeout(t)
   }, [])
 
-  const fermer = () => (premiere ? navigate('/', { replace: true }) : fermerVersFiche(navigate, location))
+  const fermer = () => (premiere ? navigate('/', { replace: true }) : duJour ? fermerVersAccueil(navigate, location) : fermerVersFiche(navigate, location))
   const boutonFermer = isDesktop
     ? <button type="button" className="fc-fermer fc-fermer--pilule" onClick={fermer}><Croix taille={18} />Fermer</button>
     : <button type="button" className="fc-fermer" onClick={fermer} aria-label="Fermer"><Croix /></button>
@@ -336,7 +339,7 @@ function QuizSession() {
     const lecon = coachLessonId ? loadLessons().find(l => l.id === coachLessonId) ?? null : null
     // Une demande à la fois : le contrôle d'abord ; sinon (ou après « Pas de contrôle prévu »),
     // « Invite un ami » (11/11, jamais à la première séance) et le rappel de 17 h.
-    const montre = <><ControleDemande lieu={premiere ? 'fin_accueil' : 'fin_seance'} apres={<>{!premiere && <InviterFin score={nbJustes} total={questions.length} />}<RappelDemain /></>} /><MontreParent score={nbJustes} total={questions.length} lecon={lecon} /></>
+    const montre = duJour ? <FinSeance n={duJour.n} score={nbJustes} total={questions.length} lecon={lecon} /> : <><ControleDemande lieu={premiere ? 'fin_accueil' : 'fin_seance'} apres={<>{!premiere && <InviterFin score={nbJustes} total={questions.length} />}<RappelDemain /></>} /><MontreParent score={nbJustes} total={questions.length} lecon={lecon} /></>
     const boutons = premiere ? (
       <div className="qz-fin-actions">
         <button type="button" className="fc-btn fc-btn--orange rv-bandes" onClick={fermer}>Continuer</button>
@@ -361,16 +364,15 @@ function QuizSession() {
           {isDesktop ? (
             <div className="qz-fin-grille">
               <div className="qz-fin-gauche">{score}{reviz(220, 'fier', 'saut')}{pastilles}</div>
-              <div className="qz-fin-droite"><BilanXp gain={gain} uid={uid} />{montre}{premiere ? <>{boutons}{aRevoir}</> : <>{parcours}{aRevoir}{boutons}<FormatFeedback format="quiz" question="Ce quiz t'a aidé ?" /><button type="button" className="fc-lien" onClick={fermer}>Retour au chapitre</button></>}</div>
+              <div className="qz-fin-droite">{duJour ? <>{montre}<BilanXp gain={gain} uid={uid} /></> : <><BilanXp gain={gain} uid={uid} />{montre}</>}{duJour ? <>{parcours}{aRevoir}</> : premiere ? <>{boutons}{aRevoir}</> : <>{parcours}{aRevoir}{boutons}<FormatFeedback format="quiz" question="Ce quiz t'a aidé ?" /><button type="button" className="fc-lien" onClick={fermer}>Retour au chapitre</button></>}</div>
             </div>
           ) : (
             <>
               {score}
               {reviz(170, 'fier', 'saut')}
               {pastilles}
-              <BilanXp gain={gain} uid={uid} />
-              {montre}
-              {premiere ? <>{boutons}{aRevoir}</> : (
+              {duJour ? <>{montre}<BilanXp gain={gain} uid={uid} /></> : <><BilanXp gain={gain} uid={uid} />{montre}</>}
+              {duJour ? <>{parcours}{aRevoir}</> : premiere ? <>{boutons}{aRevoir}</> : (
                 <>
                   {parcours}
                   {aRevoir}
@@ -411,7 +413,7 @@ function QuizSession() {
     <div className={`qz-correction${juste ? ' is-juste' : ' is-faux'}`} role="status">
       <div className="qz-correction-haut">
         <span className="qz-correction-perso" aria-hidden="true">
-          <span className={`qz-correction-reviz ${juste ? 'rv-saut' : 'rv-secousse'}`}><Mascot pose={juste ? 'celebration' : 'confused'} size={isDesktop ? 60 : 52} alt="" /></span>
+          <span className={`qz-correction-reviz ${juste ? 'rv-saut' : 'rv-secousse'}`}><Mascot icone={false} pose={juste ? 'celebration' : 'confused'} size={isDesktop ? 60 : 52} alt="" /></span>
           {juste && <Etincelles r0={32} r1={46} />}
         </span>
         <span className="qz-verdict">{juste ? 'Bonne réponse' : 'Pas tout à fait'}</span>

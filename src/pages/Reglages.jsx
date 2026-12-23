@@ -266,7 +266,7 @@ export default function Reglages() {
     if (paiement) return;
     setPaiement(formule); setBillingError('');
     try {
-      await startCheckout(formule); // redirection pleine page en cas de succès
+      await startCheckout(formule, { lieu: 'reglages' }); // redirection pleine page en cas de succès
     } catch (err) {
       setPaiement(null);
       if (err.message === 'EMAIL_NOT_VERIFIED') navigate('/verify-email', { state: { raison: 'revizplus' } });

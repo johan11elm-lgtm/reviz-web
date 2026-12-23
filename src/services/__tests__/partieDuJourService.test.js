@@ -5,13 +5,14 @@ const updateDoc = vi.fn(async () => {})
 let compte = { jeux: { jours: ['2026-10-20'], record: 9000 } }
 const getDoc = vi.fn(async () => {
   if (compte === null) throw new Error('hors ligne')
-  return { data: () => compte }
+  return { exists: () => true, data: () => compte }
 })
 vi.mock('../firebaseConfig', () => ({ db: {} }))
 vi.mock('firebase/firestore', () => ({
   doc: (_db, ...chemin) => chemin.join('/'),
   updateDoc: (...a) => updateDoc(...a),
   getDoc: (...a) => getDoc(...a),
+  waitForPendingWrites: async () => {}, setDoc: vi.fn(), serverTimestamp: vi.fn(),
   arrayUnion: (...jours) => ({ arrayUnion: jours }),
 }))
 vi.mock('../statsService', () => ({ track: () => {} }))
@@ -87,6 +88,15 @@ describe('La partie du jour', () => {
     // Rien de plus grand que le compte : aucune écriture (ni record 300, ni score 300).
     expect(updateDoc).not.toHaveBeenCalled()
     expect(etatDuJour('abc', '2026-10-23')).toMatchObject({ score: 9000, record: 9000 })
+  })
+
+  it('2 — fiche lue vide pendant une écriture : relue, le record du compte n’est pas remplacé', async () => {
+    getDoc.mockResolvedValueOnce({ exists: () => false, data: () => undefined })
+    enregistrerPartieDuJour('abc', 300, '2026-10-20')
+    await vi.waitFor(() => expect(getDoc).toHaveBeenCalledTimes(2))
+    await vider()
+    expect(etatDuJour('abc', '2026-10-20').record).toBe(9000)
+    expect(updateDoc.mock.calls.every(([, maj]) => !('jeux.record' in maj))).toBe(true)
   })
 
   it('2 — lecture impossible : aucune écriture, et le local est renvoyé à la prochaine synchro réussie', async () => {

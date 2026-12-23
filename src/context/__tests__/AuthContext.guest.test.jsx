@@ -22,6 +22,7 @@ vi.mock('firebase/auth', () => ({
 vi.mock('../../services/retourService', () => ({ noterOuverture: () => {} }));
 vi.mock('firebase/firestore', () => ({
   getDoc: (...a) => fb.getDoc(...a),
+  waitForPendingWrites: async () => {},
   setDoc: (...a) => fb.setDoc(...a),
   doc: (db, ...path) => path.join('/'),
   collection: vi.fn(), getDocs: vi.fn(), deleteDoc: vi.fn(), query: vi.fn(), orderBy: vi.fn(),

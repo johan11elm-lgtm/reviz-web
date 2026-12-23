@@ -202,7 +202,7 @@ export default function Profile() {
     const c = conseil(prochain);
     return (
       <div className="mo-prochain">
-        <span className="mo-prochain-rond" aria-hidden="true"><Mascot pose={prochain.pose} size={isDesktop ? 84 : 60} alt="" /></span>
+        <span className="mo-prochain-rond" aria-hidden="true"><Mascot pose={prochain.pose} size={isDesktop ? 72 : 60} alt="" /></span>
         <div className="mo-prochain-txt">
           <span className="mo-sur mo-sur--orange">Prochain badge</span>
           <b>{prochain.label}</b>
@@ -222,7 +222,7 @@ export default function Profile() {
             <button type="button" className={`mo-badge${b.locked ? ' is-verrou' : ''}`} onClick={() => setDetail({ b, i })}
               aria-label={b.locked ? `${b.label} : ${b.hint} (${b.current} / ${b.target})` : `${b.label} : obtenu`}>
               <span className="mo-badge-rond" style={{ background: fond, boxShadow: `0 5px 0 ${tranche}` }} aria-hidden="true">
-                <Mascot pose={b.pose} size={isDesktop ? 72 : 64} alt="" />
+                <Mascot pose={b.pose} size={isDesktop ? 60 : 54} alt="" />
                 {!b.locked && <span className="mo-badge-coche"><Coche /></span>}
               </span>
               <b>{b.label}</b>
@@ -290,7 +290,7 @@ export default function Profile() {
         return (
           <Feuille titre={b.label} onClose={() => setDetail(null)} grand={isDesktop}>
             <div className="mo-detail">
-              <span className={`mo-detail-rond${b.locked ? ' is-verrou' : ''}`} style={{ background: fond, boxShadow: `0 6px 0 ${tranche}` }} aria-hidden="true"><Mascot pose={b.pose} size={130} alt="" /></span>
+              <span className={`mo-detail-rond${b.locked ? ' is-verrou' : ''}`} style={{ background: fond, boxShadow: `0 6px 0 ${tranche}` }} aria-hidden="true"><Mascot icone pose={b.pose} size={104} alt="" /></span>
               <span className="mo-sur mo-sur--doux">Badge {i + 1} sur {badges.length}</span>
               <h2 className="mo-detail-nom">{b.label}</h2>
               <p className="mo-detail-txt">{b.hint}</p>

@@ -4,7 +4,7 @@ import { jourParis } from '../src/utils/retour.js'
 import { buildAgentRequest, AGENT_MAX_TOURS } from '../src/utils/agent.js'
 import { boucleAgent, sourcesFirestore, sanitizeErreurs } from './_agent.js'
 import { getDb, getAuthAdmin } from './_firebaseAdmin.js'
-import { compteVerifie } from './_compteVerifie.js'
+import { limiteSansEmail } from './_compteVerifie.js'
 import { consumeChatQuota, refundChatQuota, CHAT_FREE_LIMIT, CHAT_FREE_PERIODE, CHAT_PREMIUM_LIMIT, CHAT_PREMIUM_PERIODE } from './_chatQuota.js'
 import { LANCEMENT_CHAT_LIMIT } from './_lancement.js'
 import { revizPlusOffertServeur } from './_offert.js'
@@ -62,9 +62,9 @@ export default async function handler(req, res) {
     return res.status(401).send('Unauthorized')
   }
   const uid = decoded.uid
-  // E-mail pas encore confirmé (cf. _compteVerifie.js) : quelques questions d'essai,
+  // Compte anonyme de la Battle (cf. _compteVerifie.js) : quelques questions d'essai,
   // ensuite EMAIL_NOT_VERIFIED (_chatQuota.js, CHAT_SANS_EMAIL).
-  const sansEmail = !compteVerifie(decoded)
+  const sansEmail = limiteSansEmail(decoded)
 
   // 2. Contexte = la leçon Firestore de CET élève (le client n'envoie qu'un id,
   //    jamais le contenu du system prompt) + plan pour le quota. En agent, pas de

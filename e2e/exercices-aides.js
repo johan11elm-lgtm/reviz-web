@@ -116,3 +116,12 @@ export async function jouerSeance(page, seance, { faux = -1 } = {}) {
   }
   await expect(page.getByText('Séance terminée')).toBeVisible()
 }
+
+/**
+ * Fin de la séance d'accueil (et de la première étape de la séance du jour) : l'élève s'arrête là.
+ * Les demandes (contrôle, parent, rappel) ne viennent qu'ensuite, une à la fois (22/12).
+ */
+export async function arreterLa(page) {
+  await page.getByRole('button', { name: 'M’arrêter là' }).click({ timeout: 15_000 })
+  await expect(page.getByRole('heading', { name: 'C’est fait pour aujourd’hui' })).toBeVisible()
+}

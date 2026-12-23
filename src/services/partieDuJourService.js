@@ -7,7 +7,8 @@
 // l'élève d'un appareil à l'autre ; un invité ne garde que l'appareil.
 // -------------------------------------------------------
 import { db } from './firebaseConfig'
-import { doc, getDoc, updateDoc, arrayUnion } from 'firebase/firestore'
+import { doc, updateDoc, arrayUnion } from 'firebase/firestore'
+import { getUserProfile } from './userProfileService.js'
 import { isGuestUid } from './guestService'
 import { jourParis, ecartJours } from './retourService'
 
@@ -110,8 +111,8 @@ const nombreOk = n => (typeof n === 'number' && Number.isFinite(n) && n >= 0 ? n
  * qu'il n'a pas encore (arrayUnion et maximum, jamais plus petit que ce qu'il a). Lance si la lecture échoue.
  */
 async function fusionnerAvecCompte(uid, aujourdhui = jourParis()) {
-  const snap = await getDoc(doc(db, 'users', uid))
-  const j = snap.data()?.jeux ?? {}
+  // Fiche relue en cas de doute : la croire vide ferait écrire un record plus petit que celui du compte.
+  const j = (await getUserProfile(uid))?.jeux ?? {}
   const compte = { jours: Array.isArray(j.jours) ? j.jours : [], record: nombreOk(j.record), scores: j.scores && typeof j.scores === 'object' ? j.scores : {} }
   const s = lireStats(uid)
   s.jours = [...new Set([...s.jours, ...compte.jours])].sort().slice(-400)

@@ -13,7 +13,7 @@
 .rpo-voile:has(.rpo-feuille--fenetre) { overflow-y: auto; padding: 90px 16px 32px; box-sizing: border-box; }
 .rpo-feuille--fenetre { align-self: auto; margin: auto; padding: 28px 32px; border-radius: 28px; box-shadow: 0 30px 80px -20px rgba(var(--rv-encre-rgb),.35); animation: rpoFenetre .25s cubic-bezier(.3,1.3,.5,1) both; overflow: visible; max-height: none; }
 @keyframes rpoFenetre { from { opacity: 0; transform: scale(.96); } }
-.rpo-poignee { align-self: center; width: 40px; height: 5px; border-radius: 3px; background: var(--rv-ligne); }
+.rpo-poignee { flex: none; align-self: center; width: 40px; height: 5px; border-radius: 3px; background: var(--rv-ligne); }
 .rpo-fermer { position: absolute; top: 18px; left: 18px; z-index: 2; display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; border: 0; border-radius: 50%; background: var(--rv-carte); box-shadow: 0 3px 0 var(--rv-ligne); color: var(--rv-encre); cursor: pointer; }
 .rpo-reviz { position: absolute; top: -66px; right: 18px; pointer-events: none; }
 .rpo-feuille--fenetre .rpo-reviz { top: -78px; }
@@ -69,6 +69,10 @@
 .rpo-btn:disabled { opacity: .82; cursor: default; }
 .rpo-btn--second { min-height: 54px; background: var(--rv-carte); box-shadow: 0 5px 0 var(--rv-lavande-bulle); color: var(--rv-encre); font-size: 16px; }
 .rpo-btn--second:active:not(:disabled) { box-shadow: 0 1px 0 var(--rv-lavande-bulle); }
+/* Prix sur le bouton (fin d'essai, 12/12) : à 390 px le libellé passe sur deux lignes, centrées. */
+.rpo-btn--prix { padding: 8px 20px; line-height: 1.3; text-align: center; overflow-wrap: anywhere; }
+/* Texte lu par un lecteur d'écran seulement (attente du paiement, 12/12). */
+.rpo-lecteur { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 .rpo-lien { align-self: center; min-height: 40px; padding: 0 12px; border: 0; background: none; font-family: 'Poppins', sans-serif; font-size: 15px; font-weight: 600; color: var(--rv-doux); cursor: pointer; }
 .rpo-anneau { width: 18px; height: 18px; box-sizing: border-box; border: 2.5px solid rgba(255,255,255,.35); border-top-color: #fff; border-radius: 50%; animation: rpoTourne .8s linear infinite; }
 @keyframes rpoTourne { to { transform: rotate(360deg); } }
@@ -76,12 +80,24 @@
 .rpo-legal { font-size: 12px; text-align: center; }
 .rpo-legal a { color: inherit; text-decoration: underline; }
 .rpo-note--centre { display: flex; align-items: center; justify-content: center; gap: 6px; text-align: center; }
+.rpo-note--centre > svg { flex: none; }
 .rpo-erreur { margin: 0; padding: 12px 14px; border-radius: 16px; background: var(--rv-rose); font-size: 14px; font-weight: 600; }
 
 /* Limites */
 .rpo-panneau { position: relative; overflow: hidden; display: flex; align-items: center; justify-content: space-between; height: 190px; margin-top: 6px; padding: 0 10px 0 14px; border-radius: 24px; }
 .rpo-panneau--lavande { background: var(--rv-lavande); }
 .rpo-panneau--peche { background: var(--rv-peche-pale); }
+/* Réviz seule, sans bulle (veille de la fin d'essai, 12/12). */
+.rpo-panneau--centre { justify-content: center; }
+/* Fenêtres de fin d'essai : sur un écran trop bas pour tout montrer, le panneau (un décor) s'efface
+   au lieu de s'écraser en une fine bande ; le bouton et « Continuer en gratuit » restent à l'écran. */
+@media (max-height: 789px) { .rpo-panneau--fin { display: none; } }
+/* Dense : l'app iPhone, où le texte légal d'Apple prend 90 px de plus. Avec le panneau, il faudrait
+   1 066 px de haut : aucun iPhone (vu sur un iPhone 17 Pro le 22/12, panneau réduit à 22 px). */
+@media (max-height: 1065px) { .rpo-panneau--fin.rpo-panneau--dense { display: none; } }
+@media (max-height: 739px) { .rpo-panneau--veille { display: none; } }
+.rpo-panneau--fin, .rpo-panneau--veille { flex: none; }
+.rpo-liens { display: flex; flex-wrap: wrap; justify-content: center; align-self: center; column-gap: 4px; }
 .rpo-panneau > :not(.ch-grain) { position: relative; z-index: 1; }
 .rpo-bulle { flex: 1; justify-content: flex-start; }
 .rpo-bulle .rv-bulle-txt { max-width: 190px; align-items: flex-start; padding: 10px 14px 12px; font-size: 17px; text-align: left; }

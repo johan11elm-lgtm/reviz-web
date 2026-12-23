@@ -1,6 +1,6 @@
 import { useState, useEffect, useMemo, useRef } from 'react'
 import { useNavigate, useLocation } from 'react-router-dom'
-import { fermerVersFiche, versExercice } from '../utils/navigation'
+import { fermerVersAccueil, fermerVersFiche, versExercice } from '../utils/navigation'
 import { recordRevision, markRevisionDone, loadRevisions } from '../services/revisionService'
 import { getDueCards, updateCardState } from '../services/srsService'
 import { Pantin } from '../components/Pantin'
@@ -8,6 +8,7 @@ import { BulleReviz } from '../components/reviz/BulleReviz'
 import { RouteSerie as Route } from '../components/reviz/RouteSerie'
 import { MissingLessonState } from '../components/MissingLessonState'
 import { FormatFeedback } from '../components/FormatFeedback'
+import { FinSeance, useSeanceDuJour } from '../components/FinSeance'
 import { nbsp } from '../utils/typography'
 import { useIsDesktop } from '../hooks/useMediaQuery'
 import { teinteMatiere, varsTeinte } from '../utils/teinteMatiere'
@@ -111,11 +112,17 @@ function FlashcardsSession() {
   const lessonId = useMemo(() => getLessonId(), [])
   const lessonTitle = useMemo(() => getLessonTitle(), [])
   const matiere = useMemo(() => getLessonSubject(), [])
-  const toutes = useMemo(() => getDueCards(lessonId, getFlashcards()), [lessonId])
+  // En séance du jour (?seance=1 ou 2) : les cartes qui reviennent d'ici ce soir comptent déjà.
+  const seanceDuJour = useSeanceDuJour()
+  const toutes = useMemo(() => getDueCards(lessonId, getFlashcards(), seanceDuJour ? new Date().setHours(23, 59, 59, 0) : undefined), [lessonId, seanceDuJour])
   const teinte = teinteMatiere(matiere)
 
   // La série du jour : cartes dues aujourd'hui et nouvelles (isDue compte aussi les jamais vues).
-  const duJour = useMemo(() => toutes.filter(c => c.isDue).map(c => ({ ...c, nouvelle: !c.reps && !c.nextReview })), [toutes])
+  // En séance du jour, le nombre de cartes annoncé, celles à revoir avant les nouvelles.
+  const duJour = useMemo(() => {
+    const dues = toutes.filter(c => c.isDue).map(c => ({ ...c, nouvelle: !c.reps && !c.nextReview }))
+    return seanceDuJour ? dues.sort((a, b) => a.nouvelle - b.nouvelle).slice(0, seanceDuJour.etape.nb) : dues
+  }, [toutes, seanceDuJour])
   const [serie, setSerie] = useState(duJour)
   const [ecran, setEcran] = useState(duJour.length ? 'serie' : 'rien')
   const [idx, setIdx] = useState(0)
@@ -235,7 +242,7 @@ function FlashcardsSession() {
     return () => clearTimeout(t)
   }, [])
 
-  const fermer = () => fermerVersFiche(navigate, location)
+  const fermer = () => (seanceDuJour ? fermerVersAccueil(navigate, location) : fermerVersFiche(navigate, location))
   const boutonFermer = isDesktop
     ? <button type="button" className="fc-fermer fc-fermer--pilule" onClick={fermer}><Croix taille={18} />Fermer</button>
     : <button type="button" className="fc-fermer" onClick={fermer} aria-label="Fermer"><Croix /></button>
@@ -315,6 +322,7 @@ function FlashcardsSession() {
             <span className="fc-xp">+{gain?.xp ?? 0} XP</span>
           </div>
           {reviz(isDesktop ? 220 : 170, 'bas', aRevoir.length ? 'content' : 'fier', aRevoir.length ? 'coucou' : 'saut')}
+          {seanceDuJour && <FinSeance n={seanceDuJour.n} />}
           <div className="fc-stats">
             <div className="fc-stats-ligne">
               <span><b className="fc-vert">{sues}</b>sues</span>
@@ -325,7 +333,7 @@ function FlashcardsSession() {
             {aRevoir.length > 0 && <p className="fc-priorite"><RetourFleche taille={16} />Les cartes à revoir reviendront en priorité.</p>}
           </div>
           <BilanXp gain={gain} uid={uid} />
-          <div className="fc-fin-actions fc-fin-actions--deux">
+          {!seanceDuJour && <><div className="fc-fin-actions fc-fin-actions--deux">
             <button type="button" className="fc-btn fc-btn--orange" onClick={() => versExercice(navigate, location, '/exercices')}>
               {quizFait ? 'Nouvelle séance d’exercices' : 'Passer aux exercices'}<Fleche />
             </button>
@@ -336,7 +344,7 @@ function FlashcardsSession() {
             )}
           </div>
           <FormatFeedback format="flashcards" question="Ces cartes t'ont aidé ?" />
-          <button type="button" className="fc-lien" onClick={fermer}>Retour au chapitre</button>
+          <button type="button" className="fc-lien" onClick={fermer}>Retour au chapitre</button></>}
         </div>
       </div>
     )

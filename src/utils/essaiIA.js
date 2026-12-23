@@ -7,6 +7,14 @@
 // élève, pour montrer la carte d'activation dès l'ouverture une fois les essais utilisés.
 // -------------------------------------------------------
 
+/**
+ * Faut-il confirmer son e-mail pour scanner, parler à Réviz IA et payer ? Non depuis le 22/12
+ * (décision de Johan) : 391 élèves restaient bloqués après leur premier scan. Un compte pas
+ * confirmé a les mêmes limites que les autres, et l'accueil lui rappelle seulement de confirmer.
+ * Repasser à true remet le blocage partout (serveur : api/_compteVerifie.js), en cas d'abus.
+ */
+export const CONFIRMATION_EXIGEE = false
+
 /** Nombre de questions d'essai, au total (jamais remises à zéro). */
 export const QUESTIONS_SANS_EMAIL = 3
 

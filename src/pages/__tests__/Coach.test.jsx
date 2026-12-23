@@ -21,6 +21,9 @@ vi.mock('../../services/agendaService', () => ({ ajouterControle: appli.ajouter,
 vi.mock('../../services/controleChapitres', () => ({ ouvrirChapitreDuControle: appli.ouvrir }))
 vi.mock('../../services/erreursService', () => ({ erreursRecentes: () => appli.erreurs }))
 vi.mock('../../services/statsService', () => ({ track: vi.fn() }))
+// La confirmation de l'e-mail n'est plus exigée (22/12) ; l'interrupteur, lui, reste testé.
+const confirmation = vi.hoisted(() => ({ exigee: false }))
+vi.mock('../../utils/essaiIA', async original => ({ ...await original(), get CONFIRMATION_EXIGEE() { return confirmation.exigee } }))
 
 const { default: Coach } = await import('../Coach')
 
@@ -48,7 +51,7 @@ const JOUR = new Date().toISOString().slice(0, 10)
 describe('<Coach /> — Réviz IA', () => {
   beforeEach(() => {
     sessionStorage.clear(); localStorage.clear()
-    screenSize.desktop = false; auth.plus = false; auth.user = null
+    screenSize.desktop = false; auth.plus = false; auth.user = null; confirmation.exigee = false
     chat.send.mockReset()
     lessons.list = DEUX
     appli.erreurs = [{ lessonId: 'prog-x', titre: 'X', matiere: 'maths', questions: ['Q ?'], at: 1 }]
@@ -236,7 +239,17 @@ describe('<Coach /> — Réviz IA', () => {
     expect(screen.queryByLabelText('Ta question à Réviz IA')).toBeNull()
   })
 
+  it('e-mail pas confirmé : le champ comme pour tout le monde, sans compte de questions d’essai (22/12)', async () => {
+    auth.user = NON_CONFIRME
+    localStorage.setItem('reviz-ia-essai-u1', '0')
+    renderAt('/coach')
+    expect(screen.getByLabelText('Ta question à Réviz IA')).toBeInTheDocument()
+    expect(screen.queryByRole('region', { name: 'Confirmer ton e-mail' })).toBeNull()
+    expect(screen.queryByText(/avant de confirmer ton e-mail/)).toBeNull()
+  })
+
   it('e-mail pas confirmé, essai pas encore fait : le champ est là, la note compte les questions d’essai, et la question de l’accueil part', async () => {
+    confirmation.exigee = true
     auth.user = NON_CONFIRME
     chat.send.mockResolvedValue({ text: 'Une fraction, c’est une part.', cartes: [] })
     await act(async () => { renderAvecEtat('/coach', { question: 'c’est quoi une fraction', envoyer: true }) })
@@ -247,6 +260,7 @@ describe('<Coach /> — Réviz IA', () => {
   })
 
   it('e-mail pas confirmé : la note suit ce que le serveur a répondu (il reste 1 question d’essai)', async () => {
+    confirmation.exigee = true
     auth.user = NON_CONFIRME
     localStorage.setItem('reviz-ia-essai-u1', '1')
     renderAt('/coach')
@@ -254,6 +268,7 @@ describe('<Coach /> — Réviz IA', () => {
   })
 
   it('e-mail pas confirmé, la dernière question d’essai vient de partir : la carte remplace le champ après la réponse', async () => {
+    confirmation.exigee = true
     auth.user = NON_CONFIRME
     localStorage.setItem('reviz-ia-essai-u1', '1')
     // Le service note ce que dit le serveur (0 question d'essai restante) avant de rendre la réponse.
@@ -269,6 +284,7 @@ describe('<Coach /> — Réviz IA', () => {
   })
 
   it('e-mail pas confirmé, questions d’essai utilisées : la carte d’activation dès l’ouverture, avec l’adresse et sa messagerie, et la question de l’accueil ne part pas', async () => {
+    confirmation.exigee = true
     auth.user = NON_CONFIRME
     localStorage.setItem('reviz-ia-essai-u1', '0')
     await act(async () => { renderAvecEtat('/coach', { question: 'c’est quoi une fraction', envoyer: true }) })

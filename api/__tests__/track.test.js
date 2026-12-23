@@ -48,6 +48,24 @@ describe('buildUpdate', () => {
     })
     expect(buildUpdate('compte_cree', { via: 'javascript:alert(1)' })).toEqual({ compte_cree: { total: 1 } })
   })
+  it('compte le compte TikTok d’origine, sans perdre le total TikTok', () => {
+    const attendu = { compte_cree: { total: 1, via: { tiktok: 1 }, tiktok: { lecons: 1 } } }
+    // valeur brute (client d'avant le découpage) ou déjà découpée : même résultat
+    expect(buildUpdate('compte_cree', { via: 'tiktok-lecons' })).toEqual(attendu)
+    expect(buildUpdate('compte_cree', { via: 'tiktok', tiktok: 'lecons' })).toEqual(attendu)
+    expect(buildUpdate('compte_cree', { via: 'TIKTOK-ASTUCES' }).compte_cree.tiktok).toEqual({ astuces: 1 })
+    // compte inconnu : TikTok quand même, sans compte
+    expect(buildUpdate('compte_cree', { via: 'tiktok-zzz' })).toEqual({ compte_cree: { total: 1, via: { tiktok: 1 } } })
+    expect(buildUpdate('compte_cree', { via: 'tiktok', tiktok: 'pirate' })).toEqual({ compte_cree: { total: 1, via: { tiktok: 1 } } })
+    // un compte TikTok sans via « tiktok » est ignoré
+    expect(buildUpdate('compte_cree', { via: 'instagram', tiktok: 'lecons' })).toEqual({ compte_cree: { total: 1, via: { instagram: 1 } } })
+    expect(buildUpdate('compte_cree', { tiktok: 'lecons' })).toEqual({ compte_cree: { total: 1 } })
+  })
+  it('compte à part les comptes créés par Google, Apple… (compte_cree_social)', () => {
+    expect(buildUpdate('compte_cree_social', { classe: '4ème', via: 'tiktok', tiktok: 'astuces' })).toEqual({
+      compte_cree_social: { total: 1, classe: { '4ème': 1 }, via: { tiktok: 1 }, tiktok: { astuces: 1 } },
+    })
+  })
   it("compte les scans réussis et les erreurs de scan par code et par source", () => {
     expect(buildUpdate('scan_reussi', { source: 'photo', mode: 'compte' })).toEqual({
       scan_reussi: { total: 1, source: { photo: 1 }, mode: { compte: 1 } },

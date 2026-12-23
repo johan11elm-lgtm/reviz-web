@@ -25,17 +25,19 @@ export async function openBillingPortal() {
 
 /**
  * Lance le checkout Stripe Réviz+ (redirection pleine page).
- * @param {'annuel'|'mensuel'} [formule] formule choisie (annuel par défaut côté serveur)
+ * @param {'annuel'|'mensuel'|'pass'} [formule] formule choisie (annuel par défaut côté serveur)
+ * @param {{ lieu?: string }} [options] lieu : le bouton d'origine (api/_lieuxOffre.js), gardé
+ *   par Stripe jusqu'au retour (mesure du paiement) ; ignoré par le serveur s'il est inconnu
  * @throws {Error} 'UNAUTHORIZED' | 'EMAIL_NOT_VERIFIED' | 'HTTP_xxx'
  */
-export async function startCheckout(formule) {
+export async function startCheckout(formule, { lieu } = {}) {
   const idToken = await auth.currentUser?.getIdToken().catch(() => null)
   if (!idToken) throw new Error('UNAUTHORIZED')
 
   const res = await apiFetch('/api/create-checkout', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ idToken, formule }),
+    body: JSON.stringify({ idToken, formule, ...(lieu && { lieu }) }),
   })
   const data = await res.json().catch(() => ({}))
   if (res.status === 403 && data.error === 'EMAIL_NOT_VERIFIED') throw new Error('EMAIL_NOT_VERIFIED')

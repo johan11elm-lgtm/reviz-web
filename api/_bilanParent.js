@@ -1,7 +1,7 @@
 // -------------------------------------------------------
 // Réviz — Bilan au parent (J+3)
 //
-// Appelé par le cron quotidien de api/send-parental-consent.js (16 h UTC).
+// Appelé par le cron du soir (api/_tacheSoir.js) (16 h UTC).
 // Un e-mail, une seule fois, au parent dont l'élève (moins de 15 ans) a
 // donné l'adresse : ce que son enfant a révisé depuis son arrivée sur Réviz.
 // Premier contact avec le parent en dehors du consentement (plan de scaling
@@ -22,13 +22,14 @@
 // Le parent voit les chapitres et les formats, pas les scores : le bilan
 // montre l'effort, il ne sert pas à surveiller les notes.
 // -------------------------------------------------------
-import { consentGate, JOUR_MS, DELAI_REPONSE_MS } from '../src/utils/consent.js'
+import { consentGate, accordDeclare, JOUR_MS, DELAI_REPONSE_MS } from '../src/utils/consent.js'
 import { jourParis } from '../src/utils/retour.js'
 import { C, POLICE, escapeHtml, prenomPropre, titrePropre, signatureDesabo } from './_rappels.js'
 import { demandeEnCours, jetonDe } from './_accordParent.js'
 import { prixDe } from './_prix.js'
 import { tarifFondateurOuvert } from './_lancement.js'
 import { parSemaine } from '../src/utils/remiseQuotas.js'
+import { lireProfils, profilDe } from './_lireProfils.js'
 
 // Fenêtre d'âge du compte : dès J+3, et jusqu'à la fin du délai pour donner
 // l'adresse d'un parent (un parent donné tard reçoit son bilan plus tard).
@@ -286,23 +287,32 @@ export async function avecTitres(ref, chapitres) {
 export async function envoyerBilansParent({ db, envoyer, lienAutorisation, lienEspace = null, lienOffrir = null, auth = null, maintenant = Date.now(), secret = process.env.CRON_SECRET, journal = m => console.error(m) }) {
   // Pas de filtre côté Firestore (même raison que relancerParents : pas d'index à publier).
   const demandes = await db.collectionGroup('parentalConsent').get()
+  // Filtres sur la demande seule d'abord (adresse écartée comprise : avant le 12/12, une adresse
+  // rejetée suivait tout le chemin, lectures comprises, et n'était écartée qu'à l'envoi), puis les
+  // profils de ceux qui restent, lus par paquets (api/_lireProfils.js).
+  const candidats = demandes.docs.filter(doc => {
+    const d = doc.data()
+    if (!d.parentEmail || (d.status !== 'approved' && d.status !== 'pending')) return false
+    const derniereDemande = d.createdAt ?? d.firstRequestedAt
+    if (!derniereDemande || maintenant - derniereDemande < JOUR_MS) return false
+    if (d.relanceLe && maintenant - d.relanceLe < JOUR_MS) return false
+    const gate = consentGate({ under15: true, consent: d, now: maintenant })
+    if (gate.blocked) return false
+    if (d.status === 'pending' && !accordDeclare(d) && !demandeEnCours(d)) return false
+    return !envoyer.ecartee?.(d.parentEmail)
+  })
+  const profils = await lireProfils(db, candidats.map(doc => doc.ref.parent.parent.id))
   let bilansParent = 0
-  for (const doc of demandes.docs) {
+  for (const doc of candidats) {
     if (envoyer.epuise?.()) break
     const d = doc.data()
-    if (!d.parentEmail || (d.status !== 'approved' && d.status !== 'pending')) continue
-    const derniereDemande = d.createdAt ?? d.firstRequestedAt
-    if (!derniereDemande || maintenant - derniereDemande < JOUR_MS) continue
-    if (d.relanceLe && maintenant - d.relanceLe < JOUR_MS) continue
-    const gate = consentGate({ under15: true, consent: d, now: maintenant })
-    if (gate.blocked) continue
-    const enAttente = d.status === 'pending'
-    if (enAttente && !demandeEnCours(d)) continue
+    // Accord coché par l'élève : le compte ne sera pas suspendu, le bilan ne le demande donc pas.
+    const enAttente = d.status === 'pending' && !accordDeclare(d)
 
     const uid = doc.ref.parent.parent.id
     try {
       const ref = db.collection('users').doc(uid)
-      const profil = await ref.get()
+      const profil = await profilDe(profils, uid, ref)
       if (!profil.exists) continue
       const u = profil.data() ?? {}
       if (u.bilanParentLe || u.bilansParent === false) continue
@@ -326,8 +336,8 @@ export async function envoyerBilansParent({ db, envoyer, lienAutorisation, lienE
       const mail = mailBilanParent({
         prenom: u.prenom, classe: u.level?.classe ?? null, depuis, maintenant, resume, desabo,
         espace: lienEspace && u.espaceParent !== false ? lienEspace(uid, u) : null,
-        // Rien à offrir à un abonné.
-        offrir: lienOffrir && u.plan !== 'premium' ? lienOffrir(uid) : null,
+        // Rien à offrir à un abonné, ni à un parent qui n'a pas répondu lui-même (accord coché par l'élève).
+        offrir: lienOffrir && d.status === 'approved' && u.plan !== 'premium' ? lienOffrir(uid) : null,
         autorisation: enAttente
           ? { lien: lienAutorisation(jetonDe(uid, d, { secret }), uid), jusquau: (d.firstRequestedAt ?? d.createdAt) + DELAI_REPONSE_MS }
           : null,
@@ -337,6 +347,7 @@ export async function envoyerBilansParent({ db, envoyer, lienAutorisation, lienE
         ...(desabo ? { headers: { 'List-Unsubscribe': `<${desabo}>`, 'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click' } } : {}),
       })
       if (r?.error) throw new Error(r.error.message || 'envoi refusé')
+      profils.delete(uid)
       await ref.update({ bilanParentLe: maintenant })
       bilansParent++
     } catch (err) {

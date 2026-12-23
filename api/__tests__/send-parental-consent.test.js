@@ -5,9 +5,10 @@ const docGet = vi.fn()
 const docSet = vi.fn()
 const docUpdate = vi.fn()
 const emailsSend = vi.fn()
+const docDelete = vi.fn()
 
 function makeDb() {
-  const docRef = { get: docGet, set: docSet, update: docUpdate }
+  const docRef = { get: docGet, set: docSet, update: docUpdate, delete: docDelete }
   const sub = { doc: () => docRef }
   const userDoc = { collection: () => sub }
   return { collection: () => ({ doc: () => userDoc }) }
@@ -17,6 +18,13 @@ vi.mock('../_firebaseAdmin.js', () => ({
   getAuthAdmin: () => ({ verifyIdToken }),
   getDb: () => makeDb(),
 }))
+// Pas de réseau dans les tests : tout domaine a un serveur de messagerie, sauf « nexistepas.fr ».
+vi.mock('node:dns', () => {
+  const absent = () => Promise.reject(Object.assign(new Error('x'), { code: 'ENOTFOUND' }))
+  const selon = ok => d => (d === 'nexistepas.fr' ? absent() : Promise.resolve([ok]))
+  const promises = { resolveMx: selon({ exchange: 'mx' }), resolve4: selon('1.2.3.4'), resolve6: selon('::1') }
+  return { promises, default: { promises } }
+})
 vi.mock('resend', () => ({
   Resend: class { constructor() { this.emails = { send: emailsSend } } },
 }))
@@ -34,7 +42,8 @@ function mockRes() {
 
 beforeEach(() => {
   verifyIdToken.mockReset(); docGet.mockReset(); docSet.mockReset(); docUpdate.mockReset(); emailsSend.mockReset()
-  docSet.mockResolvedValue(); docUpdate.mockResolvedValue(); emailsSend.mockResolvedValue()
+  docSet.mockResolvedValue(); docUpdate.mockResolvedValue(); docDelete.mockReset(); docDelete.mockResolvedValue()
+  emailsSend.mockResolvedValue({ data: { id: 'e1' }, error: null })
 })
 
 describe('send-parental-consent — sécurité', () => {
@@ -284,6 +293,67 @@ describe('send-parental-consent — lien à partager (op: lien)', () => {
   })
 })
 
+describe('send-parental-consent — accord coché par l’élève (op: declarer, 22/12)', () => {
+  const declarer = async (d, decoded = { uid: 'u1', email: 'kid@test.fr' }) => {
+    verifyIdToken.mockResolvedValue(decoded)
+    docGet.mockResolvedValue(d ? { exists: true, data: () => d } : { exists: false })
+    const res = mockRes()
+    await handler({ method: 'POST', body: { idToken: 'ok', op: 'declarer' } }, res)
+    return res
+  }
+
+  it('garde la date et la version de la phrase, sans adresse ni e-mail', async () => {
+    const res = await declarer({ status: 'pending', createdAt: 1 })
+    expect(res.statusCode).toBe(200)
+    expect(docUpdate).toHaveBeenCalledWith({ declareLe: expect.any(Number), declareVersion: 1 })
+    expect(emailsSend).not.toHaveBeenCalled()
+  })
+
+  it('déjà coché ou déjà autorisé : rien n’est réécrit', async () => {
+    expect((await declarer({ status: 'pending', createdAt: 1, declareLe: 5 })).statusCode).toBe(200)
+    expect((await declarer({ status: 'approved' })).statusCode).toBe(200)
+    expect(docUpdate).not.toHaveBeenCalled()
+  })
+
+  it('un parent a refusé : la case ne passe pas outre, même après une nouvelle demande', async () => {
+    for (const d of [{ status: 'refused', refusedAt: 5 }, { status: 'pending', parentEmail: 'p@f.fr', refusedAt: 5 }]) {
+      const res = await declarer(d)
+      expect(res.statusCode).toBe(403)
+      expect(res.payload.error).toBe('PARENT_A_REFUSE')
+    }
+    expect(docUpdate).not.toHaveBeenCalled()
+  })
+
+  it('refuse sans jeton (401) et un compte anonyme (403)', async () => {
+    const res = mockRes()
+    await handler({ method: 'POST', body: { op: 'declarer' } }, res)
+    expect(res.statusCode).toBe(401)
+    expect((await declarer(null, { uid: 'anon', firebase: { sign_in_provider: 'anonymous' } })).statusCode).toBe(403)
+    expect(docUpdate).not.toHaveBeenCalled()
+  })
+
+  it('puis l’adresse du parent : l’accord coché est gardé, le mail le dit et n’annonce pas de suspension faute de réponse', async () => {
+    verifyIdToken.mockResolvedValue({ uid: 'u1', email: 'kid@test.fr' })
+    docGet.mockResolvedValue({ exists: true, data: () => ({ status: 'pending', createdAt: 1, declareLe: 5, declareVersion: 1 }) })
+    const res = mockRes()
+    await handler({ method: 'POST', body: { idToken: 'ok', parentEmail: 'parent@test.fr', childName: 'Léa' } }, res)
+    expect(res.statusCode).toBe(200)
+    expect(docSet).toHaveBeenCalledWith(expect.objectContaining({ status: 'pending', parentEmail: 'parent@test.fr', declareLe: 5, declareVersion: 1 }))
+    const { html } = emailsSend.mock.calls[0][0]
+    expect(html).toContain('que vous étiez d\'accord')
+    expect(html).toContain('Donner mon autorisation')
+    expect(html).not.toContain('Sans votre autorisation sous 10 jours')
+  })
+
+  it('demande renvoyée après un refus : le refus reste noté, l’accord coché tombe', async () => {
+    verifyIdToken.mockResolvedValue({ uid: 'u1', email: 'kid@test.fr' })
+    docGet.mockResolvedValue({ exists: true, data: () => ({ status: 'refused', refusedAt: 7, createdAt: 1, declareLe: 5 }) })
+    await handler({ method: 'POST', body: { idToken: 'ok', parentEmail: 'parent@test.fr', childName: 'Léa' } }, mockRes())
+    expect(docSet.mock.calls[0][0]).toMatchObject({ status: 'pending', refusedAt: 7 })
+    expect(docSet.mock.calls[0][0]).not.toHaveProperty('declareLe')
+  })
+})
+
 describe('send-parental-consent — relance quotidienne (cron)', () => {
   const DAY = 24 * 60 * 60 * 1000
   const now = 1_800_000_000_000
@@ -321,10 +391,23 @@ describe('send-parental-consent — relance quotidienne (cron)', () => {
       tard: enAttente(10 * DAY),
       ok: { ...enAttente(8 * DAY), status: 'approved' },
       vide: { status: 'pending', createdAt: now - 8 * DAY },
+      coche: enAttente(3 * DAY, { declareLe: now - 3 * DAY }),
+      dejaNon: enAttente(3 * DAY, { refusedAt: now - 5 * DAY }),
     })
     const envoyer = vi.fn(async () => {})
     expect(await relancerParents({ db, envoyer, maintenant: now })).toEqual({ relances: 0 })
     expect(envoyer).not.toHaveBeenCalled()
+  })
+
+  it('adresse rejetée : sautée avant toute lecture du profil (12/12)', async () => {
+    const db = fakeDb({ u1: enAttente(8 * DAY, { parentEmail: 'mort@f.fr' }), u2: enAttente(8 * DAY) }, { u1: { prenom: 'A' }, u2: { prenom: 'B' } })
+    const lus = []
+    const collection = db.collection
+    db.collection = () => ({ doc: uid => { lus.push(uid); return collection().doc(uid) } })
+    const envoyer = Object.assign(vi.fn(async () => {}), { ecartee: a => a === 'mort@f.fr' })
+    expect(await relancerParents({ db, envoyer, maintenant: now })).toEqual({ relances: 1 })
+    expect(lus).toEqual(['u2'])
+    expect(envoyer.mock.calls.map(c => c[0].to)).toEqual(['p@f.fr'])
   })
 
   it('un envoi en échec n\'est pas marqué relancé (réessayé le lendemain)', async () => {
@@ -334,11 +417,15 @@ describe('send-parental-consent — relance quotidienne (cron)', () => {
     expect(db.docs[0].ref.update).not.toHaveBeenCalled()
   })
 
-  it('GET sans le secret du cron → 401', async () => {
+  it('GET ne lance plus la tâche du soir (découpée en lots, api/_tacheSoir.js) : 405, même avec le secret', async () => {
     process.env.CRON_SECRET = 'cron-secret'
-    const res = mockRes()
-    await handler({ method: 'GET', headers: { authorization: 'Bearer faux' } }, res)
-    expect(res.statusCode).toBe(401)
+    for (const authorization of ['Bearer faux', 'Bearer cron-secret']) {
+      const res = mockRes()
+      await handler({ method: 'GET', headers: { authorization } }, res)
+      expect(res.statusCode).toBe(405)
+    }
+    expect(emailsSend).not.toHaveBeenCalled()
+    expect(docGet).not.toHaveBeenCalled()
     delete process.env.CRON_SECRET
   })
 
@@ -395,6 +482,7 @@ describe('send-parental-consent — relance des élèves sans email parent (cron
       tard: sansAdresse(15 * DAY),
       parent: sansAdresse(4 * DAY, { parentEmail: 'p@f.fr', token: 't' }),
       ok: sansAdresse(4 * DAY, { status: 'approved' }),
+      coche: sansAdresse(4 * DAY, { declareLe: now - DAY }),
       anonyme: sansAdresse(4 * DAY),
     })
     const envoyer = vi.fn(async () => {})
@@ -432,5 +520,56 @@ describe('prenomPourEmail', () => {
   it('renvoie null quand il ne reste rien', () => {
     expect(prenomPourEmail('<>123')).toBeNull()
     expect(prenomPourEmail(undefined)).toBeNull()
+  })
+})
+
+// 09/12 : « …@gmail..com » acceptée, e-mail jamais parti, l'élève lisait « envoyé ».
+describe('send-parental-consent — adresse qui ne peut rien recevoir', () => {
+  const demande = parentEmail => ({ method: 'POST', body: { idToken: 'ok', parentEmail, childName: 'Sarah' } })
+  beforeEach(() => {
+    verifyIdToken.mockResolvedValue({ uid: 'u1', email: 'kid@test.fr' })
+    docGet.mockResolvedValue({ exists: false })
+  })
+
+  it.each(['jean-marie.poncharville@gmail..com', 'jean-marie.poncharville@gmail.com'])('refuse (400) %s sans rien écrire ni envoyer', async e => {
+    const res = mockRes()
+    await handler(demande(e), res)
+    expect(res.statusCode).toBe(400)
+    expect(res.payload.error).toBe('INVALID_PARENT_EMAIL')
+    expect(docSet).not.toHaveBeenCalled()
+    expect(emailsSend).not.toHaveBeenCalled()
+  })
+
+  it('refuse (400) un domaine qui n’existe pas', async () => {
+    const res = mockRes()
+    await handler(demande('papa@nexistepas.fr'), res)
+    expect(res.statusCode).toBe(400)
+    expect(res.payload).toEqual(expect.objectContaining({ error: 'INVALID_PARENT_EMAIL', raison: 'domaine' }))
+  })
+
+  it('signale (502) un envoi refusé et remet la demande comme avant', async () => {
+    const avant = { status: 'pending', createdAt: 1 }
+    docGet.mockResolvedValue({ exists: true, data: () => avant })
+    emailsSend.mockResolvedValue({ data: null, error: { name: 'daily_quota_exceeded', message: 'quota' } })
+    const res = mockRes()
+    await handler(demande('papa@test.fr'), res)
+    expect(res.statusCode).toBe(502)
+    expect(res.payload.error).toBe('EMAIL_NOT_SENT')
+    expect(docSet).toHaveBeenLastCalledWith(avant)
+  })
+
+  it('efface la demande créée si l’envoi échoue et qu’il n’y en avait pas', async () => {
+    emailsSend.mockResolvedValue({ data: null, error: { name: 'validation_error', message: 'bad to' } })
+    const res = mockRes()
+    await handler(demande('papa@test.fr'), res)
+    expect(res.statusCode).toBe(400)
+    expect(docDelete).toHaveBeenCalled()
+  })
+
+  it('répond ok quand l’e-mail est parti', async () => {
+    const res = mockRes()
+    await handler(demande('jeanmarieponcharville@gmail.com'), res)
+    expect(res.statusCode).toBe(200)
+    expect(emailsSend).toHaveBeenCalledWith(expect.objectContaining({ to: 'jeanmarieponcharville@gmail.com' }))
   })
 })

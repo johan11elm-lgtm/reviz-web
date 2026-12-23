@@ -1,21 +1,25 @@
 import { useEffect, useMemo, useState } from 'react';
-import { useNavigate, useSearchParams } from 'react-router-dom';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { BottomNav } from '../components/BottomNav';
 import { Mascot } from '../components/Mascot';
 import { GuestBanner } from '../components/GuestBanner';
+import { OngletsProgramme } from '../components/OngletsProgramme';
 import { loadCatalogue, chapterProgress, openChapter } from '../services/programmeService';
-import { loadLessons } from '../services/historyService';
+import { loadLessons, restoreLesson } from '../services/historyService';
 import { track } from '../services/statsService';
 import { useIsDesktop } from '../hooks/useMediaQuery';
 import { subjectMascot } from '../utils/subjects';
+import { coursScannes, matiereDuCours } from '../utils/coursScannes';
+import { avancementLecon } from '../utils/avancementLecon';
 import { hasProgramme, PROGRAMME_CLASSES, PROGRAMME_FALLBACK } from '../utils/programme';
 import { classeCourte } from '../utils/levels';
 import './Programme.css';
 
 /**
  * « Programme », façon onglet « Révisions » de l'app Nomad (29/10) : « Programme de [classe] »,
- * la recherche d'un chapitre, la carte « Ajoute ton cours », les matières en tuiles blanches,
+ * la recherche d'un chapitre ou d'un cours scanné, la carte du scan, les matières en tuiles blanches,
+ * les cours scannés de la matière choisie,
  * puis les chapitres de la matière choisie en liste ; une ligne ouverte montre son détail.
  * Les contenus sont des fichiers statiques partagés (public/programme) : mode essai compris.
  *
@@ -23,6 +27,8 @@ import './Programme.css';
  * maîtrisé, sinon le premier à découvrir), commencé ou à travailler (ouvert, pas maîtrisé),
  * à faire.
  */
+// Cours scannés montrés dans une matière ; les autres sont dans l'onglet « Mes cours ».
+const COURS_VISIBLES = 3;
 const court = c => classeCourte(c);
 const pluriel = (n, mot) => `${n} ${mot}${n > 1 ? 's' : ''}`;
 const sansAccents = t => String(t ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
@@ -106,7 +112,11 @@ export default function Programme() {
   const matiere = matieres.find(m => m.slug === (slug ?? parDefaut)) ?? null;
   const totalChapitres = matieres.reduce((n, m) => n + m.items.length, 0);
   const pctProgramme = totalChapitres ? Math.round(matieres.reduce((n, m) => n + m.poids, 0) / totalChapitres * 100) : 0;
-  const scannees = lessons.filter(l => l.source !== 'programme').length;
+  // Les cours scannés, rangés dans la matière du programme qui leur correspond (22/12) : l'élève les
+  // retrouve là où il révise, pas seulement dans l'onglet « Mes cours ».
+  const scannes = useMemo(() => coursScannes(lessons), [lessons]);
+  const coursDe = s => scannes.filter(l => matiereDuCours(l.metadata?.subject, matieres) === s);
+  const coursMatiere = matiere ? coursDe(matiere.slug) : [];
 
   const choisie = matiere ? Math.min(caseChoisie ?? matiere.enCours?.i ?? 0, matiere.items.length - 1) : 0;
 
@@ -126,11 +136,19 @@ export default function Programme() {
     }
   }
 
-  // Recherche d'un chapitre dans toutes les matières de la classe (comme la barre de Nomad).
+  // Un cours scanné s'ouvre sur sa fiche ; le retour ramène à la matière où il était.
+  function ouvrirCours(l) {
+    restoreLesson(l.id);
+    if (matiere) navigate(`/programme?matiere=${matiere.slug}`, { replace: true });
+    navigate('/analyse', { state: { depuisProgramme: true } });
+  }
+
+  // Recherche dans toutes les matières de la classe (comme la barre de Nomad) et dans les cours scannés.
   const q = sansAccents(recherche.trim());
   const resultats = q.length >= 2
     ? matieres.flatMap(m => m.items.filter(it => sansAccents(it.ch.titre).includes(q)).map(it => ({ m, it }))).slice(0, 12)
     : [];
+  const coursTrouves = q.length >= 2 ? scannes.filter(l => sansAccents(l.metadata?.title).includes(q)).slice(0, 6) : [];
 
   const pastilleClasse = (
     <div className="prg-choix">
@@ -157,6 +175,7 @@ export default function Programme() {
   // puis la carte encre « Ajoute ton cours » (le scan).
   const entete = (
     <header className="pn-entete">
+      <OngletsProgramme actif="programme" nbCours={scannes.length} />
       <div className="pn-titre-ligne">
         <h1 className="pn-titre">Programme de</h1>
         {pastilleClasse}
@@ -164,10 +183,18 @@ export default function Programme() {
       <div className="pn-recherche-zone">
         <label className="pn-recherche">
           <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
-          <input type="search" value={recherche} onChange={e => setRecherche(e.target.value)} placeholder="On révise quoi aujourd’hui ?" aria-label="Chercher un chapitre" />
+          <input type="search" value={recherche} onChange={e => setRecherche(e.target.value)} placeholder="On révise quoi aujourd’hui ?" aria-label="Chercher un chapitre ou un cours" />
         </label>
-        {resultats.length > 0 && (
-          <ul className="pn-resultats" aria-label="Chapitres trouvés">
+        {(resultats.length > 0 || coursTrouves.length > 0) && (
+          <ul className="pn-resultats" aria-label="Chapitres et cours trouvés">
+            {coursTrouves.map(l => (
+              <li key={l.id}>
+                <button type="button" className="pn-resultat" onClick={() => ouvrirCours(l)}>
+                  <span className="pn-resultat-ico"><Mascot pose={subjectMascot(l.metadata?.subject)} size={34} alt="" aria-hidden="true" /></span>
+                  <span className="pn-resultat-txt"><b>{l.metadata.title}</b><span>{l.metadata.subject} · mon cours</span></span>
+                </button>
+              </li>
+            ))}
             {resultats.map(({ m, it }) => (
               <li key={`${m.slug}-${it.ch.id}`}>
                 <button type="button" className="pn-resultat" onClick={() => lancer(it, m)} disabled={!it.ch.pret}>
@@ -178,13 +205,13 @@ export default function Programme() {
             ))}
           </ul>
         )}
-        {q.length >= 2 && !resultats.length && <p className="pn-rien">Aucun chapitre ne correspond en {court(classe)}.</p>}
+        {q.length >= 2 && !resultats.length && !coursTrouves.length && <p className="pn-rien">Aucun chapitre ni cours ne correspond en {court(classe)}.</p>}
       </div>
-      <button type="button" className="pn-encre" onClick={() => navigate(isGuest ? '/scan' : '/cours')}>
+      <button type="button" className="pn-encre" onClick={() => navigate('/scan')}>
         <span className="pn-encre-reviz"><Mascot pose="scanphone" size={isDesktop ? 72 : 64} alt="" aria-hidden="true" /></span>
         <span className="pn-encre-txt">
-          <b>Ajoute ton cours</b>
-          <span>{isGuest ? 'Prends ta leçon en photo, avec un compte gratuit' : scannees ? `${pluriel(scannees, 'leçon scannée')} · on te crée ton parcours de révision` : 'On te crée ton parcours de révision personnalisé'}</span>
+          <b>Scanne ton cours</b>
+          <span>{isGuest ? 'Prends ta leçon en photo, avec un compte gratuit' : 'On te crée ton parcours de révision personnalisé'}</span>
         </span>
         <span className="pn-encre-fleche" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round"><path d="m9 6 6 6-6 6" /></svg></span>
       </button>
@@ -200,9 +227,32 @@ export default function Programme() {
       <div className="pn-tuiles" role="radiogroup" aria-label="Matière">
         {!catalogue && [0, 1, 2, 3].map(i => <span key={i} className="pn-tuile pn-tuile--vide" aria-hidden="true" />)}
         {matieres.map((m, i) => (
-          <Tuile key={m.slug} m={m} rang={i} on={m.slug === matiere?.slug} onClick={() => choisirMatiere(m.slug)} />
+          <Tuile key={m.slug} m={m} rang={i} nbCours={coursDe(m.slug).length} on={m.slug === matiere?.slug} onClick={() => choisirMatiere(m.slug)} />
         ))}
       </div>
+    </section>
+  );
+
+  const blocCours = coursMatiere.length > 0 && (
+    <section className="prg-bloc pn-cours-bloc" aria-labelledby="prg-cours">
+      <div className="prg-tete">
+        <h2 id="prg-cours" className="pn-h2">Mes cours · {matiere.matiere}</h2>
+        {coursMatiere.length > COURS_VISIBLES && <Link className="pn-cours-tout" to="/cours">Tout voir ({coursMatiere.length})</Link>}
+      </div>
+      <ul className="pn-liste">
+        {coursMatiere.slice(0, COURS_VISIBLES).map(l => (
+          <li key={l.id} className="pn-chap">
+            <button type="button" className="pn-chap-ligne" onClick={() => ouvrirCours(l)}>
+              <span className="pn-chap-rond pn-cours-ico" aria-hidden="true"><Mascot pose="scanphone" size={34} alt="" /></span>
+              <span className="pn-chap-txt">
+                <span className="pn-chap-nom">{l.metadata.title}</span>
+                <span className="pn-chap-etat pn-cours-etat">{avancementLecon(l).pastille}</span>
+              </span>
+              <svg className="pn-chap-chevron" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6" /></svg>
+            </button>
+          </li>
+        ))}
+      </ul>
     </section>
   );
 
@@ -264,7 +314,10 @@ export default function Programme() {
           ) : (
             <div className="pn-grille">
               {blocMatieres}
-              {blocChapitres}
+              <div className="pn-colonne">
+                {blocCours}
+                {blocChapitres}
+              </div>
             </div>
           )}
         </div>
@@ -275,14 +328,14 @@ export default function Programme() {
 }
 
 /** Une matière, en tuile blanche comme chez Nomad : l'émote, le nom, l'avancement. */
-function Tuile({ m, rang, on, onClick }) {
+function Tuile({ m, rang, nbCours, on, onClick }) {
   return (
     <button type="button" role="radio" aria-checked={on} className={`pn-tuile${on ? ' pn-tuile--on' : ''}`} onClick={onClick}
       aria-label={`${m.matiere} : ${m.faits} sur ${m.items.length} chapitres faits`}>
       <span className={`pn-tuile-ico rv-surgit${on ? ' rv-rebond' : ''}`} style={{ '--i': rang }}><Mascot pose={subjectMascot(m.matiere)} size={44} alt="" aria-hidden="true" /></span>
       <span className="pn-tuile-txt">
         <span className="pn-tuile-nom">{m.matiere}</span>
-        <span className="pn-tuile-pct">{m.pct} %</span>
+        <span className="pn-tuile-pct">{m.pct} %{nbCours > 0 && ` · ${nbCours} cours`}</span>
       </span>
     </button>
   );

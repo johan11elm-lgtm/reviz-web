@@ -113,23 +113,24 @@ describe('<Programme />', () => {
     expect(screen.queryByText(/arrive bientôt\. En attendant/)).toBeNull()
   })
 
-  it('« Ajoute ton cours » mène au scan en mode essai, aux leçons avec un compte', async () => {
+  it('« Scanne ton cours » mène au scan, avec ou sans compte', async () => {
     authState.isGuest = true
     const { unmount } = renderPage()
     expect(await screen.findByText('Maths')).toBeInTheDocument()
     expect(screen.getByText('Prends ta leçon en photo, avec un compte gratuit')).toBeInTheDocument()
-    fireEvent.click(screen.getByRole('button', { name: /^Ajoute ton cours/ }))
+    fireEvent.click(screen.getByRole('button', { name: /^Scanne ton cours/ }))
     expect(nav).toHaveBeenCalledWith('/scan')
     unmount()
+    nav.mockClear()
     authState.isGuest = false
     renderPage()
-    fireEvent.click(await screen.findByRole('button', { name: /^Ajoute ton cours/ }))
-    expect(nav).toHaveBeenCalledWith('/cours')
+    fireEvent.click(await screen.findByRole('button', { name: /^Scanne ton cours/ }))
+    expect(nav).toHaveBeenCalledWith('/scan')
   })
 
   it('cherche un chapitre dans toutes les matières, sans tenir compte des accents', async () => {
     renderPage()
-    const champ = await screen.findByRole('searchbox', { name: 'Chercher un chapitre' })
+    const champ = await screen.findByRole('searchbox', { name: 'Chercher un chapitre ou un cours' })
     await screen.findByText('Maths')
     fireEvent.change(champ, { target: { value: 'thales' } })
     expect(screen.getByRole('button', { name: /Le théorème de Thalès.*Maths · chapitre 1/ })).toBeEnabled()
@@ -138,7 +139,25 @@ describe('<Programme />', () => {
     fireEvent.change(champ, { target: { value: 'trigo' } })
     expect(screen.getByRole('button', { name: /Trigonométrie.*bientôt/ })).toBeDisabled()
     fireEvent.change(champ, { target: { value: 'volcans' } })
-    expect(screen.getByText('Aucun chapitre ne correspond en 3e.')).toBeInTheDocument()
+    expect(screen.getByText('Aucun chapitre ni cours ne correspond en 3e.')).toBeInTheDocument()
+  })
+
+  it('range un cours scanné dans sa matière, le trouve à la recherche et l’ouvre', async () => {
+    const lecon = (id, subject, title, source = 'scan') => ({ id, source, scannedAt: Date.now(), metadata: { title, subject }, flashcardsCount: 4, aiData: { metadata: { title, subject } } })
+    localStorage.setItem('reviz-lessons', JSON.stringify([
+      lecon('s1', 'Mathématiques', 'Puissances de dix'), lecon('s2', 'Espagnol', 'Le présent'), lecon('prog-x', 'Maths', 'Chapitre officiel', 'programme'),
+    ]))
+    renderPage()
+    expect(await screen.findByRole('heading', { name: 'Mes cours · Maths' })).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'Mes cours 2' })).toHaveAttribute('href', '/cours')
+    expect(screen.queryByText('Chapitre officiel')).not.toBeInTheDocument()
+    expect(screen.queryByText('Le présent')).not.toBeInTheDocument() // pas d'espagnol au programme de cette classe
+    fireEvent.click(screen.getByRole('radio', { name: /^Français/ }))
+    expect(screen.queryByRole('heading', { name: /^Mes cours ·/ })).not.toBeInTheDocument()
+    fireEvent.change(screen.getByRole('searchbox', { name: 'Chercher un chapitre ou un cours' }), { target: { value: 'present' } })
+    fireEvent.click(screen.getByRole('button', { name: /Le présent.*Espagnol · mon cours/ }))
+    expect(localStorage.getItem('reviz-current-lesson-id')).toBe('s2')
+    expect(nav).toHaveBeenLastCalledWith('/analyse', { state: { depuisProgramme: true } })
   })
 
   it('affiche un état d’erreur si le catalogue ne charge pas', async () => {

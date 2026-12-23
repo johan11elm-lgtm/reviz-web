@@ -1,6 +1,6 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { envoyerNotifs, routeAbonnement, abonnementValide, idAbonnement, preparerEnvoi } from '../_push.js'
-import { notifDuJour, serieJusqua, MAX_SANS_RETOUR } from '../../src/utils/push.js'
+import { notifDuJour, MAX_SANS_RETOUR } from '../../src/utils/push.js'
 
 // 27/10/2026 à 17 h, heure de Paris (16 h UTC, heure du cron).
 const MAINTENANT = Date.parse('2026-10-27T16:00:00Z')
@@ -63,7 +63,7 @@ describe('notifications web — qui les reçoit', () => {
     expect(envoyer).toHaveBeenCalledTimes(2)
     const [abo, charge, options] = envoyer.mock.calls[0]
     expect(abo).toEqual(ABO)
-    expect(JSON.parse(charge)).toMatchObject({ title: 'La partie du jour est prête', url: 'https://app.revizapp.fr/jeux?via=push' })
+    expect(JSON.parse(charge)).toMatchObject({ title: 'Ta séance du jour est prête', url: 'https://app.revizapp.fr/seance?via=push' })
     expect(options).toMatchObject({ TTL: 21600, urgency: 'normal' })
     expect(users.lea.push).toMatchObject({ dernierLe: MAINTENANT, sansRetour: 1 })
     // Le même jour, rien de plus.
@@ -82,15 +82,19 @@ describe('notifications web — qui les reçoit', () => {
     expect(envoyer).not.toHaveBeenCalled()
   })
 
-  it('moins de 15 ans : seulement avec l’autorisation d’un parent ; sans date de naissance : jamais', async () => {
+  it('moins de 15 ans : seulement avec l’accord d’un parent (donné, ou coché par l’élève) ; sans date de naissance : jamais', async () => {
     users.attente = { birthDate: ENFANT }
     users.ok = { birthDate: ENFANT }
+    users.coche = { birthDate: ENFANT }
+    users.refus = { birthDate: ENFANT }
     users.inconnu = {}
     consents.attente = { status: 'pending', parentEmail: 'p@test.fr' }
     consents.ok = { status: 'approved' }
+    consents.coche = { status: 'pending', declareLe: 1 }
+    consents.refus = { status: 'refused', declareLe: 1 }
     for (const u of Object.keys(users)) pushs[u] = [ABO]
-    expect((await lancer()).notifs).toBe(1)
-    expect(sets.filter(s => s.m?.push).map(s => s.uid)).toEqual(['ok'])
+    expect((await lancer()).notifs).toBe(2)
+    expect(sets.filter(s => s.m?.push).map(s => s.uid)).toEqual(['ok', 'coche'])
   })
 
   it('se tait après trois notifications sans retour, et reprend quand l’élève revient', async () => {
@@ -121,43 +125,47 @@ describe('notifications web — qui les reçoit', () => {
     expect((await lancer({ journal })).notifs).toBe(1)
     expect(journal).toHaveBeenCalledWith(expect.stringContaining('boom'))
   })
+  it('s’arrête quand le temps de la tâche est écoulé (arreter, api/_tacheSoir.js)', async () => {
+    users.a = { birthDate: ADULTE }
+    users.b = { birthDate: ADULTE }
+    pushs.a = [ABO]; pushs.b = [{ ...ABO, endpoint: 'https://fcm.googleapis.com/fcm/send/b' }]
+    let fini = false
+    envoyer.mockImplementation(async () => { fini = true })
+    expect((await lancer({ arreter: () => fini })).notifs).toBe(1)
+    expect(envoyer).toHaveBeenCalledTimes(1)
+  })
 })
 
 describe('notifications web — le message du jour', () => {
-  const base = { hier: '2026-10-26', demain: '2026-10-28' }
+  const base = { demain: '2026-10-28' }
   it('1. un contrôle noté pour demain passe avant tout', () => {
-    const n = notifDuJour({ ...base, agenda: { controles: [{ id: 'c', date: '2026-10-28', matiere: 'anglais', titre: 'Les verbes irréguliers' }] }, jeux: { jours: ['2026-10-25', '2026-10-26'] } })
-    expect(n).toMatchObject({ title: 'Contrôle d’anglais demain'.replace('’', "'"), url: 'https://app.revizapp.fr/agenda?via=push', tag: 'reviz-controle' })
+    const n = notifDuJour({ ...base, agenda: { controles: [{ id: 'c', date: '2026-10-28', matiere: 'anglais', titre: 'Les verbes irréguliers' }] } })
+    expect(n).toMatchObject({ title: 'Contrôle d’anglais demain'.replace('’', "'"), url: 'https://app.revizapp.fr/seance?via=push', tag: 'reviz-controle' })
     expect(n.body).toContain('Les verbes irréguliers')
   })
-  it('1 bis. un contrôle noté dans la semaine passe avant la série et le chapitre (11/11)', () => {
+  it('1 bis. un contrôle noté dans la semaine passe avant la séance du jour (11/11)', () => {
     const controles = [
       { id: 'a', date: '2026-11-20', matiere: 'svt', titre: 'Loin' },
       { id: 'b', date: '2026-10-30', matiere: 'maths', titre: 'Théorème de Thalès' },
       { id: 'c', date: '2026-10-20', matiere: 'anglais', titre: 'Passé' },
     ]
-    const n = notifDuJour({ ...base, agenda: { controles }, jeux: { jours: ['2026-10-25', '2026-10-26'] } })
-    expect(n).toMatchObject({ title: 'Contrôle de maths dans 3 jours', url: 'https://app.revizapp.fr/agenda?via=push', tag: 'reviz-controle' })
+    const n = notifDuJour({ ...base, agenda: { controles } })
+    expect(n).toMatchObject({ title: 'Contrôle de maths dans 3 jours', url: 'https://app.revizapp.fr/seance?via=push', tag: 'reviz-controle' })
     expect(n.body).toBe("Théorème de Thalès. Cinq minutes aujourd'hui, et tu prends de l'avance.")
     // Bornes : dans 7 jours oui, dans 8 jours non ; aujourd'hui et hier non plus.
     const pour = date => notifDuJour({ ...base, agenda: { controles: [{ id: 'x', date, matiere: 'anglais' }] } })
     expect(pour('2026-11-03')).toMatchObject({ title: "Contrôle d'anglais dans 7 jours", body: "Cinq minutes de révision aujourd'hui, et tu prends de l'avance." })
-    expect(pour('2026-11-04').tag).toBe('reviz-jeux')
-    expect(pour('2026-10-27').tag).toBe('reviz-jeux')
-    expect(pour('2026-10-26').tag).toBe('reviz-jeux')
+    expect(pour('2026-11-04').tag).toBe('reviz-seance')
+    expect(pour('2026-10-27').tag).toBe('reviz-seance')
+    expect(pour('2026-10-26').tag).toBe('reviz-seance')
     // Demain garde son message, même avec un autre contrôle dans la semaine.
     expect(notifDuJour({ ...base, agenda: { controles: [...controles, { id: 'd', date: '2026-10-28', matiere: 'histoire' }] } }).title).toBe("Contrôle d'histoire demain")
   })
-  it('2. puis la série de la partie du jour (deux jours au moins, finie hier)', () => {
-    expect(notifDuJour({ ...base, jeux: { jours: ['2026-10-24', '2026-10-25', '2026-10-26'] } })).toMatchObject({ title: '3 jours de suite', tag: 'reviz-serie' })
-    expect(serieJusqua(['2026-10-25'], '2026-10-26')).toBe(0)
-  })
-  it('3. puis le dernier chapitre ouvert, avec le lien de son quiz', () => {
-    const n = notifDuJour({ ...base, lecon: { source: 'programme', chapterId: 'thales', classe: '3ème', matiere: 'Maths', metadata: { title: 'Théorème de Thalès' } } })
-    expect(n).toMatchObject({ title: 'Ton chapitre t\'attend', url: 'https://app.revizapp.fr/essai?classe=3%C3%A8me&matiere=maths&chapitre=thales&via=push' })
-  })
-  it('4. sinon la partie du jour', () => {
-    expect(notifDuJour({ ...base, lecon: { source: 'scan', metadata: { title: 'Ma leçon' } } }).tag).toBe('reviz-jeux')
+  it('2. sinon la séance du jour, sans promettre un cours précis (22/12)', () => {
+    expect(notifDuJour(base)).toEqual({
+      title: 'Ta séance du jour est prête', body: "Cinq minutes, déjà préparées sur tes cours. Tu n'as rien à choisir.",
+      url: 'https://app.revizapp.fr/seance?via=push', tag: 'reviz-seance',
+    })
   })
 })
 
@@ -201,24 +209,24 @@ describe('notifications web — abonnement', () => {
 
 describe('notification du jour : le week-end (11/11)', () => {
   it('le week-end, seulement un contrôle le lendemain', () => {
-    const base = { hier: '2026-11-13', demain: '2026-11-15', lecon: null, jeux: { jours: ['2026-11-12', '2026-11-13'] } }
+    const base = { demain: '2026-11-15' }
     expect(notifDuJour({ ...base, aujourdhui: '2026-11-14' })).toBeNull() // samedi
-    const dimanche = { hier: '2026-11-14', demain: '2026-11-16', aujourdhui: '2026-11-15' }
+    const dimanche = { demain: '2026-11-16', aujourdhui: '2026-11-15' }
     expect(notifDuJour({ ...dimanche, agenda: { controles: [{ matiere: 'maths', date: '2026-11-16' }] } })).toMatchObject({ tag: 'reviz-controle' })
     expect(notifDuJour({ ...dimanche, agenda: { controles: [] } })).toBeNull()
     // En semaine, rien ne change.
-    expect(notifDuJour({ hier: '2026-11-10', demain: '2026-11-12', aujourdhui: '2026-11-11' })).toMatchObject({ tag: 'reviz-jeux' })
+    expect(notifDuJour({ demain: '2026-11-12', aujourdhui: '2026-11-11' })).toMatchObject({ tag: 'reviz-seance' })
   })
 })
 
 describe('notification du jour : dernier jour de Réviz+ offert (16/11)', () => {
   const essai = fin => ({ essaiPlus: { debut: fin - 7 * 24 * H, fin, origine: 'limite_exercices' } })
 
-  it('prévient la veille de la fin, avant la série ou le chapitre', async () => {
-    users.lea = { birthDate: ADULTE, jeux: { jours: ['2026-10-25', '2026-10-26'] }, ...essai(MAINTENANT + 20 * H) }
+  it('prévient la veille de la fin, avant la séance du jour', async () => {
+    users.lea = { birthDate: ADULTE, ...essai(MAINTENANT + 20 * H) }
     pushs.lea = [ABO]
     expect(await lancer()).toEqual({ notifs: 1, abonnesPush: 1 })
-    expect(JSON.parse(envoyer.mock.calls[0][1])).toMatchObject({ title: 'Dernier jour de Réviz+ offert', url: 'https://app.revizapp.fr/exercices?via=push', tag: 'reviz-essai' })
+    expect(JSON.parse(envoyer.mock.calls[0][1])).toMatchObject({ title: 'Dernier jour de Réviz+ offert', url: 'https://app.revizapp.fr/seance?via=push', tag: 'reviz-essai' })
   })
 
   it('rien de spécial si la fin est plus loin, déjà passée, prolongée par le parrainage ou s’il a payé', async () => {
@@ -232,7 +240,7 @@ describe('notification du jour : dernier jour de Réviz+ offert (16/11)', () => 
   })
 
   it('le contrôle de demain passe avant, et l’essai parle même le week-end', () => {
-    const base = { hier: '2026-11-13', demain: '2026-11-15', aujourdhui: '2026-11-14', essaiFinit: true }
+    const base = { demain: '2026-11-15', aujourdhui: '2026-11-14', essaiFinit: true }
     expect(notifDuJour(base)?.tag).toBe('reviz-essai')
     expect(notifDuJour({ ...base, agenda: { controles: [{ date: '2026-11-15', matiere: 'maths' }] } })?.tag).toBe('reviz-controle')
   })

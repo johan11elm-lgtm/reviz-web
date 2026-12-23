@@ -97,12 +97,18 @@ export async function formulesApple() {
 }
 
 let formulesEnCache = null;
+let formulesLues = null;
 
 /** formulesApple(), demandé une seule fois par lancement (carte de l'accueil, fin d'essai). */
 export function formulesAppleEnCache() {
-  formulesEnCache ??= formulesApple().catch(err => { formulesEnCache = null; throw err; });
+  formulesEnCache ??= formulesApple()
+    .then(f => { formulesLues = f; return f; })
+    .catch(err => { formulesEnCache = null; throw err; });
   return formulesEnCache;
 }
+
+/** Les formules déjà reçues par formulesAppleEnCache(), ou null : lues sans attendre (12/12). */
+export const formulesAppleDejaLues = () => formulesLues;
 
 /** Le prix de lancement s'applique-t-il encore à cet élève (jamais abonné à ce produit) ? */
 export async function introEligible(formules) {
@@ -138,8 +144,11 @@ const EN_ATTENTE = '20'
 /**
  * Achète une formule. « Demander l'achat » (Partage familial) : l'achat attend l'accord
  * du parent sur son téléphone, et le webhook débloque Réviz+ quand il accepte.
+ * Offre promotionnelle demandée mais pas signée (réseau, RevenueCat) : PROMO_INDISPONIBLE, sans
+ * rien acheter. Avant le 12/12, l'achat partait alors au prix plein sans prévenir, alors que le
+ * bouton annonçait le prix remisé.
  * @returns {Promise<'achete'|'annule'|'en_attente'>}
- * @throws {Error} 'UNAUTHORIZED' | 'INDISPONIBLE' | 'ECHEC'
+ * @throws {Error} 'UNAUTHORIZED' | 'INDISPONIBLE' | 'PROMO_INDISPONIBLE' | 'ECHEC'
  */
 export async function acheterApple(formule, formules, { promo = false } = {}) {
   const produit = formules?.[formule]?.produit
@@ -149,9 +158,11 @@ export async function acheterApple(formule, formules, { promo = false } = {}) {
     await avecPurchases(async P => {
       // Offre de fin d'essai : RevenueCat signe l'offre promotionnelle, puis Apple l'applique.
       const offre = remise ? await delai(P.getPromotionalOffer({ product: produit, discount: remise }), 15_000).catch(() => null) : null
+      if (remise && !offre) throw new Error('PROMO_INDISPONIBLE')
       return offre ? P.purchaseDiscountedProduct({ product: produit, discount: offre }) : P.purchaseStoreProduct({ product: produit })
     })
   } catch (err) {
+    if (err?.message === 'PROMO_INDISPONIBLE') throw err
     if (err?.code === ANNULE || err?.userCancelled) return 'annule'
     if (err?.code === EN_ATTENTE) return 'en_attente'
     console.warn('[achat-apple] achat', err?.code, err?.message)

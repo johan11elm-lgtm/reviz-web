@@ -5,6 +5,7 @@ import { useIsDesktop } from '../hooks/useMediaQuery';
 import { useModalA11y } from '../hooks/useModalA11y';
 import { Mascot } from '../components/Mascot';
 import { DecouvrirRevizPlus, PaiementPasAbouti } from '../components/revizplus/RevizPlusOffre';
+import { lieuOffre as lieuConnu } from '../../api/_lieuxOffre.js';
 import { RevizPlusBadge } from '../components/RevizPlus';
 import { BottomNav } from '../components/BottomNav';
 import { startAnalysis, startAnalysisFromImages, startComplement } from '../services/aiService';
@@ -61,6 +62,10 @@ const CONSEILS = [
   { titre: 'Texte net.', texte: 'Approche-toi jusqu’à ce que les lettres soient lisibles.', court: 'Approche-toi jusqu’à bien lire.' },
   { titre: 'Une leçon à la fois.', texte: 'Pas plusieurs énoncés sur la même photo.', court: 'Pas plusieurs énoncés.' },
 ];
+
+// Sans taille demandée, un iPhone filme en 640 × 480 : le texte d'une page devient illisible et l'IA
+// devine (22/12). 4:3 comme le viseur ; `ideal` ne fait jamais échouer l'ouverture de la caméra.
+const PHOTO_NETTE = { facingMode: 'environment', width: { ideal: 1920 }, height: { ideal: 1440 } };
 
 /** Le quota de la semaine : segments, ou Réviz+ et scans illimités. */
 function Quota({ statut, plus, onOffre, grand }) {
@@ -124,6 +129,7 @@ export default function Scan() {
   const [offre, setOffre] = useState(false);
   // Retour de Stripe sans payer (api/_checkout.js) : réessayer ou envoyer le lien à un parent, puis l'adresse redevient propre.
   const [annule, setAnnule] = useState(() => params.get('revizplus') === 'annule');
+  const [lieuAnnule] = useState(() => lieuConnu(params.get('lieu'))); // bouton d'origine (12/12)
   const fermerAnnule = useCallback(() => setAnnule(false), []);
   useEffect(() => {
     if (params.get('revizplus') === 'annule') window.history.replaceState(window.history.state, '', window.location.pathname);
@@ -150,7 +156,7 @@ export default function Scan() {
     (async () => {
       try {
         let s;
-        try { s = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } }); }
+        try { s = await navigator.mediaDevices.getUserMedia({ video: PHOTO_NETTE }); }
         catch (e) { if (e?.name === 'NotAllowedError' || e?.name === 'PermissionDeniedError') throw e; s = await navigator.mediaDevices.getUserMedia({ video: true }); }
         if (annule) { s.getTracks().forEach(t => t.stop()); return; }
         flux.current = s;
@@ -245,7 +251,7 @@ export default function Scan() {
       return;
     }
     startAnalysisFromImages(pages, niveau); // l'appel part tout de suite ; la fiche affiche la préparation
-    // La fiche remplace le scan : « Mes leçons » de la fiche ne retombe pas sur le viseur.
+    // La fiche remplace le scan : « Mes cours » de la fiche ne retombe pas sur le viseur.
     navigate('/analyse', { replace: true, state: { depuisScan: true, ensuite } });
   }
   const long = isLessonTextTooLong(texte);
@@ -263,7 +269,7 @@ export default function Scan() {
   const fenetres = (
     <>
       {offre && <DecouvrirRevizPlus lieu={lieuOffre} onClose={() => { setOffre(false); setLieuOffre('scan'); }} />}
-      {annule && <PaiementPasAbouti onClose={fermerAnnule} />}
+      {annule && <PaiementPasAbouti lieu={lieuAnnule} onClose={fermerAnnule} />}
       {niveauManquant && <NiveauManquant onClose={() => setNiveauManquant(false)} onProfil={() => navigate('/profil')} />}
     </>
   );
@@ -274,7 +280,7 @@ export default function Scan() {
     return (
       <div className={`${racine} sc-page--carte`} style={varsTeinte(TEINTES.peche)}>
         <header className="sn-entete">
-          <div className="ch-haut"><button type="button" className="ch-retour" onClick={retour}><Chevron />Mes leçons</button></div>
+          <div className="ch-haut"><button type="button" className="ch-retour" onClick={retour}><Chevron />Mes cours</button></div>
         </header>
         <Reviz expression="endormi" lignes={['Belle semaine de travail.', 'Je fais une pause jusqu’à lundi.']} grand={isDesktop} />
         <div className="sc-carte sc-carte--etat">
@@ -456,7 +462,7 @@ export default function Scan() {
       <div className={racine} style={varsTeinte(TEINTES.peche)}>
         <div className="content sc-defile">
           <header className="sn-entete sn-entete--large">
-            <div className="ch-haut"><button type="button" className="ch-retour" onClick={retour}><Chevron />Mes leçons</button></div>
+            <div className="ch-haut"><button type="button" className="ch-retour" onClick={retour}><Chevron />Mes cours</button></div>
             <div className="sn-entete-grille">
               <div>
                 <span className="sn-sur">{lecon ? lecon.metadata?.title : 'Nouvelle leçon'}</span>
@@ -511,7 +517,7 @@ export default function Scan() {
     <div className={racine} style={varsTeinte(TEINTES.peche)}>
       <div className="content sc-defile">
         <header className="sn-entete">
-          <div className="ch-haut"><button type="button" className="ch-retour" onClick={retour}><Chevron />Mes leçons</button></div>
+          <div className="ch-haut"><button type="button" className="ch-retour" onClick={retour}><Chevron />Mes cours</button></div>
           <span className="sn-sur">{lecon ? lecon.metadata?.title : 'Nouvelle leçon'}</span>
           <h1 className="sn-titre">{lecon ? 'Ajouter des pages' : 'Scanner une leçon'}</h1>
         </header>
@@ -560,7 +566,7 @@ function Reviz({ expression, lignes, grand }) {
 function PetitReviz({ expression, lignes }) {
   return (
     <div className="sn-petit">
-      <span className="sn-petit-reviz" aria-hidden="true"><Mascot pose={EMOTE[expression] ?? 'hello'} size={44} alt="" /></span>
+      <span className="sn-petit-reviz" aria-hidden="true"><Mascot pose={EMOTE[expression] ?? 'hello'} size={44} icone={false} alt="" /></span>
       <p className="sn-petit-txt">{lignes.join(' ')}</p>
     </div>
   );

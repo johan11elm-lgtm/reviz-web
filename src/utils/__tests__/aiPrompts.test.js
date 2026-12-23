@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { buildSystemPrompt, buildLessonUserMessage, BRANCH_COLORS, BRANCH_POSITIONS, LESSON_IMAGE_INSTRUCTION, RAISONS_ILLISIBLE, RAISONS_NON_SCOLAIRE } from '../aiPrompts'
+import { buildSystemPrompt, buildLessonUserMessage, BRANCH_COLORS, BRANCH_POSITIONS, LESSON_IMAGE_INSTRUCTION, REGLE_LISIBLE, RAISONS_ILLISIBLE, RAISONS_NON_SCOLAIRE } from '../aiPrompts'
 
 describe('buildSystemPrompt', () => {
   const college = { cycle: 'college', classe: '4ème' }
@@ -20,6 +20,8 @@ describe('buildSystemPrompt', () => {
     expect(LESSON_IMAGE_INSTRUCTION).toContain('{"error":"ILLISIBLE","raison":"<raison>"}')
     for (const r of RAISONS_ILLISIBLE) expect(LESSON_IMAGE_INSTRUCTION).toContain(r)
     expect(LESSON_IMAGE_INSTRUCTION).toContain('analyse cette partie seulement')
+    // Un titre lisible ne suffit pas : pas de fiche inventée (22/12).
+    expect(LESSON_IMAGE_INSTRUCTION).toContain(REGLE_LISIBLE)
   })
 
   it('contient le bloc d\'adaptation par matière', () => {

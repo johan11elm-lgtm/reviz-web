@@ -73,6 +73,63 @@ export function suggererEmail(email) {
   return d && d !== p.domaine ? `${p.nom}@${d}` : null;
 }
 
+/** Vrai pour une messagerie connue (gmail.com, orange.fr…) : inutile d'interroger le DNS. */
+export function domaineConnu(email) {
+  const p = couper(email);
+  return Boolean(p && DOMAINES.includes(p.domaine));
+}
+
+// Un morceau de domaine : lettres, chiffres, tirets, sans tiret au bord (« gmail », « ac-lyon »).
+const LABEL = /^[a-z0-9](?:[a-z0-9-]*[a-z0-9])?$/;
+// Gmail n'accepte que lettres, chiffres et points (le « + » sert aux alias) : ni tiret, ni « _ ».
+const NOM_GMAIL = /^[a-z0-9.+]+$/;
+
+/**
+ * Pourquoi aucun e-mail ne peut arriver à cette adresse, ou null si elle est possible.
+ * 'forme' : il manque le @, un point en trop (« gmail..com »), une terminaison impossible ;
+ * 'gmail' : un caractère que Gmail refuse (« jean-marie.dupont@gmail.com »).
+ * Le 09/12, un parent n'a jamais reçu l'autorisation : « jean-marie.x@gmail..com » était accepté.
+ * @param {string} email
+ * @returns {'forme'|'gmail'|null}
+ */
+export function adresseImpossible(email) {
+  const e = String(email ?? '').trim().toLowerCase();
+  if (!/^[^\s@]+@[^\s@]+$/.test(e) || e.length > 254) return 'forme';
+  const p = couper(e);
+  if (!p || p.nom.length > 64) return 'forme';
+  if (p.nom.startsWith('.') || p.nom.endsWith('.') || p.nom.includes('..')) return 'forme';
+  const labels = p.domaine.split('.');
+  if (labels.length < 2 || !labels.every(l => LABEL.test(l))) return 'forme';
+  if (!/^[a-z]{2,}$/.test(labels[labels.length - 1])) return 'forme';
+  if (['gmail.com', 'googlemail.com'].includes(p.domaine) && !NOM_GMAIL.test(p.nom)) return 'gmail';
+  return null;
+}
+
+/** Le message à afficher pour une adresse impossible (voir adresseImpossible). */
+export function messageAdresseImpossible(raison) {
+  if (raison === 'gmail') return 'Une adresse Gmail ne contient que des lettres, des chiffres et des points : vérifie-la.';
+  return 'Cette adresse n’est pas valide : vérifie les points et le @.';
+}
+
+/**
+ * Contrôle de l'adresse d'un parent avant l'envoi de la demande d'autorisation.
+ * Bloque ce qui ne peut rien recevoir, et une faute probable (« gmail.vom ») tant que l'élève
+ * n'a pas vu la correction : s'il renvoie la même adresse (`dejaAverti`), elle passe, un domaine
+ * rare mais réel reste donc possible.
+ * @param {string} email
+ * @param {string|null} [dejaAverti] l'adresse pour laquelle la correction a déjà été montrée
+ * @returns {{ erreur: string, suggestion?: string } | null}
+ */
+export function controlerAdresseParent(email, dejaAverti = null) {
+  const e = String(email ?? '').trim();
+  const raison = adresseImpossible(e);
+  const suggestion = suggererEmail(e);
+  if (raison) return { erreur: messageAdresseImpossible(raison), ...(suggestion && { suggestion }) };
+  if (adresseExemple(e)) return { erreur: 'C’est une adresse d’exemple : mets celle de ton parent.' };
+  if (suggestion && dejaAverti !== e) return { erreur: 'Vérifie l’adresse avant d’envoyer.', suggestion };
+  return null;
+}
+
 /** Vrai pour une adresse d'exemple recopiée (exemple.com, example.fr, « exmenple.com »…). */
 export function adresseExemple(email) {
   const p = couper(email);

@@ -55,8 +55,17 @@ describe('create-checkout — authentification', () => {
     expect(sessionsCreate).not.toHaveBeenCalled()
   })
 
-  it('refuse (403 EMAIL_NOT_VERIFIED) si l’email n’est pas vérifié', async () => {
-    verifyIdToken.mockResolvedValue({ uid: 'u1', email: 'eleve@test.fr', email_verified: false })
+  it('e-mail pas confirmé : la caisse s’ouvre quand même (22/12)', async () => {
+    verifyIdToken.mockResolvedValue({ uid: 'u1', email: 'eleve@test.fr', email_verified: false, firebase: { sign_in_provider: 'password' } })
+    sessionsCreate.mockResolvedValue({ url: 'https://stripe.test/session' })
+    const res = mockRes()
+    await handler({ method: 'POST', body: { idToken: 'good' } }, res)
+    expect(res.statusCode).toBe(200)
+    expect(res.payload.url).toBe('https://stripe.test/session')
+  })
+
+  it('refuse (403) un compte anonyme (invité de la Battle)', async () => {
+    verifyIdToken.mockResolvedValue({ uid: 'u1', firebase: { sign_in_provider: 'anonymous' } })
     const res = mockRes()
     await handler({ method: 'POST', body: { idToken: 'good' } }, res)
     expect(res.statusCode).toBe(403)
@@ -186,6 +195,37 @@ describe('create-checkout — Pass brevet et remises (26/11)', () => {
     await handler({ method: 'POST', body: { idToken: 'good', formule: 'mensuel' } }, mockRes())
     expect(envoyee().discounts).toEqual([{ coupon: 'fin-essai-mensuel' }])
     expect(envoyee().metadata.remise).toBe('fin_essai')
+  })
+
+  it('lieu (12/12) : gardé par Stripe (session, abonnement, retours) s’il est dans la liste', async () => {
+    const t = Date.parse('2026-12-12T12:00:00+01:00')
+    vi.useFakeTimers({ now: t, toFake: ['Date'] })
+    profilFirestore.valeur = { essaiPlus: { fin: t - 2 * H } }
+    await handler({ method: 'POST', body: { idToken: 'good', formule: 'mensuel', lieu: 'fin_essai' } }, mockRes())
+    expect(envoyee().metadata).toMatchObject({ lieu: 'fin_essai', remise: 'fin_essai' })
+    expect(envoyee().subscription_data.metadata.lieu).toBe('fin_essai')
+    expect(envoyee().success_url).toBe('https://app.revizapp.fr/upgrade-success?formule=mensuel&prix=2%2C99%20%E2%82%AC&lieu=fin_essai')
+    expect(envoyee().cancel_url).toBe('https://app.revizapp.fr/scan?revizplus=annule&lieu=fin_essai')
+  })
+
+  it('lieu hors liste : ignoré sans erreur, rien dans Stripe', async () => {
+    vi.useFakeTimers({ now: Date.parse('2026-12-12T12:00:00+01:00'), toFake: ['Date'] })
+    const res = mockRes()
+    await handler({ method: 'POST', body: { idToken: 'good', formule: 'mensuel', lieu: '<script>' } }, res)
+    expect(res.statusCode).toBe(200)
+    expect(envoyee().metadata.lieu).toBeUndefined()
+    expect(envoyee().subscription_data.metadata.lieu).toBeUndefined()
+    expect(envoyee().success_url).not.toContain('lieu=')
+    expect(envoyee().cancel_url).toBe('https://app.revizapp.fr/scan?revizplus=annule')
+  })
+
+  it('lieu sur le Pass brevet : metadata du paiement et retours', async () => {
+    vi.useFakeTimers({ now: Date.parse('2026-12-12T12:00:00+01:00'), toFake: ['Date'] })
+    await handler({ method: 'POST', body: { idToken: 'good', formule: 'pass', lieu: 'limite_exercices' } }, mockRes())
+    expect(envoyee().metadata.lieu).toBe('limite_exercices')
+    expect(envoyee().payment_intent_data.metadata.lieu).toBe('limite_exercices')
+    expect(envoyee().success_url).toContain('formule=pass&lieu=limite_exercices')
+    expect(envoyee().cancel_url).toContain('&lieu=limite_exercices')
   })
 
   it('après le brevet, le Pass ne se vend plus (410)', async () => {

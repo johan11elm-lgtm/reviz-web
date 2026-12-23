@@ -7,8 +7,8 @@ import { mesurer } from '../services/mesure';
 
 /**
  * Rappel d'accueil pour un compte email pas encore confirmé : l'élève entre
- * dans l'app dès l'inscription (le scan, le coach et Réviz+ attendent la
- * confirmation, Mon programme non). Revient d'un coup d'œil à sa messagerie →
+ * dans l'app dès l'inscription, et rien n'attend la confirmation (22/12) : elle
+ * sert à retrouver son compte. Revient d'un coup d'œil à sa messagerie →
  * on revérifie tout seul, et la ligne disparaît une fois l'email confirmé.
  * L'adresse est écrite en entier (une sur cinq était mal tapée) ; « Confirmer »
  * ouvre la carte d'activation (messagerie, renvoi, correction).

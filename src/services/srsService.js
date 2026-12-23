@@ -81,9 +81,9 @@ export function joursAvantRetour(lessonId, cardIndex, outcome) {
 }
 
 // ── Obtenir les cartes triées (dues en premier) ──────────
-export function getDueCards(lessonId, flashcards) {
+// `now` : la séance du jour compte jusqu'à la fin de la journée (services/seanceDuJourService.js).
+export function getDueCards(lessonId, flashcards, now = Date.now()) {
   const data = loadData()
-  const now  = Date.now()
 
   return flashcards
     .map((card, index) => {
@@ -114,9 +114,8 @@ export function countDueCards(lessonId, totalCards) {
 // ── État des cartes de toutes les leçons (page Progrès, ordinateur) ──
 // Une seule lecture du stockage. « Dues » suit la même règle que
 // countDueCards (jamais vues comprises), donc le même chiffre que l'accueil.
-export function summarizeCards(lessons) {
+export function summarizeCards(lessons, now = Date.now()) {
   const data = loadData()
-  const now  = Date.now()
   const summary = { total: 0, nouvelles: 0, aRevoir: 0, enMemoire: 0, dues: 0, lecons: [] }
   for (const lesson of lessons) {
     const total = lesson.flashcardsCount ?? lesson.aiData?.flashcards?.length ?? 0

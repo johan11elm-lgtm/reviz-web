@@ -3,7 +3,7 @@
 import { test, expect } from '@playwright/test'
 import { mockApiRoutes, compteRapide, sansDebordement, estOrdinateur } from './helpers'
 import { SEANCE_ACCUEIL } from '../src/utils/seanceAccueil.js'
-import { jouer, SANS_VALIDER } from './exercices-aides'
+import { arreterLa, jouer, SANS_VALIDER } from './exercices-aides'
 
 test.use({ viewport: { width: 390, height: 844 } })
 
@@ -23,6 +23,7 @@ test('fin de la première séance : « Je te rappelle demain ? », puis rien à 
     if (!SANS_VALIDER.includes(ex.type)) await page.getByRole('button', { name: 'Valider' }).click()
     await page.locator('.qz-correction').getByRole('button', { name: i === 2 ? /Voir mon score/ : /Exercice suivant/ }).click()
   }
+  await arreterLa(page)
   const carte = page.getByRole('region', { name: 'Je te rappelle demain ?' })
   await expect(carte).toBeVisible()
   await expect(carte).toContainText('17 h')

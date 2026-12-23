@@ -121,7 +121,7 @@ test.describe('Mon programme', () => {
       await expect(page.getByRole('button', { name: /^Chapitre 1 : Le théorème de Thalès, en cours/ })).toBeVisible()
       expect(await lireLeconsEmulateur(uid)).toContain('prog-theoreme-de-thales')
 
-      // « Mes leçons » ne garde que les leçons scannées : le chapitre du programme n'y est pas.
+      // « Mes cours » ne garde que les leçons scannées : le chapitre du programme n'y est pas.
       await page.goto('/cours')
       await expect(page.getByText('Ce que Réviz prépare')).toBeVisible()
       await expect(page.getByText('Le théorème de Thalès')).toHaveCount(0)

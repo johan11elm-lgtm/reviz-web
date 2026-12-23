@@ -5,7 +5,7 @@
 // de l'App Store) ; c'est de toute façon le parent qui paie. Quand un élève
 // gratuit bute sur sa limite (scans de la semaine, questions à Réviz IA),
 // le serveur le note (marquerLimite) et le cron quotidien de
-// api/send-parental-consent.js prévient le parent : ce qui est arrivé,
+// api/_tacheSoir.js prévient le parent : ce qui est arrivé,
 // ce que Réviz+ change, comment l'activer. Ni compte à rebours ni pression,
 // et le rappel que le programme reste gratuit.
 // Règles :
@@ -23,6 +23,7 @@ import { lienDesaboParent, REPONDRE_A } from './_bilanParent.js'
 import { prixDe } from './_prix.js'
 import { FREE_LIMIT } from './_quota.js'
 import { CHAT_FREE_LIMIT } from './_chatQuota.js'
+import { lireProfils, profilDe } from './_lireProfils.js'
 
 const APP = 'https://app.revizapp.fr'
 const EXPEDITEUR = 'Réviz <noreply@revizapp.fr>'
@@ -145,16 +146,23 @@ export function mailLimiteParent({ prenom = null, type, desabo = null }) {
  */
 export async function envoyerLimitesParent({ db, envoyer, auth = null, maintenant = Date.now(), secret = process.env.CRON_SECRET, journal = m => console.error(m) }) {
   const demandes = await db.collectionGroup('parentalConsent').get()
+  // Filtres sur l'accord seul d'abord (adresse écartée comprise : inutile de lire le profil),
+  // puis les profils de ceux qui restent, lus par paquets (api/_lireProfils.js).
+  const candidats = demandes.docs.filter(doc => {
+    const d = doc.data()
+    if (!d.parentEmail || d.status !== 'approved') return false
+    if (d.relanceLe && maintenant - d.relanceLe < JOUR_MS) return false
+    return !envoyer.ecartee?.(d.parentEmail)
+  })
+  const profils = await lireProfils(db, candidats.map(doc => doc.ref.parent.parent.id))
   let limitesParent = 0
-  for (const doc of demandes.docs) {
+  for (const doc of candidats) {
     if (envoyer.epuise?.()) break
     const d = doc.data()
-    if (!d.parentEmail || d.status !== 'approved') continue
-    if (d.relanceLe && maintenant - d.relanceLe < JOUR_MS) continue
     const uid = doc.ref.parent.parent.id
     try {
       const ref = db.collection('users').doc(uid)
-      const profil = await ref.get()
+      const profil = await profilDe(profils, uid, ref)
       if (!profil.exists) continue
       const u = profil.data() ?? {}
       const l = u.limiteAtteinte
@@ -174,6 +182,7 @@ export async function envoyerLimitesParent({ db, envoyer, auth = null, maintenan
         ...(desabo ? { headers: { 'List-Unsubscribe': `<${desabo}>`, 'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click' } } : {}),
       })
       if (r?.error) throw new Error(r.error.message || 'envoi refusé')
+      profils.delete(uid)
       await ref.update({ limiteParentLe: maintenant })
       limitesParent++
     } catch (err) {

@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { compteVerifie } from '../_compteVerifie.js'
+import { compteVerifie, limiteSansEmail } from '../_compteVerifie.js'
 
 describe('compteVerifie', () => {
   it('e-mail confirmé (dont Google et Apple) → vérifié', () => {
@@ -19,5 +19,21 @@ describe('compteVerifie', () => {
   })
   it('anonyme → pas vérifié', () => {
     expect(compteVerifie({ firebase: { sign_in_provider: 'anonymous' } })).toBe(false)
+  })
+})
+
+describe('limiteSansEmail (la confirmation de l’e-mail n’est plus exigée depuis le 22/12)', () => {
+  const eleve = { email_verified: false, firebase: { sign_in_provider: 'password' } }
+  const anonyme = { firebase: { sign_in_provider: 'anonymous' } }
+  it('e-mail pas confirmé → pas de limite', () => {
+    expect(limiteSansEmail(eleve)).toBe(false)
+  })
+  it('anonyme (invité de la Battle) → toujours limité', () => {
+    expect(limiteSansEmail(anonyme)).toBe(true)
+    expect(limiteSansEmail(anonyme, { exigee: true })).toBe(true)
+  })
+  it('confirmation de nouveau exigée → le blocage revient, sauf pour un compte vérifié', () => {
+    expect(limiteSansEmail(eleve, { exigee: true })).toBe(true)
+    expect(limiteSansEmail({ ...eleve, email_verified: true }, { exigee: true })).toBe(false)
   })
 })

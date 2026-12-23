@@ -71,6 +71,22 @@ test.describe('Essai → compte', () => {
     expect((await lireProfilEmulateur(uid)).level?.classe).toBe('4ème')
   })
 
+  // 22/12 : session gardée « profil incomplet » après une lecture ratée, alors que la fiche est complète.
+  test('fiche complète mais session gardée incomplète : retour à l’accueil, date de naissance pas redemandée', async ({ page }) => {
+    await compteRapide(page, { prenom: 'Léa', classe: '4ème' })
+    const incomplet = () => page.evaluate(() => JSON.parse(localStorage.getItem('reviz-session') || '{}').needsProfileSetup)
+    await expect.poll(incomplet, { timeout: 15_000 }).toBe(false)
+    await page.addInitScript(() => {
+      const s = JSON.parse(localStorage.getItem('reviz-session') || 'null')
+      if (s) localStorage.setItem('reviz-session', JSON.stringify({ ...s, needsProfileSetup: true }))
+    })
+    await page.goto('/')
+    // La vraie fiche est lue, puis l'accueil revient tout seul.
+    await expect.poll(incomplet, { timeout: 15_000 }).toBe(false)
+    await expect(page).toHaveURL(/\/$/)
+    await expect(page.getByText(/Il me manque ta date de naissance/)).toHaveCount(0)
+  })
+
   test('moins de 15 ans (trace de consentement) : après la date, l’e-mail du parent comme à l’inscription', async ({ page }) => {
     await compteRapide(page, {
       prenom: 'Léa', classe: '5ème', birthDate: null,

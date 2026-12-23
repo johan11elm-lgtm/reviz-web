@@ -1,6 +1,6 @@
 import { useState, useEffect, useMemo, useRef } from 'react'
 import { useNavigate, useLocation, Navigate } from 'react-router-dom'
-import { fermerVersFiche, versExercice } from '../utils/navigation'
+import { fermerVersAccueil, fermerVersFiche, versExercice } from '../utils/navigation'
 import { recordRevision, markRevisionDone, loadRevisions } from '../services/revisionService'
 import { Mascot } from '../components/Mascot'
 import { SignalerReponse } from '../components/SignalerReponse'
@@ -25,6 +25,7 @@ import { MontreParent } from '../components/MontreParent'
 import { InviterFin } from '../components/InviterFin'
 import { RappelDemain } from '../components/RappelDemain'
 import { ControleDemande } from '../components/ControleDemande'
+import { FinSeance, useSeanceDuJour } from '../components/FinSeance'
 import { loadLessons } from '../services/historyService'
 import { limiteExercicesAtteinte } from '../utils/limiteExercices'
 import { LimiteAtteinte, CadeauEssaiPlus } from '../components/revizplus/RevizPlusOffre'
@@ -45,8 +46,16 @@ const Fleche = () => (
   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
 )
 
+// De la séance d'accueil à la deuxième étape de la séance du jour, seule l'adresse change : la page repart de zéro.
 export default function Exercices() {
+  const q = new URLSearchParams(useLocation().search)
+  return <PageExercices key={`${q.get('premiere')}-${q.get('seance')}`} />
+}
+
+function PageExercices() {
   const location = useLocation()
+  // En séance du jour (?seance=1 ou 2), une séance plus courte : le nombre d'exercices annoncé.
+  const duJour = useSeanceDuJour()
   const [ai] = useState(lireAi)
   // ?graine=… rejoue une séance précise (tests, lien de démonstration) ; sinon une séance neuve.
   const [graine, setGraine] = useState(() => {
@@ -56,7 +65,7 @@ export default function Exercices() {
   // ?premiere=1 : la première révision, juste après l'inscription (Onboarding) : la séance
   // d'accueil, 3 exercices écrits à la main, sans chapitre (utils/seanceAccueil.js).
   const [premiere] = useState(() => new URLSearchParams(location.search).get('premiere') === '1')
-  const seance = useMemo(() => (premiere ? SEANCE_ACCUEIL : construireSeance(ai, { graine })), [ai, graine, premiere])
+  const seance = useMemo(() => (premiere ? SEANCE_ACCUEIL : construireSeance(ai, { graine, ...(duJour ? { nombre: duJour.etape.nb } : {}) })), [ai, graine, premiere, duJour])
   // Gratuit : 3 séances par jour (08/11). La première fois, Réviz+ est offert 7 jours (cadeau).
   const { currentUser, isGuest, hasRevizPlus } = useAuth()
   const [cadeau, setCadeau] = useState(null) // fin de l'essai qui vient de s'ouvrir
@@ -74,7 +83,7 @@ export default function Exercices() {
   // Une nouvelle séance repart de zéro (nouvelle graine, nouveaux exercices).
   return (
     <>
-      <Seance key={graine} ai={ai} seance={seance} premiere={premiere} nouvelle={() => setGraine(Date.now())} />
+      <Seance key={graine} ai={ai} seance={seance} premiere={premiere} duJour={duJour} nouvelle={() => setGraine(Date.now())} />
       {cadeau && <CadeauEssaiPlus fin={cadeau} onContinuer={() => setCadeau(null)} />}
     </>
   )
@@ -113,7 +122,7 @@ function LimiteExercices({ onCadeau }) {
  * tous, puis la feuille de correction du quiz. En fin de séance, le score est enregistré (fiche
  * chapitre) avec les exercices à revoir.
  */
-function Seance({ ai, seance, premiere, nouvelle }) {
+function Seance({ ai, seance, premiere, duJour = null, nouvelle }) {
   const isDesktop = useIsDesktop()
   const navigate = useNavigate()
   const location = useLocation()
@@ -191,7 +200,8 @@ function Seance({ ai, seance, premiere, nouvelle }) {
   })
 
   // La première révision vient de l'inscription : elle se referme sur l'accueil.
-  const fermer = () => (premiere ? navigate('/', { replace: true }) : fermerVersFiche(navigate, location))
+  // La séance du jour aussi, d'où qu'elle ait été lancée.
+  const fermer = () => (premiere ? navigate('/', { replace: true }) : duJour ? fermerVersAccueil(navigate, location) : fermerVersFiche(navigate, location))
   const boutonFermer = isDesktop
     ? <button type="button" className="fc-fermer fc-fermer--pilule" onClick={fermer}><Croix taille={18} />Fermer</button>
     : <button type="button" className="fc-fermer" onClick={fermer} aria-label="Fermer"><Croix /></button>
@@ -235,7 +245,11 @@ function Seance({ ai, seance, premiere, nouvelle }) {
     const lecon = lessonId ? loadLessons().find(l => l.id === lessonId) ?? null : null
     // Une demande à la fois : le contrôle d'abord ; sinon (ou après « Pas de contrôle prévu »),
     // « Invite un ami » (11/11, jamais à la première séance) et le rappel de 17 h.
-    const montre = <><ControleDemande lieu={premiere ? 'fin_accueil' : 'fin_seance'} apres={<>{!premiere && <InviterFin score={nbJustes} total={seance.length} />}<RappelDemain /></>} /><MontreParent score={nbJustes} total={seance.length} lecon={lecon} /></>
+    // Séance du jour, et première séance d'un nouvel inscrit : la suite en un bouton, à la place de
+    // tous les autres boutons et demandes (components/FinSeance.jsx).
+    const enSeance = premiere || !!duJour
+    const montre = enSeance ? <FinSeance n={duJour?.n ?? 1} premiere={premiere} score={nbJustes} total={seance.length} lecon={lecon} />
+      : <><ControleDemande lieu="fin_seance" apres={<><InviterFin score={nbJustes} total={seance.length} /><RappelDemain /></>} /><MontreParent score={nbJustes} total={seance.length} lecon={lecon} /></>
     const recap = (
       <section className="qz-carte" aria-labelledby="ex-titre-seance">
         <div className="qz-carte-tete">
@@ -267,21 +281,13 @@ function Seance({ ai, seance, premiere, nouvelle }) {
         </div>
       </section>
     )
-    const boutons = premiere ? (
-      // Après la séance d'accueil, l'élève choisit sa matière ; le lien du dessous ramène à l'accueil.
-      <div className="qz-fin-actions">
-        <button type="button" className="fc-btn fc-btn--orange rv-bandes" onClick={() => navigate('/programme', { replace: true })}>Choisir ma matière</button>
-        {/* En essai, le compte se propose au moment où l'élève vient de réussir quelque chose (10/11). */}
-        {isGuest && (
-          <button type="button" className="fc-btn fc-btn--blanc rv-bandes rv-bandes--clair" onClick={() => { mesurer('essai_compte_cta', { lieu: 'fin_accueil' }); navigate('/inscription') }}>Créer mon compte gratuit</button>
-        )}
-      </div>
-    ) : (
+    const boutons = !enSeance && (
       <div className="qz-fin-actions">
         <button type="button" className="fc-btn fc-btn--orange rv-bandes" onClick={nouvelle}>Nouvelle séance</button>
         <button type="button" className="fc-btn fc-btn--blanc rv-bandes rv-bandes--clair" onClick={() => versExercice(navigate, location, '/flashcards')}>Revoir les cartes</button>
       </div>
     )
+    const retour = !enSeance && <button type="button" className="fc-lien" onClick={fermer}>Retour au chapitre</button>
     return (
       <div className={`app app--no-halo quiz-page fc-page qz-page qz-page--fin ex-page${isDesktop ? ' app--large fc-page--large qz-page--large' : ''}`}>
         <div className="fc-ecran qz-ecran-fin">
@@ -289,12 +295,11 @@ function Seance({ ai, seance, premiere, nouvelle }) {
           {isDesktop ? (
             <div className="qz-fin-grille">
               <div className="qz-fin-gauche">{score}{reviz}{pastilles}</div>
-              <div className="qz-fin-droite">{bilan}{montre}{recap}{aRevoir}{boutons}<button type="button" className="fc-lien" onClick={fermer}>{premiere ? 'Retour à l’accueil' : 'Retour au chapitre'}</button></div>
+              <div className="qz-fin-droite">{enSeance ? <>{montre}{bilan}</> : <>{bilan}{montre}</>}{recap}{aRevoir}{boutons}{retour}</div>
             </div>
           ) : (
             <>
-              {score}{reviz}{pastilles}{bilan}{montre}{recap}{aRevoir}{boutons}
-              <button type="button" className="fc-lien" onClick={fermer}>{premiere ? 'Retour à l’accueil' : 'Retour au chapitre'}</button>
+              {score}{reviz}{pastilles}{enSeance ? <>{montre}{bilan}</> : <>{bilan}{montre}</>}{recap}{aRevoir}{boutons}{retour}
             </>
           )}
         </div>
@@ -322,7 +327,7 @@ function Seance({ ai, seance, premiere, nouvelle }) {
     <div className={`qz-correction ex-correction${verdict === 'juste' ? ' is-juste' : ' is-faux'}`} role="status">
       <div className="qz-correction-haut">
         <span className="qz-correction-perso" aria-hidden="true">
-          <span className={`qz-correction-reviz ${verdict === 'juste' ? 'rv-saut' : 'rv-secousse'}`}><Mascot pose={verdict === 'juste' ? 'celebration' : 'confused'} size={isDesktop ? 60 : 52} alt="" /></span>
+          <span className={`qz-correction-reviz ${verdict === 'juste' ? 'rv-saut' : 'rv-secousse'}`}><Mascot icone={false} pose={verdict === 'juste' ? 'celebration' : 'confused'} size={isDesktop ? 60 : 52} alt="" /></span>
           {verdict === 'juste' && <Etincelles r0={32} r1={46} />}
         </span>
         <span className="qz-verdict">{verdictTexte}</span>

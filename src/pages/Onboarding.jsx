@@ -17,6 +17,7 @@ import { EntreeEcran, ChoixClasse, LienTexte } from '../components/entree/Entree
 import { BLOCAGES, OBJECTIFS, Choix, PlanDepart, quand, minuscule } from '../components/entree/Decouverte';
 import { lireEntree, oublierEntree } from '../utils/entreeAttente';
 import { ajouterControle } from '../services/agendaService';
+import { lancerSeance, seanceSurCours } from '../services/seanceDuJourService';
 import './Onboarding.entree.css';
 
 // Découverte (handoff Claude Design du 22/10), refaite le 11/11 sur le modèle de l'onboarding
@@ -40,6 +41,12 @@ const court = classeCourte;
 function garderReponses(uid, reponses) {
   if (!uid) return;
   try { localStorage.setItem(`reviz-entree-${uid}`, JSON.stringify(reponses)); } catch { /* stockage indisponible */ }
+}
+
+/** Venu d'une fiche : son chapitre, en séance du jour (la suite et le lendemain sont annoncés à la fin). */
+async function versSaFiche(uid, lecon) {
+  const seance = uid && lecon ? seanceSurCours(uid, lecon) : null;
+  return seance ? lancerSeance(uid, seance, 'inscription') : '/exercices';
 }
 
 export default function Onboarding() {
@@ -121,9 +128,9 @@ export default function Onboarding() {
           const ch = m?.chapitres.find(x => x.id === a.chapitre && x.pret);
           if (ch) {
             mesurer('premiere_revision', { etape: 'lancee', matiere: m.matiere, depuis: 'fiche' });
-            await openChapter(a.classe, m.matiere, ch);
+            const lecon = await openChapter(a.classe, m.matiere, ch);
             oublierArrivee();
-            navigate('/exercices', { replace: true });
+            navigate(await versSaFiche(u, lecon), { replace: true });
             return;
           }
         } catch { /* la séance d'accueil, à la place */ }
@@ -153,7 +160,7 @@ export default function Onboarding() {
     if (uid) localStorage.setItem(`reviz-onboarded-${uid}`, '1');
     garderReponses(uid, { controle: noteControle?.id ?? (controle === 'aucun' ? 'aucun' : null), blocage, objectif });
     mesurer('entree_fin', { raison, etape, controle: noteControle ? 'note' : (controle ?? 'sans'), blocage, objectif });
-    // La présentation ne reste pas dans l'historique : « Mes leçons » ou un retour ne la rouvrent pas.
+    // La présentation ne reste pas dans l'historique : « Mes cours » ou un retour ne la rouvrent pas.
     navigate(to, { replace: true });
   }
   // La séance d'accueil ne dépend d'aucun chapitre : rien à charger, pas d'échec possible.
@@ -165,9 +172,9 @@ export default function Onboarding() {
     setOuvertureArrivee(true);
     mesurer('premiere_revision', { etape: 'lancee', matiere: arrivee.matiere, depuis: 'fiche' });
     try {
-      await openChapter(classeProgramme, arrivee.matiere, arrivee.ch);
+      const lecon = await openChapter(classeProgramme, arrivee.matiere, arrivee.ch);
       oublierArrivee();
-      finir('/exercices', 'fiche');
+      finir(await versSaFiche(uid, lecon), 'fiche');
     } catch {
       setOuvertureArrivee(false);
       lancerPremiere();

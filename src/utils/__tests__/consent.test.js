@@ -48,6 +48,29 @@ describe('consentGate', () => {
       .toMatchObject({ status: 'sans-reponse', blocked: true })
   })
 
+  it('accord coché par l’élève → accès ouvert, même après les délais (22/12)', () => {
+    expect(gate({ status: 'pending', createdAt: now - 60 * DAY, declareLe: now - DAY }))
+      .toMatchObject({ status: 'ok', blocked: false, declare: true, aPrevenir: true })
+    expect(gate({ status: 'pending', parentEmail: 'p@f.fr', createdAt: now - 60 * DAY, declareLe: now - DAY }))
+      .toMatchObject({ status: 'ok', blocked: false, aPrevenir: false })
+  })
+
+  it('parent pas prévenu : proposé pendant 15 jours, pas plus', () => {
+    expect(gate({ status: 'pending', declareLe: now - DELAI_ADRESSE_MS })).toMatchObject({ status: 'ok', aPrevenir: false })
+  })
+
+  it('le refus d’un parent l’emporte sur la case, même une fois la demande renvoyée', () => {
+    expect(gate({ status: 'refused', parentEmail: 'p@f.fr', declareLe: now })).toMatchObject({ status: 'refuse', blocked: true })
+    expect(gate({ status: 'pending', parentEmail: 'p@f.fr', refusedAt: now - 20 * DAY, firstRequestedAt: now - 20 * DAY, declareLe: now }))
+      .toMatchObject({ status: 'refuse', blocked: true })
+  })
+
+  it('demande renvoyée juste après un refus : le compte reste suspendu jusqu’au oui du parent', () => {
+    const renvoyee = { status: 'pending', parentEmail: 'p@f.fr', refusedAt: now - DAY, firstRequestedAt: now - 2 * DAY, createdAt: now }
+    expect(gate(renvoyee)).toMatchObject({ status: 'refuse', blocked: true, parentEmail: 'p@f.fr' })
+    expect(gate({ ...renvoyee, status: 'approved' })).toMatchObject({ status: 'ok', blocked: false })
+  })
+
   it('refus du parent → bloqué', () => {
     expect(gate({ status: 'refused', parentEmail: 'p@f.fr' })).toMatchObject({ status: 'refuse', blocked: true, parentEmail: 'p@f.fr' })
   })

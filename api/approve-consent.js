@@ -1,8 +1,9 @@
 // Vercel Serverless Function (Node runtime)
 // GET  /api/approve-consent?token=xxx&uid=yyy → page de confirmation (NE MUTE RIEN)
 // POST /api/approve-consent (form: token, uid, decision) → enregistre l'autorisation
-//   decision = 'accepter' (défaut) | 'refuser'. Le refus n'est plus proposé au
-//   parent (il lui suffit d'ignorer l'email) mais reste géré : il suspend l'accès.
+//   decision = 'accepter' (défaut) | 'refuser'. Le refus suspend l'accès. Il est de
+//   nouveau proposé sur la page depuis que l'élève coche lui-même l'accord de son
+//   parent (22/12) : ignorer l'e-mail ne suffit plus à s'y opposer.
 //
 // La mutation est volontairement réservée au POST : les scanners de liens / proxys
 // de sécurité / prévisualisations d'email font des GET automatiques et pourraient
@@ -20,6 +21,7 @@
 import { envoyeurMail } from './_fournisseurMail.js';
 import { getDb, getAuthAdmin } from './_firebaseAdmin.js';
 import { jetonValide, JETON_CONSOMME, partageValide, scorePartage, demandeEnCours } from './_accordParent.js';
+import { verifierAdresseParent } from './_adresseParent.js';
 import { enregistrerDemande, prenomPourEmail } from './send-parental-consent.js';
 
 export const config = { maxDuration: 30 };
@@ -77,7 +79,8 @@ export default async function handler(req, res) {
       if (!jetonValide(uid, data, token)) {
         return res.status(403).send(page('Lien invalide', 'Ce lien n\'est pas valide ou a déjà été utilisé.'));
       }
-      if (data.createdAt && Date.now() - data.createdAt > TOKEN_TTL_MS) {
+      // Un refus reste possible après 10 jours : l'élève a pu cocher l'accord lui-même.
+      if (!refus && data.createdAt && Date.now() - data.createdAt > TOKEN_TTL_MS) {
         return res.status(410).send(page('Lien expiré', 'Ce lien a expiré. Votre enfant peut en renvoyer un nouveau depuis l\'application.'));
       }
 
@@ -128,6 +131,16 @@ async function pagePartage(req, res) {
   }
 }
 
+/** Le message pour une adresse refusée par verifierAdresseParent, avec la correction probable. */
+function messageAdresse({ raison, suggestion }) {
+  const base = raison === 'gmail'
+    ? 'Une adresse Gmail ne contient que des lettres, des chiffres et des points.'
+    : raison === 'domaine'
+      ? 'Cette adresse ne peut pas recevoir d\'e-mail : le domaine après le @ n\'existe pas.'
+      : 'Cette adresse e-mail ne semble pas valide : vérifiez les points et le @.';
+  return suggestion ? `${base} Vouliez-vous écrire ${suggestion} ?` : base;
+}
+
 async function envoiPartage(req, res) {
   const { uid, e, s, n, t } = req.body;
   if (!partageValide(uid, e, s)) return res.status(410).send(page('Lien expiré', LIEN_PERIME));
@@ -144,12 +157,19 @@ async function envoiPartage(req, res) {
     if (eleve.email && eleve.email.toLowerCase() === email.toLowerCase()) {
       return refaire('C\'est l\'adresse du compte de votre enfant. Indiquez la vôtre.');
     }
+    // Une adresse qui ne peut rien recevoir (« gmail..com », domaine inexistant) : à corriger ici.
+    const verif = await verifierAdresseParent(email);
+    if (!verif.ok) return refaire(messageAdresse(verif));
     const r = await enregistrerDemande({ db, uid, email, prenom, resultat: score, envoyer: envoyeurMail(), viaLien: true });
     if (r.alreadyApproved) {
       return res.status(200).send(page('Déjà accepté', 'Vous avez déjà donné votre accord : votre enfant peut utiliser Réviz.'));
     }
     if (r.rateLimited) {
       return res.status(429).send(page('Un instant', 'Un e-mail vient déjà de partir. Regardez dans votre boîte (et vos indésirables), ou réessayez dans une minute.'));
+    }
+    if (r.echec === 'adresse') return refaire('Cette adresse refuse nos e-mails. Vérifiez-la ou indiquez-en une autre.');
+    if (r.echec) {
+      return res.status(502).send(page('E-mail non envoyé', 'L\'e-mail n\'a pas pu partir. Réessayez dans quelques minutes avec le même lien.'));
     }
     if (r.tropDEnvois) {
       return res.status(429).send(page('Trop de demandes', 'Plusieurs e-mails sont déjà partis depuis ce lien. Votre enfant peut vous renvoyer une demande depuis l\'application.'));
@@ -171,6 +191,7 @@ h1{font-size:22px;color:#1A1A1A;margin:0 0 12px;}
 p{color:#555;font-size:15px;line-height:1.5;margin:0 0 16px;}
 .small{color:#999;font-size:13px;}
 button{background:#1A1A1A;color:#fff;border:0;padding:14px 28px;border-radius:10px;font-weight:600;font-size:15px;cursor:pointer;width:100%;margin:0 0 10px;}
+button.non{background:none;color:#666;font-weight:500;text-decoration:underline;padding:8px;margin:0;}
 a{color:#1A1A1A;font-weight:600;}
 label{display:block;text-align:left;font-size:14px;font-weight:600;color:#1A1A1A;margin:0 0 6px;}
 input[type=email]{box-sizing:border-box;width:100%;padding:13px 14px;border:1.5px solid #D5D3CE;border-radius:10px;font-size:16px;margin:0 0 12px;font-family:inherit;}
@@ -189,13 +210,14 @@ function confirmPage(token, uid) {
 <style>${STYLE}</style></head>
 <body><div class="card">
 <h1>Réviz</h1>
-<p>Votre enfant utilise <strong>Réviz</strong>, une application d'aide à la révision scolaire. Confirmez votre autorisation pour qu'il continue à l'utiliser.</p>
+<p>Votre enfant utilise <strong>Réviz</strong>, une application d'aide à la révision scolaire. Avant 15 ans, il faut l'accord d'un parent : êtes-vous d'accord ?</p>
 <form method="POST" action="/api/approve-consent">
 <input type="hidden" name="token" value="${t}">
 <input type="hidden" name="uid" value="${u}">
 <button type="submit" name="decision" value="accepter">Donner mon autorisation</button>
+<button type="submit" name="decision" value="refuser" class="non">Je ne suis pas d'accord</button>
 </form>
-<p class="small" style="margin-top:6px;">Sans votre autorisation sous 10 jours, l'accès de votre enfant à Réviz est suspendu.</p>
+<p class="small" style="margin-top:6px;">Si vous refusez, l'accès de votre enfant à Réviz est suspendu.</p>
 </div></body></html>`;
 }
 

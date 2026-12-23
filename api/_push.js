@@ -5,7 +5,7 @@
 //    l'abonnement du navigateur dans users/{uid}/push/{id} ; { idToken,
 //    endpoint, retirer: true } (ou DELETE) le retire. L'uid vient du jeton vérifié.
 //    Greffé sur api/track.js (limite de 12 fonctions du plan Vercel Hobby).
-// 2. Envoi : appelé par le cron quotidien de api/send-parental-consent.js
+// 2. Envoi : appelé par le cron du soir (api/_tacheSoir.js)
 //    (16 h UTC, 17 h à Paris), après les e-mails. Au plus une notification par
 //    jour et par élève, à tous ses appareils abonnés. Jamais :
 //    - s'il a déjà révisé ou ouvert l'app aujourd'hui ;
@@ -18,6 +18,7 @@
 // -------------------------------------------------------
 import { createHash } from 'node:crypto'
 import { isUnder15 } from '../src/utils/levels.js'
+import { accordDonne } from '../src/utils/consent.js'
 import { jourParis } from '../src/utils/retour.js'
 import { VAPID_PUBLIC_KEY, MAX_SANS_RETOUR, notifDuJour } from '../src/utils/push.js'
 import { essaiFinitBientot } from './_finEssai.js'
@@ -102,12 +103,12 @@ export async function routeAbonnement(req, res, { db, auth, maintenant = Date.no
   return res.status(200).json({ ok: true })
 }
 
-/** Un élève de moins de 15 ans ne reçoit rien sans l'autorisation d'un parent. */
+/** Un élève de moins de 15 ans ne reçoit rien sans l'accord d'un parent (donné, ou coché par l'élève). */
 async function peutRecevoir(db, uid, profil) {
   if (!profil.birthDate) return false
   if (!isUnder15(profil.birthDate)) return true
   const c = await db.collection('users').doc(uid).collection('parentalConsent').doc('consent').get().catch(() => null)
-  return c?.exists === true && c.data()?.status === 'approved'
+  return c?.exists === true && accordDonne(c.data())
 }
 
 /** Dernier passage connu dans l'app (révision ou jour d'ouverture), en ms. */
@@ -120,13 +121,13 @@ function dernierPassage(p) {
 /**
  * @param {{
  *   db, envoyer: (abonnement, charge: string, options: object) => Promise,
- *   maintenant?: number, journal?: (m: string) => void,
- * }} p  envoyer = webpush.sendNotification déjà configuré (VAPID)
+ *   maintenant?: number, journal?: (m: string) => void, arreter?: () => boolean,
+ * }} p  envoyer = webpush.sendNotification déjà configuré (VAPID) ;
+ *   arreter : vrai quand le temps de la tâche est écoulé (api/_tacheSoir.js) : la boucle s'arrête.
  * @returns {Promise<{ notifs: number, abonnesPush: number }>}
  */
-export async function envoyerNotifs({ db, envoyer, maintenant = Date.now(), journal = m => console.error(m) }) {
+export async function envoyerNotifs({ db, envoyer, maintenant = Date.now(), journal = m => console.error(m), arreter = () => false }) {
   const aujourdhui = jourParis(new Date(maintenant))
-  const hier = jourParis(new Date(maintenant - JOUR_MS))
   const demain = jourParis(new Date(maintenant + JOUR_MS))
 
   // Les abonnements se comptent en dizaines : pas de requête filtrée (index à publier).
@@ -141,6 +142,7 @@ export async function envoyerNotifs({ db, envoyer, maintenant = Date.now(), jour
 
   let notifs = 0
   for (const [uid, abonnements] of parUid) {
+    if (arreter()) break
     try {
       const ref = db.collection('users').doc(uid)
       const profil = await ref.get()
@@ -158,10 +160,8 @@ export async function envoyerNotifs({ db, envoyer, maintenant = Date.now(), jour
       if (sansRetour >= MAX_SANS_RETOUR) continue
       if (!(await peutRecevoir(db, uid, p))) continue
 
-      const lecons = await ref.collection('lessons').orderBy('scannedAt', 'desc').limit(1).get().catch(() => null)
-      const lecon = lecons?.docs?.[0]?.data() ?? null
       const essaiFinit = p.plan !== 'premium' && essaiFinitBientot(p, maintenant)
-      const notif = notifBlackFriday(p, aujourdhui, maintenant) ?? notifDuJour({ agenda: p.agenda, jeux: p.jeux, lecon, hier, demain, aujourdhui, essaiFinit })
+      const notif = notifBlackFriday(p, aujourdhui, maintenant) ?? notifDuJour({ agenda: p.agenda, demain, aujourdhui, essaiFinit })
       // Le week-end, sans contrôle le lendemain : rien (les week-ends ne comptent pas dans la série).
       if (!notif) continue
       const charge = JSON.stringify(notif)
