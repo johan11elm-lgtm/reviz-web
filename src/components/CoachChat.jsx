@@ -126,9 +126,10 @@ export function coachPreview(lessonId) {
  * côté serveur — minimisation des données, public mineur).
  * @param {string} lessonId      leçon Firestore (contexte résolu côté serveur)
  * @param {string} [prefill]     question pré-remplie (hook de friction du quiz)
+ * @param {boolean} [envoi]      la question pré-remplie part toute seule (fin de séance)
  * @param {string} [className]
  */
-export function CoachConversation({ lessonId, prefill, className = '' }) {
+export function CoachConversation({ lessonId, prefill, envoi = false, className = '' }) {
   const { hasRevizPlus, getUserLevel, currentUser } = useAuth();
 
   const [messages, setMessages] = useState(() => loadConversation(lessonId));
@@ -150,9 +151,15 @@ export function CoachConversation({ lessonId, prefill, className = '' }) {
 
   // Question pré-remplie (ex. « pourquoi » après une mauvaise réponse de quiz) :
   // posée dans le champ à l'ouverture, l'élève reste libre de la modifier.
+  // `envoi` : l'élève l'a déjà demandée en touchant un bouton, elle part aussitôt (sauf e-mail à
+  // confirmer : elle attend dans le champ). Au tour d'après, pour ne partir qu'une fois en mode strict.
   useEffect(() => {
-    if (prefill) setInput(prefill);
-  }, [prefill]);
+    if (!prefill) return undefined;
+    setInput(prefill);
+    if (!envoi || bloqueEmail) return undefined;
+    const t = setTimeout(() => send(prefill), 0);
+    return () => clearTimeout(t);
+  }, [prefill]); // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => { saveConversation(lessonId, messages); }, [messages, lessonId]);
 
@@ -298,8 +305,9 @@ export function CoachConversation({ lessonId, prefill, className = '' }) {
  * Enveloppe <CoachConversation /> d'un overlay, d'un en-tête et de la
  * gestion modale (focus, Échap).
  * @param {string} [prefill]  question pré-remplie à l'ouverture (hook de friction)
+ * @param {boolean} [envoi]   elle part toute seule (components/ComprendreErreurs.jsx)
  */
-export function CoachChat({ isOpen, onClose, lessonId, lessonTitle, prefill }) {
+export function CoachChat({ isOpen, onClose, lessonId, lessonTitle, prefill, envoi }) {
   const ref = useModalA11y(onClose, isOpen);
   if (!isOpen) return null;
 
@@ -326,7 +334,7 @@ export function CoachChat({ isOpen, onClose, lessonId, lessonTitle, prefill }) {
             aria-label="Fermer le coach"
           >✕</button>
         </div>
-        <CoachConversation lessonId={lessonId} prefill={prefill} />
+        <CoachConversation lessonId={lessonId} prefill={prefill} envoi={envoi} />
       </div>
     </div>
   );

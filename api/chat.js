@@ -2,7 +2,7 @@ import Anthropic from '@anthropic-ai/sdk'
 import { buildChatRequest, buildChatLessonContext, CHAT_MESSAGE_REFUS, CHAT_MAX_MESSAGE_LENGTH, CHAT_MAX_HISTORY } from './_chatPrompt.js'
 import { jourParis } from '../src/utils/retour.js'
 import { buildAgentRequest, AGENT_MAX_TOURS } from '../src/utils/agent.js'
-import { boucleAgent, sourcesFirestore, sanitizeErreurs } from './_agent.js'
+import { boucleAgent, sourcesFirestore, sanitizeErreurs, sanitizeSeance, sanitizeObjectif } from './_agent.js'
 import { getDb, getAuthAdmin } from './_firebaseAdmin.js'
 import { limiteSansEmail } from './_compteVerifie.js'
 import { consumeChatQuota, refundChatQuota, CHAT_FREE_LIMIT, CHAT_FREE_PERIODE, CHAT_PREMIUM_LIMIT, CHAT_PREMIUM_PERIODE } from './_chatQuota.js'
@@ -45,7 +45,7 @@ export function sanitizeMessages(messages) {
 export default async function handler(req, res) {
   if (req.method !== 'POST') return res.status(405).send('Method not allowed')
 
-  const { idToken, lessonId, messages, level, erreurs } = req.body ?? {}
+  const { idToken, lessonId, messages, level, erreurs, seance, objectif } = req.body ?? {}
 
   // Sans leçon : Réviz IA en agent (api/_agent.js), qui lit l'agenda, les erreurs et le programme.
   const agent = lessonId === undefined || lessonId === null || lessonId === ''
@@ -140,7 +140,7 @@ export default async function handler(req, res) {
         flux: stream,
         conversation: cleanMessages,
         relancer: (conv, tour) => anthropic().messages.create(requeteAgent(conv, tour)),
-        sources: sourcesFirestore({ db, uid, userData, erreurs: sanitizeErreurs(erreurs) }),
+        sources: sourcesFirestore({ db, uid, userData, erreurs: sanitizeErreurs(erreurs), seance: sanitizeSeance(seance), objectif: sanitizeObjectif(objectif) }),
         level,
         aujourdhui,
         ecrire,

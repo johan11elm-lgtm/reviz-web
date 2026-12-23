@@ -7,6 +7,7 @@ import { SignalerReponse } from '../components/SignalerReponse'
 import { Etincelles } from '../components/Etincelles'
 import { MissingLessonState } from '../components/MissingLessonState'
 import { CoachChat } from '../components/CoachChat'
+import { ComprendreErreurs } from '../components/ComprendreErreurs'
 import { useAuth } from '../context/AuthContext'
 import { useIsDesktop } from '../hooks/useMediaQuery'
 import { nbsp } from '../utils/typography'
@@ -239,6 +240,7 @@ function Seance({ ai, seance, premiere, duJour = null, nouvelle }) {
       </div>
     )
     const bilan = <BilanXp gain={gain} uid={uid} />
+    const comprendre = <ComprendreErreurs erreurs={erreurs.map(({ e }) => e.aRetenir)} lessonId={lessonId} titre={titre} format="exercices" />
     // Le prochain contrôle d'abord (11/11) ; le rappel de 17 h seulement s'il n'y a rien à demander
     // de ce côté-là, ou après « Pas de contrôle prévu » (une demande à la fois) ; puis
     // « Montre ça à tes parents » (moins de 15 ans sans adresse de parent), comme à la fin du quiz.
@@ -294,12 +296,12 @@ function Seance({ ai, seance, premiere, duJour = null, nouvelle }) {
           <div className="fc-haut-gauche">{boutonFermer}</div>
           {isDesktop ? (
             <div className="qz-fin-grille">
-              <div className="qz-fin-gauche">{score}{reviz}{pastilles}</div>
+              <div className="qz-fin-gauche">{score}{comprendre}{reviz}{pastilles}</div>
               <div className="qz-fin-droite">{enSeance ? <>{montre}{bilan}</> : <>{bilan}{montre}</>}{recap}{aRevoir}{boutons}{retour}</div>
             </div>
           ) : (
             <>
-              {score}{reviz}{pastilles}{enSeance ? <>{montre}{bilan}</> : <>{bilan}{montre}</>}{recap}{aRevoir}{boutons}{retour}
+              {score}{reviz}{pastilles}{comprendre}{enSeance ? <>{montre}{bilan}</> : <>{bilan}{montre}</>}{recap}{aRevoir}{boutons}{retour}
             </>
           )}
         </div>

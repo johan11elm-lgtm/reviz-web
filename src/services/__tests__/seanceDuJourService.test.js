@@ -182,6 +182,21 @@ describe('l’avancement du jour', () => {
   })
 })
 
+describe('seancePourIA (ce que Réviz IA en sait)', () => {
+  const voir = (p = {}) => svc.seancePourIA({ uid: 'lea', catalogue: CATALOGUE, classe: '3ème', ...p })
+  it('à faire, puis la deuxième étape, puis faite', () => {
+    faux.lecons = [lecon('scan-1')]
+    const s = voir()
+    expect(s).toMatchObject({ etat: 'a_faire', minutes: 5 })
+    expect(s.etapes[0]).toEqual({ quoi: '8 exercices', chapitre: 'Leçon scan-1' })
+    svc.suivreLAccueil('neuf', preparer({ uid: 'neuf' }))
+    expect(voir({ uid: 'neuf' })).toMatchObject({ etat: 'suite', etapes: [{ quoi: '5 exercices' }] })
+    svc.finirEtape({ uid: 'neuf' }, 2)
+    expect(voir({ uid: 'neuf' })).toEqual({ etat: 'faite', etapes: [], minutes: 0 })
+  })
+  it('catalogue pas encore là et rien d’autre : null', () => expect(voir({ catalogue: null })).toBeNull())
+})
+
 describe('annonceDemain', () => {
   const annoncer = (p = {}) => svc.annonceDemain({ uid: 'lea', catalogue: CATALOGUE, classe: '3ème', lecons: [], agenda: { controles: [] }, revisions: [], maintenant: MAINTENANT, ...p })
   it('le contrôle de demain, sinon la séance que l’accueil proposera', () => {

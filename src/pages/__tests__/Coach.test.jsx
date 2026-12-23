@@ -1,6 +1,6 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { render, screen, fireEvent, within, act } from '@testing-library/react'
-import { MemoryRouter, Routes, Route } from 'react-router-dom'
+import { MemoryRouter, Routes, Route, useLocation } from 'react-router-dom'
 
 const chat = vi.hoisted(() => ({ send: vi.fn() }))
 vi.mock('../../services/chatService', () => ({ CHAT_MAX_MESSAGE_LENGTH: 1000, sendCoachMessage: chat.send }))
@@ -21,12 +21,17 @@ vi.mock('../../services/agendaService', () => ({ ajouterControle: appli.ajouter,
 vi.mock('../../services/controleChapitres', () => ({ ouvrirChapitreDuControle: appli.ouvrir }))
 vi.mock('../../services/erreursService', () => ({ erreursRecentes: () => appli.erreurs }))
 vi.mock('../../services/statsService', () => ({ track: vi.fn() }))
+// La séance du jour : où elle en est, vue par Réviz IA (son contenu est testé dans seanceDuJourService).
+const jour = vi.hoisted(() => ({ seance: null, enCours: null, suite: null, lancerSuite: vi.fn() }))
+vi.mock('../../services/seanceDuJourService', () => ({ seancePourIA: () => jour.seance, lireSeance: () => jour.enCours, suiteDuJour: () => jour.suite, lancerSuite: jour.lancerSuite }))
+vi.mock('../../services/programmeService', () => ({ loadCatalogue: async () => ({ matieres: [] }) }))
 // La confirmation de l'e-mail n'est plus exigée (22/12) ; l'interrupteur, lui, reste testé.
 const confirmation = vi.hoisted(() => ({ exigee: false }))
 vi.mock('../../utils/essaiIA', async original => ({ ...await original(), get CONFIRMATION_EXIGEE() { return confirmation.exigee } }))
 
 const { default: Coach } = await import('../Coach')
 
+const Adresse = () => <p>Séance {useLocation().search}</p>
 const renderAt = (path) => render(
   <MemoryRouter initialEntries={[path]}>
     <Routes>
@@ -34,6 +39,7 @@ const renderAt = (path) => render(
       <Route path="/scan" element={<p>Page scan</p>} />
       <Route path="/flashcards" element={<p>Page flashcards</p>} />
       <Route path="/quiz" element={<p>Page quiz</p>} />
+      <Route path="/seance" element={<Adresse />} />
     </Routes>
   </MemoryRouter>
 )
@@ -54,6 +60,7 @@ describe('<Coach /> — Réviz IA', () => {
     screenSize.desktop = false; auth.plus = false; auth.user = null; confirmation.exigee = false
     chat.send.mockReset()
     lessons.list = DEUX
+    Object.assign(jour, { seance: null, enCours: null, suite: null }); jour.lancerSuite.mockReset()
     appli.erreurs = [{ lessonId: 'prog-x', titre: 'X', matiere: 'maths', questions: ['Q ?'], at: 1 }]
   })
 
@@ -304,6 +311,32 @@ describe('<Coach /> — Réviz IA', () => {
     expect(chat.send.mock.calls[0][0].history.at(-1)).toEqual({ role: 'user', content: 'c’est quoi une fraction' })
   })
 
+  const SEANCE = { etat: 'a_faire', etapes: [{ quoi: '8 exercices', chapitre: 'Pythagore' }, { quoi: '6 cartes', chapitre: 'Pythagore' }], minutes: 5 }
+  it('la séance du jour (24/12) : Réviz IA la propose à l’ouverture, « Commencer » la lance', async () => {
+    jour.seance = SEANCE
+    await act(async () => { renderAt('/coach') })
+    expect(screen.getByText(/Ta séance du jour est prête/)).toBeInTheDocument()
+    await act(async () => fireEvent.click(screen.getByRole('button', { name: 'Commencer : Ta séance du jour, 8 exercices · Pythagore · 5 min' })))
+    expect(screen.getByText('Séance ?depuis=ia')).toBeInTheDocument()
+  })
+
+  it('la séance et la note visée partent avec la question, même tapée dès l’accueil', async () => {
+    jour.seance = SEANCE
+    auth.user = { uid: 'u1', displayName: 'Léa' }
+    localStorage.setItem('reviz-entree-u1', JSON.stringify({ objectif: 'haut' }))
+    chat.send.mockResolvedValue({ text: 'Voilà.', cartes: [] })
+    await act(async () => { renderAvecEtat('/coach', { question: 'je fais quoi', envoyer: true }) })
+    expect(chat.send.mock.calls[0][0].seance).toEqual(SEANCE)
+    expect(chat.send.mock.calls[0][0].objectif).toBe('haut')
+  })
+  it('avec une leçon, ni séance ni note visée ne partent', async () => {
+    jour.seance = SEANCE
+    chat.send.mockResolvedValue({ text: 'Voilà.' })
+    renderAt('/coach?lesson=l1')
+    await act(async () => fireEvent.click(screen.getByRole('button', { name: /Explique-moi Théorème de Pythagore/ })))
+    expect(chat.send.mock.calls[0][0]).not.toHaveProperty('seance')
+  })
+
   it('agent : dit ce qu’il regarde, puis ses cartes ; Ajouter note le contrôle, Commencer ouvre la révision', async () => {
     const controle = { type: 'controle', matiere: 'svt', date: '2026-11-10', jour: 'mardi 10 novembre', titre: 'Le volcanisme', chapitres: [{ id: 'volcanisme', titre: 'Le volcanisme' }], classe: '4ème', programme: 'SVT', resume: 'r1' }
     const revision = { type: 'revision', format: 'flashcards', chapitre: { id: 'theoreme-de-pythagore', titre: 'Pythagore' }, classe: '4ème', programme: 'Maths', titre: 'Flashcards', sous: 'Pythagore', resume: 'r2' }
@@ -313,7 +346,7 @@ describe('<Coach /> — Réviz IA', () => {
     appli.ouvrir.mockResolvedValue()
     renderAt('/coach')
     fireEvent.change(screen.getByLabelText('Ta question à Réviz IA'), { target: { value: 'contrôle de svt mardi sur les volcans' } })
-    fireEvent.click(screen.getByRole('button', { name: 'Envoyer la question' }))
+    await act(async () => fireEvent.click(screen.getByRole('button', { name: 'Envoyer la question' })))
     expect(screen.getByText('Je regarde ton agenda…')).toBeInTheDocument()
     expect(chat.send.mock.calls[0][0]).toMatchObject({ lessonId: null, erreurs: [{ lessonId: 'prog-x' }] })
     await act(async () => finir())

@@ -17,12 +17,16 @@ import { ouvertureAgent } from '../utils/agent';
 import { jourParis } from '../utils/retour';
 import { ouvrirChapitreDuControle } from '../services/controleChapitres';
 import { erreursRecentes } from '../services/erreursService';
+import { loadCatalogue } from '../services/programmeService';
+import { lancerSuite, lireSeance, seancePourIA, suiteDuJour } from '../services/seanceDuJourService';
+import { useLancerSeance } from '../hooks/useLancerSeance';
+import { objectifDeLaDecouverte } from '../utils/noteEstimee';
 import { track } from '../services/statsService';
 import { AjoutControle } from '../components/AjoutControle';
 import { CarteEmail, useEmailAConfirmer } from '../components/CarteEmail';
 import { essaiIA } from '../utils/essaiIA';
 import { SUBJECT_MAP, subjectKey, subjectMascot } from '../utils/subjects';
-import { isProgrammeLessonId } from '../utils/programme';
+import { hasProgramme, isProgrammeLessonId, PROGRAMME_FALLBACK } from '../utils/programme';
 import { intituleControle, matiereControle } from '../utils/agenda';
 import { quotaCoachDuJour } from '../utils/revizPlus';
 import { TEINTES, teinteMatiere } from '../utils/teinteMatiere';
@@ -49,7 +53,7 @@ const AGENT = 'reviz-ia';
 // Les cartes de l'agent : où mène « Commencer », et la mascotte de chacune.
 // Une carte « quiz » de Réviz IA ouvre la séance d'exercices, qui a remplacé le quiz le 29/10.
 const ROUTE_FORMAT = { fiche: '/analyse', flashcards: '/flashcards', quiz: '/exercices', exercices: '/exercices', resume: '/resume', carte_mentale: '/mindmap' };
-const POSE_FORMAT = { fiche: 'reading', flashcards: 'flashcard', quiz: 'quiz', resume: 'reading', carte_mentale: 'thinking', controle_blanc: 'examen', erreurs: 'quiz', defi: 'quiz' };
+const POSE_FORMAT = { fiche: 'reading', flashcards: 'flashcard', quiz: 'quiz', resume: 'reading', carte_mentale: 'thinking', controle_blanc: 'examen', erreurs: 'quiz', defi: 'quiz', seance: 'celebration' };
 const majuscule = s => (s ? s[0].toUpperCase() + s.slice(1) : s);
 
 // Relances sous la dernière réponse : le libellé, et ce qui part vraiment au serveur.
@@ -298,13 +302,30 @@ export default function Coach() {
   const fil = useRef(null);
   const champ = useRef(null);
   const enCours = brouillon !== null;
+  // La séance du jour, comme sur l'accueil (24/12) : Réviz IA sans leçon la connaît et peut la lancer.
+  const sansLecon = !lecon;
+  const niveau = getUserLevel();
+  const classe = hasProgramme(niveau) ? niveau.classe : PROGRAMME_FALLBACK;
+  const [catalogue, setCatalogue] = useState(null);
+  useEffect(() => {
+    if (!sansLecon || isGuest) return undefined;
+    let vivant = true;
+    loadCatalogue(classe).then(c => { if (vivant) setCatalogue(c); }).catch(() => {});
+    return () => { vivant = false; };
+  }, [sansLecon, isGuest, classe]);
+  const maSeance = (c = catalogue) => seancePourIA({ uid: currentUser?.uid ?? null, plus: hasRevizPlus, catalogue: c, classe });
+  // Une question venue de l'accueil part dès l'ouverture : le catalogue a une seconde pour arriver
+  // (déjà en mémoire le plus souvent), sinon Réviz IA répondrait à « je fais quoi » sans la séance.
+  const seanceAJoindre = async () => maSeance(catalogue ?? await Promise.race([loadCatalogue(classe).catch(() => null), new Promise(r => setTimeout(r, 1000, null))]));
+  const { partir } = useLancerSeance();
   // Sans leçon, Réviz IA parle la première : les questions ratées hier, sinon l'étape du jour du
-  // plan du contrôle le plus proche (calculé ici, sans appel au modèle).
+  // plan du contrôle le plus proche, sinon la séance du jour (calculé ici, sans appel au modèle).
   const ouverture = useMemo(() => (lecon ? null : ouvertureAgent({
     aujourdhui: jourParis(),
     controles: agendaLocal(currentUser?.uid).controles,
     erreurs: erreursRecentes(currentUser?.uid),
-  })), [lecon, currentUser?.uid]);
+    seance: isGuest ? null : maSeance(),
+  })), [lecon, currentUser?.uid, catalogue]); // eslint-disable-line react-hooks/exhaustive-deps
   // Question tapée dans la recherche de l'accueil (« Demander à Réviz IA ») : elle part tout de suite.
   const envoiAuto = useRef(location.state?.envoyer ? location.state.question : null);
 
@@ -423,7 +444,7 @@ export default function Coach() {
         onDelta: t => { setBrouillon(t); setOutil(null); },
         onOutil: setOutil,
         onCarte: setCartesEnCours,
-        erreurs: leconId ? undefined : erreursRecentes(currentUser?.uid),
+        ...(leconId ? {} : { erreurs: erreursRecentes(currentUser?.uid), seance: await seanceAJoindre(), objectif: objectifDeLaDecouverte(currentUser?.uid) }),
       });
       proposees.forEach(k => track('ia_carte_proposee', { type: k.type, format: k.format ?? null }));
       setMessages([...historique, { role: 'assistant', content: text, ...(proposees.length ? { cartes: proposees } : {}), ...(sig ? { sig } : {}) }]);
@@ -460,6 +481,12 @@ export default function Coach() {
   }
   async function commencer(carte) {
     track('ia_carte_validee', { type: 'revision', format: carte.format });
+    if (carte.format === 'seance') {
+      // Première étape faite : la deuxième. Sinon /seance la prépare et l'ouvre (ou l'accueil, si tout est fait).
+      const faite = lireSeance(currentUser?.uid ?? null);
+      const suite = suiteDuJour(faite?.faites ? faite : null, { uid: currentUser?.uid, plus: hasRevizPlus });
+      return suite ? partir(suite.type, () => lancerSuite(currentUser.uid, 'ia')) : navigate('/seance?depuis=ia');
+    }
     try {
       if (carte.format === 'controle_blanc') return navigate(`/controle?c=${encodeURIComponent(carte.controleId)}`);
       // Une étape du plan lancée d'ici compte comme faite, comme depuis l'accueil (le contrôle blanc se coche à la copie rendue).

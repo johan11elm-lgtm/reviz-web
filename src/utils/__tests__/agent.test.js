@@ -187,3 +187,29 @@ describe('chapitres des autres classes', () => {
   })
 })
 
+
+describe('la séance du jour et la note visée (24/12)', () => {
+  const seance = { etat: 'a_faire', etapes: [{ quoi: '8 exercices', chapitre: 'Les fractions' }, { quoi: '6 cartes', chapitre: 'Les fractions' }], minutes: 5 }
+
+  it('ma_seance : où elle en est et la note visée, ou rien d’inventé', async () => {
+    expect(lire(await outils(eleve({ seance, objectif: 'haut' })).executer('ma_seance', {}))).toMatchObject({ etat: 'à faire', minutes: 5, note_visee: 'viser 16 et plus' })
+    expect(lire(await outils(eleve({ seance: { etat: 'faite', etapes: [], minutes: 0 } })).executer('ma_seance', {}))).toEqual({ etat: "déjà faite aujourd'hui" })
+    expect(lire(await outils().executer('ma_seance', {})).etat).toMatch(/^inconnue/)
+  })
+
+  it('proposer_revision « seance » : la carte qui la lance, refusée si elle est faite', async () => {
+    const r = await outils(eleve({ seance })).executer('proposer_revision', { format: 'seance' })
+    expect(r.carte).toMatchObject({ type: 'revision', format: 'seance', titre: 'Ta séance du jour', sous: '8 exercices · Les fractions · 5 min' })
+    expect(traceCarte(r.carte)).toContain('Ta séance du jour')
+    expect((await outils(eleve({ seance: { etat: 'faite', etapes: [], minutes: 0 } })).executer('proposer_revision', { format: 'seance' })).erreur).toBe(true)
+    expect((await outils().executer('proposer_revision', { format: 'seance' })).erreur).toBe(true)
+  })
+
+  it('Réviz IA parle la première : la séance du jour, après les erreurs d’hier et le plan du contrôle', () => {
+    const o = ouvertureAgent({ aujourdhui: AUJ, seance })
+    expect(o.texte).toContain('**8 exercices** sur «\u00a0Les fractions\u00a0», puis 6 cartes')
+    expect(o.carte.format).toBe('seance')
+    expect(ouvertureAgent({ aujourdhui: AUJ, seance, erreurs: [{ lessonId: 'prog-x', titre: 'X', questions: ['a'], at: Date.parse('2026-11-02T17:00:00Z') }] }).carte.format).not.toBe('seance')
+    expect(ouvertureAgent({ aujourdhui: AUJ, seance: { ...seance, etat: 'faite', etapes: [] } })).toBeNull()
+  })
+})
