@@ -7,7 +7,7 @@
   "relu": false,
   "chapitres": [
     {
-      "id": "mesure-et-incertitudes",
+      "id": "mesure-et-incertitudes-2nde",
       "titre": "Mesure et incertitudes",
       "ordre": 1,
       "periode": "T1",
@@ -35,7 +35,7 @@
       "reference": "Quand on répète plusieurs fois la mesure d'une même grandeur dans les mêmes conditions, on n'obtient pas toujours la même valeur : c'est la variabilité de la mesure.\nCauses : l'instrument (précision, graduation), l'opérateur (lecture, réflexes), le protocole et les conditions de l'expérience.\nUne série de n mesures indépendantes se représente par un histogramme (valeurs en abscisse, nombre d'occurrences en ordonnée), réalisable au tableur.\nLa meilleure estimation de la grandeur est la moyenne des mesures : x̄ = (x1 + x2 + … + xn)/n.\nL'écart-type s caractérise la dispersion des valeurs autour de la moyenne ; il se calcule avec la calculatrice ou le tableur. Plus s est petit, plus les mesures sont resserrées.\nL'incertitude-type u(x) estime l'étendue des valeurs que l'on peut raisonnablement attribuer à la grandeur. Par une approche statistique sur n mesures, on utilise u(x̄) = s/√n (expression fournie en seconde).\nExemple : 10 mesures de la période d'un pendule donnent x̄ = 1,423 s et s = 0,030 s ; u = 0,030/√10 ≈ 0,0095 s, arrondie à 0,01 s.\nÉcriture du résultat : x = x̄ avec u(x) et l'unité, par exemple T = 1,42 s avec u(T) = 0,01 s. On garde en général un ou deux chiffres significatifs pour l'incertitude-type, et la valeur est arrondie au même rang.\nChiffres significatifs : tous les chiffres à partir du premier non nul. 0,050 m en compte deux. 1,20 × 10³ g en compte trois.\nUn résultat calculé ne doit pas avoir plus de chiffres significatifs que la donnée la moins précise.\nComparaison à une valeur de référence xref : si l'écart |x̄ − xref| est petit devant u (de l'ordre de quelques u au plus), le résultat est jugé compatible ; sinon, on cherche une source d'erreur.\nLe choix de l'instrument modifie l'incertitude : une éprouvette graduée est moins précise qu'une pipette jaugée, un chronomètre manuel moins qu'un capteur.\nLes unités du Système international : mètre (m), kilogramme (kg), seconde (s), ampère (A), kelvin (K), mole (mol), candela (cd)."
     },
     {
-      "id": "corps-purs-et-melanges",
+      "id": "corps-purs-et-melanges-2nde",
       "titre": "Corps purs, mélanges et identification des espèces chimiques",
       "ordre": 2,
       "periode": "T1",
@@ -294,7 +294,7 @@
       "reference": "Une transformation nucléaire modifie les noyaux : de nouveaux éléments apparaissent. Une transformation chimique conserve les éléments (seuls les électrons de valence sont en jeu) ; une transformation physique conserve les espèces.\nIsotopes : noyaux de même numéro atomique Z mais de nombres de masse A différents. Exemples : ¹H, ²H (deutérium), ³H (tritium) ; ²³⁵U et ²³⁸U (Z = 92).\nÉcriture : ᴬ_Z X. Particules usuelles : neutron ¹_0 n, proton ¹_1 p, électron ⁰_−1 e, noyau d'hélium ⁴_2 He.\nLois de conservation : dans une équation de réaction nucléaire, la somme des nombres de masse A et la somme des numéros atomiques Z se conservent.\nFission : un noyau lourd, percuté par un neutron, se brise en deux noyaux plus légers en libérant des neutrons et de l'énergie. Exemple : ²³⁵_92 U + ¹_0 n → ¹⁴⁰_54 Xe + ⁹⁴_38 Sr + 2 ¹_0 n (A : 236 = 236 ; Z : 92 = 92).\nDans une centrale nucléaire, la fission de l'uranium 235 chauffe de l'eau ; la vapeur fait tourner une turbine couplée à un alternateur.\nFusion : deux noyaux légers s'unissent pour former un noyau plus lourd. Exemple : ²_1 H + ³_1 H → ⁴_2 He + ¹_0 n (A : 5 = 5 ; Z : 2 = 2).\nLe Soleil tire son énergie de la fusion de noyaux d'hydrogène en hélium dans son cœur (température de l'ordre de 15 millions de kelvins).\nOrdres de grandeur : l'énergie libérée par une transformation nucléaire est environ un million de fois plus grande, pour une même masse, que celle d'une combustion.\nIdentifier la nature d'une transformation : si les éléments changent (Z modifié), elle est nucléaire ; si les espèces changent mais les éléments se conservent, elle est chimique ; si seule l'organisation ou l'état change, elle est physique.\nExemples : H₂O(ℓ) → H₂O(g) est physique ; CH₄ + 2 O₂ → CO₂ + 2 H₂O est chimique ; la fission de l'uranium est nucléaire.\nEnjeux : production d'électricité peu émettrice de CO₂, mais déchets radioactifs à gérer ; la fusion contrôlée est encore à l'étude (projet ITER)."
     },
     {
-      "id": "decrire-un-mouvement",
+      "id": "decrire-un-mouvement-2nde",
       "titre": "Décrire un mouvement",
       "ordre": 11,
       "periode": "T2",

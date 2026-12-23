@@ -67,7 +67,7 @@
       "reference": "Évaluation : option sans épreuve terminale, comptée dans le contrôle continu (moyennes annuelles). Rien n'est exclu. Thème d'étude associé : « Modèles définis par une fonction d'une variable ».\nLimites de référence : x², x³, √x, eˣ et ln x tendent vers +∞ en +∞ ; 1/x tend vers 0 en ±∞ ; eˣ tend vers 0 en −∞ ; ln x tend vers −∞ en 0⁺ ; 1/x tend vers +∞ en 0⁺.\nAsymptotes : lim f(x) = ℓ en ±∞ donne la droite horizontale y = ℓ ; f(x) → ±∞ quand x → a donne la droite verticale x = a. La formalisation des limites n'est pas attendue.\nDérivées : (f(ax + b))′ = a f′(ax + b) ; (eᵘ)′ = u′eᵘ ; (ln u)′ = u′/u (u > 0) ; (u²)′ = 2u′u. Exemples : (e^(2x − 1))′ = 2e^(2x − 1) ; (ln(x² + 1))′ = 2x/(x² + 1).\nTVI (admis) : si f est continue sur [a ; b] et k entre f(a) et f(b), l'équation f(x) = k a au moins une solution. Si f est de plus strictement monotone, la solution est unique.\nExemple : f(x) = x eˣ sur [0 ; 1]. f′(x) = (1 + x)eˣ > 0, f(0) = 0 et f(1) = e ≈ 2,72 : l'équation f(x) = 1 a une unique solution α, et 0,56 < α < 0,57.\nFonction réciproque : la courbe de la réciproque est symétrique de celle de f par rapport à la droite y = x (carré sur [0 ; +∞[ et racine carrée, exp et ln). Pas de développement théorique.\nÉconomie : coût total C(q), coût moyen C(q)/q, coût marginal assimilé à C′(q). On minimise le coût moyen en étudiant les variations.\nToute fonction dérivable sur un intervalle est continue (admis)."
     },
     {
-      "id": "fonction-logarithme",
+      "id": "fonction-logarithme-maths-complementaires",
       "titre": "Fonction logarithme népérien",
       "ordre": 3,
       "periode": "T1",
@@ -119,7 +119,7 @@
       "reference": "Évaluation : option sans épreuve terminale, comptée dans le contrôle continu (moyennes annuelles). Rien n'est exclu. Thème d'étude associé : « Répartition des richesses, inégalités » (courbe de Lorenz).\nf est convexe sur I si sa courbe est en dessous de chacune de ses sécantes entre les deux points ; concave si elle est au-dessus.\nÉquivalences admises (f dérivable) : f convexe ⇔ la courbe est au-dessus de ses tangentes ⇔ f′ croissante ⇔ f″ ⩾ 0 (si f″ existe).\nPoint d'inflexion : la courbe traverse sa tangente ; la convexité change ; f″ s'annule en changeant de signe.\nExemples : x² et eˣ sont convexes ; √x et ln x sont concaves. f(x) = x³ − 6x² : f″(x) = 6x − 12, concave sur ]−∞ ; 2], convexe sur [2 ; +∞[, inflexion au point (2 ; −16).\nConséquence : eˣ ⩾ x + 1 (tangente en 0, exp convexe) ; ln x ⩽ x − 1 (tangente en 1, ln concave).\nCourbe de Lorenz : fonction L continue, croissante et convexe de [0 ; 1] dans [0 ; 1] avec L(0) = 0 et L(1) = 1. Sa courbe est sous la bissectrice y = x. L(0,5) = 0,2 signifie que les 50 % les moins riches possèdent 20 % des richesses."
     },
     {
-      "id": "primitives-et-equations-differentielles",
+      "id": "primitives-et-equations-differentielles-maths-complementaires",
       "titre": "Primitives et équations différentielles",
       "ordre": 5,
       "periode": "T2",

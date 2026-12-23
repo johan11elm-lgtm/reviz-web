@@ -1,5 +1,6 @@
 import { Mascot } from './Mascot'
 import { subjectMascot } from '../utils/subjects'
+import { classeCourte } from '../utils/levels'
 import { compteARebours } from '../utils/agenda'
 import { nomEtape, minutesEtapes, enMinutes } from '../utils/seanceDuJour'
 import { nbsp } from '../utils/typography'
@@ -16,7 +17,7 @@ const Coche = () => (
 function raison(seance, classe) {
   if (seance.source === 'controle') return `${seance.controle.intitule} · ${compteARebours(seance.controle.date)}`
   if (seance.source === 'cartes') return 'À revoir aujourd’hui'
-  if (seance.source === 'programme') return `Dans ton programme de ${classe.replace('ème', 'e')}`
+  if (seance.source === 'programme') return `Dans ton programme de ${classeCourte(classe)}`
   return 'Ton dernier cours'
 }
 

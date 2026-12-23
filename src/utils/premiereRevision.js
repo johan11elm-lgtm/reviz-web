@@ -10,6 +10,9 @@ export const NB_QUESTIONS_PREMIERE = 5
 
 // La matière où l'on commence (la plus révisée), sinon la première du catalogue.
 const MATIERE_PREFEREE = 'Maths'
+// En 1re et en Terminale, les maths du catalogue sont la spécialité, que beaucoup n'ont pas : on
+// commence par l'épreuve que tout le monde passe (français en 1re, philosophie en Terminale).
+const MATIERE_COMMUNE = { '1ère': 'Français', 'Terminale': 'Philosophie' }
 
 // Bornes des trimestres (mois de 0 à 11, jour inclus). L'été compte comme le
 // début du T1 : un élève qui s'inscrit en août révise la rentrée.
@@ -41,7 +44,8 @@ export function trimestreDuJour(date = new Date()) {
  */
 export function chapitreDuMoment(catalogue, date = new Date()) {
   const matieres = (catalogue?.matieres ?? []).filter(m => m.chapitres?.length)
-  const entree = matieres.find(m => m.matiere === MATIERE_PREFEREE) ?? matieres[0]
+  const preferee = MATIERE_COMMUNE[catalogue?.classe] ?? MATIERE_PREFEREE
+  const entree = matieres.find(m => m.matiere === preferee) ?? matieres[0]
   if (!entree) return null
   const tous = [...entree.chapitres].sort((a, b) => (a.ordre ?? 0) - (b.ordre ?? 0))
   const { periode, avance } = trimestreDuJour(date)

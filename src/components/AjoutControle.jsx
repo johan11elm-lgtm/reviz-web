@@ -10,7 +10,7 @@ import { track } from '../services/statsService';
 import { MATIERES_CONTROLE, jourIso, ajouterJours, jourCourt, jourEnClair, matiereDuCours } from '../utils/agenda';
 import { loadCatalogue } from '../services/programmeService';
 import { hasProgramme, isProgrammeLessonId } from '../utils/programme';
-import { levelDeClasse } from '../utils/levels';
+import { classeCourte, levelDeClasse } from '../utils/levels';
 import { loadLessons } from '../services/historyService';
 import { chercherAilleurs } from '../utils/agent';
 import '../pages/Agenda.css';
@@ -124,7 +124,6 @@ function LigneChapitre({ coche, onClick, marque, nom, sous }) {
  * chapitre coché ailleurs porte sa classe et sa matière ({ id, titre, classe, programme }).
  */
 const simple = s => String(s ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
-const classeCourte = c => c.replace('ème', 'e').replace(/ère$/, 're');
 
 function ChoixChapitres({ classe, matiere, choisis, onChange, onChoix, defiler }) {
   const [etat, setEtat] = useState({ pour: null, chapitres: [], programme: null, catalogue: null });
@@ -216,7 +215,7 @@ function ChoixChapitres({ classe, matiere, choisis, onChange, onChoix, defiler }
       )}
       {programmeVu.length > 0 && (
         <>
-          {deuxListes && <span className="ag-groupe">Programme de {classe.replace('ème', 'e')}</span>}
+          {deuxListes && <span className="ag-groupe">Programme de {classeCourte(classe)}</span>}
           <ul className="ag-chapitres" aria-label="Chapitres du programme">
             {programmeVu.map(({ ch, i }) => (
               <LigneChapitre key={ch.id} coche={estCoche(ch.id)} onClick={() => basculer({ id: ch.id, titre: ch.titre })}

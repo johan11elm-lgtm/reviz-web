@@ -66,3 +66,18 @@ describe('chapterState', () => {
     expect(chapterState({ lesson, dueCards: 0, reviewedCards: 6 })).toBe('maitrise')
   })
 })
+
+describe('programme — identifiants du lycée', () => {
+  // La leçon, ses cartes et son avancement sont rangés sous prog-<id>, sans la classe : un id du
+  // lycée repris ailleurs ferait ouvrir le mauvais chapitre. (Le collège, déjà en ligne, garde les siens.)
+  const catalogues = import.meta.glob('../../../public/programme/*/index.json', { eager: true, import: 'default' })
+  it('chaque chapitre du lycée a un id unique dans tout le programme', () => {
+    const vus = new Map()
+    for (const c of Object.values(catalogues)) for (const m of c.matieres) for (const ch of m.chapitres) {
+      vus.set(ch.id, [...(vus.get(ch.id) ?? []), c.classe])
+    }
+    const doubles = [...vus].filter(([, classes]) => classes.length > 1 && classes.some(c => ['2nde', '1ère', 'Terminale'].includes(c)))
+    expect(vus.size).toBeGreaterThan(800)
+    expect(doubles).toEqual([])
+  })
+})

@@ -35,6 +35,17 @@ describe('chapitreDuMoment', () => {
   it('passe au T2 en janvier', () => {
     expect(chapitreDuMoment(catalogue, new Date(2027, 0, 15)).chapitre.id).toBe('m5')
   })
+  it('1re et Terminale : la matière commune à tous, pas la spécialité maths', () => {
+    const lycee = classe => ({ classe, matieres: [
+      { matiere: 'Maths', chapitres: [ch('spe', 1, 'T1')] },
+      { matiere: 'Français', chapitres: [ch('fr', 1, 'T1')] },
+      { matiere: 'Philosophie', chapitres: [ch('philo', 1, 'T1')] },
+    ] })
+    const jour = new Date(2026, 9, 26)
+    expect(chapitreDuMoment(lycee('1ère'), jour).chapitre.id).toBe('fr')
+    expect(chapitreDuMoment(lycee('Terminale'), jour).chapitre.id).toBe('philo')
+    expect(chapitreDuMoment(lycee('2nde'), jour).chapitre.id).toBe('spe')
+  })
   it('sans maths, la première matière ; catalogue vide : null', () => {
     expect(chapitreDuMoment({ matieres: [catalogue.matieres[0]] }, new Date(2026, 9, 26)).matiere).toBe('Français')
     expect(chapitreDuMoment({ matieres: [] })).toBeNull()

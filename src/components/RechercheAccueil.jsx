@@ -15,6 +15,7 @@ import { openChapter, loadCatalogue } from '../services/programmeService'
 import { restoreLesson } from '../services/historyService'
 import { track } from '../services/statsService'
 import { chercherChapitres, chercherAilleurs } from '../utils/agent'
+import { classeCourte } from '../utils/levels'
 
 const Loupe = () => (
   <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
@@ -148,7 +149,7 @@ export function RechercheAccueil({ classe, catalogue, lecons = [] }) {
           ))}
           {autres.map(r => (
             <button key={`${r.classe}-${r.id}`} type="button" className="nm-recherche-item" onClick={() => ouvrir(r)}>
-              <span><b>{r.titre}</b><small>{r.programme} · programme de {r.classe.replace('ème', 'e')}</small></span>
+              <span><b>{r.titre}</b><small>{r.programme} · programme de {classeCourte(r.classe)}</small></span>
             </button>
           ))}
           {erreur && <p className="nm-recherche-erreur" role="alert">{erreur}</p>}

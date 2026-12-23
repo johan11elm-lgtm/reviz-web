@@ -7,7 +7,7 @@
   "relu": false,
   "chapitres": [
     {
-      "id": "ensembles-et-logique",
+      "id": "ensembles-et-logique-1ere",
       "titre": "Vocabulaire ensembliste et logique",
       "ordre": 1,
       "periode": "T1",
@@ -316,7 +316,7 @@
       "reference": "Définition : la fonction exponentielle est l'unique fonction dérivable sur ℝ telle que exp' = exp et exp(0) = 1 (existence et unicité admises).\nPropriétés : exp(x + y) = exp(x) × exp(y) ; exp(x) × exp(−x) = 1, donc exp(−x) = 1/exp(x) ; exp(x − y) = exp(x)/exp(y) ; exp(nx) = (exp x)ⁿ pour n entier.\nNombre e = exp(1) ≈ 2,718. On note exp(x) = eˣ, et les règles ressemblent à celles des puissances : eᵃ × eᵇ = eᵃ⁺ᵇ, eᵃ/eᵇ = eᵃ⁻ᵇ, (eᵃ)ⁿ = eⁿᵃ, e⁰ = 1.\nExemple : (eˣ)² × e⁻³ˣ = e²ˣ⁻³ˣ = e⁻ˣ.\nSigne et variations : pour tout x, eˣ > 0 ; exp est strictement croissante sur ℝ (car exp' = exp > 0). Donc eᵃ = eᵇ ⇔ a = b et eᵃ < eᵇ ⇔ a < b. Exemple : e^(2x − 1) = 1 ⇔ 2x − 1 = 0 ⇔ x = 1/2.\nCourbe : passe par (0 ; 1), reste au-dessus de l'axe des abscisses, tangente en 0 d'équation y = x + 1.\nDérivée de t ↦ e^(at) : t ↦ a e^(at). Exemple : f(t) = 5e^(−0,2t) donne f'(t) = −e^(−0,2t) < 0, f est décroissante.\nPour k > 0 : t ↦ e^(kt) est croissante (croissance exponentielle), t ↦ e^(−kt) est décroissante (décroissance exponentielle) ; les deux courbes passent par (0 ; 1).\nLien avec les suites géométriques : pour tout réel a, uₙ = e^(na) = (eᵃ)ⁿ est géométrique de raison eᵃ. L'évolution à taux fixe en temps discret correspond à l'évolution exponentielle en temps continu.\nModélisations : décroissance radioactive N(t) = N₀e^(−λt), dilution, capital placé à taux fixe.\nExemples d'algorithmes : construction approchée de l'exponentielle par la méthode d'Euler ; approximation de e par la suite ((1 + 1/n)ⁿ).\nLe logarithme népérien n'est pas au programme de première."
     },
     {
-      "id": "trigonometrie",
+      "id": "trigonometrie-1ere",
       "titre": "Trigonométrie : cercle trigonométrique et radian",
       "ordre": 12,
       "periode": "T2",

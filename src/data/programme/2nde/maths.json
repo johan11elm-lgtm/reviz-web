@@ -7,7 +7,7 @@
   "relu": false,
   "chapitres": [
     {
-      "id": "ensembles-et-logique",
+      "id": "ensembles-et-logique-2nde",
       "titre": "Ensembles et raisonnement logique",
       "ordre": 1,
       "periode": "T1",
@@ -177,7 +177,7 @@
       "reference": "Une fonction f définie sur un ensemble D associe à chaque réel x de D un unique réel noté f(x), appelé image de x. D est l'ensemble de définition.\nSi f(a) = b, on dit que a est un antécédent de b. Un nombre a une seule image, mais peut avoir zéro, un ou plusieurs antécédents.\nEnsemble de définition : on exclut les valeurs interdites. x ↦ 1/(x − 2) est définie sur ℝ \\ {2} = ]−∞ ; 2[ ∪ ]2 ; +∞[ ; x ↦ √x est définie sur [0 ; +∞[.\nUne fonction peut être donnée par une formule, un tableau de valeurs, une courbe ou un programme de calcul.\nCourbe représentative Cf : ensemble des points M(x ; y) tels que x ∈ D et y = f(x). On dit que y = f(x) est une équation de Cf.\nAppartenance : A(a ; b) ∈ Cf si et seulement si f(a) = b. Exemple : f(x) = x² − 3 ; f(2) = 1 donc A(2 ; 1) ∈ Cf, mais B(1 ; 1) ∉ Cf car f(1) = −2.\nLecture graphique : l'image de a se lit en ordonnée du point de Cf d'abscisse a ; les antécédents de k sont les abscisses des points d'intersection de Cf avec la droite d'équation y = k.\nSolutions de f(x) < k : abscisses des points de Cf situés strictement sous la droite y = k.\nSolutions de f(x) = g(x) : abscisses des points d'intersection de Cf et Cg. Solutions de f(x) < g(x) : abscisses des points où Cf est strictement au-dessous de Cg.\nUne résolution graphique donne des valeurs approchées ; on la confirme si possible par le calcul.\nModélisation : la variable du temps se note souvent t. Exemple : chute libre, d(t) = 4,9t² (d en mètres, t en secondes) ; d(2) = 19,6 m.\nPour un phénomène discret (nombre d'abonnés chaque année), on utilise une fonction définie sur ℕ notée u, avec u(n) l'image de l'entier n.\nOutils : la calculatrice, le tableur ou Python fournissent des tableaux de valeurs ; un logiciel de géométrie dynamique trace la courbe et permet des curseurs."
     },
     {
-      "id": "algorithmique-et-programmation",
+      "id": "algorithmique-et-programmation-2nde",
       "titre": "Algorithmique et programmation en Python",
       "ordre": 7,
       "periode": "T1",
@@ -348,7 +348,7 @@
       "reference": "Fonction carré : x ↦ x², définie sur ℝ. Courbe : parabole de sommet O, symétrique par rapport à l'axe des ordonnées. x² ⩾ 0 pour tout x.\nVariations : décroissante sur ]−∞ ; 0], croissante sur [0 ; +∞[. Minimum 0 atteint en 0.\nDémonstration sur [0 ; +∞[ : pour 0 ⩽ a < b, b² − a² = (b − a)(b + a) > 0, donc a² < b².\nx² = k : deux solutions ±√k si k > 0. x² < 9 ⇔ x ∈ ]−3 ; 3[ ; x² ⩾ 4 ⇔ x ∈ ]−∞ ; −2] ∪ [2 ; +∞[.\nFonction inverse : x ↦ 1/x, définie sur ℝ* = ]−∞ ; 0[ ∪ ]0 ; +∞[. Courbe : hyperbole symétrique par rapport à l'origine.\nVariations : décroissante sur ]−∞ ; 0[ et décroissante sur ]0 ; +∞[ (mais pas sur ℝ* : −1 < 1 et 1/(−1) < 1/1). 1/x a le signe de x.\nDémonstration sur ]0 ; +∞[ : pour 0 < a < b, 1/b − 1/a = (a − b)/(ab) < 0, donc 1/b < 1/a.\nFonction valeur absolue : x ↦ |x|, définie sur ℝ, toujours positive ; décroissante sur ]−∞ ; 0], croissante sur [0 ; +∞[. Courbe en forme de V, de sommet O.\nPosition relative pour x ⩾ 0 : x² − x = x(x − 1). Sur [0 ; 1], x² ⩽ x (la parabole est sous la droite y = x) ; sur [1 ; +∞[, x² ⩾ x. Exemple : 0,5² = 0,25 < 0,5.\nFonction affine x ↦ mx + p : droite ; si m ≠ 0, mx + p = k a pour unique solution (k − p)/m.\nComparer : 1,3² et 1,4² se comparent sans calcul car la fonction carré est croissante sur [0 ; +∞[ : 1,3² < 1,4². Pour −3 et −2 : (−3)² > (−2)² car elle est décroissante sur ]−∞ ; 0].\nIl faut connaître l'allure de chaque courbe (images mentales) pour résoudre graphiquement.\nPoint de vigilance : depuis le programme de 2026, les fonctions racine carrée et cube ne sont plus étudiées en seconde ; les fonctions de référence sont affines, carré, inverse et valeur absolue."
     },
     {
-      "id": "signe-et-tableaux-de-signes",
+      "id": "signe-et-tableaux-de-signes-2nde",
       "titre": "Signe d'une fonction, tableaux de signes et équations produit",
       "ordre": 13,
       "periode": "T2",

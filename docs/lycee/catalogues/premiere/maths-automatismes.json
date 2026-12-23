@@ -204,7 +204,7 @@
       "reference": "Identités : (a + b)² = a² + 2ab + b² ; (a − b)² = a² − 2ab + b² ; (a + b)(a − b) = a² − b².\nDévelopper : (2x + 5)² = 4x² + 20x + 25 ; (3x − 2)² = 9x² − 12x + 4 ; (x − 4)² = x² − 8x + 16 ; (2x + 0,5)² = 4x² + 2x + 0,25 ; (x³ − 1)² = x⁶ − 2x³ + 1.\nDouble distributivité : (x − 3)(x + 2) = x² + 2x − 3x − 6 = x² − x − 6.\nPiège : (x + 2)² n'est pas x² + 4 ; il manque le double produit 4x.\nSigne moins devant une parenthèse : (x + 2)² − (1 − x)² = x² + 4x + 4 − (1 − 2x + x²) = 6x + 3.\nFactoriser : 9x² − 4 = (3x − 2)(3x + 2) ; 16x² − (x + 1)² = (4x − x − 1)(4x + x + 1) = (3x − 1)(5x + 1) ; 3x² + 6x = 3x(x + 2).\nReconnaître une fonction affine : x² − (1 − x)² = x² − 1 + 2x − x² = 2x − 1, c'est une fonction affine.\nContrôle rapide : remplacer x par 0 puis par 1 dans l'expression de départ et dans le résultat.\nProgramme : automatismes de seconde 2026 (calcul littéral, identités) et de première 2026 (développer, factoriser, réduire une expression algébrique simple)."
     },
     {
-      "id": "equations-et-inequations",
+      "id": "equations-et-inequations-1ere",
       "titre": "Équations et inéquations express",
       "ordre": 9,
       "periode": "T2",
@@ -254,7 +254,7 @@
       "reference": "Application numérique : remplacer chaque lettre par sa valeur entre parenthèses. Avec E = (x − y)/(zt) et x = 3, y = −2, z = −3, t = −4 : E = 5/12.\nIsoler une variable : faire les mêmes opérations des deux côtés. Volume d'un cylindre V = πr²h, donc h = V/(πr²). Cône V = (1/3)πr²h, donc h = 3V/(πr²).\nAvec un carré : Ec = (1/2)mv², donc v² = 2Ec/m et v = √(2Ec/m) (v positif). a = v²/R donne v = √(aR).\nAvec un quotient : x = 3 + 5/y donne x − 3 = 5/y, donc y = 5/(x − 3).\nPlusieurs facteurs : F = G × m₁m₂/R² donne m₁ = F × R²/(G × m₂).\nInverses : 1/x + 1/y = 1/u donne u = xy/(x + y).\nContrôle : vérifier avec des valeurs simples, ou que l'unité obtenue est la bonne.\nProgramme : automatismes de seconde 2026 (isoler une variable, application numérique d'une formule, notamment des autres disciplines)."
     },
     {
-      "id": "signe-et-tableaux-de-signes",
+      "id": "signe-et-tableaux-de-signes-1ere",
       "titre": "Signe d'une expression et tableaux de signes",
       "ordre": 11,
       "periode": "T2",
@@ -352,7 +352,7 @@
       "reference": "Parabole de f(x) = ax² + bx + c : « vers le haut » si a > 0, « vers le bas » si a < 0. Elle coupe l'axe des ordonnées au point (0 ; c).\nExemple : une parabole tournée vers le bas qui coupe l'axe des ordonnées en (0 ; 10) correspond à x ↦ −x² + 10, pas à x ↦ x² − 10 (vers le haut) ni à x ↦ −x² + 10x (qui passe par l'origine).\nForme factorisée : f(x) = −5(x − 1)(x + 3) coupe l'axe des abscisses en 1 et −3, est tournée vers le bas et vaut f(0) = 15.\nForme canonique : f(x) = 0,5(x − 3)² + 10 a pour sommet (3 ; 10), tournée vers le haut.\nRéférences : x² (parabole, sommet O) ; 1/x (hyperbole, deux branches, non définie en 0) ; √x (demi-branche à partir de O, définie sur [0 ; +∞[) ; x³ (symétrique par rapport à O).\nMéthode d'élimination : calculer f(0) ou f(1) pour chaque proposition et comparer au graphique.\nProgramme : automatismes de seconde 2026 (fonctions de référence, équation de courbe) ; question fréquente dans les sujets zéro et de juin 2026 de spécialité."
     },
     {
-      "id": "statistiques",
+      "id": "statistiques-1ere",
       "titre": "Statistiques : moyenne, médiane, écart type et graphiques",
       "ordre": 15,
       "periode": "T3",
@@ -378,7 +378,7 @@
       "reference": "Moyenne pondérée : (somme des valeurs × coefficients)/(somme des coefficients). Notes 12, 10, 14 (coefficient 1) et x (coefficient 2) : (36 + 2x)/5 = 14 ⇔ x = 17.\nValeur manquante : notes 10 (coef. 1), 8 (coef. 2), 16 (coef. x) ; moyenne 15 ⇔ 26 + 16x = 15(3 + x) ⇔ x = 19.\nMédiane : valeur du milieu de la série rangée (ou moyenne des deux valeurs centrales si l'effectif est pair). 2 ; 2 ; 3 ; 3 ; 4 ; 5 : médiane 3.\nMoyenne et médiane réagissent différemment aux valeurs extrêmes : les séries 1 ; 2 ; 3 et 0,5 ; 2 ; 100 ont la même médiane (2) mais pas la même moyenne. Avec beaucoup de petites valeurs et quelques très grandes, la moyenne dépasse la médiane.\nAjouter des valeurs : 9 ; 11 ; 13 (moyenne 11, médiane 11) puis 9 ; 10 ; 11 ; 13 ; 17 (moyenne 12, médiane 11) : médianes égales, moyennes différentes.\nDispersion : l'écart type mesure l'écart moyen à la moyenne. 9 ; 10 ; 10 ; 11 et 7 ; 10 ; 10 ; 13 ont la même moyenne 10, mais la seconde a un écart type plus grand (valeurs plus éloignées de 10).\nDiagramme circulaire : angle = fréquence × 360°. 30 personnes sur 60 font la moitié du disque.\nLire un graphique : repérer l'origine, les unités et les échelles avant de lire une valeur.\nProgramme : automatismes de seconde 2026 (graphiques usuels, moyenne, médiane, quartiles, boîtes à moustaches) et de première 2026 (lire un graphique, indicateurs statistiques)."
     },
     {
-      "id": "probabilites",
+      "id": "probabilites-1ere",
       "titre": "Probabilités : lois, tableaux croisés et arbres",
       "ordre": 16,
       "periode": "T3",
