@@ -67,7 +67,7 @@ export default function PartageChat() {
           )}
           <section className="pr-carte pch-carte pch-cta" aria-labelledby="pch-cta">
             <h2 id="pch-cta" className="pr-carte-titre">Toi aussi, pose tes questions à Réviz IA</h2>
-            <p className="pr-carte-texte">{nbsp('Réviz explique ton cours pas à pas, sans faire les devoirs à ta place. Et tout le programme de la 6e à la 3e, en flashcards, quiz et exercices en jeu.')}</p>
+            <p className="pr-carte-texte">{nbsp('Réviz explique ton cours pas à pas, sans faire les devoirs à ta place. Et le programme de la 6e à la Terminale, en flashcards, quiz et exercices en jeu.')}</p>
             <Link to="/welcome" className="pr-btn pch-btn" onClick={() => mesurer('partage_chat', { etape: 'essayer' })}>Essayer Réviz gratuitement</Link>
           </section>
         </main>
