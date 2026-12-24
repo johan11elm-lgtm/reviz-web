@@ -65,10 +65,15 @@ describe('<Essai /> — depuis le 11/11, plus d’essai sans compte', () => {
 
   it('un enseignant venu de /profs ouvre directement le programme de la classe choisie', () => {
     renderPage('/essai?prof=1&classe=4%C3%A8me')
-    expect(auth.loginAsGuest).toHaveBeenCalledWith({ prenom: 'Prof', level: { cycle: 'college', classe: '4ème', specialites: [] } })
+    expect(auth.loginAsGuest).toHaveBeenCalledWith({ prenom: 'Prof', level: expect.objectContaining({ cycle: 'college', classe: '4ème' }) })
     expect(nav).toHaveBeenCalledWith('/programme', { replace: true })
     expect(localStorage.getItem('reviz-decouverte-prof')).toBe('1')
     expect(screen.queryByLabelText('Ton prénom')).not.toBeInTheDocument()
+  })
+
+  it('un enseignant de lycée découvre l’appli au niveau lycée', () => {
+    renderPage('/essai?prof=1&classe=Terminale')
+    expect(auth.loginAsGuest).toHaveBeenCalledWith({ prenom: 'Prof', level: expect.objectContaining({ cycle: 'lycee', classe: 'Terminale' }) })
   })
 
   it('un essai déjà commencé, sans fiche : on le reprend (l’accueil), pas de nouvel essai vide', () => {
