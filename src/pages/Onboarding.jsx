@@ -2,9 +2,9 @@ import { useState, useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { hasProgramme } from '../utils/programme';
-import { levelDeClasse, classeCourte } from '../utils/levels';
+import { levelDeClasse, classeCourte, estLycee } from '../utils/levels';
 import { SEANCE_ACCUEIL } from '../utils/seanceAccueil';
-import { MATIERES_CONTROLE, intituleControle, jourEnClair, joursEntre, jourIso } from '../utils/agenda';
+import { matieresControle, intituleControle, jourEnClair, joursEntre, jourIso } from '../utils/agenda';
 import { planRevision } from '../utils/planRevision';
 import { mesurer } from '../services/mesure';
 import { nbsp } from '../utils/typography';
@@ -176,7 +176,7 @@ export default function Onboarding() {
 
   // ── Contrôle : la matière ouvre la feuille de l'agenda, déjà remplie ──
   function choisirMatiere(matiere) {
-    mesurer('entree_reponse', { question: 'controle', reponse: 'matiere', matiere });
+    mesurer('entree_reponse', { question: 'controle', reponse: 'matiere', ...(matiere && { matiere }) });
     setFeuille({ matiere });
   }
   function controleNote(agenda) {
@@ -229,7 +229,7 @@ export default function Onboarding() {
     ) : (
       <>
         <div className="onb-matieres" role="group" aria-label="Matière du contrôle">
-          {MATIERES_CONTROLE.filter(m => m.slug !== 'autre').map(m => (
+          {matieresControle(classe).filter(m => m.slug !== 'autre').slice(0, 8).map(m => (
             <button key={m.slug} type="button" className="onb-matiere" onClick={() => choisirMatiere(m.slug)}>
               <span className="onb-matiere-rond" aria-hidden="true"><Mascot pose={m.mascot} size={30} alt="" /></span>
               {m.label}
@@ -237,7 +237,7 @@ export default function Onboarding() {
           ))}
         </div>
         <div className="onb-liens">
-          <LienTexte onClick={() => choisirMatiere('autre')}>Autre matière</LienTexte>
+          <LienTexte onClick={() => choisirMatiere(estLycee(classe) ? null : 'autre')}>{estLycee(classe) ? 'Toutes les matières' : 'Autre matière'}</LienTexte>
           <LienTexte onClick={pasDeControle}>Pas de contrôle prévu</LienTexte>
         </div>
       </>

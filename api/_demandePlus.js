@@ -92,7 +92,7 @@ export function mailDemandePlus({ prenom = null, activite, lien }) {
 <!doctype html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>${escapeHtml(subject)}</title></head>
 <body style="margin:0; padding:0; background:${C.fond};">
-  <div style="display:none; max-height:0; overflow:hidden; color:${C.fond};">${nom} vous demande Réviz+ : exercices illimités pour réviser le brevet. ${annuel.montant} par an.</div>
+  <div style="display:none; max-height:0; overflow:hidden; color:${C.fond};">${nom} vous demande Réviz+ : exercices illimités pour réviser. ${annuel.montant} par an.</div>
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:${C.fond}; padding:28px 12px;">
     <tr><td align="center">
       <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:520px; background:${C.carte}; border-radius:20px; overflow:hidden;">
@@ -109,7 +109,7 @@ export function mailDemandePlus({ prenom = null, activite, lien }) {
         </td></tr>
         <tr><td style="padding:12px 28px 0;">
           ${p('Bonjour,')}
-          ${p(`${nom} révise sur Réviz, l'appli de révision du collège, et vous demande de lui offrir Réviz+. C'est ${il} qui a tapé votre adresse.`)}
+          ${p(`${nom} révise sur Réviz, l'appli de révision du collège et du lycée, et vous demande de lui offrir Réviz+. C'est ${il} qui a tapé votre adresse.`)}
           ${p(fait)}
           ${surtitre('Ce que Réviz+ change', ' margin:8px 0 6px;')}
           <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:0 0 8px;">

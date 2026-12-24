@@ -5,8 +5,8 @@ import { Mascot } from '../components/Mascot';
 import { AjoutControle } from '../components/AjoutControle';
 import { EntreeEcran, Champ, ChoixClasse, LienTexte } from '../components/entree/Entree';
 import { PlanDepart, quand, minuscule } from '../components/entree/Decouverte';
-import { TOUTES_CLASSES, classeCourte } from '../utils/levels';
-import { MATIERES_CONTROLE, intituleControle, jourEnClair } from '../utils/agenda';
+import { TOUTES_CLASSES, classeCourte, estLycee } from '../utils/levels';
+import { matieresControle, intituleControle, jourEnClair } from '../utils/agenda';
 import { planRevision } from '../utils/planRevision';
 import { lireEntree, garderEntree } from '../utils/entreeAttente';
 import { noterArrivee } from '../utils/arriveeFiche';
@@ -134,6 +134,8 @@ export default function Commencer() {
   if (readGuest()) return <Navigate to="/" replace />;
 
   const p = prenom.trim();
+  // Au lycée, huit matières ici et le reste dans la feuille : « Autre » n'y est pas coché d'avance.
+  const plusDeMatieres = estLycee(classe);
   const noteControle = controle && controle !== 'aucun' ? controle : null;
   const court = classeCourte;
 
@@ -234,7 +236,7 @@ export default function Commencer() {
     ) : (
       <>
         <div className="onb-matieres" role="group" aria-label="Matière du contrôle">
-          {MATIERES_CONTROLE.filter(m => m.slug !== 'autre').map(m => (
+          {matieresControle(classe).filter(m => m.slug !== 'autre').slice(0, 8).map(m => (
             <button key={m.slug} type="button" className="onb-matiere" onClick={() => setFeuille({ matiere: m.slug })}>
               <span className="onb-matiere-rond" aria-hidden="true"><Mascot pose={m.mascot} size={30} alt="" /></span>
               {m.label}
@@ -242,7 +244,7 @@ export default function Commencer() {
           ))}
         </div>
         <div className="onb-liens">
-          <LienTexte onClick={() => setFeuille({ matiere: 'autre' })}>Autre matière</LienTexte>
+          <LienTexte onClick={() => setFeuille({ matiere: plusDeMatieres ? null : 'autre' })}>{plusDeMatieres ? 'Toutes les matières' : 'Autre matière'}</LienTexte>
           <LienTexte onClick={pasDeControle}>Pas de contrôle prévu</LienTexte>
         </div>
       </>

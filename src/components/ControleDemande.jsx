@@ -6,11 +6,12 @@ import { AjoutControle } from './AjoutControle';
 import { agendaLocal, chargerAgenda, marquerEtape } from '../services/agendaService';
 import { chapitreAReviser, cibleRevision } from '../services/controleChapitres';
 import { mesurer } from '../services/mesure';
-import { MATIERES_CONTROLE, controlesAVenir, intituleControle, jourEnClair, joursEntre, jourIso } from '../utils/agenda';
+import { matieresControle, controlesAVenir, intituleControle, jourEnClair, joursEntre, jourIso } from '../utils/agenda';
 import { planRevision } from '../utils/planRevision';
 import { peutDemanderControle, noterDemandeControle, noterControleNote } from '../utils/demandeControle';
 import { nbsp } from '../utils/typography';
 import './RappelDemain.css';
+import { estLycee } from '../utils/levels';
 import './ControleDemande.css';
 
 // Un titre de chapitre à rallonge ne doit pas noyer la phrase : coupé entre deux mots.
@@ -39,8 +40,10 @@ function quand(date) {
  * @param {{ lieu: 'fin_accueil'|'fin_seance', apres?: import('react').ReactNode }} p
  */
 export function ControleDemande({ lieu, apres = null }) {
-  const { currentUser, isGuest } = useAuth() ?? {};
+  const { currentUser, isGuest, getUserLevel } = useAuth() ?? {};
   const navigate = useNavigate();
+  const classe = getUserLevel?.()?.classe;
+  const lycee = estLycee(classe);
   const uid = currentUser?.uid ?? null;
   const essai = !!isGuest;
   const [visible, setVisible] = useState(() => peutDemanderControle(uid, agendaLocal(uid)));
@@ -73,7 +76,7 @@ export function ControleDemande({ lieu, apres = null }) {
 
   function choisir(matiere) {
     touche.current = true;
-    mesurer('controle_demande', { etape: 'matiere', lieu, essai, matiere });
+    mesurer('controle_demande', { etape: 'matiere', lieu, essai, ...(matiere && { matiere }) });
     setFeuille({ matiere });
   }
   function pasDeControle() {
@@ -124,7 +127,7 @@ export function ControleDemande({ lieu, apres = null }) {
       <h2 id="cd-titre" className="qz-titre2">{nbsp('Ton prochain contrôle, c’est en quoi ?')}</h2>
       <p className="rd-texte">{nbsp('Note-le : je te prépare un plan de révision jusqu’au jour J.')}</p>
       <div className="cd-matieres" role="group" aria-label="Matière du contrôle">
-        {MATIERES_CONTROLE.filter(m => m.slug !== 'autre').map(m => (
+        {matieresControle(classe).filter(m => m.slug !== 'autre').slice(0, 8).map(m => (
           <button key={m.slug} type="button" className="cd-matiere" onClick={() => choisir(m.slug)}>
             <span className="cd-matiere-rond" aria-hidden="true"><Mascot pose={m.mascot} size={26} alt="" /></span>
             {m.label}
@@ -132,7 +135,7 @@ export function ControleDemande({ lieu, apres = null }) {
         ))}
       </div>
       <div className="cd-liens">
-        <button type="button" className="fc-lien cd-lien" onClick={() => choisir('autre')}>Autre matière</button>
+        <button type="button" className="fc-lien cd-lien" onClick={() => choisir(lycee ? null : 'autre')}>{lycee ? 'Toutes les matières' : 'Autre matière'}</button>
         <button type="button" className="fc-lien cd-lien" onClick={pasDeControle}>Pas de contrôle prévu</button>
       </div>
       {feuille && <AjoutControle initial={feuille} onClose={() => setFeuille(null)} onSaved={enregistre} />}

@@ -26,7 +26,8 @@ import {
   REGLE_GUIDER, REGLES_RIGUEUR, blocFormat, blocCalendrier, coachAudienceBlock, buildChatLessonContext,
 } from './chatPrompts.js'
 import { planRevision, etatPreparation } from './planRevision.js'
-import { MATIERES_CONTROLE, matiereControle, controlesAVenir, joursEntre, jourEnClair, compteARebours, intituleChapitres, intituleControle, matiereDuCours, ajouterJours } from './agenda.js'
+import { TOUTES_MATIERES_CONTROLE, matiereControle, controlesAVenir, joursEntre, jourEnClair, compteARebours, intituleChapitres, intituleControle, matiereDuCours, ajouterJours } from './agenda.js'
+import { CLASSES_BY_CYCLE } from './levels.js'
 import { classeSlug, hasProgramme, isProgrammeLessonId, chapterLessonId, PROGRAMME_CLASSES } from './programme.js'
 
 // Tours d'outils par message de l'élève : au-delà, il doit répondre avec ce qu'il a.
@@ -35,7 +36,7 @@ export const AGENT_MAX_CARTES = 2
 /** Chapitres d'autres classes que chercher_chapitre ajoute à ceux de l'élève. */
 export const AUTRES_CLASSES_MAX = 3
 
-const SLUGS = MATIERES_CONTROLE.map(m => m.slug)
+const SLUGS = TOUTES_MATIERES_CONTROLE.map(m => m.slug)
 export const FORMATS_REVISION = {
   fiche: 'La fiche du chapitre',
   flashcards: 'Flashcards',
@@ -75,7 +76,7 @@ export const OUTILS_AGENT = [
   outil('mes_erreurs', 'Les questions de quiz que l\'élève a ratées ces 7 derniers jours, par chapitre.'),
   outil('mes_revisions', "Les dernières révisions de l'élève : format, chapitre, score, jour."),
   outil('ma_seance', "La séance du jour que l'appli a préparée pour l'élève (environ 5 minutes, déjà calée sur son contrôle le plus proche), si elle est à faire, et la note qu'il vise."),
-  outil('chercher_chapitre', "Cherche des chapitres dans le programme de la classe de l'élève et dans les cours qu'il a scannés, puis dans le programme des autres classes du collège (résultats marqués autre_classe). Renvoie leur id, à passer tel quel à lire_chapitre et aux cartes.", {
+  outil('chercher_chapitre', "Cherche des chapitres dans le programme de la classe de l'élève et dans les cours qu'il a scannés, puis dans le programme des autres classes (résultats marqués autre_classe). Renvoie leur id, à passer tel quel à lire_chapitre et aux cartes.", {
     recherche: { type: 'string', description: 'Les mots du sujet, par exemple « digestion » ou « théorème de Pythagore ».' },
     matiere: { type: 'string', enum: SLUGS, description: 'Pour ne chercher que dans une matière.' },
   }, ['recherche']),
@@ -126,8 +127,8 @@ TES OUTILS :
 - Nouveau contrôle : retrouve ses chapitres avec chercher_chapitre, prends la date dans la liste des jours, puis appelle proposer_controle. S'il manque la matière, la date ou le sujet, demande-le en une question au lieu de deviner.
 - Pour faire réviser, appelle proposer_revision : l'élève voit une carte avec un bouton pour commencer. Une carte au bon endroit vaut mieux qu'une longue explication.
 - Un schéma, une frise ou une carte mentale demandés s'écrivent dans ta réponse, avec des flèches (→) ou des étapes numérotées ; une carte peut venir en plus, jamais à la place.
-- Un résultat marqué autre_classe est un chapitre d'une autre classe du collège (un professeur peut traiter une notion avant ou après l'année prévue) : sers-t'en comme d'un chapitre de l'élève, lis-le, explique-le et propose ses cartes. Dis en une courte phrase de quelle classe il vient, sans jamais dire que ce n'est pas pour lui. Si un chapitre de sa classe répond aussi à la demande, préfère-le.
-- Si chercher_chapitre ne trouve rien, ne dis pas que ce n'est pas au programme : réponds avec ce que tu sais du programme du collège.
+- Un résultat marqué autre_classe est un chapitre d'une autre classe (un professeur peut traiter une notion avant ou après l'année prévue) : sers-t'en comme d'un chapitre de l'élève, lis-le, explique-le et propose ses cartes. Dis en une courte phrase de quelle classe il vient, sans jamais dire que ce n'est pas pour lui. Si un chapitre de sa classe répond aussi à la demande, préfère-le.
+- Si chercher_chapitre ne trouve rien, ne dis pas que ce n'est pas au programme : réponds avec ce que tu sais du programme ${level?.cycle === 'lycee' ? 'du lycée' : 'du collège'}.
 - Une carte n'est qu'une proposition : ne dis jamais « c'est noté » ou « c'est ajouté », dis « touche Ajouter » ou « touche Commencer ». Deux cartes au plus par réponse.
 - Les lignes « [carte : …] » de la conversation rappellent les cartes déjà montrées à l'élève. Ne les écris jamais toi-même.
 - Si un outil renvoie une erreur, corrige ton appel ou pose la question à l'élève, sans recopier l'erreur.
@@ -212,11 +213,13 @@ export function chercherChapitres({ catalogue, lecons = [], recherche, matiere =
   return trouves.sort((a, b) => b.s - a.s).slice(0, max).map(({ s, ...t }) => t)
 }
 
-/** Les autres classes du collège, les plus proches de celle de l'élève d'abord. */
+/** Les autres classes, les plus proches de celle de l'élève d'abord. Un collégien n'est pas envoyé au
+ *  lycée ; un lycéen peut avoir besoin de reprendre une notion de collège. */
 export function classesVoisines(classe) {
   const rang = PROGRAMME_CLASSES.indexOf(classe)
   if (rang < 0) return []
-  return PROGRAMME_CLASSES.filter(c => c !== classe).sort((a, b) => Math.abs(PROGRAMME_CLASSES.indexOf(a) - rang) - Math.abs(PROGRAMME_CLASSES.indexOf(b) - rang))
+  const college = CLASSES_BY_CYCLE.college.includes(classe)
+  return PROGRAMME_CLASSES.filter(c => c !== classe && (!college || CLASSES_BY_CYCLE.college.includes(c))).sort((a, b) => Math.abs(PROGRAMME_CLASSES.indexOf(a) - rang) - Math.abs(PROGRAMME_CLASSES.indexOf(b) - rang))
 }
 
 /**
@@ -300,7 +303,7 @@ export function creerOutils({ sources, level, aujourdhui }) {
   const classe = hasProgramme(level) ? level.classe : null
   const memo = f => { let p; return () => (p ??= Promise.resolve().then(f)) }
   const catalogue = memo(async () => (classe ? (await sources.catalogue(classeSlug(classe))) ?? null : null))
-  // Les autres classes du collège, de la plus proche à la plus lointaine (demande du 04/12 : un élève
+  // Les autres classes, de la plus proche à la plus lointaine (demande du 04/12 : un élève
   // de 6e qui a un contrôle sur une notion de 5e doit trouver le chapitre). Leurs id sont préfixés
   // par la classe (« 5eme:thales ») : un même id existe dans plusieurs classes.
   const autresClasses = classesVoisines(classe)
@@ -408,7 +411,7 @@ export function creerOutils({ sources, level, aujourdhui }) {
     },
 
     async proposer_controle({ matiere, date, chapitres, intitule }) {
-      const m = MATIERES_CONTROLE.find(x => x.slug === matiere)
+      const m = TOUTES_MATIERES_CONTROLE.find(x => x.slug === matiere)
       if (!m) return refus(`Matière inconnue : ${SLUGS.join(', ')}.`)
       if (!/^\d{4}-\d{2}-\d{2}$/.test(String(date)) || date < aujourdhui || joursEntre(aujourdhui, date) > 183) {
         return refus("La date doit être au format AAAA-MM-JJ, aujourd'hui ou plus tard (prends-la dans la liste des jours).")

@@ -74,7 +74,9 @@ const ALLOWED = {
   matiere: [
     'Maths', 'Français', 'Histoire', 'Géographie', 'SVT', 'Physique-Chimie', 'Technologie',
     'Anglais', 'Allemand', 'Espagnol', 'Sciences et technologie', 'Latin', 'Arts', 'EMC',
-    'SES', 'NSI', 'Philosophie', 'Autre',
+    'SES', 'NSI', 'Philosophie', 'SNT', 'Enseignement scientifique', 'HGGSP', 'HLP', 'LLCER anglais',
+    "Sciences de l'ingénieur", 'Maths automatismes', 'Maths intégrées', 'Maths complémentaires',
+    'Maths expertes', 'Grand oral', 'Autre',
   ],
   format: ['flashcards', 'quiz', 'resume', 'mindmap', 'exercices'],
   source: ['programme', 'scan', 'photo', 'texte'],

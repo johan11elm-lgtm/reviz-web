@@ -2,7 +2,9 @@ import { describe, it, expect } from 'vitest'
 import {
   matiereDuCours, nomDuCours, detailDuCours, lundiDe, joursDeLaSemaine, ajouterJours,
   joursEntre, controlesAVenir, compteARebours, intituleControle, jourEnClair, heure,
+  matieresControle, matiereControle, MATIERES_CONTROLE,
 } from '../agenda'
+import { readFileSync } from 'node:fs'
 
 describe('matiereDuCours', () => {
   it.each([
@@ -85,5 +87,41 @@ describe('contrôles', () => {
     expect(intituleControle({ matiere: 'histoire' })).toBe("Contrôle d'histoire")
     expect(intituleControle({ matiere: 'svt' })).toBe('Contrôle de SVT')
     expect(intituleControle({ matiere: 'autre' })).toBe('Contrôle')
+  })
+})
+
+describe('contrôles au lycée', () => {
+  const catalogue = classe => JSON.parse(readFileSync(`public/programme/${classe}/index.json`, 'utf8')).matieres
+
+  it.each([['2nde', '2nde'], ['1ère', '1ere'], ['Terminale', 'terminale']])('%s : exactement les matières de son programme, puis « Autre »', (classe, dossier) => {
+    const slugs = matieresControle(classe).map(m => m.slug)
+    expect(slugs.at(-1)).toBe('autre')
+    expect(slugs.slice(0, -1).sort()).toEqual(catalogue(dossier).map(m => m.slug).sort())
+    // Les noms du catalogue (cours ouverts depuis le programme) retrouvent leur matière.
+    for (const m of catalogue(dossier)) expect(matiereDuCours(m.matiere), m.matiere).toBe(m.slug)
+  })
+
+  it('au collège, rien ne change', () => {
+    for (const c of ['6ème', '3ème', undefined]) expect(matieresControle(c)).toBe(MATIERES_CONTROLE)
+    expect(matiereControle('inconnue').slug).toBe('autre')
+  })
+
+  it.each([
+    ['PHILOSOPHIE - DURAND A.', 'philosophie'],
+    ['SCIENCES ECONOMIQUES ET SOCIALES', 'ses'],
+    ['SC. ECONO.& SOCIALES', 'ses'],
+    ['HIST.GEO.GEOPOL.S.P.', 'hggsp'],
+    ['HUMANITES,LITTERAT.PHILO', 'hlp'],
+    ['ENSEIGN.SCIENTIFIQUE', 'enseignement-scientifique'],
+    ['SC. NUMERIQ.TECHNOL.', 'snt'],
+    ['NUMERIQUE SC.INFORM.', 'nsi'],
+    ['ECOLOGIE', null],
+  ])('Pronote : %s → %s', (titre, attendu) => expect(matiereDuCours(titre)).toBe(attendu))
+
+  it('les intitulés se lisent bien', () => {
+    const dire = matiere => intituleControle({ matiere })
+    expect(['philosophie', 'ses', 'hggsp', 'llcer-anglais', 'enseignement-scientifique', 'grand-oral', 'anglais'].map(dire)).toEqual([
+      'Contrôle de philosophie', 'Contrôle de SES', 'Contrôle de HGGSP', 'Contrôle de LLCER anglais', "Contrôle d'enseignement scientifique", 'Grand oral', "Contrôle d'anglais",
+    ])
   })
 })

@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { creerOutils, buildAgentRequest, OUTILS_AGENT, LIBELLES_OUTILS, traceCarte, chercherChapitres, ouvertureAgent } from '../agent.js'
+import { creerOutils, buildAgentRequest, OUTILS_AGENT, LIBELLES_OUTILS, traceCarte, chercherChapitres, classesVoisines, ouvertureAgent } from '../agent.js'
 
 const programme = chemin => JSON.parse(readFileSync(join(process.cwd(), 'public/programme', chemin), 'utf8'))
 const AUJ = '2026-11-03' // un mardi
@@ -211,5 +211,30 @@ describe('la séance du jour et la note visée (24/12)', () => {
     expect(o.carte.format).toBe('seance')
     expect(ouvertureAgent({ aujourdhui: AUJ, seance, erreurs: [{ lessonId: 'prog-x', titre: 'X', questions: ['a'], at: Date.parse('2026-11-02T17:00:00Z') }] }).carte.format).not.toBe('seance')
     expect(ouvertureAgent({ aujourdhui: AUJ, seance: { ...seance, etat: 'faite', etapes: [] } })).toBeNull()
+  })
+})
+
+describe('Réviz IA au lycée', () => {
+  const terminale = { cycle: 'lycee', classe: 'Terminale' }
+
+  it('parle à un lycéen, pas à un collégien', () => {
+    const { system } = buildAgentRequest({ level: terminale, messages: [], aujourdhui: AUJ })
+    expect(system).toContain('lycéen')
+    expect(system).toContain('programme du lycée')
+    expect(system).not.toContain('collège')
+  })
+
+  it('un collégien n’est pas envoyé au lycée ; un lycéen peut reprendre une notion de collège', () => {
+    expect(classesVoisines('6ème')).toEqual(['5ème', '4ème', '3ème'])
+    expect(classesVoisines('3ème')).not.toContain('2nde')
+    expect(classesVoisines('2nde')).toEqual(expect.arrayContaining(['3ème', '1ère']))
+  })
+
+  it('prépare un contrôle de philosophie', async () => {
+    const o = creerOutils({ sources: eleve(), level: terminale, aujourdhui: AUJ })
+    const id = programme('terminale/index.json').matieres.find(m => m.slug === 'philosophie').chapitres[0].id
+    const r = await o.executer('proposer_controle', { matiere: 'philosophie', date: '2026-11-10', chapitres: [id] })
+    expect(r.erreur).toBeUndefined()
+    expect(r.carte).toMatchObject({ matiere: 'philosophie' })
   })
 })

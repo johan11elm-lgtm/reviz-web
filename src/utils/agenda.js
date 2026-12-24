@@ -17,8 +17,40 @@ export const MATIERES_CONTROLE = [
   { slug: 'autre', label: 'Autre matière', mascot: 'reading' },
 ]
 
+/** Les matières propres au lycée (mêmes slugs que public/programme/<classe>/index.json). */
+export const MATIERES_LYCEE = [
+  { slug: 'philosophie', label: 'Philosophie', mascot: 'philo' },
+  { slug: 'ses', label: 'SES', mascot: 'ses' },
+  { slug: 'snt', label: 'SNT', mascot: 'nsi' },
+  { slug: 'enseignement-scientifique', label: 'Enseignement scientifique', mascot: 'sciences' },
+  { slug: 'hggsp', label: 'HGGSP', mascot: 'histgeo' },
+  { slug: 'hlp', label: 'HLP', mascot: 'philo' },
+  { slug: 'llcer-anglais', label: 'LLCER anglais', mascot: 'langues' },
+  { slug: 'nsi', label: 'NSI', mascot: 'nsi' },
+  { slug: 'sciences-de-l-ingenieur', label: 'Sciences de l’ingénieur', mascot: 'technonsi' },
+  { slug: 'maths-automatismes', label: 'Automatismes de maths', mascot: 'maths' },
+  { slug: 'maths-integrees', label: 'Maths intégrées', mascot: 'maths' },
+  { slug: 'maths-complementaires', label: 'Maths complémentaires', mascot: 'maths' },
+  { slug: 'maths-expertes', label: 'Maths expertes', mascot: 'maths' },
+  { slug: 'grand-oral', label: 'Grand oral', mascot: 'langues' },
+]
+export const TOUTES_MATIERES_CONTROLE = [...MATIERES_CONTROLE.slice(0, -1), ...MATIERES_LYCEE, MATIERES_CONTROLE.at(-1)]
+
+// Au lycée, les matières de la classe : d'abord celles que tout le monde a, puis les spécialités.
+const CONTROLES_LYCEE = {
+  '2nde': ['maths', 'francais', 'histoire', 'geographie', 'physique-chimie', 'svt', 'ses', 'anglais', 'snt'],
+  '1ère': ['francais', 'histoire', 'geographie', 'anglais', 'enseignement-scientifique', 'maths', 'physique-chimie', 'svt', 'ses', 'hggsp', 'hlp', 'llcer-anglais', 'nsi', 'sciences-de-l-ingenieur', 'maths-integrees', 'maths-automatismes'],
+  'Terminale': ['philosophie', 'histoire', 'geographie', 'anglais', 'enseignement-scientifique', 'maths', 'physique-chimie', 'svt', 'ses', 'hggsp', 'hlp', 'llcer-anglais', 'nsi', 'sciences-de-l-ingenieur', 'maths-complementaires', 'maths-expertes', 'grand-oral'],
+}
+
+/** Les matières d'un contrôle proposées à une classe, « Autre matière » en dernier. */
+export function matieresControle(classe) {
+  const slugs = CONTROLES_LYCEE[classe]
+  return slugs ? [...slugs, 'autre'].map(matiereControle) : MATIERES_CONTROLE
+}
+
 export function matiereControle(slug) {
-  return MATIERES_CONTROLE.find(m => m.slug === slug) ?? MATIERES_CONTROLE.at(-1)
+  return TOUTES_MATIERES_CONTROLE.find(m => m.slug === slug) ?? MATIERES_CONTROLE.at(-1)
 }
 
 const sansAccents = s => String(s ?? '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()
@@ -28,6 +60,21 @@ const sansAccents = s => String(s ?? '').normalize('NFD').replace(/[̀-ͯ]/g, ''
 const REGLES_MATIERE = [
   // EPS d'abord : « éducation physique » n'est pas de la physique-chimie.
   [/education physique|\beps\b|sportive/, null],
+  // Lycée, avant les matières générales : « géopolitique » n'est pas la géographie, « SNT » pas la techno.
+  [/\bhggsp\b|geopol/, 'hggsp'],
+  [/\bhlp\b|humanites/, 'hlp'],
+  [/philo/, 'philosophie'],
+  [/\bses\b|\becono/, 'ses'],
+  [/\bsnt\b|sciences? numerique|sc\W*numeri/, 'snt'],
+  [/\bnsi\b|numerique.*informatique|numerique.*inform/, 'nsi'],
+  [/ingenieur/, 'sciences-de-l-ingenieur'],
+  [/enseign\w*\W*scientifique/, 'enseignement-scientifique'],
+  [/\bllcer?\b.*anglais|anglais.*\bllcer?\b/, 'llcer-anglais'],
+  [/math.*complementaire/, 'maths-complementaires'],
+  [/math.*experte/, 'maths-expertes'],
+  [/math.*integree/, 'maths-integrees'],
+  [/math.*automatisme|automatisme.*math/, 'maths-automatismes'],
+  [/grand oral/, 'grand-oral'],
   [/physique|chimie/, 'physique-chimie'],
   [/sciences? de la vie|\bsvt\b/, 'svt'],
   [/math/, 'maths'],
@@ -163,9 +210,10 @@ export function compteARebours(date, aujourdhui = jourIso()) {
 export function intituleControle(c) {
   const m = matiereControle(c?.matiere)
   if (m.slug === 'autre') return 'Contrôle'
+  if (m.slug === 'grand-oral') return 'Grand oral'
   // Les sigles restent en capitales (« Contrôle de SVT »).
-  const nom = m.label === m.label.toUpperCase() ? m.label : m.label.toLowerCase()
-  return /^[aeiouyh]/.test(sansAccents(nom)) ? `Contrôle d'${nom}` : `Contrôle de ${nom}`
+  const nom = m.label === m.label.toUpperCase() || /^[A-Z]{3}/.test(m.label) ? m.label : m.label.toLowerCase()
+  return /^[aeiouyh]/.test(sansAccents(nom)) && !/^[A-Z]{2}/.test(nom) ? `Contrôle d'${nom}` : `Contrôle de ${nom}`
 }
 
 /** Intitulé tiré des chapitres choisis : « Thalès », « Thalès et Pythagore », « Thalès + 2 chapitres ». */

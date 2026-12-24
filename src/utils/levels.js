@@ -68,6 +68,10 @@ export function migrateLegacyClasse(str) {
   return canonical ? { cycle: 'college', classe: canonical } : null;
 }
 
+export function estLycee(classe) {
+  return CLASSES_BY_CYCLE.lycee.includes(classe);
+}
+
 export function isCollege(level) {
   return level?.cycle === 'college';
 }

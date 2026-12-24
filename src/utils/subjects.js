@@ -10,6 +10,9 @@ export const SUBJECT_MAP = {
   // --- Collège & lycée (tronc commun) ---
   // Avant 'techno' : « Sciences et technologie » (6e) a sa propre mascotte.
   'sciences et techno': { color: 'green', dot: '#14B8A6', bg: '#E3F6F4', mascot: 'sciences' },
+  // Avant 'techno' : « Sciences numériques et technologie » (2de).
+  'sciences numériques': { color: 'cyan', dot: '#0F766E', bg: '#E2EFEE', mascot: 'nsi' },
+  'snt':         { color: 'cyan',   dot: '#0F766E', bg: '#E2EFEE', mascot: 'nsi' },
   // Avant 'physique' : « Éducation physique et sportive » n'est pas de la physique-chimie.
   'éducation physique': { color: 'orange', dot: '#84CC16', bg: '#F0F9E3', mascot: 'eps' },
   'eps':         { color: 'orange', dot: '#84CC16', bg: '#F0F9E3', mascot: 'eps' },
@@ -35,6 +38,7 @@ export const SUBJECT_MAP = {
   // --- Spécialités lycée ---
   'enseignement scientifique': { color: 'green', dot: '#14B8A6', bg: '#E3F6F4', mascot: 'sciences' },
   'ingénieur':   { color: 'cyan',   dot: '#7C8AA5', bg: '#EFF1F4', emoji: '⚙️', mascot: 'technonsi' },
+  'sciences éco': { color: 'green', dot: '#F59E0B', bg: '#FEF3E2', mascot: 'ses' },
   'ses':         { color: 'green',  dot: '#F59E0B', bg: '#FEF3E2', emoji: '📊', mascot: 'ses' },
   'nsi':         { color: 'cyan',   dot: '#0F766E', bg: '#E2EFEE', emoji: '💻', mascot: 'nsi' },
   'hggsp':       { color: 'indigo', dot: '#6366F1', bg: '#ECEDFD', emoji: '🌐', mascot: 'histgeo' },

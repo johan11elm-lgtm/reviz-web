@@ -7,7 +7,7 @@ import { Mascot } from './Mascot';
 import { CameraIcon } from './Icons';
 import { ajouterControle } from '../services/agendaService';
 import { track } from '../services/statsService';
-import { MATIERES_CONTROLE, jourIso, ajouterJours, jourCourt, jourEnClair, matiereDuCours } from '../utils/agenda';
+import { matieresControle, matiereControle, jourIso, ajouterJours, jourCourt, jourEnClair, matiereDuCours } from '../utils/agenda';
 import { loadCatalogue } from '../services/programmeService';
 import { hasProgramme, isProgrammeLessonId } from '../utils/programme';
 import { classeCourte, levelDeClasse } from '../utils/levels';
@@ -25,10 +25,19 @@ const COULEURS = {
   'physique-chimie': ['var(--rv-lavande)', 'var(--rv-lavande-bulle)'],
   technologie: ['var(--rv-menthe)', 'var(--rv-menthe-tranche)'],
   anglais: ['var(--rv-menthe)', 'var(--rv-menthe-tranche)'],
+  philosophie: ['var(--rv-lavande)', 'var(--rv-lavande-bulle)'],
+  hlp: ['var(--rv-lavande)', 'var(--rv-lavande-bulle)'],
+  hggsp: ['var(--rv-peche-pale)', 'var(--rv-peche-bulle)'],
+  ses: ['var(--rv-peche-pale)', 'var(--rv-peche-bulle)'],
+  snt: ['var(--rv-menthe)', 'var(--rv-menthe-tranche)'],
+  nsi: ['var(--rv-menthe)', 'var(--rv-menthe-tranche)'],
+  'enseignement-scientifique': ['var(--rv-menthe)', 'var(--rv-menthe-tranche)'],
+  'sciences-de-l-ingenieur': ['var(--rv-menthe)', 'var(--rv-menthe-tranche)'],
+  'llcer-anglais': ['var(--rv-menthe)', 'var(--rv-menthe-tranche)'],
   autre: ['#F3E6DA', '#EADBCB'],
 };
 export const couleursMatiere = slug => {
-  const [fond, tranche] = COULEURS[slug] ?? COULEURS.autre;
+  const [fond, tranche] = COULEURS[slug] ?? (slug?.startsWith('maths-') ? COULEURS.maths : COULEURS.autre);
   return { fond, tranche };
 };
 
@@ -252,6 +261,9 @@ export function AjoutControle({ initial = {}, onClose, onSaved, sansCompte = nul
   const niveau = sansCompte ? levelDeClasse(sansCompte.classe) : getUserLevel?.();
   // Sans programme pour sa classe, on ne lui propose pas celui de 3e : ses cours scannés seulement.
   const classe = hasProgramme(niveau) ? niveau.classe : null;
+  // Un contrôle ouvert depuis l'emploi du temps garde sa matière, même hors de la liste de sa classe.
+  const matieres = [...matieresControle(niveau?.classe)];
+  if (initial.matiere && !matieres.some(m => m.slug === initial.matiere)) matieres.splice(-1, 0, matiereControle(initial.matiere));
   const [chapitres, setChapitres] = useState(() => initial.chapitres ?? []);
   const [programme, setProgramme] = useState(initial.programme ?? null);
   const isDesktop = useIsDesktop();
@@ -294,7 +306,7 @@ export function AjoutControle({ initial = {}, onClose, onSaved, sansCompte = nul
     <>
       <span className="ag-champ-titre">Matière</span>
       <div className="ag-matieres">
-        {MATIERES_CONTROLE.map(x => {
+        {matieres.map(x => {
           const choisie = matiere === x.slug;
           return (
             <button key={x.slug} type="button" className={`ag-matiere${choisie ? ' is-choisie' : ''}`} aria-pressed={choisie} onClick={() => { if (x.slug !== matiere) setChapitres([]); setMatiere(x.slug); }}>
