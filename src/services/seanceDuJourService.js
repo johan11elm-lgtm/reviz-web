@@ -19,7 +19,7 @@ import { isGuestUid } from './guestService'
 import { ajouterJours, controlesAVenir, joursEntre, jourIso, intituleControle } from '../utils/agenda'
 import { planRevision, planOuvert } from '../utils/planRevision'
 import { leconDeLaMatiere, MIN_QUESTIONS } from '../utils/controleBlanc'
-import { chapitreDuMoment } from '../utils/premiereRevision'
+import { chapitreDuMoment, estCommun } from '../utils/premiereRevision'
 import { construireSeance } from '../utils/exercicesChapitre'
 import { chapterLessonId, matiereSlug, PROGRAMME_FALLBACK } from '../utils/programme'
 import { seancesDuJour, LIMITE_EXERCICES_GRATUIT } from '../utils/limiteExercices'
@@ -36,14 +36,15 @@ const coursDuCatalogue = (classe, matiere, ch) => ({
   chapitre: { classe, matiere, id: ch.id, titre: ch.titre }, ...(Number.isFinite(ch.flashcards) ? { cartes: ch.flashcards } : {}),
 })
 
-/** Un chapitre du programme pas encore ouvert : celui du moment, sinon le suivant de sa matière. */
+/** Un chapitre du programme pas encore ouvert : celui du moment, sinon le suivant de sa matière (une œuvre au choix en dernier). */
 function chapitreNeuf(catalogue, classe, lecons, date) {
   const moment = chapitreDuMoment(catalogue, date)
   if (!moment) return null
   const ouvert = ch => lecons.some(l => l.id === chapterLessonId(ch.id))
   const liste = [...(catalogue.matieres.find(m => m.matiere === moment.matiere)?.chapitres ?? [])].sort((a, b) => (a.ordre ?? 0) - (b.ordre ?? 0))
   const rang = liste.findIndex(ch => ch.id === moment.chapitre.id)
-  const ch = [...liste.slice(rang), ...liste.slice(0, rang)].find(c => c.pret !== false && !ouvert(c)) ?? moment.chapitre
+  const neufs = [...liste.slice(rang), ...liste.slice(0, rang)].filter(c => c.pret !== false && !ouvert(c))
+  const ch = neufs.find(estCommun) ?? neufs[0] ?? moment.chapitre
   return coursDuCatalogue(classe, moment.matiere, ch)
 }
 

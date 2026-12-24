@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { chapitreDuMoment, trimestreDuJour, questionsPremiere, NB_QUESTIONS_PREMIERE } from '../premiereRevision'
+import { chapitreDuMoment, estCommun, trimestreDuJour, questionsPremiere, NB_QUESTIONS_PREMIERE } from '../premiereRevision'
 
 const ch = (id, ordre, periode) => ({ id, titre: id, ordre, periode })
 const catalogue = {
@@ -57,5 +57,21 @@ describe('questionsPremiere', () => {
   it('garde les 5 premières questions', () => {
     expect(questionsPremiere([1, 2, 3, 4, 5, 6, 7])).toHaveLength(NB_QUESTIONS_PREMIERE)
     expect(questionsPremiere([1, 2])).toEqual([1, 2])
+  })
+})
+
+describe('œuvres au choix (français de 1re)', () => {
+  const ch = (id, titre, ordre) => ({ id, titre, ordre, periode: 'T1', pret: true })
+  const francais = (...chapitres) => ({ classe: '1ère', matieres: [{ matiere: 'Français', slug: 'francais', chapitres }] })
+  const oeuvre = ch('ponge', "Ponge, La Rage de l'expression (parcours : dans l'atelier du poète)", 2)
+
+  it("ne propose pas d'elle-même une œuvre que la classe n'étudie peut-être pas", () => {
+    const c = francais(ch('commentaire', 'Le commentaire littéraire', 1), oeuvre)
+    expect(chapitreDuMoment(c, new Date(2026, 11, 24)).chapitre.id).toBe('commentaire')
+    expect(estCommun({ titre: "La contraction de texte et l'essai (voie technologique)" })).toBe(false)
+  })
+
+  it("garde l'œuvre quand il n'y a rien d'autre", () => {
+    expect(chapitreDuMoment(francais(oeuvre), new Date(2026, 11, 24)).chapitre.id).toBe('ponge')
   })
 })

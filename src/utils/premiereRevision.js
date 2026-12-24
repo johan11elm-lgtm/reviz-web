@@ -37,6 +37,13 @@ export function trimestreDuJour(date = new Date()) {
 }
 
 /**
+ * Un chapitre que toutes les classes étudient. En français de 1re, chaque classe choisit ses œuvres
+ * (« Rimbaud… (parcours : …) ») et un chapitre est réservé à la voie technologique : Réviz ne les
+ * propose pas d'elle-même, l'élève les ouvre dans le programme.
+ */
+export const estCommun = ch => !/\(parcours\s*:|voie technologique/i.test(ch?.titre ?? '')
+
+/**
  * Chapitre du moment dans un catalogue de classe : dans la matière préférée,
  * parmi les chapitres du trimestre en cours, celui qui correspond à
  * l'avancée du trimestre (fin octobre = milieu du T1).
@@ -50,7 +57,9 @@ export function chapitreDuMoment(catalogue, date = new Date()) {
   const tous = [...entree.chapitres].sort((a, b) => (a.ordre ?? 0) - (b.ordre ?? 0))
   const { periode, avance } = trimestreDuJour(date)
   const duTrimestre = tous.filter(c => c.periode === periode)
-  const liste = duTrimestre.length ? duTrimestre : tous
+  const possibles = duTrimestre.length ? duTrimestre : tous
+  const communs = possibles.filter(estCommun)
+  const liste = communs.length ? communs : possibles
   const i = Math.min(liste.length - 1, Math.floor(avance * liste.length))
   return { matiere: entree.matiere, chapitre: liste[i] }
 }

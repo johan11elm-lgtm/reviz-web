@@ -34,6 +34,9 @@ vi.mock('../../components/Pantin', () => ({ Pantin: () => null, tempsLettres: ()
 vi.mock('../../components/reviz/BulleReviz', () => ({ BulleReviz: () => null }))
 
 const { default: Home } = await import('../Home')
+// Le bouton attend la page de l'étape avant de changer d'écran : on la charge ici, sinon son premier
+// chargement dépasse parfois la seconde laissée aux tests.
+await Promise.all([import('../Exercices'), import('../Flashcards')])
 
 const Ailleurs = () => { const l = useLocation(); return <p>page {l.pathname}{l.search}</p> }
 const rendre = () => render(
