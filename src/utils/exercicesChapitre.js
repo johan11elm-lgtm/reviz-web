@@ -502,20 +502,24 @@ function causeOuConsequence(causes, alea, id) {
   }
 }
 
+/** L'appli montre le passage en couleur, sans ses crochets : la consigne écrite « entre crochets » le dit donc ainsi. */
+const consigneEnCouleur = consigne => consigne.replace(/(?:placée? )?entre crochets/g, 'en couleur')
+
 function etiquette(etiquettes, alea, id) {
   if (!etiquettes.length) return null
   const e = tirer(etiquettes, alea)
   const { avant, passage, apres } = lirePassage(e.texte)
   const ordre = melanger(e.choix.map((_, i) => i), alea)
+  const consigne = consigneEnCouleur(e.consigne)
   return {
     id, type: 'etiquette', pose: 'pointing',
-    consigne: e.consigne,
+    consigne,
     bulle: 'Touche l’étiquette qui convient au passage en couleur.',
     avant, passage, apres,
     choix: ordre.map(i => e.choix[i]),
     bonne: ordre.indexOf(e.bonne),
     explication: e.explication,
-    aRetenir: { question: `${e.consigne} « ${passage} »`, bonne: e.choix[e.bonne] },
+    aRetenir: { question: `${consigne} « ${passage} »`, bonne: e.choix[e.bonne] },
   }
 }
 

@@ -262,6 +262,15 @@ describe('séance avec un bloc relu', () => {
     }
     for (const t of ['selection', 'cause', 'etiquette', 'devinette', 'calcul', 'etapes']) expect(vus.has(t)).toBe(true)
   })
+  it('une consigne écrite « entre crochets » parle de la couleur, comme à l’écran', () => {
+    const exercices = { ...RELU, etiquettes: [{ ...RELU.etiquettes[0], consigne: 'Quel auteur défend l’idée placée entre crochets ?' }] }
+    const vues = Array.from({ length: 60 }, (_, i) => construireSeance({ ...CHAPITRE, exercices }, { graine: i + 1 })).flat().filter(e => e.type === 'etiquette')
+    expect(vues.length).toBeGreaterThan(0)
+    for (const e of vues) {
+      expect(e.consigne).toBe('Quel auteur défend l’idée en couleur ?')
+      expect(e.aRetenir.question).not.toContain('crochets')
+    }
+  })
   it('sans bloc relu, pas de sélection (elle serait ambiguë avec la carte mentale)', () => {
     for (let graine = 1; graine <= 20; graine++) expect(construireSeance(CHAPITRE, { graine }).some(e => e.type === 'selection')).toBe(false)
   })

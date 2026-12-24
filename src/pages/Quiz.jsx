@@ -404,7 +404,7 @@ function QuizSession() {
         <button key={i} type="button" className={`qz-choix-btn rv-entre${classeChoix(i)}`} style={{ '--i': i + 1 }} onClick={() => repondre(i)} disabled={repondu}
           aria-label={`${LETTRES[i]} : ${c}${repondu && i === q.correct ? ', bonne réponse' : ''}${repondu && i === choix && i !== q.correct ? ', ta réponse' : ''}`}>
           <span className="qz-lettre" aria-hidden="true">
-            {repondu && i === q.correct ? <Coche /> : repondu && i === choix ? <Croix taille={16} /> : isDesktop ? i + 1 : LETTRES[i]}
+            {repondu && i === q.correct ? <Coche /> : repondu && i === choix ? <Croix taille={16} /> : LETTRES[i]}
           </span>
           <span className="qz-choix-txt">{nbsp(c)}</span>
           {repondu && (i === q.correct || i === choix) && (
@@ -484,7 +484,7 @@ function QuizSession() {
               <span className="qz-segments" aria-hidden="true">{notes.map((n, i) => <i key={i} className={n ? `is-${n}` : ''} />)}</span>
               <span className="qz-score-sous">+{nbJustes * BAREME.bonneReponse} XP pour l’instant</span>
               <span className="qn-infos-titre qn-infos-titre--2">Raccourcis</span>
-              <span className="fc-touche"><kbd>1</kbd><kbd>4</kbd>Répondre</span>
+              <span className="fc-touche"><kbd>A</kbd><kbd>D</kbd>Répondre</span>
               <span className="fc-touche"><kbd>Entrée</kbd>Question suivante</span>
             </div>
           </aside>
