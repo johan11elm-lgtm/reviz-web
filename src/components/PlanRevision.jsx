@@ -1,8 +1,10 @@
+import { useState } from 'react';
 import { Mascot } from './Mascot';
 import { planRevision, etatPreparation, planOuvert, quandEtape } from '../utils/planRevision';
-import { noteEstimee, ecrireNote, objectifDeLaDecouverte, noteDeDepart, objectifNote } from '../utils/noteEstimee';
+import { noteEstimee, ecrireNote, objectifDeLaDecouverte, garderObjectif, noteDeDepart, objectifNote, OBJECTIFS } from '../utils/noteEstimee';
 import { useAuth } from '../context/AuthContext';
 import { loadRevisions } from '../services/revisionService';
+import { mesurer } from '../services/mesure';
 import { nbsp } from '../utils/typography';
 import './PlanRevision.css';
 
@@ -19,9 +21,17 @@ export function PlanRevision({ controle, agenda, hasRevizPlus, onLancer, onDeblo
   const etat = etatPreparation(controle, etapes);
   const ouvert = planOuvert(controle, agenda, hasRevizPlus);
   const estimee = noteEstimee(controle, loadRevisions());
-  // La note visée de la découverte, en face de la note estimée (11/11).
+  // La note visée, en face de la note estimée (11/11). Demandée ici depuis le 24/12, une fois la note connue.
   const { currentUser } = useAuth() ?? {};
-  const objectif = estimee ? objectifNote(objectifDeLaDecouverte(currentUser?.uid), estimee.note, noteDeDepart(controle.id, estimee.note)) : null;
+  const uid = currentUser?.uid;
+  const [choisi, setChoisi] = useState(null);
+  const vise = choisi ?? objectifDeLaDecouverte(uid);
+  function viser(id) {
+    garderObjectif(uid, id);
+    setChoisi(id);
+    mesurer('entree_reponse', { question: 'objectif', reponse: id, lieu: 'plan' });
+  }
+  const objectif = estimee ? objectifNote(vise, estimee.note, noteDeDepart(controle.id, estimee.note)) : null;
   return (
     <section className={`pr ${className}`} aria-label={`Plan de révision : ${etat.label}`}>
       <div className="pr-tete">
@@ -44,6 +54,14 @@ export function PlanRevision({ controle, agenda, hasRevizPlus, onLancer, onDeblo
         </p>
       ) : (
         <p className="pr-note pr-note--vide">{nbsp('Fais une séance sur ce contrôle : je t’estime ta note.')}</p>
+      )}
+      {estimee && uid && !vise && (
+        <div className="pr-vise" role="group" aria-label="Ta note visée">
+          <b>{nbsp('Tu vises quelle note ?')}</b>
+          <div className="pr-vise-choix">
+            {OBJECTIFS.map(o => <button key={o.id} type="button" onClick={() => viser(o.id)}>{o.label}</button>)}
+          </div>
+        </div>
       )}
       <ol className="pr-etapes">
         {etapes.map((e, i) => {

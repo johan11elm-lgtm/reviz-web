@@ -109,3 +109,9 @@
 .pr-note--vide { display: block; font-size: 13.5px; color: var(--rv-doux); }
 .pr-objectif { margin-top: 4px; font-size: 13.5px; font-weight: 700; color: var(--rv-encre); }
 .pr-objectif.is-atteint { color: #137A45; }
+
+/* La note visée (24/12) : demandée une fois, sous la note estimée. */
+.pr-vise { display: flex; flex-direction: column; gap: 8px; font-size: 14.5px; color: var(--rv-encre); }
+.pr-vise-choix { display: flex; flex-wrap: wrap; gap: 8px; }
+.pr-vise-choix button { min-height: 44px; padding: 0 14px; border: 1.5px solid var(--rv-ligne); border-radius: 12px; background: var(--rv-carte); color: var(--rv-encre); font: 600 14px 'Poppins', system-ui, sans-serif; cursor: pointer; }
+.pr-vise-choix button:focus-visible { outline: 3px solid var(--rv-encre); outline-offset: 2px; }

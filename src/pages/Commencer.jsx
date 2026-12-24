@@ -4,7 +4,7 @@ import { useAuth } from '../context/AuthContext';
 import { Mascot } from '../components/Mascot';
 import { AjoutControle } from '../components/AjoutControle';
 import { EntreeEcran, Champ, ChoixClasse, LienTexte } from '../components/entree/Entree';
-import { BLOCAGES, OBJECTIFS, Choix, PlanDepart, quand, minuscule } from '../components/entree/Decouverte';
+import { PlanDepart, quand, minuscule } from '../components/entree/Decouverte';
 import { TOUTES_CLASSES, classeCourte } from '../utils/levels';
 import { MATIERES_CONTROLE, intituleControle, jourEnClair } from '../utils/agenda';
 import { planRevision } from '../utils/planRevision';
@@ -24,9 +24,11 @@ import './Onboarding.entree.css';
 // (pages/Onboarding.jsx) les range sur le compte et lance la séance d'accueil.
 // Venu d'une fiche (`?classe=3ème&matiere=maths&chapitre=…`) : la classe est connue, et le chapitre
 // est repris juste après l'inscription (utils/arriveeFiche.js).
-const ORDRE = ['bonjour', 'prenom', 'classe', 'controle', 'blocage', 'objectif', 'chargement', 'pret'];
+// Raccourcie le 24/12 : 30 % des élèves n'arrivaient pas au bout. « Ce qui te bloque » ne servait à rien
+// ensuite, elle est partie ; la note visée se demande dans le plan de révision, là où elle sert.
+const ORDRE = ['bonjour', 'prenom', 'classe', 'controle', 'chargement', 'pret'];
 // La barre n'apparaît qu'aux questions : le bonjour, le prénom et la fin restent une conversation.
-const QUESTIONS = ['classe', 'controle', 'blocage', 'objectif'];
+const QUESTIONS = ['classe', 'controle'];
 
 const REACTION_CLASSE = {
   '6ème': ['La 6e, nouveau collège.', 'On prend les bonnes habitudes dès le début.'],
@@ -38,12 +40,8 @@ const REACTION_CLASSE = {
   'Terminale': ['La Terminale, l’année du bac.', 'On le prépare ensemble, pas à pas.'],
 };
 
-// Sa tête quand il répond à ce qui bloque. Pas de réaction à effet (idee, emerveille…) : le moteur
-// garde l'effet en boucle si l'humeur suivante n'a pas de maintien (l'ampoule restait sur l'écran d'après).
-const HUMEUR_BLOCAGE = { stress: 'determine', motivation: 'fier' };
-
 // Le chargement : ce que fait vraiment Réviz avec les réponses, une ligne après l'autre.
-const LIGNES_CHARGEMENT = 4;
+const LIGNES_CHARGEMENT = 3;
 const PAS_CHARGEMENT_MS = 650;
 
 export default function Commencer() {
@@ -68,8 +66,6 @@ export default function Commencer() {
   const [classeChoisie, setClasseChoisie] = useState(false);
   const [controle, setControle] = useState(depart?.controle ?? null); // objet, 'aucun' ou null
   const [feuille, setFeuille] = useState(null);
-  const [blocage, setBlocage] = useState(depart?.blocage ?? null);
-  const [objectif, setObjectif] = useState(depart?.objectif ?? null);
   const [lignes, setLignes] = useState(0);
   const [chapitreArrivee, setChapitreArrivee] = useState(null);
   const vu = useRef(new Set());
@@ -139,8 +135,6 @@ export default function Commencer() {
 
   const p = prenom.trim();
   const noteControle = controle && controle !== 'aucun' ? controle : null;
-  const choixBlocage = BLOCAGES.find(b => b.id === blocage);
-  const choixObjectif = OBJECTIFS.find(o => o.id === objectif);
   const court = classeCourte;
 
   function avancer() { setStep(s => Math.min(s + 1, etapes.length - 1)); }
@@ -177,12 +171,6 @@ export default function Commencer() {
     garderEntree({ controle: 'aucun' });
     repondre('controle', 'aucun');
     avancer();
-  }
-  function choisir(question, id, set) {
-    set(id);
-    garderEntree({ [question]: id });
-    repondre(question, id);
-    if (question === 'objectif') bouge(id === 'haut' ? 'brasEnLair' : id === 'progresser' ? 'saut' : null);
   }
   function creerCompte() {
     mesurer('entree_compte', { etape: 'clic', controle: noteControle ? 'note' : (controle ?? 'sans') });
@@ -259,37 +247,6 @@ export default function Commencer() {
         </div>
       </>
     );
-  } else if (etape === 'blocage') {
-    if (choixBlocage) {
-      bulle = choixBlocage.reponse;
-      expression = HUMEUR_BLOCAGE[choixBlocage.id] ?? 'content';
-    } else {
-      expression = 'reflechit';
-      bulle = controle === 'aucun'
-        ? ['Pas de souci, tu le noteras plus tard.', 'Qu’est-ce qui te bloque le plus ?']
-        : ['Qu’est-ce qui te bloque le plus ?', 'Choisis-en un, je m’adapte.'];
-    }
-    carte = (
-      <>
-        <Choix nom="Ce qui te bloque le plus" options={BLOCAGES} valeur={blocage} onChange={id => choisir('blocage', id, setBlocage)} />
-        <button type="button" className="en-btn" onClick={avancer} disabled={!blocage}>Continuer</button>
-      </>
-    );
-  } else if (etape === 'objectif') {
-    const matiere = noteControle && noteControle.matiere !== 'autre' ? MATIERES_CONTROLE.find(m => m.slug === noteControle.matiere) : null;
-    if (choixObjectif) {
-      expression = choixObjectif.id === 'haut' ? 'determine' : 'fier';
-      bulle = [`Objectif ${choixObjectif.niveau.toLowerCase()}.`, choixObjectif.aide];
-    } else {
-      expression = 'reflechit';
-      bulle = [`Tu vises quelle note${matiere ? ` en ${matiere.label === matiere.label.toUpperCase() ? matiere.label : matiere.label.toLowerCase()}` : ''} ?`, 'Sois honnête : je règle le plan dessus.'];
-    }
-    carte = (
-      <>
-        <Choix nom="Ta note visée" options={OBJECTIFS} valeur={objectif} onChange={id => choisir('objectif', id, setObjectif)} etiquette />
-        <button type="button" className="en-btn" onClick={avancer} disabled={!objectif}>Continuer</button>
-      </>
-    );
   } else if (etape === 'chargement') {
     expression = 'reflechit';
     bulle = [p ? `Je prépare ton plan, ${p}.` : 'Je prépare ton plan.', 'Quelques secondes.'];
@@ -297,7 +254,6 @@ export default function Commencer() {
       'Je lis tes réponses',
       `J’ouvre le programme de ${court(classe ?? '3ème')}`,
       noteControle ? `Je cale le plan sur ton ${minuscule(intituleControle(noteControle))}` : 'Je prépare tes premières questions',
-      choixObjectif ? `Je règle les séances sur ton objectif : ${choixObjectif.label.toLowerCase()}` : 'Je règle tes séances',
     ];
     carte = (
       <ul className="cmc-chargement" aria-live="polite">
@@ -313,7 +269,7 @@ export default function Commencer() {
     bulle = [p ? `C’est prêt, ${p}.` : 'C’est prêt.', 'Voilà ton plan de départ.'];
     carte = (
       <>
-        <PlanDepart controle={noteControle} blocage={blocage} objectif={objectif} />
+        <PlanDepart controle={noteControle} />
         <p className="en-texte onb-texte">
           {chapitreArrivee
             ? <>{nbsp('Crée ton compte pour le garder. Juste après, on reprend ')}<b>{nbsp(chapitreArrivee)}</b>.</>

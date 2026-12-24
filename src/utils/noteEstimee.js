@@ -71,17 +71,33 @@ export function noteEstimee(controle, revisions = [], maintenant = Date.now()) {
 export const ecrireNote = n => String(n).replace('.', ',')
 
 // -------------------------------------------------------
-// La note visée de la découverte (pages/Onboarding.jsx, reviz-entree-<uid>.objectif), reliée à la
+// La note visée (choisie dans le plan de révision depuis le 24/12, avant dans la découverte ;
+// gardée sur l'appareil, reviz-entree-<uid>.objectif), reliée à la
 // note estimée (11/11) : « Avoir la moyenne » vise 10, « Viser 16 et plus » vise 16, « Gagner 2 ou
 // 3 points » vise 2,5 points au-dessus de la première note estimée de ce contrôle (gardée sur
 // l'appareil, reviz-note-depart-<id du contrôle>).
 // -------------------------------------------------------
+export const OBJECTIFS = [
+  { id: 'moyenne', label: 'Avoir la moyenne' },
+  { id: 'progresser', label: 'Gagner 2 ou 3 points' },
+  { id: 'haut', label: 'Viser 16 et plus' },
+]
 const CIBLES = { moyenne: 10, haut: 16 }
 export const GAIN_VISE = 2.5
 
 export function objectifDeLaDecouverte(uid) {
   if (!uid) return null
   try { return JSON.parse(localStorage.getItem(`reviz-entree-${uid}`) || 'null')?.objectif ?? null } catch { return null }
+}
+
+/** Garde la note visée, sans toucher aux autres réponses de l'entrée. */
+export function garderObjectif(uid, objectif) {
+  if (!uid) return
+  const cle = `reviz-entree-${uid}`
+  try {
+    const avant = JSON.parse(localStorage.getItem(cle) || 'null') ?? {}
+    localStorage.setItem(cle, JSON.stringify({ ...avant, objectif }))
+  } catch { /* stockage indisponible : la question reviendra */ }
 }
 
 /** La première note estimée de ce contrôle, gardée la première fois qu'on la voit. */

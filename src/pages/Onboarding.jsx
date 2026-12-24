@@ -14,28 +14,25 @@ import { noterDemandeControle, noterControleNote } from '../utils/demandeControl
 import { arriveeRecente, oublierArrivee } from '../utils/arriveeFiche';
 import { loadCatalogue, openChapter } from '../services/programmeService';
 import { EntreeEcran, ChoixClasse, LienTexte } from '../components/entree/Entree';
-import { BLOCAGES, OBJECTIFS, Choix, PlanDepart, quand, minuscule } from '../components/entree/Decouverte';
+import { PlanDepart, quand, minuscule } from '../components/entree/Decouverte';
 import { lireEntree, oublierEntree } from '../utils/entreeAttente';
 import { ajouterControle } from '../services/agendaService';
 import { lancerSeance, seanceSurCours } from '../services/seanceDuJourService';
 import './Onboarding.entree.css';
 
 // Découverte (handoff Claude Design du 22/10), refaite le 11/11 sur le modèle de l'onboarding
-// « Knowie » de Knowunity (REA-KNOWUNITY-2026-11-11.md, section 9) : Réviz pose trois questions,
-// une par écran, et répond à chaque choix dans son titre avant qu'on continue.
+// « Knowie » de Knowunity (REA-KNOWUNITY-2026-11-11.md, section 9) : Réviz pose sa question
+// et répond au choix de l'élève dans son titre avant qu'on continue.
 //   1. Bonjour (sans barre de progression : une conversation, pas un formulaire).
 //   2. Le prochain contrôle : la matière ouvre la feuille d'ajout de l'agenda. Un contrôle noté
 //      fait revenir l'élève trois fois plus le lendemain (42 % contre 13 %, relevé du 10/11).
-//   3. Ce qui bloque le plus.  4. La note visée (facile, faisable, ambitieux).
-//   5. « C'est prêt » : le récapitulatif, puis la séance d'accueil (3 exercices faciles, un par
+//   3. « C'est prêt » : le récapitulatif, puis la séance d'accueil (3 exercices faciles, un par
 //      matière, utils/seanceAccueil.js), qu'on garde : elle fait réviser dès le premier jour.
-// Les réponses 3 et 4 restent sur l'appareil (reviz-entree-<uid>) et partent en mesure ; Réviz IA
-// et le plan pourront s'en servir ensuite. La classe est déjà connue (inscription ou essai) ; si le
-// profil n'en a aucune, on la demande sur le premier écran.
-const ORDRE = ['bonjour', 'controle', 'blocage', 'objectif', 'pret'];
-const QUESTIONS = ['controle', 'blocage', 'objectif'];
-
-export { BLOCAGES, OBJECTIFS };
+// Raccourcie le 24/12 : plus de « ce qui te bloque » (la réponse ne servait pas), et la note visée se
+// demande dans le plan de révision (components/PlanRevision.jsx).
+// La classe est déjà connue (inscription ou essai) ; si le profil n'en a aucune, on la demande sur le
+// premier écran.
+const ORDRE = ['bonjour', 'controle', 'pret'];
 
 const court = classeCourte;
 function garderReponses(uid, reponses) {
@@ -62,11 +59,9 @@ export default function Onboarding() {
   const programmePret = hasProgramme(levelDeClasse(classe ?? '3ème'));
   const classeProgramme = classe ?? '3ème';
 
-  // Réponses : contrôle noté (objet de l'agenda) ou 'aucun', blocage, objectif.
+  // Réponse : contrôle noté (objet de l'agenda) ou 'aucun'.
   const [controle, setControle] = useState(null);
   const [feuille, setFeuille] = useState(null); // null | { matiere }
-  const [blocage, setBlocage] = useState(null);
-  const [objectif, setObjectif] = useState(null);
   // Arrivé par une fiche publique (utils/arriveeFiche.js) : on lui propose de reprendre ce chapitre.
   const [arrivee, setArrivee] = useState(null); // { matiere, ch } une fois le chapitre trouvé
   const [ouvertureArrivee, setOuvertureArrivee] = useState(false);
@@ -115,8 +110,8 @@ export default function Onboarding() {
       } else if (attente.controle === 'aucun') noterDemandeControle(u);
       if (attente.classe && attente.classe !== niveau?.classe) setUserLevel(levelDeClasse(attente.classe));
       localStorage.setItem(`reviz-onboarded-${u}`, '1');
-      garderReponses(u, { controle: c ? 'note' : attente.controle, blocage: attente.blocage, objectif: attente.objectif });
-      mesurer('entree_fin', { raison: 'avant_compte', controle: c ? 'note' : (attente.controle ?? 'sans'), blocage: attente.blocage, objectif: attente.objectif });
+      garderReponses(u, { controle: c ? 'note' : attente.controle, objectif: attente.objectif });
+      mesurer('entree_fin', { raison: 'avant_compte', controle: c ? 'note' : (attente.controle ?? 'sans') });
       oublierEntree();
       // Venu d'une fiche : son chapitre ; sinon la séance d'accueil (3 exercices faciles).
       const classeA = attente.classe ?? niveau?.classe;
@@ -145,8 +140,6 @@ export default function Onboarding() {
   const etape = ORDRE[step];
   const uid = currentUser?.uid;
   const noteControle = controle && controle !== 'aucun' ? controle : null;
-  const choixBlocage = BLOCAGES.find(b => b.id === blocage);
-  const choixObjectif = OBJECTIFS.find(o => o.id === objectif);
 
   function suivant() {
     if (etape === 'bonjour' && demanderClasse) {
@@ -158,8 +151,8 @@ export default function Onboarding() {
   function finir(to, raison) {
     partie.current = true;
     if (uid) localStorage.setItem(`reviz-onboarded-${uid}`, '1');
-    garderReponses(uid, { controle: noteControle?.id ?? (controle === 'aucun' ? 'aucun' : null), blocage, objectif });
-    mesurer('entree_fin', { raison, etape, controle: noteControle ? 'note' : (controle ?? 'sans'), blocage, objectif });
+    garderReponses(uid, { controle: noteControle?.id ?? (controle === 'aucun' ? 'aucun' : null) });
+    mesurer('entree_fin', { raison, etape, controle: noteControle ? 'note' : (controle ?? 'sans') });
     // La présentation ne reste pas dans l'historique : « Mes cours » ou un retour ne la rouvrent pas.
     navigate(to, { replace: true });
   }
@@ -200,15 +193,11 @@ export default function Onboarding() {
     noterDemandeControle(currentUser?.uid);
     setStep(s => s + 1);
   }
-  function choisir(question, id, set) {
-    mesurer('entree_reponse', { question, reponse: id });
-    set(id);
-  }
 
   // Ce que dit Réviz : la question, puis sa réponse au choix de l'élève.
   let bulle, expression = 'content', carte;
   if (etape === 'bonjour') {
-    bulle = [prenom ? `Salut ${prenom}, moi c'est Réviz.` : "Salut, moi c'est Réviz.", 'Trois petites questions d’abord. Rien de compliqué.'];
+    bulle = [prenom ? `Salut ${prenom}, moi c'est Réviz.` : "Salut, moi c'est Réviz.", 'Une petite question d’abord. Rien de compliqué.'];
     carte = (
       <>
         <p className="en-texte onb-texte">
@@ -253,43 +242,12 @@ export default function Onboarding() {
         </div>
       </>
     );
-  } else if (etape === 'blocage') {
-    if (choixBlocage) {
-      bulle = choixBlocage.reponse;
-    } else if (controle === 'aucun') {
-      expression = 'reflechit';
-      bulle = ['Pas de souci, tu le noteras plus tard.', 'Qu’est-ce qui te bloque le plus ?'];
-    } else {
-      expression = 'reflechit';
-      bulle = ['Qu’est-ce qui te bloque le plus ?', 'Choisis-en un, je m’adapte.'];
-    }
-    carte = (
-      <>
-        <Choix nom="Ce qui te bloque le plus" options={BLOCAGES} valeur={blocage} onChange={id => choisir('blocage', id, setBlocage)} />
-        <button type="button" className="en-btn" onClick={suivant} disabled={!blocage}>Continuer</button>
-      </>
-    );
-  } else if (etape === 'objectif') {
-    const matiere = noteControle && noteControle.matiere !== 'autre' ? MATIERES_CONTROLE.find(m => m.slug === noteControle.matiere) : null;
-    if (choixObjectif) {
-      expression = choixObjectif.id === 'haut' ? 'determine' : 'fier';
-      bulle = [`Objectif ${choixObjectif.niveau.toLowerCase()}.`, choixObjectif.aide];
-    } else {
-      expression = 'reflechit';
-      bulle = [`Tu vises quelle note${matiere ? ` en ${matiere.label === matiere.label.toUpperCase() ? matiere.label : matiere.label.toLowerCase()}` : ''} ?`, 'Sois honnête : je règle le plan dessus.'];
-    }
-    carte = (
-      <>
-        <Choix nom="Ta note visée" options={OBJECTIFS} valeur={objectif} onChange={id => choisir('objectif', id, setObjectif)} etiquette />
-        <button type="button" className="en-btn" onClick={suivant} disabled={!objectif}>Continuer</button>
-      </>
-    );
   } else {
     expression = 'fier';
     bulle = [prenom ? `C’est prêt, ${prenom}.` : 'C’est prêt.', 'Voilà ton plan de départ.'];
     carte = (
       <>
-        <PlanDepart controle={noteControle} blocage={blocage} objectif={objectif} />
+        <PlanDepart controle={noteControle} />
         {programmePret && arrivee ? (
           <>
             <p className="en-texte onb-texte">
@@ -326,15 +284,12 @@ export default function Onboarding() {
     );
   }
 
-  // La barre n'apparaît qu'aux trois questions : le bonjour et « C'est prêt » restent une conversation.
-  const q = QUESTIONS.indexOf(etape);
   return (
     <>
       <EntreeEcran
         bulle={bulle.map(nbsp)}
         expression={expression}
         taille="decouverte"
-        etape={q >= 0 ? { n: q + 1, total: QUESTIONS.length, libelle: false } : undefined}
         onRetour={step > 0 ? () => setStep(s => s - 1) : undefined}
         onPasser={etape !== 'pret' ? () => finir('/', 'passer') : undefined}
       >
