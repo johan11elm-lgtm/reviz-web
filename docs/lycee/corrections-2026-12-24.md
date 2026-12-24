@@ -150,3 +150,21 @@
 ## Exercices « catégories » complétés (5)
 
 2nde/snt/traitement-d-image-et-algorithmes, 1ere/maths-automatismes/epreuve-automatismes-mode-d-emploi, terminale/maths/derivation-et-convexite, terminale/nsi/langage-sql, terminale/sciences-de-l-ingenieur/sp-energie-thermodynamique
+
+## Relecture par Astra, dans le rôle d'un professeur (soir du 24/12/2026)
+
+Astra a relu les 15 chapitres choisis pour Johan et fait 178 remarques. Chacune a été relue avant toute correction. Aucune réponse de quiz marquée juste n'a été trouvée fausse dans ces 15 chapitres.
+
+Notes données avant correction (sur 10) : épreuves anticipées 7, commentaire 7, Rimbaud 6, La Boétie 7, automatismes 7, évolutions successives 6, second degré 8, probabilités 7, épreuve de philosophie 6, dissertation 7, inconscient 6, État 7, colinéarité 8, poésie 7, formation des prix 7.
+
+Remarques non suivies, après vérification dans le Bulletin officiel spécial n° 4 du 17 septembre 2026 :
+- les 2 points de langue, les règles de la note de service du 11 septembre 2026 et l'épreuve de maths (2 h, coefficient 2, sans calculatrice, 6 + 14 points) sont exacts ;
+- le barème indicatif de français (paliers 10-15 et 16-20) est exact.
+
+Remarque non suivie faute de source qui la confirme : la publication des poèmes de Rimbaud (nous gardons Reliquaire, 1891).
+
+Autres corrections du même soir, dans 27 autres chapitres :
+- 117 exercices n'avaient pas d'explication après la réponse ; elles sont écrites ;
+- Sociétés en guerre : Albert Thomas est ministre de l'Armement à partir de décembre 1916, l'exemple passe donc de 1915 à 1917 ;
+- Enjeu de la connaissance : Klaus Fuchs transmet ses secrets dans les années 1940 ;
+- Méthodes de français : titre exact « Lettres persanes ».
