@@ -309,9 +309,9 @@ export function AjoutControle({ initial = {}, onClose, onSaved, sansCompte = nul
         {matieres.map(x => {
           const choisie = matiere === x.slug;
           return (
-            <button key={x.slug} type="button" className={`ag-matiere${choisie ? ' is-choisie' : ''}`} aria-pressed={choisie} onClick={() => { if (x.slug !== matiere) setChapitres([]); setMatiere(x.slug); }}>
+            <button key={x.slug} type="button" className={`ag-matiere${choisie ? ' is-choisie' : ''}`} aria-label={x.court ? x.label : undefined} aria-pressed={choisie} onClick={() => { if (x.slug !== matiere) setChapitres([]); setMatiere(x.slug); }}>
               <span className="ag-matiere-rond" aria-hidden="true"><Mascot pose={x.mascot} size={30} alt="" /></span>
-              {x.slug === 'autre' ? 'Autre' : x.label}
+              {x.slug === 'autre' ? 'Autre' : x.court ?? x.label}
             </button>
           );
         })}

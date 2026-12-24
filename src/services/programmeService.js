@@ -11,6 +11,8 @@ import {
   catalogueUrl, chapterContentUrl, chapterLessonId, chapterState, isProgrammeLessonId,
 } from '../utils/programme'
 import { parseIllustrations } from '../utils/lessonSchema'
+import { matieresControle } from '../utils/agenda'
+import { estLycee } from '../utils/levels'
 
 const _cache = new Map()
 
@@ -26,9 +28,22 @@ async function fetchJson(url, errorCode) {
   return p
 }
 
+const _ranges = new WeakMap()
+
+/** Au lycée, les matières que tout le monde a d'abord (philosophie, français…), puis les spécialités. */
+function ranger(classe, catalogue) {
+  if (!estLycee(classe) || !catalogue?.matieres) return catalogue
+  if (!_ranges.has(catalogue)) {
+    const ordre = matieresControle(classe).map(m => m.slug)
+    const rang = m => (ordre.includes(m.slug) ? ordre.indexOf(m.slug) : ordre.length)
+    _ranges.set(catalogue, { ...catalogue, matieres: [...catalogue.matieres].sort((x, y) => rang(x) - rang(y)) })
+  }
+  return _ranges.get(catalogue)
+}
+
 /** Catalogue d'une classe : { classe, matieres: [{ matiere, slug, chapitres: [...] }] } */
 export function loadCatalogue(classe) {
-  return fetchJson(catalogueUrl(classe), 'CATALOGUE_INDISPONIBLE')
+  return fetchJson(catalogueUrl(classe), 'CATALOGUE_INDISPONIBLE').then(c => ranger(classe, c))
 }
 
 /** Les quatre formats générés d'un chapitre (même forme que le résultat d'un scan). */

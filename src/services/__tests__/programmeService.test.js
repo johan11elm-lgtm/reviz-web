@@ -129,3 +129,19 @@ describe('illustrations', () => {
     expect(await illustrationsAJour('prog-thales')).toBeNull()
   })
 })
+
+describe('ordre des matières', () => {
+  const de = (...slugs) => ({ matieres: slugs.map(slug => ({ slug, matiere: slug, chapitres: [] })) })
+  const slugs = c => c.matieres.map(m => m.slug)
+
+  it('au lycée, les matières communes passent avant les spécialités ; au collège, rien ne bouge', async () => {
+    vi.stubGlobal('fetch', mockFetch({
+      '/programme/terminale/index.json': de('maths', 'histoire', 'hlp', 'nouvelle', 'philosophie'),
+      '/programme/3eme/index.json': de('maths', 'histoire', 'francais'),
+    }))
+    const tle = await loadCatalogue('Terminale')
+    expect(slugs(tle)).toEqual(['philosophie', 'histoire', 'maths', 'hlp', 'nouvelle'])
+    expect(await loadCatalogue('Terminale')).toBe(tle)
+    expect(slugs(await loadCatalogue('3ème'))).toEqual(['maths', 'histoire', 'francais'])
+  })
+})

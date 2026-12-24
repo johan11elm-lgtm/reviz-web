@@ -17,7 +17,8 @@ export const MATIERES_CONTROLE = [
   { slug: 'autre', label: 'Autre matière', mascot: 'reading' },
 ]
 
-/** Les matières propres au lycée (mêmes slugs que public/programme/<classe>/index.json). */
+/** Les matières propres au lycée (mêmes slugs que public/programme/<classe>/index.json).
+ *  `court` : le nom sur les pastilles de choix, quand le nom entier en sort sur téléphone. */
 export const MATIERES_LYCEE = [
   { slug: 'philosophie', label: 'Philosophie', mascot: 'philo' },
   { slug: 'ses', label: 'SES', mascot: 'ses' },
@@ -28,11 +29,11 @@ export const MATIERES_LYCEE = [
   { slug: 'llcer-anglais', label: 'LLCER anglais', mascot: 'langues' },
   { slug: 'nsi', label: 'NSI', mascot: 'nsi' },
   { slug: 'sciences-de-l-ingenieur', label: 'Sciences de l’ingénieur', mascot: 'technonsi' },
-  { slug: 'maths-automatismes', label: 'Automatismes de maths', mascot: 'maths' },
+  { slug: 'maths-automatismes', label: 'Automatismes de maths', court: 'Automat. maths', mascot: 'maths' },
   { slug: 'maths-integrees', label: 'Maths intégrées', mascot: 'maths' },
-  { slug: 'maths-complementaires', label: 'Maths complémentaires', mascot: 'maths' },
+  { slug: 'maths-complementaires', label: 'Maths complémentaires', court: 'Maths compl.', mascot: 'maths' },
   { slug: 'maths-expertes', label: 'Maths expertes', mascot: 'maths' },
-  { slug: 'grand-oral', label: 'Grand oral', mascot: 'langues' },
+  { slug: 'grand-oral', label: 'Grand oral', mascot: 'graduation' },
 ]
 export const TOUTES_MATIERES_CONTROLE = [...MATIERES_CONTROLE.slice(0, -1), ...MATIERES_LYCEE, MATIERES_CONTROLE.at(-1)]
 
