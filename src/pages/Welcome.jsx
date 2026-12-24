@@ -36,7 +36,7 @@ export default function Welcome() {
       )}
     >
       <p className="en-texte en-texte--doux">
-        Tes leçons deviennent des flashcards, des quiz et des résumés. Et le programme de la 6e à la 3e t’attend déjà.
+        Tes leçons deviennent des flashcards, des quiz et des résumés. Et le programme de la 6e à la Terminale t’attend déjà.
       </p>
       {/* Arrivé par le lien d'un ami (api/_parrainage.js) : le cadeau l'attend à la création du compte. */}
       {/* Un parent a offert Réviz+ (api/_cadeau.js) : il s'active en créant le compte. */}

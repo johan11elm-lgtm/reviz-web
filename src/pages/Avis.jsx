@@ -229,7 +229,7 @@ export default function Avis() {
         <li>Ce qui gêne à l'usage, sur ordinateur ou sur téléphone</li>
       </ul>
       <p className="av-aide-note">
-        Les chapitres sont rédigés avec l'aide de l'IA à partir des programmes officiels, de la 6e à la 3e, et
+        Les chapitres sont rédigés avec l'aide de l'IA à partir des programmes officiels, de la 6e à la Terminale, et
         pas encore tous relus par des enseignants.
       </p>
     </aside>

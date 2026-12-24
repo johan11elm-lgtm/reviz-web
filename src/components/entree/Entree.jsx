@@ -164,7 +164,7 @@ function Bienvenue({ titre, expression, geste, isDesktop, children, dessous }) {
           <div className="en-bienvenue-image" aria-hidden="true">
             <Pantin size={isDesktop ? 360 : 230} expression={expression} entree={geste ?? 'coucou'} repli={null} label="Réviz, ta mascotte" />
             <span className="en-colle-mot en-colle-mot--bienvenue">réviz</span>
-            <span className="en-note-colle"><b>6e → 3e</b>tout le programme</span>
+            <span className="en-note-colle"><b>6e → Tle</b>tout le programme</span>
           </div>
         </div>
       </div>

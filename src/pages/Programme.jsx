@@ -13,7 +13,7 @@ import { subjectMascot } from '../utils/subjects';
 import { coursScannes, matiereDuCours } from '../utils/coursScannes';
 import { avancementLecon } from '../utils/avancementLecon';
 import { hasProgramme, PROGRAMME_CLASSES, PROGRAMME_FALLBACK } from '../utils/programme';
-import { classeCourte } from '../utils/levels';
+import { classeAbregee, classeCourte } from '../utils/levels';
 import './Programme.css';
 
 /**
@@ -154,7 +154,8 @@ export default function Programme() {
     <div className="prg-choix">
       <button type="button" className="prg-classe" aria-expanded={choix} aria-haspopup="listbox" onClick={() => setChoix(v => !v)}
         aria-label={`Classe de ${court(classe)}, changer de classe`}>
-        {court(classe)}
+        {/* Sur téléphone, « Tle » : « Terminale » faisait passer « Programme de » à la ligne. */}
+        {isDesktop ? court(classe) : classeAbregee(classe)}
         <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
       </button>
       {choix && (

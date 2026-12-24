@@ -6,6 +6,7 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 // Le texte affiché passe par la typographie (insécables) : on cherche avec la même transformation.
 import { nbsp } from '../src/utils/typography.js'
+import { classeAbregee, levelDeClasse } from '../src/utils/levels.js'
 
 // Payload IA valide au sens de aiService._parseResult (4 branches, correct:int…).
 // Quiz volontairement court (3 questions) pour un parcours de fin rapide.
@@ -166,8 +167,8 @@ export function bulleReviz(page, texte) {
   return page.locator('.rv-bulle-sr').filter({ hasText: texte })
 }
 
-/** « 3ème » → « 3e » : nom des boutons radio du sélecteur de classe. */
-export const classeCourte = classe => classe.replace('ème', 'e')
+/** « 3ème » → « 3e », « 1ère » → « 1re » : nom des boutons radio du sélecteur de classe. */
+export const classeCourte = classeAbregee
 
 /**
  * Déroule le tunnel d'inscription email/mot de passe (/inscription, une question par écran :
@@ -177,7 +178,7 @@ export const classeCourte = classe => classe.replace('ème', 'e')
  * @param {string} [opts.parentEmail]  si <15 ans : accord coché, et e-mail du parent saisi à l'étape parent.
  *   Sans lui, le tunnel s'arrête sur l'écran parent (l'élève n'a pas encore choisi « Plus tard »).
  * @param {string} [opts.prenom='Testeur']
- * @param {string} [opts.classe='3ème']  6ème, 5ème, 4ème ou 3ème
+ * @param {string} [opts.classe='3ème']  de 6ème à Terminale
  * @returns l'email du compte créé
  */
 export async function signup(page, { birthDate, parentEmail, prenom = 'Testeur', classe = '3ème' } = {}) {
@@ -393,7 +394,7 @@ export async function lireProfilEmulateur(uid) {
  * @param {import('@playwright/test').Page} page
  * @param {object} [opts]
  * @param {string} [opts.prenom='Testeur']
- * @param {string} [opts.classe='3ème']        6ème, 5ème, 4ème ou 3ème
+ * @param {string} [opts.classe='3ème']        de 6ème à Terminale
  * @param {string} [opts.birthDate='2009-05-01'] majeur au sens « plus de 15 ans » ; mettre une date <15 ans pour un mineur
  * @param {string} [opts.email]                par défaut uniqueEmail()
  * @param {string} [opts.motDePasse='motdepasse123']
@@ -431,7 +432,7 @@ export async function compteRapide(page, {
     }, 'emailVerified')
   }
 
-  const level = { cycle: 'college', classe, specialites: [] }
+  const level = levelDeClasse(classe)
   await ecrireProfilEmulateur(uid, {
     prenom, email, birthDate, level, plan: 'free', createdAt: { __timestamp: Date.now() }, ...profil,
   })

@@ -53,7 +53,7 @@ export default function Parents() {
     }
   }
 
-  const sousTitre = <p className="pr-sous">{nbsp('Exercices illimités, un plan pour chaque contrôle et Réviz IA chaque jour. De la 6e à la 3e, toutes les matières.')}</p>;
+  const sousTitre = <p className="pr-sous">{nbsp('Exercices illimités, un plan pour chaque contrôle et Réviz IA chaque jour. De la 6e à la Terminale générale.')}</p>;
   const reviz = <Pantin expression="content" entree="coucou" size={isDesktop ? 380 : 150} repli={null} className="pr-reviz" />;
   const racine = `app app--no-halo ch-page pr-page pa-page${isDesktop ? ' app--large ch-page--large pr-page--large' : ''}`;
   const formules = [
