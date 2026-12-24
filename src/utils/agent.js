@@ -17,6 +17,8 @@
 //   catalogue(cl): index.json du programme d'une classe (« 4eme ») | null
 //   chapitre(cl, matiere, id): contenu d'un chapitre du programme | null
 //   erreurs:       [{ lessonId, titre, matiere, questions: [énoncé], at }] envoyées par l'appli
+//   seance:        { etat, etapes: [{ quoi, chapitre }], minutes } | null  la séance du jour, envoyée par l'appli
+//   objectif:      'moyenne' | 'progresser' | 'haut' | null  la note visée, envoyée par l'appli
 // }
 // -------------------------------------------------------
 import {
@@ -42,7 +44,9 @@ export const FORMATS_REVISION = {
   carte_mentale: 'Carte mentale',
   controle_blanc: 'Contrôle blanc',
   erreurs: 'Refaire mes erreurs',
+  seance: 'Ta séance du jour',
 }
+export const NOTES_VISEES = { moyenne: 'avoir la moyenne', progresser: 'gagner 2 ou 3 points', haut: 'viser 16 et plus' }
 // Étape du plan de révision (utils/planRevision.js) → format de la carte qui la lance.
 const FORMAT_ETAPE = { flash: 'flashcards', quiz: 'erreurs', blanc: 'controle_blanc' }
 
@@ -51,6 +55,7 @@ export const LIBELLES_OUTILS = {
   mes_controles: 'Je regarde ton agenda…',
   mes_erreurs: 'Je regarde tes erreurs…',
   mes_revisions: 'Je regarde tes dernières révisions…',
+  ma_seance: 'Je regarde ta séance du jour…',
   chercher_chapitre: 'Je cherche dans ton programme…',
   lire_chapitre: 'Je relis le chapitre…',
   proposer_controle: 'Je prépare ta carte…',
@@ -69,6 +74,7 @@ export const OUTILS_AGENT = [
   outil('mes_controles', "Les contrôles à venir de l'élève, notés dans son agenda : date, chapitres, étapes du plan de révision calculé par l'appli (flashcards à J-5, quiz sur les erreurs à J-3, contrôle blanc à J-1) et où il en est."),
   outil('mes_erreurs', 'Les questions de quiz que l\'élève a ratées ces 7 derniers jours, par chapitre.'),
   outil('mes_revisions', "Les dernières révisions de l'élève : format, chapitre, score, jour."),
+  outil('ma_seance', "La séance du jour que l'appli a préparée pour l'élève (environ 5 minutes, déjà calée sur son contrôle le plus proche), si elle est à faire, et la note qu'il vise."),
   outil('chercher_chapitre', "Cherche des chapitres dans le programme de la classe de l'élève et dans les cours qu'il a scannés, puis dans le programme des autres classes du collège (résultats marqués autre_classe). Renvoie leur id, à passer tel quel à lire_chapitre et aux cartes.", {
     recherche: { type: 'string', description: 'Les mots du sujet, par exemple « digestion » ou « théorème de Pythagore ».' },
     matiere: { type: 'string', enum: SLUGS, description: 'Pour ne chercher que dans une matière.' },
@@ -84,7 +90,7 @@ export const OUTILS_AGENT = [
   }, ['matiere', 'date', 'chapitres']),
   outil('proposer_revision', "Montre à l'élève une carte avec un bouton pour commencer une révision tout de suite.", {
     format: { type: 'string', enum: Object.keys(FORMATS_REVISION) },
-    chapitre: { type: 'string', description: "L'id du chapitre (pas pour le contrôle blanc). Pour « erreurs », l'id donné par mes_erreurs." },
+    chapitre: { type: 'string', description: "L'id du chapitre (pas pour le contrôle blanc ni pour la séance du jour). Pour « erreurs », l'id donné par mes_erreurs." },
     controle: { type: 'string', description: "L'id du contrôle (mes_controles), pour le contrôle blanc." },
   }, ['format']),
 ]
@@ -110,10 +116,12 @@ ${REGLE_GUIDER}
 ${REGLES_RIGUEUR}
 
 TES OUTILS :
-- Regarde avant de conseiller. Pour « je fais quoi », un plan, un contrôle ou une baisse de motivation, appelle d'abord mes_controles, puis mes_erreurs. Ne demande pas à l'élève ce que tes outils savent déjà, et ne dis pas que tu ne connais pas ses contrôles avant d'avoir regardé.
+- Regarde avant de conseiller. Pour « je fais quoi », un plan, un contrôle ou une baisse de motivation, appelle d'abord mes_controles, mes_erreurs et ma_seance, tous les trois d'un coup. Ne demande pas à l'élève ce que tes outils savent déjà, et ne dis pas que tu ne connais pas ses contrôles avant d'avoir regardé.
 - Les jours que renvoient tes outils (« quand », « prevue ») sont déjà calculés : reprends-les tels quels, ne recompte pas.
 - L'appli prépare un plan de révision pour chaque contrôle noté (les étapes de mes_controles). Pars de l'étape du jour, ou de celle à rattraper, et propose sa carte (format_carte) ; n'invente pas un autre planning daté. Ne parle de l'état de préparation que si l'élève le demande, et ne dis jamais toi-même qu'il est prêt ou pas prêt.
 - Quand mes_erreurs a des questions ratées sur le chapitre d'un contrôle qui arrive, cite-en une précisément et propose la carte « erreurs » : c'est la révision la plus utile.
+- Séance du jour (ma_seance) : elle est déjà calée sur le contrôle le plus proche. Quand elle est à faire, pour « je fais quoi » ou une baisse de motivation, propose sa carte (format « seance ») plutôt que celle de l'étape. Si l'élève demande un chapitre, une matière ou un format précis, c'est sa demande qui passe. Quand il a compris ce qu'il voulait et qu'il a fini, c'est aussi une bonne suite. Séance déjà faite : dis-lui bravo en quelques mots, sans en rajouter.
+- La note visée (ma_seance) sert à doser la difficulté. N'en parle que si c'est utile, ne la juge jamais, et ne promets jamais une note.
 - Plusieurs contrôles : le plus proche passe en premier.
 - Nouveau contrôle : retrouve ses chapitres avec chercher_chapitre, prends la date dans la liste des jours, puis appelle proposer_controle. S'il manque la matière, la date ou le sujet, demande-le en une question au lieu de deviner.
 - Pour faire réviser, appelle proposer_revision : l'élève voit une carte avec un bouton pour commencer. Une carte au bon endroit vaut mieux qu'une longue explication.
@@ -237,10 +245,11 @@ export async function chercherAilleurs({ classe, catalogue = null, charger, rech
 /**
  * Ce que Réviz IA dit en premier, sans qu'on lui demande rien (accueil de /coach sans leçon) :
  * les questions ratées hier (« Bats ton toi d'hier », 3 questions), sinon l'étape du jour du plan
- * du contrôle le plus proche. Calculé dans l'appli, sans appel au modèle. null : rien à proposer.
+ * du contrôle le plus proche, sinon la séance du jour (24/12). Calculé dans l'appli, sans appel au
+ * modèle. null : rien à proposer.
  * @returns {{ texte: string, carte: object|null } | null}
  */
-export function ouvertureAgent({ aujourdhui, controles = [], erreurs = [] }) {
+export function ouvertureAgent({ aujourdhui, controles = [], erreurs = [], seance = null }) {
   const hier = ajouterJours(aujourdhui, -1)
   const e = erreurs.find(x => x?.questions?.length && x.at && jourDe(x.at) === hier)
   if (e) {
@@ -253,7 +262,11 @@ export function ouvertureAgent({ aujourdhui, controles = [], erreurs = [] }) {
   }
   const c = controlesAVenir(controles, aujourdhui)[0]
   const etape = c && planRevision(c, aujourdhui).find(x => !x.fait && x.etat === 'aujourdhui')
-  if (!etape) return null
+  if (!etape) {
+    if (seance?.etat !== 'a_faire') return null
+    const [un, deux] = seance.etapes
+    return { texte: `Ta séance du jour est prête : **${un.quoi.toLowerCase()}** sur «\u00a0${un.chapitre}\u00a0»${deux ? `, puis ${deux.quoi.toLowerCase()}` : ''}. On s’y met\u00a0?`, carte: carteSeance(seance) }
+  }
   const intitule = intituleControle(c)
   const texte = `Ton ${intitule[0].toLowerCase()}${intitule.slice(1)} est ${compteARebours(c.date, aujourdhui)}. ${etape.retard ? 'Tu as une étape à rattraper' : "Aujourd'hui, c'est l'étape"} : **${etape.quoi.toLowerCase()}**.`
   const ch = c.chapitres?.[0]
@@ -270,6 +283,13 @@ export function ouvertureAgent({ aujourdhui, controles = [], erreurs = [] }) {
   }
   if (carte) carte.resume = `${carte.titre}, ${carte.sous}`
   return { texte, carte }
+}
+
+/** La carte qui lance la séance du jour (ou sa deuxième étape). */
+function carteSeance(seance) {
+  const e = seance.etapes[0]
+  const carte = { type: 'revision', format: 'seance', titre: FORMATS_REVISION.seance, sous: `${e.quoi} · ${e.chapitre} · ${seance.minutes} min` }
+  return { ...carte, resume: `${carte.titre}, ${carte.sous}` }
 }
 
 /**
@@ -353,6 +373,15 @@ export function creerOutils({ sources, level, aujourdhui }) {
       return ok(lignes)
     },
 
+    async ma_seance() {
+      const s = sources.seance
+      const vise = NOTES_VISEES[sources.objectif]
+      const etat = !s ? 'inconnue : propose une révision avec les autres formats'
+        : s.etat === 'faite' ? "déjà faite aujourd'hui"
+        : s.etat === 'suite' ? 'première étape faite, il en reste une courte' : 'à faire'
+      return ok({ etat, ...(s?.etapes?.length ? { etapes: s.etapes, minutes: s.minutes } : {}), ...(vise ? { note_visee: vise } : {}) })
+    },
+
     async chercher_chapitre({ recherche, matiere }) {
       if (!mots(recherche).length) return refus('Donne des mots du sujet à chercher.')
       const trouves = chercherChapitres({ catalogue: await catalogue(), lecons: await lecons(), recherche, matiere })
@@ -422,6 +451,9 @@ export function creerOutils({ sources, level, aujourdhui }) {
         const c = controlesAVenir((await agenda()).controles ?? [], aujourdhui).find(x => x.id === controle)
         if (!c) return refus('Le contrôle blanc se fait pour un contrôle noté : donne son id (mes_controles).')
         carte = { type: 'revision', format, controleId: c.id, titre: FORMATS_REVISION[format], sous: `${matiereControle(c.matiere).label} · ${c.titre}` }
+      } else if (format === 'seance') {
+        if (!sources.seance?.etapes?.length) return refus("Pas de séance du jour à faire : propose une révision avec un autre format.")
+        carte = carteSeance(sources.seance)
       } else if (format === 'erreurs') {
         const e = erreurs.find(x => x.lessonId === chapitre || x.lessonId === chapterLessonId(chapitre))
         if (!e) return refus("Pas de questions ratées enregistrées pour ce chapitre : prends un id de mes_erreurs, ou propose son quiz.")

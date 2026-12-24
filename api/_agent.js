@@ -5,7 +5,7 @@
 // -------------------------------------------------------
 import { readFile } from 'node:fs/promises'
 import path from 'node:path'
-import { creerOutils, LIBELLES_OUTILS, AGENT_MAX_TOURS } from '../src/utils/agent.js'
+import { creerOutils, LIBELLES_OUTILS, AGENT_MAX_TOURS, NOTES_VISEES } from '../src/utils/agent.js'
 import { CHAT_MESSAGE_REFUS } from '../src/utils/chatPrompts.js'
 
 // Les id viennent du modèle : jamais de « / » ni de « .. » dans un chemin ou un document.
@@ -21,7 +21,7 @@ async function lireProgramme(...parties) {
 }
 
 /** Les sources de l'agent pour un élève (voir l'en-tête de src/utils/agent.js). */
-export function sourcesFirestore({ db, uid, userData, erreurs }) {
+export function sourcesFirestore({ db, uid, userData, erreurs, seance = null, objectif = null }) {
   const user = db.collection('users').doc(uid)
   return {
     agenda: async () => userData?.agenda ?? { controles: [] },
@@ -37,6 +37,8 @@ export function sourcesFirestore({ db, uid, userData, erreurs }) {
     catalogue: classe => lireProgramme(classe, 'index'),
     chapitre: (classe, matiere, id) => lireProgramme(classe, matiere, id),
     erreurs,
+    seance,
+    objectif,
   }
 }
 
@@ -60,6 +62,23 @@ export function sanitizeErreurs(erreurs) {
   }
   return out
 }
+
+/**
+ * La séance du jour que l'appli joint à la demande (services/seanceDuJourService.js, seancePourIA).
+ * null : absente ou mal formée (les versions de l'appli d'avant le 24/12 n'envoient rien).
+ */
+export function sanitizeSeance(seance) {
+  if (!seance || typeof seance !== 'object' || !['a_faire', 'suite', 'faite'].includes(seance.etat)) return null
+  if (seance.etat === 'faite') return { etat: 'faite', etapes: [], minutes: 0 }
+  const etapes = (Array.isArray(seance.etapes) ? seance.etapes : []).slice(0, 2)
+    .map(e => ({ quoi: texte(e?.quoi, 40).trim(), chapitre: texte(e?.chapitre, 120).trim() }))
+    .filter(e => e.quoi && e.chapitre)
+  if (!etapes.length) return null
+  return { etat: seance.etat, etapes, minutes: Number.isFinite(seance.minutes) ? Math.min(60, Math.max(1, Math.round(seance.minutes))) : 5 }
+}
+
+/** La note visée : une des trois réponses de l'appli, ou null. */
+export const sanitizeObjectif = o => (typeof o === 'string' && Object.hasOwn(NOTES_VISEES, o) ? o : null)
 
 /**
  * Lit un flux de l'API : relaie le texte au fil de l'eau (`surTexte`) et reconstruit les

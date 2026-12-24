@@ -1,4 +1,4 @@
-import { Fragment, useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { useModalA11y } from '../hooks/useModalA11y';
 import { Mascot } from './Mascot';
@@ -17,6 +17,16 @@ const SUGGESTIONS = [
   'Donne-moi un exemple concret',
   "C'est quoi le plus important à retenir ?",
 ];
+
+// Relances sous une réponse, en fin de séance (`demande`) : le libellé, et ce qui part à Réviz IA.
+const PAS_COMPRIS = { nom: 'J’ai pas compris', texte: 'Je n’ai pas compris. Explique-moi autrement, avec un autre exemple.' };
+const ERREUR_SUIVANTE = { nom: 'Erreur suivante', texte: 'On passe à l’erreur suivante.' };
+
+/** Reste-t-il une erreur à reprendre après celle dont on parle ? */
+function resteUneErreur(messages, demande) {
+  const depart = messages.map(m => m.content).lastIndexOf(demande.texte);
+  return messages.slice(depart + 1).filter(m => m.content === ERREUR_SUIVANTE.texte).length < demande.nb - 1;
+}
 
 export const COACH_ERREURS = {
   NETWORK_ERROR:      'Pas de connexion… Vérifie ton réseau et réessaie.',
@@ -79,13 +89,16 @@ export function CoachHeaderButton({ onClick }) {
 import { renderCoachText, renderCoachMessage } from '../utils/messageCoach';
 export { renderCoachText, renderCoachMessage };
 
+// La durée de sortie du panneau (CoachChat.css, coach-slide-down).
+const DUREE_SORTIE = 200;
+
 /** Une ligne du fil côté coach : avatar + bulle (ou indicateur de frappe). */
 function CoachRow({ children, typing = false }) {
   return (
     <div className="coach-row coach-row--coach">
       <Mascot pose="coach" size={30} className="coach-avatar" alt="" aria-hidden="true" />
       {typing ? (
-        <div className="coach-bubble coach-bubble--coach coach-bubble--typing" aria-label="Le coach réfléchit">
+        <div className="coach-bubble coach-bubble--coach coach-bubble--typing" aria-label="Réviz réfléchit">
           <span /><span /><span />
         </div>
       ) : (
@@ -115,7 +128,7 @@ export function saveConversation(lessonId, messages) {
 export function coachPreview(lessonId) {
   const last = loadConversation(lessonId).at(-1);
   if (!last?.content) return null;
-  const text = last.content.replace(/\*\*/g, '').replace(/^[-•]\s+/gm, '').replace(/\s+/g, ' ').trim();
+  const text = (last.affiche ?? last.content).replace(/\*\*/g, '').replace(/^[-•]\s+/gm, '').replace(/\s+/g, ' ').trim();
   return { text, fromCoach: last.role === 'assistant' };
 }
 
@@ -126,9 +139,12 @@ export function coachPreview(lessonId) {
  * côté serveur — minimisation des données, public mineur).
  * @param {string} lessonId      leçon Firestore (contexte résolu côté serveur)
  * @param {string} [prefill]     question pré-remplie (hook de friction du quiz)
+ * @param {{ texte: string, affiche: string, nb: number }} [demande]  question qui part toute seule
+ *   (fin de séance) : `texte` pour Réviz IA, `affiche` dans la bulle de l'élève, `nb` erreurs
+ * @param {{ nom: string, action: () => void }} [suite]  où aller une fois les erreurs comprises
  * @param {string} [className]
  */
-export function CoachConversation({ lessonId, prefill, className = '' }) {
+export function CoachConversation({ lessonId, prefill, demande, suite, className = '' }) {
   const { hasRevizPlus, getUserLevel, currentUser } = useAuth();
 
   const [messages, setMessages] = useState(() => loadConversation(lessonId));
@@ -137,6 +153,7 @@ export function CoachConversation({ lessonId, prefill, className = '' }) {
   const [isStreaming, setIsStreaming] = useState(false);
   const [error, setError]             = useState(null);
   const [quotaOut, setQuotaOut]       = useState(false);
+  const [aRenvoyer, setARenvoyer]     = useState(false); // la demande de fin de séance n'est pas passée
   // E-mail pas confirmé : quelques questions d'essai d'abord (utils/essaiIA.js), puis la carte
   // d'activation au lieu de la question. refusEmail : le serveur vient de refuser.
   const aConfirmer = useEmailAConfirmer();
@@ -150,26 +167,48 @@ export function CoachConversation({ lessonId, prefill, className = '' }) {
 
   // Question pré-remplie (ex. « pourquoi » après une mauvaise réponse de quiz) :
   // posée dans le champ à l'ouverture, l'élève reste libre de la modifier.
+  useEffect(() => { if (prefill) setInput(prefill); }, [prefill]);
+
+  // `demande` : l'élève l'a déjà faite en touchant un bouton, elle part aussitôt. Déjà posée dans
+  // cette discussion (panneau rouvert) : elle ne repart pas, elle compterait deux fois dans le quota.
+  // Au tour d'après, pour ne partir qu'une fois en mode strict.
   useEffect(() => {
-    if (prefill) setInput(prefill);
-  }, [prefill]);
+    if (!demande || bloqueEmail || loadConversation(lessonId).some(m => m.content === demande.texte)) return undefined;
+    const t = setTimeout(() => send(demande.texte, demande.affiche), 0);
+    return () => clearTimeout(t);
+  }, [demande?.texte, bloqueEmail]); // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => { saveConversation(lessonId, messages); }, [messages, lessonId]);
 
-  // Suivre le fil : toujours caler la vue sur le dernier message / delta.
+  // Suivre le fil sans perdre le début de la réponse (24/12) : la vue descend jusqu'à ce que la
+  // dernière question soit en haut, puis ne bouge plus ; l'élève lit de haut en bas à son rythme.
+  // Question très longue : c'est le début de la réponse qui se cale. Une alerte, elle, se voit toujours.
+  const cale = useRef(null);
+  const alerte = quotaOut || !!error || bloqueEmail;
   useEffect(() => {
     const node = scrollRef.current;
-    if (node) node.scrollTop = node.scrollHeight;
-  }, [messages, draft, quotaOut, error, bloqueEmail]);
+    if (!node) return;
+    const bas = node.scrollHeight - node.clientHeight;
+    const question = [...node.querySelectorAll('.coach-row--user')].at(-1);
+    let but = bas;
+    if (question && !alerte) {
+      const longue = question.offsetHeight > node.clientHeight * 0.4;
+      but = Math.min(bas, longue ? question.offsetTop + question.offsetHeight - 40 : question.offsetTop - 12);
+    }
+    if (but === cale.current) return;
+    cale.current = but;
+    node.scrollTop = but;
+  }, [messages, draft, alerte]);
 
-  async function send(text) {
+  async function send(text, affiche) {
     const content = text.trim();
     if (!content || isStreaming || quotaOut || bloqueEmail) return;
 
-    const history = [...messages, { role: 'user', content }];
+    const history = [...messages, { role: 'user', content, ...(affiche ? { affiche } : {}) }];
     setMessages(history);
     setInput('');
     setError(null);
+    setARenvoyer(false);
     setIsStreaming(true);
     setDraft('');
 
@@ -192,7 +231,8 @@ export function CoachConversation({ lessonId, prefill, className = '' }) {
       // La question reste affichée mais n'est pas comptée comme répondue :
       // on la retire de l'historique envoyé, l'élève peut la reposer.
       setMessages(messages);
-      setInput(content);
+      // La demande de fin de séance n'est pas un texte de l'élève : « Réessayer » la renvoie.
+      if (affiche) setARenvoyer(true); else setInput(content);
     } finally {
       setIsStreaming(false);
       setDraft(null);
@@ -205,19 +245,24 @@ export function CoachConversation({ lessonId, prefill, className = '' }) {
     send(input);
   }
 
-  const empty = messages.length === 0 && !isStreaming && !quotaOut && !bloqueEmail;
+  const empty = !demande && messages.length === 0 && !isStreaming && !quotaOut && !bloqueEmail;
+  // En fin de séance, sous la réponse : redemander, passer à l'erreur suivante, puis repartir réviser.
+  const relancer = demande && !isStreaming && !alerte && messages.at(-1)?.role === 'assistant';
+  const encore = relancer && resteUneErreur(messages, demande);
 
   return (
     <div className={['coach-conversation', className].filter(Boolean).join(' ')}>
         <div className="coach-messages" ref={scrollRef} role="log" aria-live="polite">
-          <CoachRow>
-            Salut ! Un truc pas clair dans cette leçon ? Pose-moi ta question, je t'explique.
-          </CoachRow>
+          {!demande && (
+            <CoachRow>
+              Salut ! Un truc pas clair dans cette leçon ? Pose-moi ta question, je t'explique.
+            </CoachRow>
+          )}
 
           {messages.map((m, i) => (
             m.role === 'user' ? (
               <div key={i} className="coach-row coach-row--user">
-                <div className="coach-bubble coach-bubble--user">{m.content}</div>
+                <div className="coach-bubble coach-bubble--user">{m.affiche ?? m.content}</div>
               </div>
             ) : (
               <CoachRow key={i}>
@@ -233,6 +278,9 @@ export function CoachConversation({ lessonId, prefill, className = '' }) {
 
           {error && (
             <div className="coach-notice" role="alert">{error}</div>
+          )}
+          {error && aRenvoyer && (
+            <button type="button" className="coach-relance coach-relance--centre" onClick={() => send(demande.texte, demande.affiche)}>Réessayer</button>
           )}
 
           {bloqueEmail && <CarteEmail raison={essai.fini ? 'ia-essai' : 'ia'} className="coach-carte-email" onConfirme={() => setRefusEmail(false)} />}
@@ -262,6 +310,15 @@ export function CoachConversation({ lessonId, prefill, className = '' }) {
                 >{s}</button>
               ))}
             </div>
+          </div>
+        )}
+
+        {relancer && (
+          <div className="coach-relances">
+            <button type="button" className="coach-relance" onClick={() => send(PAS_COMPRIS.texte, PAS_COMPRIS.nom)}>{PAS_COMPRIS.nom}</button>
+            {encore
+              ? <button type="button" className="coach-relance" onClick={() => send(ERREUR_SUIVANTE.texte, ERREUR_SUIVANTE.nom)}>{ERREUR_SUIVANTE.nom}</button>
+              : suite && <button type="button" className="coach-relance coach-relance--suite" onClick={suite.action}>{suite.nom}</button>}
           </div>
         )}
 
@@ -298,35 +355,47 @@ export function CoachConversation({ lessonId, prefill, className = '' }) {
  * Enveloppe <CoachConversation /> d'un overlay, d'un en-tête et de la
  * gestion modale (focus, Échap).
  * @param {string} [prefill]  question pré-remplie à l'ouverture (hook de friction)
+ * @param {object} [demande]  question qui part toute seule (components/ComprendreErreurs.jsx)
+ * @param {{ nom: string, action?: () => void }} [suite]  dernier bouton ; sans `action`, il ferme le panneau
  */
-export function CoachChat({ isOpen, onClose, lessonId, lessonTitle, prefill }) {
-  const ref = useModalA11y(onClose, isOpen);
+export function CoachChat({ isOpen, onClose, lessonId, lessonTitle, prefill, demande, suite }) {
+  // Le panneau redescend avant de disparaître (24/12), sauf si l'élève a demandé moins d'animations.
+  const [sort, setSort] = useState(false);
+  const minuteur = useRef(null);
+  useEffect(() => () => clearTimeout(minuteur.current), []);
+  function fermer() {
+    if (sort) return;
+    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) { onClose(); return; }
+    setSort(true);
+    minuteur.current = setTimeout(() => { setSort(false); onClose(); }, DUREE_SORTIE);
+  }
+  const ref = useModalA11y(fermer, isOpen);
   if (!isOpen) return null;
 
   return (
-    <div className="coach-overlay" onClick={onClose}>
+    <div className={`coach-overlay${sort ? ' coach-overlay--sort' : ''}`} onClick={fermer}>
       <div
         className="coach-sheet"
         ref={ref}
         role="dialog"
         aria-modal="true"
-        aria-label="Coach Réviz — pose tes questions sur la leçon"
+        aria-label="Réviz IA — pose tes questions sur la leçon"
         onClick={e => e.stopPropagation()}
       >
         <div className="coach-header">
           <Mascot pose="coach" size={44} alt="" aria-hidden="true" />
           <div className="coach-header-text">
-            <span className="coach-header-title">Coach Réviz</span>
+            <span className="coach-header-title">Réviz IA</span>
             <span className="coach-header-sub">{lessonTitle}</span>
           </div>
           <button
             type="button"
             className="coach-close-btn"
-            onClick={onClose}
-            aria-label="Fermer le coach"
+            onClick={fermer}
+            aria-label="Fermer Réviz IA"
           >✕</button>
         </div>
-        <CoachConversation lessonId={lessonId} prefill={prefill} />
+        <CoachConversation lessonId={lessonId} prefill={prefill} demande={demande} suite={suite && { nom: suite.nom, action: suite.action ?? fermer }} />
       </div>
     </div>
   );

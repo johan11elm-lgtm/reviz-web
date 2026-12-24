@@ -28,7 +28,7 @@ for (const [appareil, viewport] of [['390', { width: 390, height: 844 }], ['1280
     await sansDebordement(page, `correction juste ${appareil}`)
     await capture(page, `pourquoi-juste-${appareil}`)
     await bouton.click()
-    const coach = page.getByRole('dialog', { name: /Coach Réviz/ })
+    const coach = page.getByRole('dialog', { name: /Réviz IA/ })
     await expect(coach.getByRole('textbox', { name: 'Ta question sur la leçon' })).toHaveValue(/pourquoi c'est juste \?$/, { timeout: 10_000 })
   })
 }

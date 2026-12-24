@@ -18,6 +18,7 @@ import { RappelDemain } from '../components/RappelDemain'
 import { ControleDemande } from '../components/ControleDemande'
 import { FinSeance, useSeanceDuJour } from '../components/FinSeance'
 import { CoachChat } from '../components/CoachChat'
+import { ComprendreErreurs } from '../components/ComprendreErreurs'
 import { useAuth } from '../context/AuthContext'
 import { useIsDesktop } from '../hooks/useMediaQuery'
 import { teinteMatiere, varsTeinte } from '../utils/teinteMatiere'
@@ -294,6 +295,11 @@ function QuizSession() {
         )}
       </div>
     )
+    const comprendre = (
+      <ComprendreErreurs erreurs={erreurs.map(({ qq, r }) => ({ question: qq.question, bonne: qq.choices[qq.correct], prise: r === null ? null : qq.choices[r] }))}
+        lessonId={coachLessonId} titre={lessonTitle} format="quiz"
+        suite={duJour || premiere ? { nom: 'Continuer ma séance' } : { nom: 'Refaire mes erreurs', action: () => navigate('/quiz?erreurs=1', { replace: true, state: location.state }) }} />
+    )
     const pastilles = (
       <div className="qz-pastilles">
         <span className="qz-enregistre"><i><Coche taille={12} /></i>{isDesktop ? 'Score enregistré sur la fiche chapitre' : 'Score enregistré'}</span>
@@ -363,7 +369,7 @@ function QuizSession() {
           <div className="fc-haut-gauche">{boutonFermer}</div>
           {isDesktop ? (
             <div className="qz-fin-grille">
-              <div className="qz-fin-gauche">{score}{reviz(220, 'fier', 'saut')}{pastilles}</div>
+              <div className="qz-fin-gauche">{score}{comprendre}{reviz(220, 'fier', 'saut')}{pastilles}</div>
               <div className="qz-fin-droite">{duJour ? <>{montre}<BilanXp gain={gain} uid={uid} /></> : <><BilanXp gain={gain} uid={uid} />{montre}</>}{duJour ? <>{parcours}{aRevoir}</> : premiere ? <>{boutons}{aRevoir}</> : <>{parcours}{aRevoir}{boutons}<FormatFeedback format="quiz" question="Ce quiz t'a aidé ?" /><button type="button" className="fc-lien" onClick={fermer}>Retour au chapitre</button></>}</div>
             </div>
           ) : (
@@ -371,6 +377,7 @@ function QuizSession() {
               {score}
               {reviz(170, 'fier', 'saut')}
               {pastilles}
+              {comprendre}
               {duJour ? <>{montre}<BilanXp gain={gain} uid={uid} /></> : <><BilanXp gain={gain} uid={uid} />{montre}</>}
               {duJour ? <>{parcours}{aRevoir}</> : premiere ? <>{boutons}{aRevoir}</> : (
                 <>

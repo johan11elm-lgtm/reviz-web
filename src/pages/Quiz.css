@@ -154,6 +154,11 @@
 .qz-page .qz-pastilles { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
 .qz-page .qz-xp, .qz-page .qz-enregistre { display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px; border-radius: 999px; background: var(--rv-carte); font-size: 14px; font-weight: 700; }
 .qz-page .qz-xp { font-family: var(--font-display); font-size: 16px; font-weight: 800; color: var(--rv-orange-texte); }
+/* Fin de séance avec des erreurs (24/12) : Réviz IA les reprend une par une. */
+.qz-page .qz-pourquoi.qz-comprendre { width: auto; margin: 14px auto 0; padding-right: 18px; background: var(--rv-carte); transition: transform .12s ease; animation: qzComprendre .4s .45s cubic-bezier(.3,1.4,.5,1) backwards; }
+.qz-page .qz-pourquoi.qz-comprendre:active { transform: scale(.96); }
+@keyframes qzComprendre { from { transform: translateY(10px) scale(.94); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .qz-page .qz-pourquoi.qz-comprendre { animation: none; } }
 .qz-page .qz-carte { padding: 18px; border-radius: 26px; background: var(--rv-carte); box-shadow: 0 12px 30px var(--ch-ombre); }
 .qz-page--fin .fc-ecran > .qz-carte, .qz-page--fin .fc-ecran > .qz-revoir { margin-top: 20px; }
 .qz-page .qz-carte-tete { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }

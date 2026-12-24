@@ -64,11 +64,13 @@ async function _forEachSseEvent(body, onEvent) {
  * @param {(libelle:string) => void} [opts.onOutil]  agent : ce qu'il regarde (« Je regarde ton agenda… »)
  * @param {(cartes:object[]) => void} [opts.onCarte]  agent : les cartes reçues jusque-là
  * @param {object[]} [opts.erreurs]  agent : questions ratées récentes (erreursRecentes)
+ * @param {object|null} [opts.seance]  agent : où en est la séance du jour (seancePourIA)
+ * @param {string|null} [opts.objectif]  agent : la note visée (objectifDeLaDecouverte)
  * @returns {Promise<{text:string, remaining:number|null, cartes:object[], sig?:string|null}>}
  * @throws {Error} CHAT_LIMIT | RATE_LIMIT | UNAUTHORIZED | EMAIL_NOT_VERIFIED |
  *   LESSON_NOT_FOUND | NETWORK_ERROR | TIMEOUT | EMPTY_RESPONSE | AGENT_SERVEUR | API_ERROR_xxx
  */
-export async function sendCoachMessage({ lessonId = null, history, level, onDelta, onOutil, onCarte, erreurs }) {
+export async function sendCoachMessage({ lessonId = null, history, level, onDelta, onOutil, onCarte, erreurs, seance, objectif }) {
   // Les cartes déjà montrées restent dans l'historique sous forme de trace (le modèle sait ce
   // qu'il a proposé), sans partir avec leurs données.
   const messages = history.slice(-CHAT_MAX_HISTORY).map(m => ({
@@ -79,7 +81,7 @@ export async function sendCoachMessage({ lessonId = null, history, level, onDelt
   // l'historique coupé commence par une réponse), une ligne neutre la précède.
   if (messages[0]?.role === 'assistant') messages.unshift({ role: 'user', content: '(L’élève ouvre Réviz IA.)' })
 
-  if (USE_PROXY) return _viaProxy({ lessonId, messages, level, onDelta, onOutil, onCarte, erreurs: lessonId ? undefined : erreurs })
+  if (USE_PROXY) return _viaProxy({ lessonId, messages, level, onDelta, onOutil, onCarte, eleve: { erreurs, seance, objectif } })
   // L'agent lit Firestore et le programme côté serveur : pas d'appel direct possible.
   if (!lessonId) throw new Error('AGENT_SERVEUR')
   return _direct({ lessonId, messages, level, onDelta })
@@ -99,13 +101,13 @@ async function _fetchWithHeaderTimeout(url, init) {
   }
 }
 
-async function _viaProxy({ lessonId, messages, level, onDelta, onOutil, onCarte, erreurs }) {
+async function _viaProxy({ lessonId, messages, level, onDelta, onOutil, onCarte, eleve }) {
   // Rien ne part chez Anthropic sans l'accord de l'élève (app iOS, règle 5.1.2(i)).
   await exigerAccordIA()
   const envoyer = idToken => _fetchWithHeaderTimeout('/api/chat', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ idToken, ...(lessonId ? { lessonId } : { erreurs }), messages, level }),
+    body: JSON.stringify({ idToken, ...(lessonId ? { lessonId } : eleve), messages, level }),
   })
   let response = await envoyer(await jetonSession())
   // Refus « e-mail pas confirmé » alors qu'il vient de l'être : un jeton neuf, une seule nouvelle

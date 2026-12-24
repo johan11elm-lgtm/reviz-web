@@ -12,7 +12,7 @@ const auPlus = (promesse, ms) => Promise.race([Promise.resolve(promesse).catch((
 
 /**
  * /seance : l'adresse des rappels du soir (notification web, ?via=push ; notification de l'app
- * iPhone, ?depuis=iphone). Elle ouvre directement la première étape de la séance du jour. Séance
+ * iPhone, ?depuis=iphone), et la carte de Réviz IA (?depuis=ia). Elle ouvre directement la première étape de la séance du jour. Séance
  * déjà faite, ou rien à proposer : l'accueil, qui le dit.
  */
 export default function Seance() {
@@ -24,7 +24,7 @@ export default function Seance() {
     if (parti.current) return
     parti.current = true
     const uid = currentUser.uid
-    const depuis = params.get('depuis') === 'iphone' ? 'rappel_iphone' : params.get('via') === 'push' ? 'rappel_web' : 'accueil'
+    const depuis = params.get('depuis') === 'iphone' ? 'rappel_iphone' : params.get('depuis') === 'ia' ? 'ia' : params.get('via') === 'push' ? 'rappel_web' : 'accueil'
     const niveau = getUserLevel()
     const classe = hasProgramme(niveau) ? niveau.classe : PROGRAMME_FALLBACK
     ;(async () => {

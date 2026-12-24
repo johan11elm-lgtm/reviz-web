@@ -202,7 +202,7 @@ async function preparerEtape(seance, n) {
 
 /**
  * Lance la séance et donne l'adresse de sa première étape.
- * @param {'accueil'|'retour'|'rappel_web'|'rappel_iphone'|'inscription'} depuis
+ * @param {'accueil'|'retour'|'rappel_web'|'rappel_iphone'|'inscription'|'ia'} depuis
  */
 export async function lancerSeance(uid, seance, depuis) {
   const adresse = await preparerEtape(seance, 1)
@@ -233,6 +233,23 @@ export function finirEtape(user, n) {
     marquerEtape(user, seance.controle.id, seance.controle.etape).catch(() => {})
   }
   return garder(uid, { ...seance, faites: n })
+}
+
+/**
+ * Où en est la séance du jour, pour Réviz IA sans leçon (utils/agent.js, outil ma_seance) : elle ne
+ * vit que sur l'appareil, l'appli la joint à la demande.
+ * @returns {{ etat: 'a_faire'|'suite'|'faite', etapes: Array<{quoi: string, chapitre: string}>, minutes: number }|null}
+ *   null : rien à proposer, ou catalogue encore en route
+ */
+export function seancePourIA({ uid, plus = false, catalogue = null, classe }) {
+  const dire = (etat, etapes) => ({ etat, etapes: etapes.map(e => ({ quoi: nomEtape(e), chapitre: e.cours.titre })), minutes: etapes.length ? minutesEtapes(etapes) : 0 })
+  const deja = lireSeance(uid)
+  if (deja?.faites) {
+    const suite = suiteDuJour(deja, { uid, plus })
+    return suite ? dire('suite', [suite]) : dire('faite', [])
+  }
+  const s = preparerSeance({ uid, plus, catalogue, classe })
+  return s ? dire('a_faire', s.etapes) : null
 }
 
 /** L'élève s'arrête après la première étape, avec le bouton prévu pour. */

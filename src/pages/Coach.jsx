@@ -17,12 +17,16 @@ import { ouvertureAgent } from '../utils/agent';
 import { jourParis } from '../utils/retour';
 import { ouvrirChapitreDuControle } from '../services/controleChapitres';
 import { erreursRecentes } from '../services/erreursService';
+import { loadCatalogue } from '../services/programmeService';
+import { lancerSuite, lireSeance, seancePourIA, suiteDuJour } from '../services/seanceDuJourService';
+import { useLancerSeance } from '../hooks/useLancerSeance';
+import { objectifDeLaDecouverte } from '../utils/noteEstimee';
 import { track } from '../services/statsService';
 import { AjoutControle } from '../components/AjoutControle';
 import { CarteEmail, useEmailAConfirmer } from '../components/CarteEmail';
 import { essaiIA } from '../utils/essaiIA';
 import { SUBJECT_MAP, subjectKey, subjectMascot } from '../utils/subjects';
-import { isProgrammeLessonId } from '../utils/programme';
+import { hasProgramme, isProgrammeLessonId, PROGRAMME_FALLBACK } from '../utils/programme';
 import { intituleControle, matiereControle } from '../utils/agenda';
 import { quotaCoachDuJour } from '../utils/revizPlus';
 import { TEINTES, teinteMatiere } from '../utils/teinteMatiere';
@@ -49,7 +53,7 @@ const AGENT = 'reviz-ia';
 // Les cartes de l'agent : où mène « Commencer », et la mascotte de chacune.
 // Une carte « quiz » de Réviz IA ouvre la séance d'exercices, qui a remplacé le quiz le 29/10.
 const ROUTE_FORMAT = { fiche: '/analyse', flashcards: '/flashcards', quiz: '/exercices', exercices: '/exercices', resume: '/resume', carte_mentale: '/mindmap' };
-const POSE_FORMAT = { fiche: 'reading', flashcards: 'flashcard', quiz: 'quiz', resume: 'reading', carte_mentale: 'thinking', controle_blanc: 'examen', erreurs: 'quiz', defi: 'quiz' };
+const POSE_FORMAT = { fiche: 'reading', flashcards: 'flashcard', quiz: 'quiz', resume: 'reading', carte_mentale: 'thinking', controle_blanc: 'examen', erreurs: 'quiz', defi: 'quiz', seance: 'celebration' };
 const majuscule = s => (s ? s[0].toUpperCase() + s.slice(1) : s);
 
 // Relances sous la dernière réponse : le libellé, et ce qui part vraiment au serveur.
@@ -298,13 +302,40 @@ export default function Coach() {
   const fil = useRef(null);
   const champ = useRef(null);
   const enCours = brouillon !== null;
+  // La séance du jour, comme sur l'accueil (24/12) : Réviz IA sans leçon la connaît et peut la lancer.
+  const sansLecon = !lecon;
+  const niveau = getUserLevel();
+  const classe = hasProgramme(niveau) ? niveau.classe : PROGRAMME_FALLBACK;
+  const [catalogue, setCatalogue] = useState(undefined); // undefined : en route ; null : indisponible
+  // Rien à proposer au bout de 700 ms : les raccourcis s'affichent, et la séance n'arrive plus
+  // après coup les pousser sous le doigt de l'élève (24/12).
+  const [tropTard, setTropTard] = useState(false);
+  useEffect(() => {
+    if (!sansLecon || isGuest) return undefined;
+    let vivant = true;
+    setTropTard(false);
+    const t = setTimeout(() => setTropTard(true), 700);
+    loadCatalogue(classe).catch(() => null).then(c => { if (vivant) setCatalogue(c); });
+    return () => { vivant = false; clearTimeout(t); };
+  }, [sansLecon, isGuest, classe]);
+  const maSeance = (c = catalogue ?? null) => seancePourIA({ uid: currentUser?.uid ?? null, plus: hasRevizPlus, catalogue: c, classe });
+  // Une question venue de l'accueil part dès l'ouverture : le catalogue a une seconde pour arriver
+  // (déjà en mémoire le plus souvent), sinon Réviz IA répondrait à « je fais quoi » sans la séance.
+  const seanceAJoindre = async () => maSeance(catalogue ?? await Promise.race([loadCatalogue(classe).catch(() => null), new Promise(r => setTimeout(r, 1000, null))]));
+  const { partir } = useLancerSeance();
   // Sans leçon, Réviz IA parle la première : les questions ratées hier, sinon l'étape du jour du
-  // plan du contrôle le plus proche (calculé ici, sans appel au modèle).
-  const ouverture = useMemo(() => (lecon ? null : ouvertureAgent({
+  // plan du contrôle le plus proche, sinon la séance du jour (calculé ici, sans appel au modèle).
+  const ouvertureCalculee = useMemo(() => (lecon ? null : ouvertureAgent({
     aujourdhui: jourParis(),
     controles: agendaLocal(currentUser?.uid).controles,
     erreurs: erreursRecentes(currentUser?.uid),
-  })), [lecon, currentUser?.uid]);
+    seance: isGuest ? null : maSeance(),
+  })), [lecon, currentUser?.uid, catalogue]); // eslint-disable-line react-hooks/exhaustive-deps
+  const attente = sansLecon && !isGuest && !ouvertureCalculee && catalogue === undefined && !tropTard;
+  const manquee = useRef(false);
+  if (tropTard && !ouvertureCalculee) manquee.current = true;
+  if (!tropTard) manquee.current = false;
+  const ouverture = manquee.current ? null : ouvertureCalculee;
   // Question tapée dans la recherche de l'accueil (« Demander à Réviz IA ») : elle part tout de suite.
   const envoiAuto = useRef(location.state?.envoyer ? location.state.question : null);
 
@@ -324,9 +355,13 @@ export default function Coach() {
   // C'est le fil qui défile (téléphone : .app est figé à la hauteur de l'écran) ; sur tablette, où
   // .app grandit avec son contenu, c'est la page.
   const colle = useRef(true);
+  // L'accueil (aucun message) se lit depuis le haut : collé en bas, il s'ouvrait mascotte coupée (24/12).
+  const surAccueil = useRef(true);
+  surAccueil.current = !messages.length && brouillon === null;
   useEffect(() => {
     // En capture sur le document : on entend aussi le défilement du fil (qui ne remonte pas).
     const mesurer = () => {
+      if (surAccueil.current) { colle.current = true; return; }
       const el = fil.current;
       const reste = el && el.scrollHeight > el.clientHeight + 1 ? el.scrollHeight - el.scrollTop - el.clientHeight
         : document.documentElement.scrollHeight - window.scrollY - window.innerHeight;
@@ -336,8 +371,9 @@ export default function Coach() {
     return () => document.removeEventListener('scroll', mesurer, { capture: true });
   }, []);
   useEffect(() => {
-    if (!colle.current) return;
     const el = fil.current;
+    if (surAccueil.current && !erreur) { if (el) el.scrollTop = 0; return; }
+    if (!colle.current) return;
     if (el) el.scrollTop = el.scrollHeight;
     // Tablette seulement : sur téléphone, faire défiler la fenêtre (qui ne défile pas) laissait Safari iOS
     // décalé après la fermeture du clavier, et plus aucun toucher ne tombait au bon endroit (Johan, 24/10).
@@ -357,7 +393,7 @@ export default function Coach() {
       page?.style.setProperty('--ia-haut', `${Math.round(vv.offsetTop)}px`);
       page?.toggleAttribute('data-clavier', clavier);
       if (!clavier) remettreLaPage();
-      if (colle.current && fil.current) fil.current.scrollTop = fil.current.scrollHeight;
+      if (colle.current && !surAccueil.current && fil.current) fil.current.scrollTop = fil.current.scrollHeight;
     };
     maj();
     vv.addEventListener('resize', maj);
@@ -423,7 +459,7 @@ export default function Coach() {
         onDelta: t => { setBrouillon(t); setOutil(null); },
         onOutil: setOutil,
         onCarte: setCartesEnCours,
-        erreurs: leconId ? undefined : erreursRecentes(currentUser?.uid),
+        ...(leconId ? {} : { erreurs: erreursRecentes(currentUser?.uid), seance: await seanceAJoindre(), objectif: objectifDeLaDecouverte(currentUser?.uid) }),
       });
       proposees.forEach(k => track('ia_carte_proposee', { type: k.type, format: k.format ?? null }));
       setMessages([...historique, { role: 'assistant', content: text, ...(proposees.length ? { cartes: proposees } : {}), ...(sig ? { sig } : {}) }]);
@@ -460,6 +496,12 @@ export default function Coach() {
   }
   async function commencer(carte) {
     track('ia_carte_validee', { type: 'revision', format: carte.format });
+    if (carte.format === 'seance') {
+      // Première étape faite : la deuxième. Sinon /seance la prépare et l'ouvre (ou l'accueil, si tout est fait).
+      const faite = lireSeance(currentUser?.uid ?? null);
+      const suite = suiteDuJour(faite?.faites ? faite : null, { uid: currentUser?.uid, plus: hasRevizPlus });
+      return suite ? partir(suite.type, () => lancerSuite(currentUser.uid, 'ia')) : navigate('/seance?depuis=ia');
+    }
     try {
       if (carte.format === 'controle_blanc') return navigate(`/controle?c=${encodeURIComponent(carte.controleId)}`);
       // Une étape du plan lancée d'ici compte comme faite, comme depuis l'accueil (le contrôle blanc se coche à la copie rendue).
@@ -518,6 +560,7 @@ export default function Coach() {
         </div>
       )}
       <h1 className="ia-salut"><span className="ia-degrade">{prenom ? `Salut ${prenom}.` : 'Salut.'}</span><br />On révise quoi {moment}&nbsp;?</h1>
+      {attente && <div className="ia-ouverture-place" aria-hidden="true" />}
       {ouverture && (
         <div className="ia-reponse ia-ouverture">
           <EtoileIA id="rv-ia-ouverture" size={22} />
@@ -528,7 +571,7 @@ export default function Coach() {
         </div>
       )}
       {/* E-mail à confirmer : ces raccourcis posent une question, la carte d'activation passe avant. */}
-      {!bloqueEmail && <ul className="ia-cartes">
+      {!bloqueEmail && <ul className={`ia-cartes${attente ? ' is-attente' : ''}`}>
         {cartes.map(k => (
           <li key={k.titre}>
             <button type="button" className="ia-carte" onClick={() => (k.aller ? navigate(k.aller) : k.remplir ? remplir(k.remplir) : envoyer(k.envoi))}>
@@ -545,7 +588,7 @@ export default function Coach() {
   const conversation = (
     <div className="ia-fil-int" role="log" aria-live="polite">
       {messages.map((m, i) => (m.role === 'user' ? (
-        <div key={i} className="ia-eleve">{m.content}</div>
+        <div key={i} className="ia-eleve">{m.affiche ?? m.content}</div>
       ) : (
         <div key={i} className="ia-reponse">
           <EtoileIA id={`rv-ia-r${i}`} size={isDesktop ? 24 : 22} />
