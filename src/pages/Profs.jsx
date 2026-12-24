@@ -3,12 +3,15 @@ import { Mascot } from '../components/Mascot';
 import { Pantin } from '../components/Pantin';
 import { useIsDesktop } from '../hooks/useMediaQuery';
 import { TEINTES, varsTeinte } from '../utils/teinteMatiere';
+import { classeAbregee } from '../utils/levels';
 import { AVIS_PROFS_URL, CLASSES_DECOUVERTE, SOURCES_PROFS } from '../services/decouverteService';
 import '../components/reviz/HerosMatiere.css';
 import './Profs.css';
 
-// Pastels des classes, dans l'ordre 6e, 5e, 4e, 3e.
+// Pastels des classes, dans l'ordre 6e, 5e, 4e, 3e, puis le lycée.
 const TEINTES_CLASSES = ['lavande', 'peche', 'rose', 'menthe'];
+// « 2de », « 1re » et « Tle » se lisent mal à voix haute.
+const NOMS_LYCEE = { '2nde': 'Seconde', '1ère': 'Première', 'Terminale': 'Terminale' };
 
 /**
  * Page d'arrivée du QR code de l'affiche « salle des profs » (handoff Claude Design du 22/10) :
@@ -26,7 +29,7 @@ export default function Profs() {
 
   const sousTitre = (
     <p className="pr-sous">
-      Le programme du collège, chapitre par chapitre : flashcards, quiz, résumés et cartes mentales.
+      Le programme du collège et du lycée, chapitre par chapitre : flashcards, quiz, résumés et cartes mentales.
     </p>
   );
   const reviz = <Pantin expression="content" entree="coucou" size={isDesktop ? 400 : 160} repli={null} className="pr-reviz" />;
@@ -61,11 +64,12 @@ export default function Profs() {
             </p>
             <div className="pr-classes pr-action">
               {CLASSES_DECOUVERTE.map((c, i) => {
-                const nom = c.replace('ème', 'e');
+                const nom = classeAbregee(c);
                 return (
                   <Link
                     key={c}
                     to={`/essai?prof=1&classe=${encodeURIComponent(c)}`}
+                    aria-label={NOMS_LYCEE[c]}
                     className={`pr-classe pr-classe--${TEINTES_CLASSES[i % TEINTES_CLASSES.length]}`}
                   >
                     {nom}

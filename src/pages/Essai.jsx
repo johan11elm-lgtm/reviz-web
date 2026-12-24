@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Navigate, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
-import { CLASSES_BY_CYCLE } from '../utils/levels';
+import { CLASSES_BY_CYCLE, levelDeClasse } from '../utils/levels';
 import { CLASSES_DECOUVERTE, isDecouverte, startDecouverte } from '../services/decouverteService';
 import { loadCatalogue, openChapter } from '../services/programmeService';
 import { erreursDe } from '../services/erreursService';
@@ -88,7 +88,7 @@ export default function Essai() {
   useEffect(() => {
     if (!classeProf || (currentUser && !isGuest)) return;
     startDecouverte();
-    loginAsGuest({ prenom: 'Prof', level: { cycle: 'college', classe: classeProf, specialites: [] } });
+    loginAsGuest({ prenom: 'Prof', level: levelDeClasse(classeProf) });
     navigate('/programme', { replace: true });
     // Une seule fois, à l'arrivée sur la page.
     // eslint-disable-next-line react-hooks/exhaustive-deps
