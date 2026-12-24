@@ -168,3 +168,10 @@ Autres corrections du même soir, dans 27 autres chapitres :
 - Sociétés en guerre : Albert Thomas est ministre de l'Armement à partir de décembre 1916, l'exemple passe donc de 1915 à 1917 ;
 - Enjeu de la connaissance : Klaus Fuchs transmet ses secrets dans les années 1940 ;
 - Méthodes de français : titre exact « Lettres persanes ».
+
+### Deuxième lecture d'Astra, sur les chapitres corrigés
+
+Notes : 8 ou 9 sur 10 partout, sauf l'inconscient à 7 (avant les corrections de cette deuxième série). 93 remarques, presque toutes des précisions, toutes relues puis appliquées, avec trois nuances :
+- les trois sujets de dissertation sur un même objet d'étude : présenté comme un constat des sessions passées, car la note de service ne l'écrit pas ;
+- l'œuvre présentée à l'oral est « étudiée en classe », selon les mots de la note de service, et non « étudiée intégralement » ;
+- probabilités : l'arbre et le tableau restent décrits en texte, l'appli n'affiche pas encore de schéma dans les fiches.
